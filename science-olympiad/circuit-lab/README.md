@@ -21,6 +21,12 @@ hints, worked solutions, and progress saved in the browser.
 
 **Play a downloaded copy:** open [`logic-lab.html`](logic-lab.html) in Chrome.
 
+## Circuit Lab Shorts ✅
+
+Five short vertical videos (about 40 seconds each): Ohm's law, series vs
+parallel, electric power, logic gates and binary. See [`shorts/`](shorts) or
+[watch online](https://pinkdragon09.github.io/kids_learning_games/science-olympiad/circuit-lab/shorts/).
+
 ## Planned
 
 More Circuit Lab tutorials will go in this folder.

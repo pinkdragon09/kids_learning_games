@@ -17,6 +17,7 @@ lists every game.
 | Science Olympiad | Heredity: Gene Lab (genetics) | ✅ Ready | [Play](https://pinkdragon09.github.io/kids_learning_games/science-olympiad/heredity/) | [`science-olympiad/heredity`](science-olympiad/heredity) |
 | Science Olympiad | Anatomy & Physiology: Body Lab | ✅ Ready | [Play](https://pinkdragon09.github.io/kids_learning_games/science-olympiad/anatomy-and-physiology/) | [`science-olympiad/anatomy-and-physiology`](science-olympiad/anatomy-and-physiology) |
 | Science Olympiad | Circuit Lab: Logic Lab (digital logic) | ✅ Ready | [Play](https://pinkdragon09.github.io/kids_learning_games/science-olympiad/circuit-lab/logic-lab.html) | [`science-olympiad/circuit-lab`](science-olympiad/circuit-lab) |
+| Science Olympiad | Circuit Lab Shorts (5 videos) | ✅ Ready | [Watch](https://pinkdragon09.github.io/kids_learning_games/science-olympiad/circuit-lab/shorts/) | [`science-olympiad/circuit-lab/shorts`](science-olympiad/circuit-lab/shorts) |
 | Science Olympiad | Circuit Lab: more tutorials | 🚧 Planned | | [`science-olympiad/circuit-lab`](science-olympiad/circuit-lab) |
 
 Each folder has its own README with what the game covers and how to edit it.
@@ -37,7 +38,7 @@ science-olympiad/           Science Olympiad Division B, 2027 events
   meteorology/              Storm Spotter Academy
   heredity/                 Gene Lab
   anatomy-and-physiology/   Body Lab
-  circuit-lab/              Logic Lab (logic-lab.html); more planned
+  circuit-lab/              Logic Lab (logic-lab.html), shorts/ (videos)
 ```
 
 The `Storm-Spotter-Academy.html` file at the top level only redirects to the
