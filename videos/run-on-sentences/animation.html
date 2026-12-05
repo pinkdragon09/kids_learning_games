@@ -1,0 +1,375 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Spot the Run-On Sentence · animation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #1e2a3a; }
+  body { display: grid; place-items: center; font-family: system-ui, sans-serif; }
+  canvas { height: 100vh; max-width: 100vw; aspect-ratio: 9 / 16; display: block; }
+  #play { position: fixed; inset: 0; margin: auto; width: 220px; height: 220px; border-radius: 50%;
+          border: 0; background: #b8862b; color: #fff; font-size: 34px; font-weight: 800; cursor: pointer;
+          box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+  body.render #play, body.playing #play { display: none; }
+  body.render { display: block; background: #fff; }
+  body.render canvas { height: auto; width: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<button id="play" type="button">▶ Play</button>
+<audio id="voice" src="audio/narration.wav" preload="auto"></audio>
+<script src="timeline.js"></script>
+<script>
+/* Spot the Run-On Sentence: a detective case file. A run-on joins two complete
+   thoughts with nothing between them; a comma alone makes a comma splice; fix
+   it with a period, a semicolon, or a comma plus a joining word.
+   renderAt(t) redraws the frame from the time alone, cued by the Whisper word
+   timings in timeline.js (see ../README.md). Colours follow Grammar Detective. */
+const TL = window.TIMELINE;
+const W = 1080, H = 1920;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+
+const C = {
+  paper: '#FBF6EA', card: '#FFFDF7', folder: '#EFD9A2', tab: '#E4C77E', folderOpen: '#F7E8BF',
+  ink: '#1E2A3A', soft: '#5C6470', line: '#D9CBA8', brass: '#B8862B', brassSoft: '#F1E3BF',
+  stamp: '#C0392B', stampSoft: '#FBE4E0', ok: '#2E7D4F', okSoft: '#E1F1E6', blue: '#2f74d0', orange: '#e0762a', white: '#ffffff'
+};
+const FONT = 'ui-rounded, "SF Pro Rounded", "Avenir Next", system-ui, sans-serif';
+const TYPE = '"American Typewriter", "Courier New", ui-monospace, monospace';
+
+/* ---------- timing helpers ---------- */
+const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+const T = id => L[id].start, E = id => L[id].end;
+function wt(id, re, n = 0) {
+  const hits = L[id].words.filter(w => re.test(w.w));
+  return hits.length ? hits[Math.min(n, hits.length - 1)].t : L[id].start;
+}
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const prog = (t, t0, d) => d <= 0 ? (t >= t0 ? 1 : 0) : clamp((t - t0) / d);
+const lerp = (a, b, k) => a + (b - a) * k;
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const easeInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const backOut = x => { const c1 = 1.9, c3 = c1 + 1; return x <= 0 ? 0 : 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const pop = (t, t0, d = .45) => backOut(prog(t, t0, d));
+const win = (t, a, b, fi = .35, fo = .35) => Math.min(prog(t, a, fi), 1 - prog(t, b - fo, fo));
+
+/* ---------- cue sheet ---------- */
+const Q = {
+  type0: T('hook') + .2, spot: wt('hook', /spot/i),
+  runon: wt('what', /run/i), two: wt('what', /two/i), crash: wt('what', /crashed/i), nothing: wt('what', /nothing/i),
+  comma: wt('splice', /comma/i, 0), notFix: wt('splice', /doesn/i), splice: wt('splice', /splice/i), mistake: wt('splice', /mistake/i),
+  three: T('fix1'), f1: wt('fix1', /period/i), f2: wt('fix2', /semicolon/i),
+  f3: wt('fix3', /comma/i), and: wt('fix3', /^and$/i), but: wt('fix3', /^but$/i), so: wt('fix3', /^so/i, 0), f3s: wt('fix3', /started/i),
+  pauseS: wt('pause', /^the$/i), busted: T('answer'), ansSplice: wt('answer', /splice/i), tryThis: wt('answer', /try/i),
+  cta: T('cta'), ctaPlay: wt('cta', /play/i)
+};
+Q.countStart = E('pause') + .25; Q.countEnd = T('answer') - .15;
+
+const SFX = [
+  ...[0, 1, 2, 3, 4, 5, 6, 7, 8, 9, 10, 11].map(i => [Q.type0 + i * .1, 'click']),
+  [Q.spot, 'whoosh'], [Q.runon, 'stamp'], [Q.crash, 'boing'], [Q.comma, 'pop'], [Q.notFix, 'buzz'], [Q.splice, 'stamp'],
+  [Q.f1, 'ding'], [Q.f2, 'ding'], [Q.and, 'pop'], [Q.but, 'pop'], [Q.so, 'pop'], [Q.f3s + .4, 'ding'],
+  [T('pause'), 'boing'],
+  ...[0, 1, 2].map(k => [Q.countStart + k * (Q.countEnd - Q.countStart) / 3, 'tick']),
+  [Q.busted, 'stamp'], [Q.tryThis + .4, 'chime'], [Q.cta + .1, 'chime']
+].map(([t, kind]) => ({ t: +t.toFixed(3), kind }));
+window.SFX = SFX;
+
+/* ---------- primitives ---------- */
+function rr(x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+function text(s, x, y, size, color = C.ink, weight = 800, align = 'center', font = FONT) {
+  ctx.font = `${weight} ${size}px ${font}`; ctx.fillStyle = color;
+  ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y);
+}
+function withAlpha(a, fn) { if (a <= 0.001) return; ctx.save(); ctx.globalAlpha *= clamp(a); fn(); ctx.restore(); }
+function at(x, y, s, fn, rot = 0) { if (s <= 0.001) return; ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); fn(); ctx.restore(); }
+function pill(s, x, y, size, bg, fg, padX = size * .7, h = size * 1.9) {
+  ctx.font = `800 ${size}px ${FONT}`; const w = ctx.measureText(s).width + padX * 2;
+  rr(x - w / 2, y - h / 2, w, h, h / 2); ctx.fillStyle = bg; ctx.fill(); text(s, x, y + size * .04, size, fg);
+}
+// a rubber stamp that slams in: big and faded -> tilted and solid
+function stamp(s, x, y, size, color, t, t0, rot = -.12) {
+  const k = prog(t, t0, .22); if (k <= 0) return;
+  const sc = lerp(2.2, 1, easeOut(k)) + .06 * Math.sin(prog(t, t0 + .22, .3) * Math.PI);
+  withAlpha(lerp(.2, .92, k), () => at(x, y, sc, () => {
+    ctx.font = `900 ${size}px ${FONT}`; const w = ctx.measureText(s).width + size * 1.1, h = size * 1.6;
+    ctx.lineWidth = size * .12; ctx.strokeStyle = color; rr(-w / 2, -h / 2, w, h, size * .25); ctx.stroke();
+    text(s, 0, size * .04, size, color, 900);
+  }, rot));
+}
+function check(x, y, s, color) { at(x, y, s, () => { ctx.strokeStyle = color; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(-28, 0); ctx.lineTo(-8, 22); ctx.lineTo(30, -24); ctx.stroke(); }); }
+function cross(x, y, s, color) { at(x, y, s, () => { ctx.strokeStyle = color; ctx.lineWidth = 16; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-24, -24); ctx.lineTo(24, 24); ctx.moveTo(24, -24); ctx.lineTo(-24, 24); ctx.stroke(); }); }
+
+/* A sentence from parts [{s, color?, bg?, mark?}], wrapped to maxW and centred on x.
+   `chars` limits how many characters are visible (typing). Returns part boxes. */
+function sentence(parts, x, y, size, maxW, chars = 1e9, font = TYPE) {
+  ctx.font = `700 ${size}px ${font}`;
+  const toks = []; parts.forEach((p, pi) => p.s.split(/(\s+)/).forEach(w => { if (w) toks.push({ w, p, pi }); }));
+  const lines = [[]]; let lw = 0;
+  toks.forEach(tk => { const ww = ctx.measureText(tk.w).width; if (lw + ww > maxW && !/^\s+$/.test(tk.w) && lines[lines.length - 1].length) { lines.push([]); lw = 0; } if (!(lw === 0 && /^\s+$/.test(tk.w))) { lines[lines.length - 1].push(tk); lw += ww; } });
+  let shown = 0; const boxes = {};
+  lines.forEach((ln, li) => {
+    const lineW = ln.reduce((a, tk) => a + ctx.measureText(tk.w).width, 0);
+    let cx = x - lineW / 2; const cy = y + (li - (lines.length - 1) / 2) * size * 1.45;
+    ln.forEach(tk => {
+      const ww = ctx.measureText(tk.w).width;
+      const vis = tk.w.slice(0, Math.max(0, chars - shown)); shown += tk.w.length;
+      const b = boxes[tk.pi] || (boxes[tk.pi] = { x0: cx, x1: cx + ww, y: cy });
+      b.x0 = Math.min(b.x0, cx); b.x1 = Math.max(b.x1, cx + ww); b.y = cy;
+      if (tk.p.bg && vis.trim()) { rr(cx - 6, cy - size * .62, ww + 12, size * 1.24, 10); ctx.fillStyle = tk.p.bg; ctx.fill(); }
+      ctx.font = `700 ${size}px ${font}`; ctx.fillStyle = tk.p.color || C.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+      ctx.fillText(vis, cx, cy);
+      cx += ww;
+    });
+  });
+  return boxes;
+}
+
+/* ---------- scenes ---------- */
+function background(t) {
+  ctx.fillStyle = C.paper; ctx.fillRect(0, 0, W, H);
+  ctx.strokeStyle = 'rgba(184,134,43,.08)'; ctx.lineWidth = 3;
+  for (let y = 260; y < H; y += 64) { ctx.beginPath(); ctx.moveTo(0, y); ctx.lineTo(W, y); ctx.stroke(); }
+}
+function header(t) {
+  ctx.fillStyle = C.brass; ctx.fillRect(0, 0, W * clamp(t / TL.duration), 10);
+  pill('GRAMMAR DETECTIVE  ·  CASE FILE', W / 2, 96, 30, C.brassSoft, C.brass);
+  text('Spot the Run-On Sentence', W / 2, 186, 62, C.ink, 900);
+}
+function folder(t, label, a) {
+  withAlpha(a, () => {
+    const k = easeOut(prog(t, 0, .6)), y0 = lerp(400, 300, k);
+    ctx.fillStyle = C.tab; rr(90, y0 - 50, 360, 90, 22); ctx.fill();
+    text(label, 270, y0 - 8, 32, C.ink, 900);
+    ctx.save(); ctx.shadowColor = 'rgba(30,42,58,.18)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10;
+    rr(60, y0, 960, 1180, 30); ctx.fillStyle = C.folder; ctx.fill(); ctx.restore();
+    rr(90, y0 + 30, 900, 1120, 20); ctx.fillStyle = C.folderOpen; ctx.fill();
+  });
+}
+function evidenceCard(y, h) {
+  ctx.save(); ctx.shadowColor = 'rgba(30,42,58,.15)'; ctx.shadowBlur = 20; ctx.shadowOffsetY = 6;
+  rr(100, y - h / 2, 880, h, 18); ctx.fillStyle = C.card; ctx.fill(); ctx.restore();
+  // paper clip
+  ctx.strokeStyle = '#9aa3ad'; ctx.lineWidth = 7; rr(160, y - h / 2 - 30, 40, 90, 20); ctx.stroke();
+}
+function magnifier(x, y, s) {
+  at(x, y, s, () => {
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 14; ctx.beginPath(); ctx.arc(0, 0, 70, 0, 7); ctx.stroke();
+    ctx.fillStyle = 'rgba(124,198,232,.18)'; ctx.fill();
+    ctx.lineWidth = 22; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(50, 50); ctx.lineTo(120, 120); ctx.stroke();
+  });
+}
+
+// Scene 1-3: the broken sentence on an evidence card
+function sceneCase(t) {
+  const a = win(t, 0, T('fix1') + .2, .01, .5); if (a <= 0) return;
+  withAlpha(a, () => {
+    folder(t, 'CASE #1', 1);
+    const y = 640;
+    evidenceCard(y, 300);
+    text('EVIDENCE', 860, y - 115, 26, C.brass, 900);
+    const typed = Math.floor((t - Q.type0) * 16);
+    const split = t >= Q.two;
+    const parts = [
+      { s: 'It started to rain', color: split ? C.blue : C.ink },
+      { s: t >= Q.comma ? ',' : '', color: C.stamp },
+      { s: ' we went inside.', color: split ? C.orange : C.ink }
+    ];
+    // crash: the two halves shake toward each other
+    const shake = win(t, Q.crash, Q.crash + .9, .05, .3) * Math.sin(t * 40) * 6;
+    ctx.save(); ctx.translate(shake, 0);
+    const boxes = sentence(parts, 540, y - 10, 42, 860, typed);
+    ctx.restore();
+    // underline the two complete thoughts
+    withAlpha(prog(t, Q.two, .3), () => {
+      ctx.lineWidth = 8; ctx.lineCap = 'round';
+      [[0, C.blue, 'thought 1'], [2, C.orange, 'thought 2']].forEach(([pi, col, lbl]) => {
+        const b = boxes[pi]; if (!b) return;
+        const x0 = pi === 2 ? b.x0 + 26 : b.x0;
+        ctx.strokeStyle = col; ctx.beginPath(); ctx.moveTo(x0, b.y + 40); ctx.lineTo(b.x1, b.y + 40); ctx.stroke();
+        text(lbl, (x0 + b.x1) / 2, b.y + 82, 32, col, 900);
+      });
+    });
+    // the gap: nothing in between
+    const g = boxes[2];
+    if (g) {
+      const gx = g.x0 + 12, gy = g.y;
+      withAlpha(win(t, Q.nothing - .1, Q.comma, .2, .2), () => { ctx.setLineDash([8, 8]); ctx.lineWidth = 5; ctx.strokeStyle = C.stamp; rr(gx - 22, gy - 38, 44, 76, 10); ctx.stroke(); ctx.setLineDash([]); });
+      // magnifier sweeps across, stops on the gap
+      const m = easeInOut(prog(t, Q.spot - .6, 1));
+      withAlpha(win(t, Q.spot - .6, Q.runon + .3, .2, .3), () => {
+        magnifier(lerp(200, gx, m), gy - 10, 1);
+        withAlpha(prog(t, Q.spot + .3, .3), () => text('?', gx, gy - 130, 80, C.stamp, 900));
+      });
+    }
+    stamp('RUN-ON', 540, 900, 80, C.stamp, t, Q.runon, -.1);
+    withAlpha(win(t, Q.runon + .5, Q.comma, .3, .3), () => text('two complete thoughts, crashed together', 540, 1040, 38, C.soft, 800));
+    // comma splice
+    withAlpha(prog(t, Q.notFix, .3), () => { cross(540, 1030, pop(t, Q.notFix, .4), C.stamp); text('a comma alone doesn’t fix it', 540, 1110, 40, C.stamp, 900); });
+    stamp('COMMA SPLICE', 540, 1260, 70, C.stamp, t, Q.splice, .08);
+    withAlpha(prog(t, Q.mistake - .1, .3), () => text('still a mistake!', 540, 1380, 44, C.ink, 900));
+  });
+}
+
+// Scene 4-6: three fixes
+function fixCard(t, n, y, t0, title, sign, parts, extra, showAt = t0 + .5) {
+  const s = pop(t, t0 - .4, .5); if (s <= 0) return;
+  at(540, y, s, () => {
+    ctx.save(); ctx.shadowColor = 'rgba(30,42,58,.13)'; ctx.shadowBlur = 20; ctx.shadowOffsetY = 6;
+    rr(-440, -125, 880, 250, 26); ctx.fillStyle = C.card; ctx.fill(); ctx.restore();
+    ctx.beginPath(); ctx.arc(-370, -60, 40, 0, 7); ctx.fillStyle = C.brass; ctx.fill(); text(String(n), -370, -58, 46, C.white, 900);
+    text(title, -310, -62, 42, C.ink, 900, 'left');
+    at(330, -62, pop(t, t0, .4), () => { rr(-50, -42, 100, 84, 18); ctx.fillStyle = C.brassSoft; ctx.fill(); text(sign, 0, -4, 70, C.brass, 900, 'center', TYPE); });
+    if (extra) extra();
+    const done = prog(t, showAt, .3);
+    withAlpha(done, () => { sentence(parts, -30, 52, 38, 760, 1e9); });
+    if (done > 0) check(395, 52, pop(t, showAt + .2, .4), C.ok);
+  });
+}
+function sceneFixes(t) {
+  const a = win(t, T('fix1') - .1, T('pause') + .1, .4, .45); if (a <= 0) return;
+  withAlpha(a, () => {
+    folder(t, '3 FIXES', 1);
+    const fix = c => ({ color: C.ok, bg: C.okSoft, s: c });
+    fixCard(t, 1, 560, Q.f1, 'use a period', '.', [{ s: 'It started to rain' }, fix('. W'), { s: 'e went inside.' }]);
+    fixCard(t, 2, 870, Q.f2, 'use a semicolon', ';', [{ s: 'It started to rain' }, fix(';'), { s: ' we went inside.' }]);
+    fixCard(t, 3, 1180, Q.f3, 'comma + joining word', ', so', [{ s: 'It started to rain' }, fix(', so'), { s: ' we went inside.' }], () => {
+      [['and', Q.and], ['but', Q.but], ['so', Q.so]].forEach(([w, t0], i) => at(-150 + i * 150, 52, pop(t, t0, .4) * (1 - prog(t, Q.f3s - .3, .3)), () => pill(w, 0, 0, 38, C.brass, C.white, 26, 74)));
+    }, Q.f3s - .1);
+    // heading while she says "three ways to fix it"
+    withAlpha(win(t, T('fix1') - .1, T('fix1') + 1.2, .3, .4), () => text('3 ways to fix it', 540, 400, 50, C.ink, 900));
+  });
+}
+
+function scenePause(t) {
+  const a = win(t, T('pause') - .1, T('cta') + .1, .35, .45); if (a <= 0) return;
+  withAlpha(a, () => {
+    folder(t, 'CASE #2', 1);
+    at(540, 380, pop(t, T('pause'), .5) * (1 - prog(t, Q.busted, .3)), () => { ctx.save(); ctx.shadowColor = 'rgba(192,57,43,.35)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 8;
+      pill('❚❚  PAUSE!', 0, 0, 64, C.stamp, C.white, 60, 130); ctx.restore(); }, Math.sin(t * 6) * .03);
+    withAlpha(prog(t, T('pause') + .5, .4), () => text('Is this sentence correct?', 540, 520, 54, C.ink, 900));
+    const y = 760;
+    evidenceCard(y, 260);
+    const typed = Math.floor((t - Q.pauseS) * 22);
+    const fixed = t >= Q.tryThis + .3;
+    sentence(fixed ? [{ s: 'The dog barked' }, { s: ', and', color: C.ok, bg: C.okSoft }, { s: ' the cat ran away.' }]
+                   : [{ s: 'The dog barked' }, { s: ',', color: t >= Q.busted ? C.stamp : C.ink, bg: t >= Q.busted ? C.stampSoft : null }, { s: ' the cat ran away.' }], 540, y, 42, 860, typed);
+    if (fixed) check(880, y + 90, pop(t, Q.tryThis + .4, .4), C.ok);
+    // choices
+    const ans = prog(t, Q.busted, .3);
+    [['✓ correct', 300, false], ['✗ broken', 780, true]].forEach(([s, x, right], i) => at(x, 1050, pop(t, T('pause') + 1 + i * .15, .5) * (right ? 1 + .1 * ans : 1), () => withAlpha(right ? 1 : 1 - .6 * ans, () => {
+      rr(-180, -66, 360, 132, 34); ctx.fillStyle = right && ans > .5 ? C.stamp : C.card; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = right && ans > .5 ? C.stamp : C.line; ctx.stroke();
+      text(s, 0, 2, 50, right && ans > .5 ? C.white : C.ink, 900);
+    })));
+    stamp('BUSTED!', 540, 1260, 90, C.stamp, t, Q.busted, -.1);
+    withAlpha(prog(t, Q.ansSplice, .3), () => text('it’s a comma splice', 540, 1390, 44, C.ink, 900));
+  });
+}
+function sceneCTA(t) {
+  const a = prog(t, T('cta') - .1, .45); if (a <= 0) return;
+  withAlpha(a, () => {
+    const s = lerp(.9, 1, easeOut(prog(t, T('cta') - .1, .5)));
+    at(540, 900, s, () => {
+      ctx.save(); ctx.shadowColor = 'rgba(30,42,58,.25)'; ctx.shadowBlur = 50; ctx.shadowOffsetY = 16;
+      rr(-440, -500, 880, 1000, 40); ctx.fillStyle = C.folder; ctx.fill(); ctx.restore();
+      rr(-400, -460, 800, 920, 26); ctx.fillStyle = C.card; ctx.fill();
+      magnifier(-20, -270 + 10 * Math.sin(t * 3), 1.1);
+      text('Crack more cases!', 0, -40, 60, C.ink, 900);
+      text('GRAMMAR', 0, 60, 96, C.brass, 900); text('DETECTIVE', 0, 150, 96, C.brass, 900);
+      text('free · in your browser · no sign-up', 0, 225, 34, C.soft, 700);
+      const b = 1 + .04 * Math.sin(t * 6) * prog(t, Q.ctaPlay, .3);
+      at(0, 330, b, () => pill('▶  Link in description', 0, 0, 44, C.stamp, C.white, 50, 104));
+      text('pinkdragon09.github.io/kids_learning_games', 0, 425, 30, C.soft, 700);
+    });
+    stamp('SOLVED', 780, 520, 54, C.ok, t, T('cta') + .5, .18);
+  });
+}
+
+/* ---------- captions ---------- */
+const CAPS = TL.lines.map(l => {
+  const words = l.text.split(/\s+/), nW = l.words.length;
+  // Whisper can skip a line's opening words; spread any missing ones before its first word
+  const lead = Math.max(0, words.length - nW), first = nW ? l.words[0].t : l.start;
+  const times = words.map((_, k) => k < lead ? lerp(l.start, first, k / Math.max(1, lead))
+    : nW ? l.words[Math.min(nW - 1, Math.floor((k - lead) * nW / Math.max(1, words.length - lead)))].t : l.start);
+  const chunks = []; let cur = [];
+  words.forEach((w, k) => {
+    cur.push(k);
+    if (cur.length >= 7 || (/[.!?,:;]$/.test(w) && cur.length >= 3) || k === words.length - 1) { chunks.push(cur); cur = []; }
+  });
+  return { l, words, times, chunks };
+});
+function captionCard() {
+  ctx.save(); ctx.shadowColor = 'rgba(30,42,58,.12)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 8;
+  rr(50, 1520, 980, 260, 44); ctx.fillStyle = 'rgba(255,253,247,.97)'; ctx.fill(); ctx.restore();
+}
+function captions(t) {
+  if (t >= Q.countStart - .2 && t < T('answer')) {
+    const a = win(t, Q.countStart - .2, T('answer') + .05, .2, .2);
+    const per = (Q.countEnd - Q.countStart) / 3, k = Math.floor((t - Q.countStart) / per);
+    withAlpha(a, () => {
+      captionCard();
+      if (t < Q.countStart) { text('Think…', 540, 1650, 70, C.soft, 800); return; }
+      const n = 3 - clamp(k, 0, 2), f = ((t - Q.countStart) % per) / per;
+      ctx.lineWidth = 16; ctx.strokeStyle = C.brassSoft; ctx.beginPath(); ctx.arc(540, 1650, 90, 0, 7); ctx.stroke();
+      ctx.strokeStyle = C.brass; ctx.beginPath(); ctx.arc(540, 1650, 90, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - f)); ctx.stroke();
+      at(540, 1652, backOut(clamp(f * 3)), () => text(String(n), 0, 0, 110, C.ink, 900));
+    });
+    return;
+  }
+  const cap = CAPS.find((c, i) => t >= c.l.start - .15 && t < (CAPS[i + 1] ? CAPS[i + 1].l.start - .15 : TL.duration));
+  if (!cap || t > cap.l.end + .6) return;
+  let ci = 0; cap.chunks.forEach((ch, i) => { if (t >= cap.times[ch[0]] - .05) ci = i; });
+  const ch = cap.chunks[ci];
+  const a = Math.min(prog(t, cap.l.start - .15, .2), 1 - prog(t, cap.l.end + .3, .3));
+  withAlpha(a, () => {
+    captionCard();
+    ctx.font = `800 60px ${FONT}`;
+    const lines = [[]]; let w = 0;
+    ch.forEach(k => { const ww = ctx.measureText(cap.words[k] + ' ').width; if (w + ww > 900 && lines[lines.length - 1].length) { lines.push([]); w = 0; } lines[lines.length - 1].push(k); w += ww; });
+    lines.forEach((ln, li) => {
+      const full = ln.map(k => cap.words[k]).join(' '); let x = 540 - ctx.measureText(full).width / 2;
+      const y = 1650 + (li - (lines.length - 1) / 2) * 78;
+      ln.forEach(k => {
+        ctx.fillStyle = t >= cap.times[k] - .02 ? C.brass : C.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        ctx.font = `800 60px ${FONT}`; ctx.fillText(cap.words[k], x, y);
+        x += ctx.measureText(cap.words[k] + ' ').width;
+      });
+    });
+  });
+}
+
+/* ---------- frame ---------- */
+function renderAt(t) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+  background(t); header(t);
+  sceneCase(t); sceneFixes(t); scenePause(t); sceneCTA(t);
+  captions(t);
+}
+window.renderAt = renderAt;
+window.frameJPEG = q => cv.toDataURL('image/jpeg', q || .92);
+
+const params = new URLSearchParams(location.search);
+if (params.has('render')) {
+  document.body.classList.add('render');
+} else {
+  const voice = document.getElementById('voice'); let start = null;
+  renderAt(params.has('t') ? +params.get('t') : Q.f3s + 1);
+  document.getElementById('play').onclick = () => {
+    document.body.classList.add('playing'); voice.currentTime = 0; voice.play().catch(() => {});
+    start = performance.now();
+    (function loop() {
+      const t = voice.paused || !isFinite(voice.duration) ? (performance.now() - start) / 1000 : voice.currentTime;
+      renderAt(Math.min(t, TL.duration));
+      if (t < TL.duration) requestAnimationFrame(loop); else document.body.classList.remove('playing');
+    })();
+  };
+}
+</script>
+</body>
+</html>

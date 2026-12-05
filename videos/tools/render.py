@@ -35,6 +35,8 @@ def sfx_track(events, n, sr=24000):
         elif k == "breath":
             x, _ = env(1.2); w = rng.standard_normal(len(x)); w = np.convolve(w, np.ones(12) / 12, "same")
             put(t - .1, .35 * w * np.sin(np.pi * x / x[-1]) ** 2)
+        elif k == "stamp":
+            x, v = env(.25, 22); put(t, (.5 * np.sin(2 * np.pi * 90 * x) + .25 * rng.standard_normal(len(x)) * np.exp(-60 * x)) * v)
         elif k == "rain":
             d = 16; x = np.arange(int(d * sr)) / sr; w = rng.standard_normal(len(x))
             w = w - np.convolve(w, np.ones(8) / 8, "same")  # keep the hiss
