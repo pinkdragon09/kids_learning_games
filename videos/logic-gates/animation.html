@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AND, OR, NOT: How Computers Decide · animation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #10201c; }
+  body { display: grid; place-items: center; font-family: system-ui, sans-serif; }
+  canvas { height: 100vh; max-width: 100vw; aspect-ratio: 9 / 16; display: block; }
+  #play { position: fixed; inset: 0; margin: auto; width: 220px; height: 220px; border-radius: 50%;
+          border: 0; background: #176650; color: #fff; font-size: 34px; font-weight: 800; cursor: pointer;
+          box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+  body.render #play, body.playing #play { display: none; }
+  body.render { display: block; background: #fff; }
+  body.render canvas { height: auto; width: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<button id="play" type="button">▶ Play</button>
+<audio id="voice" src="audio/narration.wav" preload="auto"></audio>
+<script src="timeline.js"></script>
+<script>
+/* AND, OR, NOT: How Computers Decide.
+   renderAt(t) redraws the whole frame from the time alone; cue times come from
+   the Whisper word timings in timeline.js (see ../README.md). Colours follow
+   Logic Lab: paper, deep green ink, amber for a signal that is on. */
+const TL = window.TIMELINE;
+const W = 1080, H = 1920;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+
+const C = {
+  paper: '#f5f4ee', paper2: '#e9efe7', ink: '#19352f', muted: '#52675f', line: '#d4ded6',
+  green: '#176650', mint: '#e6f3e9', amberSoft: '#fff0cb', amber: '#f5b301', amberDark: '#c98a00',
+  red: '#9e352c', off: '#b9c4bd', white: '#ffffff'
+};
+const FONT = 'ui-rounded, "SF Pro Rounded", "Avenir Next", system-ui, sans-serif';
+
+/* ---------- timing helpers ---------- */
+const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+const T = id => L[id].start, E = id => L[id].end;
+function wt(id, re, n = 0) {
+  const hits = L[id].words.filter(w => re.test(w.w));
+  return hits.length ? hits[Math.min(n, hits.length - 1)].t : L[id].start;
+}
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const prog = (t, t0, d) => d <= 0 ? (t >= t0 ? 1 : 0) : clamp((t - t0) / d);
+const lerp = (a, b, k) => a + (b - a) * k;
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const easeInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const backOut = x => { const c1 = 1.9, c3 = c1 + 1; return x <= 0 ? 0 : 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const pop = (t, t0, d = .45) => backOut(prog(t, t0, d));
+const win = (t, a, b, fi = .35, fo = .35) => Math.min(prog(t, a, fi), 1 - prog(t, b - fo, fo));
+// state from keyframes [[time, ...values]]: the last one at or before t
+const key = (t, frames) => { let v = frames[0]; for (const f of frames) if (t >= f[0]) v = f; return v; };
+const since = (t, frames) => t - key(t, frames)[0];
+
+/* ---------- cue sheet ---------- */
+const GATE = { AND: (a, b) => a & b, OR: (a, b) => a | b, NOT: a => 1 - a };
+const Q = {
+  hookThree: wt('hook', /three/i), hookTiny: wt('hook', /tiny|gates/i),
+  bitsOne: wt('bits', /^one$/i), bitsZero: wt('bits', /zero$/i, 1),
+  pauseQ: wt('pause', /does/i), ansNope: T('answer'), ansOr: wt('answer', /^OR$/i),
+  coAdd: wt('combo', /adder/i), coMem: wt('combo', /memory/i), coComp: wt('combo', /computer/i),
+  ctaPlay: wt('cta', /play/i)
+};
+// [time, A, B] for each demo; rows are added to the truth table as they appear
+const KF = {
+  AND: [[T('and'), 0, 0], [wt('and', /only/i), 0, 1], [wt('and', /switch/i, 0), 1, 0], [wt('and', /both/i), 1, 1]],
+  OR: [[T('or'), 0, 0], [wt('or', /^A$/), 1, 0], [wt('or', /^B$/), 0, 1], [wt('or', /both/i), 1, 1]],
+  NOT: [[T('not'), 1], [wt('not', /flips/i), 0], [wt('not', /becomes/i, 0) - .25, 1], [wt('not', /becomes/i, 1) - .25, 0]],
+  PAUSE: [[T('pause') - .2, 0, 0], [wt('pause', /^A$/), 1, 0]]
+};
+Q.countStart = E('pause') + .25; Q.countEnd = T('answer') - .15;
+
+const SFX = [
+  [Q.hookThree, 'pop'], [Q.hookThree + .2, 'pop'], [Q.hookThree + .4, 'pop'],
+  [Q.bitsOne, 'click'], [Q.bitsOne + .1, 'ding'], [Q.bitsZero, 'click'],
+  ...['AND', 'OR', 'NOT'].flatMap(g => KF[g].slice(1).flatMap(f => {
+    const out = g === 'NOT' ? GATE.NOT(f[1]) : GATE[g](f[1], f[2]);
+    return out ? [[f[0], 'click'], [f[0] + .12, 'ding']] : [[f[0], 'click']];
+  })),
+  [T('pause'), 'boing'], [KF.PAUSE[1][0], 'click'],
+  ...[0, 1, 2].map(k => [Q.countStart + k * (Q.countEnd - Q.countStart) / 3, 'tick']),
+  [Q.ansNope, 'buzz'], [Q.ansOr, 'ding'],
+  [Q.coAdd, 'pop'], [Q.coMem, 'pop'], [Q.coComp, 'chime'], [T('cta') + .1, 'chime']
+].map(([t, kind]) => ({ t: +t.toFixed(3), kind }));
+window.SFX = SFX;
+
+/* ---------- drawing primitives ---------- */
+function rr(x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+function text(s, x, y, size, color = C.ink, weight = 800, align = 'center') {
+  ctx.font = `${weight} ${size}px ${FONT}`; ctx.fillStyle = color;
+  ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y);
+}
+function withAlpha(a, fn) { if (a <= 0.001) return; ctx.save(); ctx.globalAlpha *= clamp(a); fn(); ctx.restore(); }
+function at(x, y, s, fn, rot = 0) { if (s <= 0.001) return; ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); fn(); ctx.restore(); }
+function pill(s, x, y, size, bg, fg, padX = size * .7, h = size * 1.9) {
+  ctx.font = `800 ${size}px ${FONT}`; const w = ctx.measureText(s).width + padX * 2;
+  rr(x - w / 2, y - h / 2, w, h, h / 2); ctx.fillStyle = bg; ctx.fill(); text(s, x, y + size * .04, size, fg);
+}
+
+// A wire through points; lit wires glow amber and carry moving dots.
+function wire(pts, lit, t) {
+  ctx.lineJoin = 'round'; ctx.lineCap = 'round';
+  const path = () => { ctx.beginPath(); ctx.moveTo(pts[0][0], pts[0][1]); pts.slice(1).forEach(p => ctx.lineTo(p[0], p[1])); };
+  if (lit) { ctx.save(); ctx.shadowColor = 'rgba(245,179,1,.8)'; ctx.shadowBlur = 24; path(); ctx.strokeStyle = C.amber; ctx.lineWidth = 16; ctx.stroke(); ctx.restore(); }
+  else { path(); ctx.strokeStyle = C.off; ctx.lineWidth = 14; ctx.stroke(); }
+  if (!lit) return;
+  // dots flowing along the wire
+  const segs = []; let total = 0;
+  for (let i = 1; i < pts.length; i++) { const d = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); segs.push(d); total += d; }
+  for (let s = (t * 260) % 70; s < total; s += 70) {
+    let r = s, i = 0; while (i < segs.length - 1 && r > segs[i]) { r -= segs[i]; i++; }
+    const k = segs[i] ? r / segs[i] : 0, x = lerp(pts[i][0], pts[i + 1][0], k), y = lerp(pts[i][1], pts[i + 1][1], k);
+    ctx.beginPath(); ctx.arc(x, y, 6, 0, 7); ctx.fillStyle = C.white; ctx.fill();
+  }
+}
+function toggle(on, label, flash) {
+  // a slide switch: 150 x 84, knob slides right when on
+  ctx.save(); ctx.shadowColor = 'rgba(25,53,47,.18)'; ctx.shadowBlur = 16; ctx.shadowOffsetY = 5;
+  rr(-75, -42, 150, 84, 42); ctx.fillStyle = on ? C.green : C.off; ctx.fill(); ctx.restore();
+  const kx = lerp(-33, 33, on);
+  ctx.beginPath(); ctx.arc(kx, 0, 32, 0, 7); ctx.fillStyle = C.white; ctx.fill();
+  text(label, -130, 0, 64, C.ink, 900);
+  at(0, -82, 1 + .25 * flash, () => text(on > .5 ? '1' : '0', 0, 0, 46, on > .5 ? C.green : C.muted, 900));
+}
+function gateShape(type) {
+  // centred at origin, about 200 wide, 160 tall; inputs on the left, output at x = 100 (NOT: 118)
+  ctx.beginPath();
+  if (type === 'AND') { ctx.moveTo(-100, -80); ctx.lineTo(10, -80); ctx.arc(10, 0, 80, -Math.PI / 2, Math.PI / 2); ctx.lineTo(-100, 80); ctx.closePath(); }
+  else if (type === 'OR') {
+    ctx.moveTo(-100, -80); ctx.quadraticCurveTo(30, -80, 100, 0); ctx.quadraticCurveTo(30, 80, -100, 80);
+    ctx.quadraticCurveTo(-60, 0, -100, -80); ctx.closePath();
+  } else { ctx.moveTo(-90, -75); ctx.lineTo(80, 0); ctx.lineTo(-90, 75); ctx.closePath(); }
+  ctx.save(); ctx.shadowColor = 'rgba(25,53,47,.15)'; ctx.shadowBlur = 20; ctx.shadowOffsetY = 6;
+  ctx.fillStyle = C.white; ctx.fill(); ctx.restore();
+  ctx.lineWidth = 9; ctx.strokeStyle = C.ink; ctx.lineJoin = 'round'; ctx.stroke();
+  if (type === 'NOT') { ctx.beginPath(); ctx.arc(98, 0, 18, 0, 7); ctx.fillStyle = C.white; ctx.fill(); ctx.stroke(); }
+  text(type, type === 'NOT' ? -25 : -15, 2, 40, C.ink, 900);
+}
+function bulb(on, t, mystery = 0) {
+  if (on > 0) {
+    const g = ctx.createRadialGradient(0, -10, 10, 0, -10, 190);
+    g.addColorStop(0, `rgba(245,179,1,${.55 * on})`); g.addColorStop(1, 'rgba(245,179,1,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, -10, 190, 0, 7); ctx.fill();
+    ctx.strokeStyle = `rgba(245,179,1,${on})`; ctx.lineWidth = 9; ctx.lineCap = 'round';
+    for (let i = 0; i < 8; i++) {
+      const a = i * Math.PI / 4 + t * .4, r0 = 92, r1 = 92 + 30 + 8 * Math.sin(t * 6 + i);
+      ctx.beginPath(); ctx.moveTo(Math.cos(a) * r0, -10 + Math.sin(a) * r0); ctx.lineTo(Math.cos(a) * r1, -10 + Math.sin(a) * r1); ctx.stroke();
+    }
+  }
+  ctx.beginPath(); ctx.arc(0, -10, 66, 0, 7);
+  ctx.fillStyle = on > .5 ? '#ffd54a' : '#eef1ec'; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = on > .5 ? C.amberDark : C.off; ctx.stroke();
+  rr(-34, 50, 68, 50, 10); ctx.fillStyle = C.muted; ctx.fill();
+  ctx.strokeStyle = on > .5 ? C.amberDark : C.off; ctx.lineWidth = 6;
+  ctx.beginPath(); ctx.moveTo(-20, 40); ctx.lineTo(-10, -10); ctx.lineTo(0, 10); ctx.lineTo(10, -10); ctx.lineTo(20, 40); ctx.stroke();
+  if (mystery > 0) withAlpha(mystery, () => { ctx.beginPath(); ctx.arc(0, -10, 70, 0, 7); ctx.fillStyle = C.ink; ctx.fill(); text('?', 0, -6, 90, C.white, 900); });
+}
+
+/* A full demo circuit centred vertically on y: switches at x 200, gate at 560, bulb at 900.
+   inputs: [A, B] (or [A] for NOT); s eases 0..1 for each switch's knob. */
+function circuit(type, y, ins, t, opts = {}) {
+  const two = type !== 'NOT';
+  const out = two ? GATE[type](ins[0], ins[1]) : GATE.NOT(ins[0]);
+  const ys = two ? [y - 120, y + 120] : [y];
+  const gx = 560, outX = type === 'NOT' ? 678 : 660;
+  ys.forEach((yy, i) => {
+    const ty = two ? y + (i ? 45 : -45) : y;
+    wire([[275, yy], [380, yy], [380, ty], [gx - 95, ty]], ins[i], t);
+  });
+  wire([[outX, y], [900, y], [900, y + 40]], out && !opts.hideOut, t);
+  ys.forEach((yy, i) => at(200, yy, 1, () => toggle(opts.knob ? opts.knob[i] : ins[i], two ? 'AB'[i] : 'A', opts.flash ? opts.flash[i] : 0)));
+  at(gx, y, 1, () => gateShape(type));
+  at(900, y + 150, .9, () => bulb(opts.hideOut ? 0 : out * (opts.glow ?? 1), t, opts.mystery || 0));
+  return out;
+}
+// Smooth knob positions and a flash when an input changes.
+function knobs(t, frames, n) {
+  const cur = key(t, frames), idx = frames.indexOf(cur), prev = frames[Math.max(0, idx - 1)];
+  const k = easeOut(prog(t, cur[0], .18));
+  return { knob: [...Array(n)].map((_, i) => lerp(prev[i + 1], cur[i + 1], idx ? k : 1)),
+           flash: [...Array(n)].map((_, i) => prev[i + 1] !== cur[i + 1] ? 1 - prog(t, cur[0], .4) : 0),
+           ins: cur.slice(1) };
+}
+function truthTable(type, frames, t, y, a = 1) {
+  const two = type !== 'NOT';
+  const rows = two ? [[0, 0], [0, 1], [1, 0], [1, 1]] : [[0], [1]];
+  const cols = two ? ['A', 'B', 'out'] : ['A', 'out'], cw = 160, x0 = 540 - cw * cols.length / 2;
+  const shown = frames.filter(f => t >= f[0]).map(f => f.slice(1).join(''));
+  const cur = key(t, frames).slice(1).join('');
+  withAlpha(a, () => {
+    rr(x0 - 20, y - 50, cw * cols.length + 40, 70 * (rows.length + 1) + 40, 30); ctx.fillStyle = C.white; ctx.fill();
+    cols.forEach((c, i) => text(c, x0 + cw * i + cw / 2, y, 40, C.muted, 800));
+    rows.forEach((r, j) => {
+      const yy = y + 75 + j * 70, id = r.join(''), out = two ? GATE[type](r[0], r[1]) : GATE.NOT(r[0]);
+      if (id === cur) { rr(x0 - 6, yy - 32, cw * cols.length + 12, 64, 18); ctx.fillStyle = C.mint; ctx.fill(); }
+      const vis = shown.includes(id) ? 1 : .22;
+      withAlpha(vis, () => {
+        r.forEach((v, i) => text(String(v), x0 + cw * i + cw / 2, yy, 46, C.ink, 800));
+        const ox = x0 + cw * r.length + cw / 2;
+        if (out && vis === 1) { ctx.beginPath(); ctx.arc(ox, yy, 30, 0, 7); ctx.fillStyle = C.amber; ctx.fill(); }
+        text(vis === 1 ? String(out) : '?', ox, yy, 46, C.ink, 900);
+      });
+    });
+  });
+}
+
+/* ---------- scenes ---------- */
+function background(t) {
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, C.paper); g.addColorStop(1, C.paper2);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // faint circuit-board traces
+  ctx.strokeStyle = 'rgba(23,102,80,.06)'; ctx.lineWidth = 6;
+  for (let i = 0; i < 9; i++) {
+    const y = 300 + i * 160, x = (i * 173) % 400;
+    ctx.beginPath(); ctx.moveTo(-20, y); ctx.lineTo(x + 200, y); ctx.lineTo(x + 260, y + 60); ctx.lineTo(W + 20, y + 60); ctx.stroke();
+    ctx.beginPath(); ctx.arc(x + 260, y + 60, 10, 0, 7); ctx.fillStyle = 'rgba(23,102,80,.08)'; ctx.fill();
+  }
+}
+function header(t) {
+  ctx.fillStyle = C.green; ctx.fillRect(0, 0, W * clamp(t / TL.duration), 10);
+  pill('CIRCUIT LAB  ·  LOGIC', W / 2, 96, 30, C.mint, C.green);
+  text('How Computers Decide', W / 2, 186, 66, C.ink, 900);
+}
+
+function sceneHook(t) {
+  const a = win(t, 0, T('bits') + .1, .01, .45); if (a <= 0) return;
+  withAlpha(a, () => {
+    // a chip with signals racing in along traces
+    const s = pop(t, .1, .6);
+    at(540, 640, s, () => {
+      for (let i = 0; i < 6; i++) {
+        const yy = -150 + i * 60;
+        [[-1], [1]].forEach(([side]) => {
+          const pts = side < 0 ? [[-440, yy], [-200, yy]] : [[200, yy], [440, yy]];
+          wire(pts, (Math.floor(t * 3 + i * 1.7) % 3) !== 0, t + i);
+        });
+      }
+      ctx.save(); ctx.shadowColor = 'rgba(25,53,47,.3)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 10;
+      rr(-200, -200, 400, 400, 40); ctx.fillStyle = C.ink; ctx.fill(); ctx.restore();
+      rr(-150, -150, 300, 300, 24); ctx.strokeStyle = 'rgba(255,255,255,.25)'; ctx.lineWidth = 6; ctx.stroke();
+      text('CPU', 0, -20, 90, C.white, 900);
+      const n = Math.floor(Math.pow(10, 9) * clamp(t / 3) * 3.2 + t * 12345);
+      text(n.toLocaleString('en-US'), 0, 70, 34, C.amber, 800);
+      text('decisions', 0, 112, 28, 'rgba(255,255,255,.7)', 700);
+    });
+    // three gates
+    ['AND', 'OR', 'NOT'].forEach((g, i) => at(240 + i * 300, 1170, pop(t, Q.hookThree + i * .2, .5) * .95, () => gateShape(g)));
+    withAlpha(prog(t, Q.hookTiny, .4), () => text('3 logic gates', 540, 1340, 52, C.green, 900));
+  });
+}
+
+function sceneBits(t) {
+  const a = win(t, T('bits') - .1, T('and') + .1, .4, .45); if (a <= 0) return;
+  withAlpha(a, () => {
+    // falling binary
+    ctx.font = `800 40px ${FONT}`; ctx.textAlign = 'center';
+    for (let i = 0; i < 12; i++) {
+      const x = 70 + i * 85, y = 300 + ((t * 160 + i * 137) % 260);
+      ctx.fillStyle = 'rgba(23,102,80,.18)'; ctx.fillText((i * 7 + Math.floor(t * 4)) % 3 ? '1' : '0', x, y);
+    }
+    const on = t >= Q.bitsOne && t < Q.bitsZero ? 1 : 0;
+    const k = on ? easeOut(prog(t, Q.bitsOne, .18)) : (t >= Q.bitsZero ? 1 - easeOut(prog(t, Q.bitsZero, .18)) : 0);
+    at(540, 760, pop(t, T('bits') + .1, .5), () => {
+      wire([[-250, 0], [210, 0], [210, 60]], on, t);
+      at(-250, 0, 1.3, () => toggle(k, '', 0));
+      at(210, 190, 1, () => bulb(on, t));
+    });
+    at(300, 1180, pop(t, Q.bitsOne, .5), () => { rr(-150, -110, 300, 220, 40); ctx.fillStyle = C.amber; ctx.fill(); text('1', 0, -15, 130, C.ink, 900); text('= ON', 0, 70, 44, C.ink, 900); });
+    at(780, 1180, pop(t, Q.bitsZero, .5), () => { rr(-150, -110, 300, 220, 40); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = C.off; ctx.stroke(); text('0', 0, -15, 130, C.ink, 900); text('= OFF', 0, 70, 44, C.muted, 900); });
+  });
+}
+
+function gateScene(type, id, nextId) {
+  return t => {
+    const a = win(t, T(id) - .1, T(nextId) + .1, .4, .45); if (a <= 0) return;
+    const n = type === 'NOT' ? 1 : 2, kn = knobs(t, KF[type], n);
+    withAlpha(a, () => {
+      at(540, 300, pop(t, T(id), .5), () => pill(type === 'NOT' ? 'NOT gate · flips it' : type === 'AND' ? 'AND gate · both on' : 'OR gate · either one', 0, 0, 44, C.green, C.white, 40, 96));
+      circuit(type, 680, kn.ins, t, kn);
+      truthTable(type, KF[type], t, 1110, prog(t, T(id) + .3, .4));
+    });
+  };
+}
+const sceneAnd = gateScene('AND', 'and', 'or'), sceneOr = gateScene('OR', 'or', 'not'), sceneNot = gateScene('NOT', 'not', 'pause');
+
+function scenePause(t) {
+  const a = win(t, T('pause') - .1, T('combo') + .1, .35, .45); if (a <= 0) return;
+  const kn = knobs(t, KF.PAUSE, 2);
+  withAlpha(a, () => {
+    const s = pop(t, T('pause'), .5);
+    const shrink = easeInOut(prog(t, Q.ansNope + .4, .6)); // make room for the OR circuit
+    at(540, 330, s * (1 - shrink), () => { ctx.save(); ctx.shadowColor = 'rgba(158,53,44,.35)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 8;
+      pill('❚❚  PAUSE!', 0, 0, 64, C.red, C.white, 60, 130); ctx.restore(); }, Math.sin(t * 6) * .03);
+    const cy = lerp(720, 520, shrink);
+    const mystery = t < Q.ansNope ? prog(t, Q.pauseQ, .3) : 1 - prog(t, Q.ansNope, .25);
+    at(540, cy, lerp(1, .82, shrink), () => at(-540, 0, 1, () => circuit('AND', 0, kn.ins, t, { ...kn, mystery })));
+    // B stays off: point at it
+    const bPulse = win(t, wt('pause', /^B$/), Q.countStart, .2, .3);
+    withAlpha(bPulse, () => { ctx.lineWidth = 8; ctx.strokeStyle = C.red; ctx.setLineDash([12, 10]);
+      const sc = lerp(1, .82, shrink); ctx.beginPath(); ctx.arc(540 - 340 * sc, cy + 120 * sc, 95 + 6 * Math.sin(t * 8), 0, 7); ctx.stroke(); ctx.setLineDash([]); });
+    withAlpha(win(t, Q.pauseQ - .1, Q.ansNope, .3, .2), () => text('Does the AND bulb light up?', 540, 1080, 54, C.ink, 900));
+    // answer: AND stays dark, OR lights
+    const no = pop(t, Q.ansNope, .45);
+    at(1000, cy - 110, no, () => { ctx.beginPath(); ctx.arc(0, 0, 50, 0, 7); ctx.fillStyle = C.red; ctx.fill(); text('✕', 0, 2, 56, C.white, 900); });
+    const orA = prog(t, Q.ansOr - .5, .4);
+    if (orA > 0) withAlpha(orA, () => {
+      const oy = 1150;
+      at(0, 0, 1, () => circuit('OR', oy, [1, 0], t, { knob: [1, 0], flash: [0, 0], glow: prog(t, Q.ansOr, .25) }));
+      at(1000, oy - 110, pop(t, Q.ansOr, .45), () => { ctx.beginPath(); ctx.arc(0, 0, 50, 0, 7); ctx.fillStyle = C.green; ctx.fill(); text('✓', 0, 2, 56, C.white, 900); });
+    });
+  });
+}
+
+function sceneCombo(t) {
+  const a = win(t, T('combo') - .1, T('cta') + .1, .4, .45); if (a <= 0) return;
+  withAlpha(a, () => {
+    // a little network of gates wired together
+    const G = [['AND', 260, 470], ['OR', 260, 760], ['NOT', 540, 615], ['AND', 820, 470], ['OR', 820, 760]];
+    const links = [[[330, 470], [450, 470], [450, 600], [477, 600]], [[330, 760], [450, 760], [450, 630], [477, 630]], [[623, 615], [700, 615], [700, 485], [750, 485]], [[623, 615], [700, 615], [700, 745], [750, 745]]];
+    links.forEach((p, i) => withAlpha(prog(t, T('combo') + .2 + i * .15, .3), () => wire(p, Math.floor(t * 2.5 + i) % 2 === 0, t + i)));
+    G.forEach(([g, x, y], i) => at(x, y, pop(t, T('combo') + i * .12, .45) * .7, () => gateShape(g)));
+    const cards = [['+', 'adders', Q.coAdd], ['▦', 'memory', Q.coMem], ['CPU', 'computer', Q.coComp]];
+    cards.forEach(([icon, label, t0], i) => at(200 + i * 340, 1150, pop(t, t0, .5), () => {
+      ctx.save(); ctx.shadowColor = 'rgba(25,53,47,.15)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 8;
+      rr(-140, -150, 280, 300, 36); ctx.fillStyle = i === 2 ? C.ink : C.white; ctx.fill(); ctx.restore();
+      text(icon, 0, -30, icon.length > 1 ? 70 : 110, i === 2 ? C.amber : C.green, 900);
+      text(label, 0, 90, 40, i === 2 ? C.white : C.ink, 800);
+    }));
+  });
+}
+
+function sceneCTA(t) {
+  const a = prog(t, T('cta') - .1, .45); if (a <= 0) return;
+  withAlpha(a, () => {
+    const s = lerp(.9, 1, easeOut(prog(t, T('cta') - .1, .5)));
+    at(540, 900, s, () => {
+      ctx.save(); ctx.shadowColor = 'rgba(25,53,47,.18)'; ctx.shadowBlur = 50; ctx.shadowOffsetY = 16;
+      rr(-440, -500, 880, 1000, 60); ctx.fillStyle = C.white; ctx.fill(); ctx.restore();
+      at(-60, -300, .8, () => gateShape('AND'));
+      wire([[20, -300], [170, -300], [170, -270]], 1, t);
+      at(170, -170, .7, () => bulb(1, t));
+      text('Build your own circuits!', 0, -30, 58, C.ink, 900);
+      text('LOGIC LAB', 0, 80, 110, C.green, 900);
+      text('free · in your browser · no sign-up', 0, 170, 36, C.muted, 700);
+      const b = 1 + .04 * Math.sin(t * 6) * prog(t, Q.ctaPlay, .3);
+      at(0, 300, b, () => pill('▶  Link in description', 0, 0, 46, C.green, C.white, 50, 110));
+      text('pinkdragon09.github.io/kids_learning_games', 0, 420, 30, C.muted, 700);
+    });
+  });
+}
+
+/* ---------- captions ---------- */
+const CAPS = TL.lines.map(l => {
+  const words = l.text.split(/\s+/), nW = l.words.length;
+  const times = words.map((_, k) => nW ? l.words[Math.min(nW - 1, Math.floor(k * nW / words.length))].t : l.start);
+  const chunks = []; let cur = [];
+  words.forEach((w, k) => {
+    cur.push(k);
+    if (cur.length >= 7 || (/[.!?,]$/.test(w) && cur.length >= 3) || k === words.length - 1) { chunks.push(cur); cur = []; }
+  });
+  return { l, words, times, chunks };
+});
+function captionCard() {
+  ctx.save(); ctx.shadowColor = 'rgba(25,53,47,.12)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 8;
+  rr(50, 1520, 980, 260, 44); ctx.fillStyle = 'rgba(255,255,255,.96)'; ctx.fill(); ctx.restore();
+}
+function captions(t) {
+  if (t >= Q.countStart - .2 && t < T('answer')) {
+    const a = win(t, Q.countStart - .2, T('answer') + .05, .2, .2);
+    const per = (Q.countEnd - Q.countStart) / 3, k = Math.floor((t - Q.countStart) / per);
+    withAlpha(a, () => {
+      captionCard();
+      if (t < Q.countStart) { text('Think…', 540, 1650, 70, C.muted, 800); return; }
+      const n = 3 - clamp(k, 0, 2), f = ((t - Q.countStart) % per) / per;
+      ctx.lineWidth = 16; ctx.strokeStyle = C.mint; ctx.beginPath(); ctx.arc(540, 1650, 90, 0, 7); ctx.stroke();
+      ctx.strokeStyle = C.green; ctx.beginPath(); ctx.arc(540, 1650, 90, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - f)); ctx.stroke();
+      at(540, 1652, backOut(clamp(f * 3)), () => text(String(n), 0, 0, 110, C.ink, 900));
+    });
+    return;
+  }
+  const cap = CAPS.find((c, i) => t >= c.l.start - .15 && t < (CAPS[i + 1] ? CAPS[i + 1].l.start - .15 : TL.duration));
+  if (!cap || t > cap.l.end + .6) return;
+  let ci = 0; cap.chunks.forEach((ch, i) => { if (t >= cap.times[ch[0]] - .05) ci = i; });
+  const ch = cap.chunks[ci];
+  const a = Math.min(prog(t, cap.l.start - .15, .2), 1 - prog(t, cap.l.end + .3, .3));
+  withAlpha(a, () => {
+    captionCard();
+    ctx.font = `800 60px ${FONT}`;
+    const lines = [[]]; let w = 0;
+    ch.forEach(k => { const ww = ctx.measureText(cap.words[k] + ' ').width; if (w + ww > 900 && lines[lines.length - 1].length) { lines.push([]); w = 0; } lines[lines.length - 1].push(k); w += ww; });
+    lines.forEach((ln, li) => {
+      const full = ln.map(k => cap.words[k]).join(' '); let x = 540 - ctx.measureText(full).width / 2;
+      const y = 1650 + (li - (lines.length - 1) / 2) * 78;
+      ln.forEach(k => {
+        ctx.fillStyle = t >= cap.times[k] - .02 ? C.green : C.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        ctx.font = `800 60px ${FONT}`; ctx.fillText(cap.words[k], x, y);
+        x += ctx.measureText(cap.words[k] + ' ').width;
+      });
+    });
+  });
+}
+
+/* ---------- frame ---------- */
+function renderAt(t) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+  background(t); header(t);
+  sceneHook(t); sceneBits(t); sceneAnd(t); sceneOr(t); sceneNot(t); scenePause(t); sceneCombo(t); sceneCTA(t);
+  captions(t);
+}
+window.renderAt = renderAt;
+window.frameJPEG = q => cv.toDataURL('image/jpeg', q || .92);
+
+const params = new URLSearchParams(location.search);
+if (params.has('render')) {
+  document.body.classList.add('render');
+} else {
+  const voice = document.getElementById('voice'); let start = null;
+  renderAt(params.has('t') ? +params.get('t') : T('or') + 4);
+  document.getElementById('play').onclick = () => {
+    document.body.classList.add('playing'); voice.currentTime = 0; voice.play().catch(() => {});
+    start = performance.now();
+    (function loop() {
+      const t = voice.paused || !isFinite(voice.duration) ? (performance.now() - start) / 1000 : voice.currentTime;
+      renderAt(Math.min(t, TL.duration));
+      if (t < TL.duration) requestAnimationFrame(loop); else document.body.classList.remove('playing');
+    })();
+  };
+}
+</script>
+</body>
+</html>

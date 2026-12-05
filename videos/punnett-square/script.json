@@ -1,0 +1,50 @@
+{
+  "title": "Punnett Square in 60 Seconds",
+  "lines": [
+    {
+      "id": "hook",
+      "text": "A purple flower and a purple flower have a baby... and it's white! How? Let's solve it with a Punnett square."
+    },
+    {
+      "id": "alleles",
+      "text": "Every pea plant has two copies of the flower color gene, one from each parent. Big P means purple. It's dominant. Little p means white. It's recessive."
+    },
+    {
+      "id": "parents",
+      "text": "Both parents are big P, little p. They look purple, but they're hiding a white copy."
+    },
+    {
+      "id": "grid",
+      "text": "Draw a two by two grid. Put one parent's letters across the top, and the other parent's down the side."
+    },
+    {
+      "id": "fill",
+      "text": "Now fill each box with one letter from the top and one from the side."
+    },
+    {
+      "id": "boxes",
+      "text": "Big P, big P. Big P, little p. Big P, little p. And little p, little p."
+    },
+    {
+      "id": "pause",
+      "text": "Pause now! How many of the four boxes make a white flower?",
+      "after": 4.0
+    },
+    {
+      "id": "answer",
+      "text": "Only one! Little p, little p has no big P to cover up the white.",
+      "after": 0.8
+    },
+    {
+      "id": "ratio",
+      "text": "So we get three purple flowers for every one white flower. That's a three to one ratio, or a twenty five percent chance of white."
+    },
+    {
+      "id": "cta",
+      "text": "Want to try your own crosses? Play Gene Lab. The link is in the description!"
+    }
+  ],
+  "lead": 0.6,
+  "gap": 0.5,
+  "tail": 2.0
+}

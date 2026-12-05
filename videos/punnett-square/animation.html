@@ -1,0 +1,467 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Punnett Square in 60 Seconds · animation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #15131c; }
+  body { display: grid; place-items: center; font-family: system-ui, sans-serif; }
+  canvas { height: 100vh; max-width: 100vw; aspect-ratio: 9 / 16; display: block; }
+  #play { position: fixed; inset: 0; margin: auto; width: 220px; height: 220px; border-radius: 50%;
+          border: 0; background: #6b3fc4; color: #fff; font-size: 34px; font-weight: 800; cursor: pointer;
+          box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+  body.render #play, body.playing #play { display: none; }
+  body.render { display: block; background: #fff; }
+  body.render canvas { height: auto; width: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<button id="play" type="button">▶ Play</button>
+<audio id="voice" src="audio/narration.wav" preload="auto"></audio>
+<script src="timeline.js"></script>
+<script>
+/* Punnett Square in 60 Seconds.
+   Everything on screen is a pure function of time: renderAt(t) redraws the
+   whole frame, so the video renderer can step frame by frame and the browser
+   preview can follow the narration's currentTime. Cue times come from the
+   Whisper word timings in timeline.js, so edits to the narration re-sync. */
+const TL = window.TIMELINE;
+const W = 1080, H = 1920;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+
+const C = {
+  bg: '#f8f7fb', bg2: '#efe8fb', ink: '#1d1a2b', muted: '#5f5a70', line: '#e2ddec',
+  accent: '#6b3fc4', soft: '#ece4fb', purple: '#8a4fd0', purpleDark: '#5b2ca6',
+  white: '#ffffff', whiteEdge: '#b9b3c9', gold: '#f2b705', center: '#f6c445',
+  good: '#1a7f4b', bad: '#b3402e', stem: '#3f9a5c'
+};
+const FONT = 'ui-rounded, "SF Pro Rounded", "Avenir Next", system-ui, sans-serif';
+
+/* ---------- timing helpers ---------- */
+const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+const T = id => L[id].start, E = id => L[id].end;
+// time of the nth word in a line that matches re (falls back to the line start)
+function wt(id, re, n = 0) {
+  const hits = L[id].words.filter(w => re.test(w.w));
+  return hits.length ? hits[Math.min(n, hits.length - 1)].t : L[id].start;
+}
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const prog = (t, t0, d) => d <= 0 ? (t >= t0 ? 1 : 0) : clamp((t - t0) / d);
+const lerp = (a, b, k) => a + (b - a) * k;
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const easeInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const backOut = x => { const c1 = 1.9, c3 = c1 + 1; return x <= 0 ? 0 : 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const pop = (t, t0, d = .45) => backOut(prog(t, t0, d));
+// alpha that fades in at a and out at b
+const win = (t, a, b, fi = .35, fo = .35) => Math.min(prog(t, a, fi), 1 - prog(t, b - fo, fo));
+
+/* ---------- cue sheet ---------- */
+const Q = {
+  hookP1: wt('hook', /purple/i, 0), hookP2: wt('hook', /purple/i, 1), hookPlus: wt('hook', /^and$/i, 0),
+  hookBaby: wt('hook', /baby/i), hookWhite: wt('hook', /white/i), hookHow: wt('hook', /how/i),
+  hookTitle: wt('hook', /punnett/i),
+  alTwo: wt('alleles', /two/i), alParent: wt('alleles', /^one$/i), alBig: wt('alleles', /big/i),
+  alDom: wt('alleles', /dominant/i), alLittle: wt('alleles', /little/i), alRec: wt('alleles', /recessive/i),
+  paBig: wt('parents', /big/i), paLittle: wt('parents', /little/i), paHide: wt('parents', /hiding/i),
+  grDraw: T('grid'), grTop: wt('grid', /top/i), grSide: wt('grid', /side/i),
+  fiTop: wt('fill', /top/i), fiSide: wt('fill', /side/i),
+  pauseQ: wt('pause', /how/i),
+  ansOne: T('answer'), ansLittle: wt('answer', /little/i),
+  raThree: wt('ratio', /three/i, 0), raOne: wt('ratio', /^one$/i, 0), raRatio: wt('ratio', /three/i, 1),
+  raPct: wt('ratio', /25|twenty/i),
+  cta: T('cta'), ctaPlay: wt('cta', /play/i)
+};
+// The four boxes: words of the "boxes" line minus "and", in groups of four.
+(() => {
+  const ws = L.boxes.words.filter(w => !/^and$/i.test(w.w));
+  Q.box = [0, 1, 2, 3].map(k => (ws[k * 4] || L.boxes.words[0]).t);
+})();
+Q.countStart = E('pause') + 0.25; Q.countEnd = T('answer') - 0.15;
+
+// Sound effects the renderer mixes in: [time, kind]
+const SFX = [
+  [Q.hookP1, 'pop'], [Q.hookP2, 'pop'], [Q.hookWhite, 'pop'], [Q.hookHow, 'boing'],
+  [Q.alBig, 'pop'], [Q.alLittle, 'pop'], [Q.paBig, 'pop'], [Q.paLittle, 'pop'],
+  [Q.grDraw + .1, 'whoosh'], [Q.grTop, 'whoosh'], [Q.grSide, 'whoosh'],
+  ...Q.box.map(b => [b + .35, 'pop']),
+  [T('pause'), 'boing'],
+  ...[0, 1, 2].map(k => [Q.countStart + k * (Q.countEnd - Q.countStart) / 3, 'tick']),
+  [Q.ansOne, 'chime'], [Q.ansLittle, 'sparkle'],
+  [Q.raThree, 'pop'], [Q.raOne, 'pop'], [Q.raRatio, 'ding'], [Q.raPct, 'whoosh'],
+  [Q.cta + .1, 'chime']
+].map(([t, kind]) => ({ t: +t.toFixed(3), kind }));
+window.SFX = SFX;
+
+/* ---------- drawing primitives ---------- */
+function rr(x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+function text(s, x, y, size, color = C.ink, weight = 800, align = 'center') {
+  ctx.font = `${weight} ${size}px ${FONT}`; ctx.fillStyle = color;
+  ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y);
+}
+function withAlpha(a, fn) { if (a <= 0.001) return; ctx.save(); ctx.globalAlpha *= clamp(a); fn(); ctx.restore(); }
+function at(x, y, s, fn, rot = 0) { if (s <= 0.001) return; ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); fn(); ctx.restore(); }
+
+// A pea flower: kind 'P' purple, 'p' white. Drawn at the origin, radius ~r.
+function flower(r, kind, stem = true, sway = 0) {
+  ctx.save(); ctx.rotate(sway);
+  if (stem) {
+    ctx.strokeStyle = C.stem; ctx.lineWidth = r * .16; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(0, r * .4); ctx.quadraticCurveTo(r * .15, r * 1.3, 0, r * 2); ctx.stroke();
+    ctx.fillStyle = C.stem; ctx.beginPath(); ctx.ellipse(r * .32, r * 1.35, r * .34, r * .14, -.5, 0, 7); ctx.fill();
+  }
+  const fill = kind === 'P' ? C.purple : C.white, edge = kind === 'P' ? C.purpleDark : C.whiteEdge;
+  for (let i = 0; i < 6; i++) {
+    const a = i * Math.PI / 3;
+    ctx.save(); ctx.rotate(a); ctx.beginPath(); ctx.ellipse(0, -r * .55, r * .36, r * .52, 0, 0, 7);
+    ctx.fillStyle = fill; ctx.fill(); ctx.lineWidth = r * .06; ctx.strokeStyle = edge; ctx.stroke(); ctx.restore();
+  }
+  ctx.beginPath(); ctx.arc(0, 0, r * .3, 0, 7); ctx.fillStyle = C.center; ctx.fill();
+  ctx.lineWidth = r * .05; ctx.strokeStyle = '#d59a12'; ctx.stroke();
+  ctx.restore();
+}
+// Allele chip: big P (dominant, solid) or little p (recessive, outlined).
+function chip(letter, size = 120) {
+  const s = size, dom = letter === 'P';
+  ctx.save(); ctx.shadowColor = 'rgba(40,20,80,.18)'; ctx.shadowBlur = s * .15; ctx.shadowOffsetY = s * .05;
+  rr(-s / 2, -s / 2, s, s, s * .22); ctx.fillStyle = dom ? C.accent : C.white; ctx.fill(); ctx.restore();
+  if (!dom) { rr(-s / 2, -s / 2, s, s, s * .22); ctx.lineWidth = s * .06; ctx.strokeStyle = C.accent; ctx.stroke(); }
+  text(letter, 0, s * .03, s * (dom ? .74 : .82), dom ? C.white : C.accent, 900);
+}
+function genotype(a, b, size, gap = size * .12) {
+  at(-(size + gap) / 2, 0, 1, () => chip(a, size)); at((size + gap) / 2, 0, 1, () => chip(b, size));
+}
+function pill(s, x, y, size, bg, fg, padX = size * .7, h = size * 1.9) {
+  ctx.font = `800 ${size}px ${FONT}`; const w = ctx.measureText(s).width + padX * 2;
+  rr(x - w / 2, y - h / 2, w, h, h / 2); ctx.fillStyle = bg; ctx.fill(); text(s, x, y + size * .04, size, fg);
+  return w;
+}
+function arrowDown(x, y0, y1, k) {
+  const y = lerp(y0, y1, k); ctx.strokeStyle = C.muted; ctx.lineWidth = 12; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x, y0); ctx.lineTo(x, y); ctx.stroke();
+  if (k > .6) { ctx.beginPath(); ctx.moveTo(x - 34, y - 34); ctx.lineTo(x, y); ctx.lineTo(x + 34, y - 34); ctx.stroke(); }
+}
+function sparkles(x, y, r, t, t0, n = 8) {
+  const k = prog(t, t0, .9); if (k <= 0 || k >= 1) return;
+  for (let i = 0; i < n; i++) {
+    const a = i / n * Math.PI * 2 + .3, d = r * (.6 + .7 * easeOut(k));
+    withAlpha(1 - k, () => at(x + Math.cos(a) * d, y + Math.sin(a) * d, 1 - k * .5, () => star(16, C.gold)));
+  }
+}
+function star(r, color) {
+  ctx.beginPath();
+  for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, rad = i % 2 ? r * .42 : r; ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad); }
+  ctx.closePath(); ctx.fillStyle = color; ctx.fill();
+}
+function chromosome(x, y, h, color, a) {
+  withAlpha(a, () => { rr(x - 34, y - h / 2, 68, h, 34); ctx.fillStyle = color; ctx.fill();
+    rr(x - 34, y - 14, 68, 28, 0); ctx.fillStyle = 'rgba(255,255,255,.35)'; ctx.fill(); });
+}
+
+/* ---------- scenes ---------- */
+function background(t) {
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, C.bg); g.addColorStop(1, C.bg2);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  // soft floating dots
+  for (let i = 0; i < 14; i++) {
+    const x = (i * 197 + 80) % W, y = (i * 331 + 120 + t * 14 * (1 + i % 3)) % H;
+    ctx.beginPath(); ctx.arc(x, y, 10 + (i % 4) * 7, 0, 7); ctx.fillStyle = 'rgba(107,63,196,.06)'; ctx.fill();
+  }
+}
+function header(t) {
+  ctx.fillStyle = C.accent; ctx.fillRect(0, 0, W * clamp(t / TL.duration), 10);
+  pill('GENE LAB  ·  HEREDITY', W / 2, 96, 30, C.soft, C.accent);
+  text('Punnett Square in 60 Seconds', W / 2, 186, 62, C.ink, 900);
+}
+
+function sceneHook(t) {
+  const a = win(t, 0, T('alleles') + .1, .01, .45); if (a <= 0) return;
+  withAlpha(a, () => {
+    const sw = Math.sin(t * 2.2) * .05;
+    at(290, 560, pop(t, Q.hookP1), () => flower(120, 'P', true, sw));
+    at(790, 560, pop(t, Q.hookP2), () => flower(120, 'P', true, -sw));
+    at(540, 600, pop(t, Q.hookPlus), () => text('+', 0, 0, 140, C.muted, 900));
+    if (t > Q.hookBaby - .2) arrowDown(540, 900, 1060, easeOut(prog(t, Q.hookBaby - .2, .5)));
+    at(540, 1210, pop(t, Q.hookWhite, .5), () => flower(110, 'p', true, sw));
+    sparkles(540, 1210, 150, t, Q.hookWhite);
+    const q = pop(t, Q.hookHow, .5);
+    at(720, 1110, q, () => text('?!', 0, 0, 150, C.bad, 900), Math.sin(t * 9) * .12 * q);
+  });
+}
+
+function sceneAlleles(t) {
+  const a = win(t, T('alleles') - .1, T('parents') + .1, .4, .45); if (a <= 0) return;
+  withAlpha(a, () => {
+    // a chromosome pair: one copy from each parent
+    const k = easeOut(prog(t, Q.alTwo - .1, .5));
+    chromosome(420, 470, 300 * k, '#7ba7e6', k); chromosome(660, 470, 300 * k, '#f0a36b', k);
+    withAlpha(prog(t, Q.alParent, .4), () => {
+      text('from Mom', 420, 660, 40, C.muted, 700); text('from Dad', 660, 660, 40, C.muted, 700);
+    });
+    withAlpha(k, () => text('2 copies of the gene', 540, 300, 44, C.ink, 800));
+    // allele rows
+    const r1 = pop(t, Q.alBig), r2 = pop(t, Q.alLittle);
+    at(230, 880, r1, () => chip('P', 170)); at(450, 880, r1, () => flower(80, 'P', false));
+    withAlpha(prog(t, Q.alBig + .3, .3), () => { text('purple', 570, 850, 58, C.purpleDark, 900, 'left'); });
+    withAlpha(prog(t, Q.alDom, .3), () => pill('DOMINANT', 720, 930, 34, C.accent, C.white));
+    at(230, 1150, r2, () => chip('p', 170)); at(450, 1150, r2, () => flower(80, 'p', false));
+    withAlpha(prog(t, Q.alLittle + .3, .3), () => { text('white', 570, 1120, 58, C.muted, 900, 'left'); });
+    withAlpha(prog(t, Q.alRec, .3), () => pill('recessive', 700, 1200, 34, C.white, C.accent));
+    withAlpha(prog(t, Q.alRec + .4, .4), () =>
+      text('Big P hides little p', 540, 1360, 50, C.ink, 800));
+  });
+}
+
+function sceneParents(t) {
+  const a = win(t, T('parents') - .1, T('grid') + .5, .4, .5); if (a <= 0) return;
+  withAlpha(a, () => {
+    const sw = Math.sin(t * 2.2) * .05;
+    [[290, 'Parent 1'], [790, 'Parent 2']].forEach(([x, name], i) => {
+      at(x, 560, pop(t, T('parents') + i * .15), () => flower(110, 'P', true, i ? -sw : sw));
+      text(name, x, 380, 40, C.muted, 700);
+      at(x - 70, 960, pop(t, Q.paBig + i * .08), () => chip('P', 120));
+      at(x + 70, 960, pop(t, Q.paLittle + i * .08), () => chip('p', 120));
+    });
+    // the hidden white copy
+    const h = prog(t, Q.paHide - .1, .5);
+    if (h > 0) {
+      const pulse = 1 + .06 * Math.sin(t * 8);
+      [290, 790].forEach(x => {
+        withAlpha(h, () => {
+          ctx.setLineDash([14, 10]); ctx.lineWidth = 6; ctx.strokeStyle = C.gold;
+          rr(x + 70 - 82 * pulse, 960 - 82 * pulse, 164 * pulse, 164 * pulse, 30); ctx.stroke(); ctx.setLineDash([]);
+          at(x + 70, 1130, .8, () => flower(55, 'p', false));
+        });
+      });
+      withAlpha(h, () => text('hidden white copy!', 540, 1290, 52, C.ink, 800));
+    }
+  });
+}
+
+// The grid lives in its own local space: cells span -300..300, centred on (cx, cy).
+const TOP = ['P', 'p'], SIDE = ['P', 'p'];
+const CELLS = [[0, 0], [0, 1], [1, 0], [1, 1]];  // box order as narrated
+const cellXY = (i, j) => [-150 + 300 * j, -150 + 300 * i];
+const geno = (i, j) => [TOP[j], SIDE[i]].sort(); // 'P' sorts before 'p', so capital first
+function gridPlacement(t) {
+  const k = easeInOut(prog(t, T('ratio') - .2, .8));
+  return { cx: lerp(630, 540, k), cy: lerp(1050, 640, k), s: lerp(1, .6, k) };
+}
+function sceneGrid(t) {
+  const a = win(t, T('grid') - .05, T('cta') + .1, .3, .45); if (a <= 0) return;
+  const g = gridPlacement(t);
+  withAlpha(a, () => at(g.cx, g.cy, g.s, () => {
+    // highlight bands while explaining how to fill
+    const bandA = win(t, Q.fiTop - .3, Q.box[0] + .2, .3, .3), bandB = win(t, Q.fiSide - .3, Q.box[0] + .2, .3, .3);
+    withAlpha(bandA * .9, () => { rr(-310, -440, 320, 750, 30); ctx.fillStyle = 'rgba(242,183,5,.22)'; ctx.fill(); });
+    withAlpha(bandB * .9, () => { rr(-470, -310, 780, 320, 30); ctx.fillStyle = 'rgba(107,63,196,.14)'; ctx.fill(); });
+
+    // grid lines draw themselves
+    const d = easeInOut(prog(t, Q.grDraw, 1.1));
+    ctx.save(); rr(-300, -300, 600, 600, 36); ctx.fillStyle = C.white; ctx.globalAlpha *= d; ctx.fill(); ctx.restore();
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 10; ctx.lineCap = 'round';
+    const seg = (x0, y0, x1, y1, k) => { if (k <= 0) return; ctx.beginPath(); ctx.moveTo(x0, y0); ctx.lineTo(lerp(x0, x1, k), lerp(y0, y1, k)); ctx.stroke(); };
+    seg(-300, -300, 300, -300, clamp(d * 4)); seg(300, -300, 300, 300, clamp(d * 4 - 1));
+    seg(300, 300, -300, 300, clamp(d * 4 - 2)); seg(-300, 300, -300, -300, clamp(d * 4 - 3));
+    seg(0, -300, 0, 300, clamp(d * 2 - .5)); seg(-300, 0, 300, 0, clamp(d * 2 - .5));
+
+    // parents beside the grid (fade out once the question appears)
+    const pa = win(t, T('grid'), T('pause') + .3, .4, .4);
+    withAlpha(pa, () => {
+      at(-470, -470, 1, () => flower(56, 'P', false)); text('Parent 1', -370, -470, 36, C.muted, 700, 'left');
+      at(-540, 0, 1, () => flower(56, 'P', false)); text('Parent 2', -540, 90, 36, C.muted, 700);
+    });
+    // parent letters fly in: top from Parent 1, side from Parent 2
+    TOP.forEach((ch, j) => {
+      const k = easeOut(prog(t, Q.grTop - .25 + j * .12, .55));
+      if (k > 0) at(lerp(-470, -150 + 300 * j, k), lerp(-470, -380, k), lerp(.5, 1, k), () => chip(ch, 110));
+    });
+    SIDE.forEach((ch, i) => {
+      const k = easeOut(prog(t, Q.grSide - .25 + i * .12, .55));
+      if (k > 0) at(lerp(-540, -390, k), lerp(0, -150 + 300 * i, k), lerp(.5, 1, k), () => chip(ch, 110));
+    });
+
+    // boxes fill: one letter from the top, one from the side
+    CELLS.forEach(([i, j], n) => {
+      const t0 = Q.box[n], [x, y] = cellXY(i, j), [g1, g2] = geno(i, j);
+      const k = easeInOut(prog(t, t0, .45));
+      if (k <= 0) return;
+      const lift = answerLift(t);
+      if (k < 1) {
+        at(lerp(-150 + 300 * j, x - 52, k), lerp(-380, y - 40, k), lerp(1, .8, k), () => chip(TOP[j], 110));
+        at(lerp(-390, x + 52, k), lerp(-150 + 300 * i, y - 40, k), lerp(1, .8, k), () => chip(SIDE[i], 110));
+      } else {
+        at(x, y - 40 - lift, 1, () => genotype(g1, g2, 88));
+      }
+      // flower reveal after the question
+      const isWhite = g1 === 'p';
+      const ft = isWhite ? Q.ansLittle : Q.ansOne + .12 * n;
+      at(x, y + 78, pop(t, ft, .5) * .62, () => flower(90, isWhite ? 'p' : 'P', false, Math.sin(t * 2 + n) * .06));
+      if (isWhite) {
+        const ring = prog(t, Q.ansLittle, .4) * win(t, Q.ansLittle, T('ratio') + .4, .01, .4);
+        withAlpha(ring, () => { ctx.lineWidth = 12; ctx.strokeStyle = C.gold; rr(x - 140, y - 140, 280, 280, 30); ctx.stroke(); });
+        sparkles(x, y + 40, 150, t, Q.ansLittle, 10);
+      } else {
+        const dim = win(t, Q.ansLittle, T('ratio'), .3, .3) * .5;
+        withAlpha(dim, () => { rr(x - 146, y - 146, 292, 292, 26); ctx.fillStyle = 'rgba(248,247,251,.9)'; ctx.fill(); });
+      }
+    });
+  }));
+}
+function answerLift(t) { return 30 * easeOut(prog(t, Q.ansOne - .3, .4)); }
+
+function scenePause(t) {
+  const a = win(t, T('pause') - .05, T('ratio') + .1, .25, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    const s = pop(t, T('pause'), .5);
+    at(540, 350, s, () => {
+      ctx.save(); ctx.shadowColor = 'rgba(179,64,46,.35)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 8;
+      pill('❚❚  PAUSE!', 0, 0, 64, C.bad, C.white, 60, 130); ctx.restore();
+    }, Math.sin(t * 6) * .03);
+    withAlpha(prog(t, Q.pauseQ, .4), () => {
+      text('How many boxes make a', 540, 500, 52, C.ink, 800);
+      text('WHITE flower?', 540, 566, 60, C.purpleDark, 900);
+    });
+  });
+}
+
+function sceneRatio(t) {
+  const a = win(t, T('ratio') - .1, T('cta') + .1, .3, .45); if (a <= 0) return;
+  withAlpha(a, () => {
+    const xs = [170, 330, 490, 880];
+    xs.forEach((x, n) => {
+      const t0 = n < 3 ? Q.raThree + n * .14 : Q.raOne;
+      at(x, 1080, pop(t, t0, .5), () => flower(70, n < 3 ? 'P' : 'p', true, Math.sin(t * 2 + n) * .06));
+    });
+    withAlpha(prog(t, Q.raOne - .1, .3), () => text(':', 690, 1070, 110, C.muted, 900));
+    // 3 : 1 and a 25% pie
+    const r = pop(t, Q.raRatio, .5);
+    at(300, 1340, r, () => { text('3 : 1', 0, 0, 150, C.ink, 900); text('purple : white', 0, 100, 38, C.muted, 700); });
+    const pk = easeOut(prog(t, Q.raPct, .7));
+    if (pk > 0) {
+      at(800, 1330, pop(t, Q.raPct - .2, .4), () => {
+        ctx.beginPath(); ctx.arc(0, 0, 130, 0, 7); ctx.fillStyle = C.purple; ctx.fill();
+        ctx.beginPath(); ctx.moveTo(0, 0); ctx.arc(0, 0, 130, -Math.PI / 2, -Math.PI / 2 + Math.PI / 2 * pk); ctx.closePath();
+        ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = C.whiteEdge; ctx.stroke();
+        withAlpha(pk, () => text('25%', 52, -48, 44, C.ink, 900));
+        withAlpha(pk, () => text('chance of white', 0, 175, 36, C.muted, 700));
+      });
+    }
+  });
+}
+
+function sceneCTA(t) {
+  const a = prog(t, T('cta') - .1, .45); if (a <= 0) return;
+  withAlpha(a, () => {
+    const s = lerp(.9, 1, easeOut(prog(t, T('cta') - .1, .5)));
+    at(540, 960, s, () => {
+      ctx.save(); ctx.shadowColor = 'rgba(40,20,80,.18)'; ctx.shadowBlur = 50; ctx.shadowOffsetY = 16;
+      rr(-440, -470, 880, 940, 60); ctx.fillStyle = C.white; ctx.fill(); ctx.restore();
+      helix(0, -250, t);
+      text('Try your own crosses!', 0, -20, 60, C.ink, 900);
+      text('GENE LAB', 0, 90, 110, C.accent, 900);
+      text('free · in your browser · no sign-up', 0, 180, 36, C.muted, 700);
+      const b = 1 + .04 * Math.sin(t * 6) * prog(t, Q.ctaPlay, .3);
+      at(0, 330, b, () => pill('▶  Link in description', 0, 0, 46, C.accent, C.white, 50, 110));
+      text('pinkdragon09.github.io/kids_learning_games', 0, 425, 30, C.muted, 700);
+    });
+  });
+}
+function helix(x, y, t) {
+  for (let i = 0; i < 12; i++) {
+    const yy = y - 150 + i * 27, ph = t * 2.2 + i * .55, dx = Math.sin(ph) * 110, z = Math.cos(ph);
+    ctx.strokeStyle = 'rgba(95,90,112,.35)'; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(x - dx, yy); ctx.lineTo(x + dx, yy); ctx.stroke();
+    ctx.beginPath(); ctx.arc(x + dx, yy, 14 + 4 * z, 0, 7); ctx.fillStyle = C.accent; ctx.fill();
+    ctx.beginPath(); ctx.arc(x - dx, yy, 14 - 4 * z, 0, 7); ctx.fillStyle = '#e0762a'; ctx.fill();
+  }
+}
+
+/* ---------- captions (word-highlighted, chunked) ---------- */
+const CAPS = TL.lines.map(l => {
+  const words = l.text.split(/\s+/), nW = l.words.length;
+  const times = words.map((_, k) => nW ? l.words[Math.min(nW - 1, Math.floor(k * nW / words.length))].t : l.start);
+  const chunks = []; let cur = [];
+  words.forEach((w, k) => {
+    cur.push(k);
+    if (cur.length >= 7 || (/[.!?,]$/.test(w) && cur.length >= 3) || k === words.length - 1) { chunks.push(cur); cur = []; }
+  });
+  return { l, words, times, chunks };
+});
+function captions(t) {
+  // countdown takes over the caption card
+  if (t >= Q.countStart - .2 && t < T('answer')) {
+    const a = win(t, Q.countStart - .2, T('answer') + .05, .2, .2);
+    const per = (Q.countEnd - Q.countStart) / 3, k = Math.floor((t - Q.countStart) / per);
+    withAlpha(a, () => {
+      captionCard();
+      if (t < Q.countStart) { text('Think…', 540, 1650, 70, C.muted, 800); return; }
+      const n = 3 - clamp(k, 0, 2), f = ((t - Q.countStart) % per) / per;
+      ctx.lineWidth = 16; ctx.strokeStyle = C.soft; ctx.beginPath(); ctx.arc(540, 1650, 90, 0, 7); ctx.stroke();
+      ctx.strokeStyle = C.accent; ctx.beginPath(); ctx.arc(540, 1650, 90, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - f)); ctx.stroke();
+      at(540, 1652, backOut(clamp(f * 3)), () => text(String(n), 0, 0, 110, C.ink, 900));
+    });
+    return;
+  }
+  const cap = CAPS.find((c, i) => t >= c.l.start - .15 && t < (CAPS[i + 1] ? CAPS[i + 1].l.start - .15 : TL.duration));
+  if (!cap || t > cap.l.end + .6) return;
+  let ci = 0; cap.chunks.forEach((ch, i) => { if (t >= cap.times[ch[0]] - .05) ci = i; });
+  const ch = cap.chunks[ci];
+  const a = Math.min(prog(t, cap.l.start - .15, .2), 1 - prog(t, cap.l.end + .3, .3));
+  withAlpha(a, () => {
+    captionCard();
+    ctx.font = `800 60px ${FONT}`;
+    // wrap into up to two lines inside 920px
+    const lines = [[]]; let w = 0;
+    ch.forEach(k => { const ww = ctx.measureText(cap.words[k] + ' ').width; if (w + ww > 900 && lines[lines.length - 1].length) { lines.push([]); w = 0; } lines[lines.length - 1].push(k); w += ww; });
+    lines.forEach((ln, li) => {
+      const full = ln.map(k => cap.words[k]).join(' '); let x = 540 - ctx.measureText(full).width / 2;
+      const y = 1650 + (li - (lines.length - 1) / 2) * 78;
+      ln.forEach(k => {
+        const said = t >= cap.times[k] - .02;
+        ctx.fillStyle = said ? C.accent : C.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        ctx.font = `800 60px ${FONT}`; ctx.fillText(cap.words[k], x, y);
+        x += ctx.measureText(cap.words[k] + ' ').width;
+      });
+    });
+  });
+}
+function captionCard() {
+  ctx.save(); ctx.shadowColor = 'rgba(40,20,80,.12)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 8;
+  rr(50, 1520, 980, 260, 44); ctx.fillStyle = 'rgba(255,255,255,.96)'; ctx.fill(); ctx.restore();
+}
+
+/* ---------- frame ---------- */
+function renderAt(t) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+  background(t); header(t);
+  sceneHook(t); sceneAlleles(t); sceneParents(t); sceneGrid(t); scenePause(t); sceneRatio(t); sceneCTA(t);
+  captions(t);
+}
+window.renderAt = renderAt;
+window.frameJPEG = q => cv.toDataURL('image/jpeg', q || .92);
+
+/* ---------- browser preview ---------- */
+const params = new URLSearchParams(location.search);
+if (params.has('render')) {
+  document.body.classList.add('render');
+} else {
+  const voice = document.getElementById('voice'); let start = null;
+  if (params.has('t')) renderAt(+params.get('t')); else renderAt(Q.box[3] + 1);
+  document.getElementById('play').onclick = () => {
+    document.body.classList.add('playing'); voice.currentTime = 0; voice.play().catch(() => {});
+    start = performance.now();
+    (function loop() {
+      const t = voice.paused || !isFinite(voice.duration) ? (performance.now() - start) / 1000 : voice.currentTime;
+      renderAt(Math.min(t, TL.duration));
+      if (t < TL.duration) requestAnimationFrame(loop); else document.body.classList.remove('playing');
+    })();
+  };
+}
+</script>
+</body>
+</html>

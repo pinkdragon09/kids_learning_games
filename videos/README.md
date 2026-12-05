@@ -1,0 +1,49 @@
+# Short videos
+
+YouTube Shorts (1080×1920, about 60 seconds), one per game, narrated in Helen's
+cloned voice.
+
+| Video | Folder | Links to |
+|---|---|---|
+| Punnett Square in 60 Seconds | [`punnett-square`](punnett-square) | Gene Lab |
+| AND, OR, NOT: How Computers Decide | [`logic-gates`](logic-gates) | Logic Lab |
+
+## What each video folder holds
+
+- `script.json`: the narration lines, plus the pauses between them (`lead`,
+  `gap`, `tail`, and a per-line `after`)
+- `audio/`: one WAV per line in the cloned voice, plus `narration.wav`
+- `timeline.json` / `timeline.js`: when each line and word is spoken, used to
+  sync the animation
+- `animation.html`: the animation. Open it in Chrome and press Play to preview
+  it with the narration, or add `?t=12.5` to the address to see one frame.
+- `out/<name>.mp4`: the finished video
+- `youtube.json`: the title, description, tags and AI-content setting for the upload
+
+## Rebuild
+
+The voice tools live outside this repo, in `../_voice_clone`: a Python 3.11
+virtual environment with Chatterbox TTS, Whisper and Playwright, plus the
+reference clip `ref/helen_ref.wav`. That clip is 14 seconds cut from Helen's
+September 2026 speech recording.
+
+```sh
+PY=../_voice_clone/.venv/bin/python
+$PY videos/tools/tts.py videos/punnett-square ../_voice_clone/ref/helen_ref.wav   # all lines
+$PY videos/tools/tts.py videos/punnett-square ../_voice_clone/ref/helen_ref.wav --only hook --seed 11  # redo one line
+$PY videos/tools/check_asr.py videos/punnett-square/audio/*.wav   # confirm every word came out right
+$PY videos/tools/timeline.py videos/punnett-square                # build the narration track and word times
+$PY videos/tools/render.py videos/punnett-square --stills 5,20,40  # check a few frames
+$PY videos/tools/render.py videos/punnett-square                  # final MP4
+```
+
+Run these from the repository root.
+
+If a line comes out wrong (for example, Whisper hears a different word), reword
+it in `script.json` or try another `--seed`, then rerun `timeline.py` and
+`render.py`.
+
+## Uploading
+
+When you upload, turn on YouTube's **Altered or synthetic content** setting,
+because the narration is an AI voice clone.
