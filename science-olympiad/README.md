@@ -7,7 +7,7 @@ Practice games for 2027 Division B events. Each event has its own folder.
 | [Meteorology](meteorology) | Storm Spotter Academy | ✅ [Play](https://pinkdragon09.github.io/kids_learning_games/science-olympiad/meteorology/) |
 | [Heredity](heredity) (genetics) | | 🚧 Planned |
 | [Anatomy & Physiology](anatomy-and-physiology) | | 🚧 Planned |
-| [Circuit Lab](circuit-lab) | | 🚧 Planned |
+| [Circuit Lab](circuit-lab) | Logic Lab (digital logic) | ✅ [Play](https://pinkdragon09.github.io/kids_learning_games/science-olympiad/circuit-lab/logic-lab.html) · more planned |
 
 ## What belongs here
 

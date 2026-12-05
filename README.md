@@ -16,7 +16,8 @@ lists every game.
 | Science Olympiad | Meteorology: Storm Spotter Academy | ✅ Ready | [Play](https://pinkdragon09.github.io/kids_learning_games/science-olympiad/meteorology/) | [`science-olympiad/meteorology`](science-olympiad/meteorology) |
 | Science Olympiad | Heredity (genetics) | 🚧 Planned | | [`science-olympiad/heredity`](science-olympiad/heredity) |
 | Science Olympiad | Anatomy & Physiology | 🚧 Planned | | [`science-olympiad/anatomy-and-physiology`](science-olympiad/anatomy-and-physiology) |
-| Science Olympiad | Circuit Lab | 🚧 Planned | | [`science-olympiad/circuit-lab`](science-olympiad/circuit-lab) |
+| Science Olympiad | Circuit Lab: Logic Lab (digital logic) | ✅ Ready | [Play](https://pinkdragon09.github.io/kids_learning_games/science-olympiad/circuit-lab/logic-lab.html) | [`science-olympiad/circuit-lab`](science-olympiad/circuit-lab) |
+| Science Olympiad | Circuit Lab: more tutorials | 🚧 Planned | | [`science-olympiad/circuit-lab`](science-olympiad/circuit-lab) |
 
 Each folder has its own README with what the game covers and how to edit it.
 
@@ -36,7 +37,7 @@ science-olympiad/           Science Olympiad Division B, 2027 events
   meteorology/              Storm Spotter Academy
   heredity/                 Planned
   anatomy-and-physiology/   Planned
-  circuit-lab/              Planned
+  circuit-lab/              Logic Lab (logic-lab.html); more planned
 ```
 
 The `Alice-Algebra-Arcade.html`, `Alice-Algebra-Arcade-Set-1.html` and
