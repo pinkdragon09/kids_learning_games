@@ -1,0 +1,425 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How Thunderstorms Are Born · animation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #1d2433; }
+  body { display: grid; place-items: center; font-family: system-ui, sans-serif; }
+  canvas { height: 100vh; max-width: 100vw; aspect-ratio: 9 / 16; display: block; }
+  #play { position: fixed; inset: 0; margin: auto; width: 220px; height: 220px; border-radius: 50%;
+          border: 0; background: #c2185b; color: #fff; font-size: 34px; font-weight: 800; cursor: pointer;
+          box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+  body.render #play, body.playing #play { display: none; }
+  body.render { display: block; background: #fff; }
+  body.render canvas { height: auto; width: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<button id="play" type="button">▶ Play</button>
+<audio id="voice" src="audio/narration.wav" preload="auto"></audio>
+<script src="timeline.js"></script>
+<script>
+/* How Thunderstorms Are Born: one sky cross-section in which a warm bubble
+   rises, condenses into a cumulus cloud, matures (updrafts + downdrafts, rain,
+   hail, lightning), spreads an anvil at the tropopause, and dissipates.
+   renderAt(t) redraws the frame from the time alone, cued by the Whisper word
+   timings in timeline.js (see ../README.md). Accent colour from Storm Spotter Academy. */
+const TL = window.TIMELINE;
+const W = 1080, H = 1920;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+
+const C = {
+  ink: '#2a1320', muted: '#7a5567', accent: '#c2185b', accentSoft: '#fbd9e6', white: '#ffffff',
+  warm: '#e8743b', cold: '#2f74d0', up: '#c0392b', good: '#1b8048', gold: '#f2b705',
+  sky1: '#7ec3f0', sky2: '#d8eefb', storm1: '#4a5468', storm2: '#9aa6b8', ground: '#5fae5a', ground2: '#3f8a45'
+};
+const FONT = 'ui-rounded, "SF Pro Rounded", "Avenir Next", system-ui, sans-serif';
+
+/* ---------- timing helpers ---------- */
+const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+const T = id => L[id].start, E = id => L[id].end;
+function wt(id, re, n = 0) {
+  const hits = L[id].words.filter(w => re.test(w.w));
+  return hits.length ? hits[Math.min(n, hits.length - 1)].t : L[id].start;
+}
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const prog = (t, t0, d) => d <= 0 ? (t >= t0 ? 1 : 0) : clamp((t - t0) / d);
+const lerp = (a, b, k) => a + (b - a) * k;
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const easeInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const backOut = x => { const c1 = 1.9, c3 = c1 + 1; return x <= 0 ? 0 : 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const pop = (t, t0, d = .45) => backOut(prog(t, t0, d));
+const win = (t, a, b, fi = .35, fo = .35) => Math.min(prog(t, a, fi), 1 - prog(t, b - fo, fo));
+const mix = (c1, c2, k) => { const p = c => [1, 3, 5].map(i => parseInt(c.slice(i, i + 2), 16)); const a = p(c1), b = p(c2);
+  return `rgb(${a.map((v, i) => Math.round(lerp(v, b[i], k))).join(',')})`; };
+
+/* ---------- cue sheet ---------- */
+const Q = {
+  bubble: wt('hook', /bubble/i), warmWet: wt('hook', /warm/i),
+  moist: wt('ingred', /moisture/i), unstable: wt('ingred', /unstable/i), push: wt('ingred', /push/i), lift: wt('ingred', /lift/i),
+  rises: wt('cumulus', /rises/i), cools: wt('cumulus', /cools/i), condense: wt('cumulus', /condenses/i),
+  cumulus: wt('cumulus', /cumulus/i), updrafts: wt('cumulus', /updrafts/i),
+  mature: wt('mature', /mature/i), rain: wt('mature', /rain/i), hail: wt('mature', /hail/i), drag: wt('mature', /drag/i),
+  upLbl: wt('mature', /updrafts/i), downLbl: wt('mature', /downdrafts/i), bolt: wt('mature', /lightning/i), boom: wt('mature', /thunder/i),
+  tropo: wt('anvil', /troposphere/i), spread: wt('anvil', /spreads/i), anvil: wt('anvil', /anvil/i),
+  takeOver: wt('dissipate', /downdrafts/i), cutOff: wt('dissipate', /cut/i), rainsOut: wt('dissipate', /rains/i),
+  dissip: wt('dissipate', /dissipating/i),
+  question: wt('pause', /which/i), ans: T('answer'), strongest: wt('answer', /strongest/i),
+  cta: T('cta'), ctaPlay: wt('cta', /play/i)
+};
+Q.countStart = E('pause') + .25; Q.countEnd = T('answer') - .15;
+Q.bolts = [Q.bolt, Q.bolt + 1.6, Q.tropo + .4, Q.takeOver - .3];
+
+const SFX = [
+  [Q.bubble, 'pop'], [Q.moist, 'pop'], [Q.unstable, 'pop'], [Q.push, 'pop'], [Q.push + .3, 'whoosh'],
+  [Q.condense, 'sparkle'], [Q.updrafts, 'whoosh'], [Q.rain, 'rain'],
+  ...Q.bolts.map((b, i) => [b + .05, i ? 'thunderSoft' : 'thunder']),
+  [Q.spread, 'whoosh'], [Q.cutOff, 'buzz'],
+  [T('pause'), 'boing'],
+  ...[0, 1, 2].map(k => [Q.countStart + k * (Q.countEnd - Q.countStart) / 3, 'tick']),
+  [Q.ans, 'chime'], [Q.cta + .1, 'chime']
+].map(([t, kind]) => ({ t: +t.toFixed(3), kind }));
+window.SFX = SFX;
+
+/* ---------- primitives ---------- */
+function rr(x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+function text(s, x, y, size, color = C.ink, weight = 800, align = 'center') {
+  ctx.font = `${weight} ${size}px ${FONT}`; ctx.fillStyle = color;
+  ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y);
+}
+function withAlpha(a, fn) { if (a <= 0.001) return; ctx.save(); ctx.globalAlpha *= clamp(a); fn(); ctx.restore(); }
+function at(x, y, s, fn, rot = 0) { if (s <= 0.001) return; ctx.save(); ctx.translate(x, y); ctx.rotate(rot); ctx.scale(s, s); fn(); ctx.restore(); }
+function pill(s, x, y, size, bg, fg, padX = size * .7, h = size * 1.9) {
+  ctx.font = `800 ${size}px ${FONT}`; const w = ctx.measureText(s).width + padX * 2;
+  rr(x - w / 2, y - h / 2, w, h, h / 2); ctx.fillStyle = bg; ctx.fill(); text(s, x, y + size * .04, size, fg);
+}
+function arrow(x, y, len, dir, color, width = 14) {
+  // vertical arrow from (x, y) pointing up (dir -1) or down (dir 1)
+  ctx.strokeStyle = color; ctx.lineWidth = width; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  const y1 = y + dir * len;
+  ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x, y1); ctx.moveTo(x - 20, y1 - dir * 22); ctx.lineTo(x, y1); ctx.lineTo(x + 20, y1 - dir * 22); ctx.stroke();
+}
+function droplet(r, color) {
+  ctx.beginPath(); ctx.moveTo(0, -r * 1.4); ctx.bezierCurveTo(r * .9, -r * .3, r, r * .9, 0, r); ctx.bezierCurveTo(-r, r * .9, -r * .9, -r * .3, 0, -r * 1.4);
+  ctx.fillStyle = color; ctx.fill();
+}
+
+/* A cloud: base at baseY, column up to topY, anvil spread 0..1 at the top, dark 0..1. */
+function cloud(cx, baseY, topY, w, anvil, dark, t, alpha = 1) {
+  if (w <= 4) return;
+  ctx.save(); ctx.globalAlpha *= alpha;
+  ctx.beginPath();
+  const h = baseY - topY, n = Math.max(2, Math.round(h / 55));
+  for (let i = 0; i <= n; i++) {
+    const y = baseY - 40 - i * (h - 40) / n, wob = Math.sin(t * 1.3 + i * 1.7) * 6;
+    const r = w * (.26 + .05 * Math.sin(i * 2.1));
+    ctx.moveTo(cx - w * .3 + wob + r, y); ctx.arc(cx - w * .3 + wob, y, r, 0, 7);
+    ctx.moveTo(cx + w * .3 - wob + r, y - 20); ctx.arc(cx + w * .3 - wob, y - 20, r * 1.05, 0, 7);
+    ctx.moveTo(cx + r * .9, y - 30); ctx.arc(cx, y - 30, r * .9, 0, 7);
+  }
+  ctx.rect(cx - w * .52, baseY - 70, w * 1.04, 70);
+  if (anvil > 0) {
+    // the anvil spreads along the tropopause, flat on top
+    const rx = w * .5 + anvil * 330, ax = cx + anvil * 70, ay = topY - 90;
+    ctx.moveTo(ax + rx, ay); ctx.ellipse(ax, ay, rx, 46 + 10 * anvil, 0, 0, 7);
+    for (let k = -3; k <= 3; k++) { const px = ax + k * rx / 3.6, pr = 36; ctx.moveTo(px + pr, ay + 24); ctx.arc(px, ay + 24, pr, 0, 7); }
+  }
+  const g = ctx.createLinearGradient(0, topY - 60, 0, baseY);
+  g.addColorStop(0, '#ffffff'); g.addColorStop(.5, mix('#f4f7fb', C.storm2, dark)); g.addColorStop(1, mix('#dfe6ef', C.storm1, dark));
+  ctx.fillStyle = g; ctx.fill('nonzero');
+  ctx.restore();
+}
+function boltPath(x0, y0, y1, seed) {
+  const pts = [[x0, y0]]; let x = x0; const n = 7;
+  for (let i = 1; i <= n; i++) { x += Math.sin(seed * 9.1 + i * 3.7) * 50; pts.push([x, lerp(y0, y1, i / n)]); }
+  return pts;
+}
+
+/* ---------- the storm's state over time ---------- */
+const CX = 540, BASE = 1010, TROPO = 470, GROUND = 1390;
+function storm(t) {
+  const grow1 = easeOut(prog(t, Q.condense, 1.6)), grow2 = easeInOut(prog(t, Q.updrafts, 1.6)), grow3 = easeInOut(prog(t, Q.mature - .3, 1.4));
+  let top = lerp(BASE - 40, 820, grow1); top = lerp(top, 650, grow2); top = lerp(top, TROPO + 105, grow3);  // puffs then reach the tropopause line
+  let w = lerp(0, 300, grow1); w = lerp(w, 340, grow2); w = lerp(w, 390, grow3);
+  const dis = easeInOut(prog(t, Q.takeOver, 6));
+  const dark = clamp(grow3 * .75 - dis * .55);
+  const anvil = easeOut(prog(t, Q.spread - .2, 1.2));
+  const alpha = 1 - .45 * dis;
+  const rain = clamp(prog(t, Q.rain, .6) - prog(t, Q.rainsOut, 2.2));
+  const up = win(t, Q.updrafts, Q.takeOver + .9, .4, .8);
+  const down = win(t, Q.drag, T('pause') + .3, .4, .4) * (1 + .3 * dis);
+  const inflow = win(t, Q.condense + .3, Q.cutOff + .9, .5, .8);
+  return { top, w: w * (1 - .12 * dis), dark, anvil, alpha, rain, up, down, inflow, dis };
+}
+
+/* ---------- scenes ---------- */
+function sky(t, s) {
+  const k = s ? clamp(s.dark * 1.1) : 0;
+  const g = ctx.createLinearGradient(0, 0, 0, GROUND);
+  g.addColorStop(0, mix(C.sky1, '#5d6c86', k)); g.addColorStop(1, mix(C.sky2, '#aab6c6', k));
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, GROUND);
+  // sun
+  const sa = 1 - .7 * k;
+  withAlpha(sa, () => {
+    ctx.strokeStyle = '#ffcf3a'; ctx.lineWidth = 8; ctx.lineCap = 'round';
+    for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 + t * .2; ctx.beginPath(); ctx.moveTo(150 + Math.cos(a) * 78, 640 + Math.sin(a) * 78); ctx.lineTo(150 + Math.cos(a) * 104, 640 + Math.sin(a) * 104); ctx.stroke(); }
+    ctx.beginPath(); ctx.arc(150, 640, 62, 0, 7); ctx.fillStyle = '#ffd94a'; ctx.fill();
+  });
+  // tropopause
+  const hl = win(t, Q.tropo - .2, Q.anvil + 1.2, .3, .5);
+  ctx.setLineDash([18, 14]); ctx.lineWidth = 4 + 4 * hl; ctx.strokeStyle = hl > 0 ? mix('#ffffff', '#c2185b', hl) : 'rgba(255,255,255,.7)';
+  ctx.beginPath(); ctx.moveTo(0, TROPO - 40); ctx.lineTo(W, TROPO - 40); ctx.stroke(); ctx.setLineDash([]);
+  withAlpha(.75 + .25 * hl, () => text('top of the troposphere', 1040, TROPO - 70, 28 + 6 * hl, hl > .3 ? C.accent : C.white, 800, 'right'));
+  // ground
+  ctx.fillStyle = C.ground; ctx.beginPath(); ctx.moveTo(0, GROUND + 20);
+  for (let x = 0; x <= W; x += 40) ctx.lineTo(x, GROUND + 10 * Math.sin(x / 120));
+  ctx.lineTo(W, H); ctx.lineTo(0, H); ctx.closePath(); ctx.fill();
+  ctx.fillStyle = C.ground2; ctx.fillRect(0, GROUND + 60, W, H);
+  // little houses and trees
+  [[110, 'h'], [250, 't'], [880, 'h'], [990, 't'], [760, 't']].forEach(([x, k]) => {
+    if (k === 'h') { ctx.fillStyle = '#f6efe6'; ctx.fillRect(x - 30, GROUND - 40, 60, 46); ctx.fillStyle = C.accent; ctx.beginPath(); ctx.moveTo(x - 40, GROUND - 38); ctx.lineTo(x, GROUND - 74); ctx.lineTo(x + 40, GROUND - 38); ctx.fill(); }
+    else { ctx.fillStyle = '#7a5a3a'; ctx.fillRect(x - 6, GROUND - 30, 12, 34); ctx.beginPath(); ctx.arc(x, GROUND - 50, 30, 0, 7); ctx.fillStyle = '#2f7a3a'; ctx.fill(); }
+  });
+}
+function header(t) {
+  ctx.fillStyle = C.accent; ctx.fillRect(0, 0, W * clamp(t / TL.duration), 10);
+  pill('STORM SPOTTER ACADEMY  ·  METEOROLOGY', W / 2, 96, 28, 'rgba(255,255,255,.85)', C.accent);
+  text('How Thunderstorms Are Born', W / 2, 186, 62, C.white, 900);
+}
+
+function bubbleScene(t) {
+  // the warm, wet bubble: forms on the ground, rises on "push", cools, then becomes the cloud
+  const a = pop(t, Q.bubble, .5) * (1 - prog(t, Q.condense + .2, .6)); if (a <= 0) return;
+  const rise = easeInOut(prog(t, Q.push, Q.condense - Q.push));
+  const y = lerp(GROUND - 90, BASE - 40, rise), cool = prog(t, Q.cools - .2, .8);
+  at(CX, y, a, () => {
+    const g = ctx.createRadialGradient(0, 0, 10, 0, 0, 110);
+    const col = mix(C.warm, C.cold, cool);
+    g.addColorStop(0, col); g.addColorStop(1, 'rgba(255,255,255,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, 110, 0, 7); ctx.fill();
+    ctx.globalAlpha *= .9;
+    for (let i = 0; i < 7; i++) { const ang = i * 0.9 + t; at(Math.cos(ang) * 50, Math.sin(ang) * 40, 1, () => droplet(9, 'rgba(255,255,255,.9)')); }
+  });
+  withAlpha(win(t, Q.warmWet, Q.cools, .3, .3), () => text('warm, wet air', CX, y + 150, 44, C.ink, 900));
+  withAlpha(win(t, Q.cools, Q.condense + .3, .3, .3), () => text('cooling ❄︎', CX, y + 150, 44, C.cold, 900));
+  // heat shimmer before the push, lift arrow during it
+  withAlpha(win(t, T('hook') + .3, Q.push, .5, .3), () => {
+    ctx.strokeStyle = 'rgba(232,116,59,.6)'; ctx.lineWidth = 6; ctx.lineCap = 'round';
+    for (let i = 0; i < 6; i++) { const x = 300 + i * 95; ctx.beginPath(); for (let k = 0; k < 10; k++) ctx.lineTo(x + 10 * Math.sin(k + t * 6 + i), GROUND - 10 - k * 9 - (t * 40 % 30)); ctx.stroke(); }
+  });
+  withAlpha(win(t, Q.push - .1, Q.cools, .3, .4), () => { arrow(CX, GROUND - 10, 70 + 30 * Math.sin(t * 8), -1, C.accent, 16); text('LIFT', CX + 90, GROUND - 40, 40, C.accent, 900, 'left'); });
+}
+function ingredients(t) {
+  const a = win(t, T('ingred') - .1, Q.condense, .3, .4); if (a <= 0) return;
+  const items = [['moisture', Q.moist, () => droplet(26, C.cold)],
+    ['unstable air', Q.unstable, () => { rr(-12, -34, 24, 52, 12); ctx.fillStyle = C.white; ctx.fill(); ctx.beginPath(); ctx.arc(0, 26, 18, 0, 7); ctx.fillStyle = C.up; ctx.fill(); ctx.fillRect(-6, -10, 12, 36); }],
+    ['lift', Q.push, () => arrow(0, 26, 54, -1, C.accent, 12)]];
+  withAlpha(a, () => items.forEach(([label, t0, icon], i) => at(195 + i * 345, 330, pop(t, t0, .45), () => {
+    rr(-160, -62, 320, 124, 62); ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.fill();
+    at(-110, 0, 1, icon); text(label, -66, 2, 36, C.ink, 900, 'left');
+  })));
+}
+function stageRibbon(t) {
+  const a = win(t, Q.cumulus - .3, T('pause') + .1, .3, .4); if (a <= 0) return;
+  const st = t < Q.mature ? 0 : t < Q.takeOver ? 1 : 2;
+  withAlpha(a, () => ['1 · Cumulus', '2 · Mature', '3 · Dissipating'].forEach((s, i) => {
+    const on = i === st, x = 190 + i * 350;
+    at(x, 330, on ? 1 + .06 * pop(t, [Q.cumulus, Q.mature, Q.takeOver][i], .4) : .9, () => pill(s, 0, 0, 34, on ? C.accent : 'rgba(255,255,255,.75)', on ? C.white : C.muted, 30, 80));
+  }));
+}
+function stormScene(t, s) {
+  const a = 1 - prog(t, T('pause') - .1, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    // inflow of warm air from the ground
+    withAlpha(s.inflow, () => {
+      for (let i = 0; i < 3; i++) {
+        const k = ((t * .8 + i / 3) % 1), y = lerp(GROUND - 20, BASE + 30, k);
+        withAlpha(Math.sin(Math.PI * k), () => arrow(CX - 120 + i * 120, y + 50, 50, -1, C.warm, 12));
+      }
+    });
+    withAlpha(win(t, Q.cutOff, T('pause'), .3, .4), () => { at(CX, (GROUND + BASE) / 2 + 40, pop(t, Q.cutOff, .45), () => { ctx.strokeStyle = C.up; ctx.lineWidth = 18; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-70, -70); ctx.lineTo(70, 70); ctx.moveTo(70, -70); ctx.lineTo(-70, 70); ctx.stroke(); });
+      text('warm air cut off', CX + 120, (GROUND + BASE) / 2 + 40, 38, C.up, 900, 'left'); });
+    // rain and hail
+    if (s.rain > 0) {
+      ctx.strokeStyle = `rgba(47,116,208,${.65 * s.rain})`; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      for (let i = 0; i < 46 * s.rain; i++) {
+        const x = CX - s.w * .45 + ((i * 53) % (s.w * .9)), y = BASE + ((t * 900 + i * 97) % (GROUND - BASE));
+        ctx.beginPath(); ctx.moveTo(x, y); ctx.lineTo(x - 8, y + 34); ctx.stroke();
+      }
+      const hail = win(t, Q.hail, Q.takeOver, .2, .5);
+      for (let i = 0; i < 10 * hail; i++) {
+        const x = CX - 120 + ((i * 71) % 240), y = BASE + ((t * 650 + i * 131) % (GROUND - BASE));
+        ctx.beginPath(); ctx.arc(x, y, 9, 0, 7); ctx.fillStyle = 'rgba(255,255,255,.95)'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#9fb4cc'; ctx.stroke();
+      }
+    }
+    cloud(CX, BASE, s.top, s.w, s.anvil, s.dark, t, s.alpha);
+    // lightning
+    Q.bolts.forEach((b, i) => {
+      const f = win(t, b, b + .35, .02, .2); if (f <= 0) return;
+      withAlpha(f, () => {
+        const pts = boltPath(CX + 60 - i * 40, BASE - 20, GROUND - 10, i + 1);
+        ctx.save(); ctx.shadowColor = '#fff6a8'; ctx.shadowBlur = 40; ctx.strokeStyle = '#fff6a8'; ctx.lineWidth = 12; ctx.lineJoin = 'round';
+        ctx.beginPath(); pts.forEach((p, k) => k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); ctx.restore();
+        ctx.fillStyle = `rgba(255,255,255,${.35 * f * (i ? .5 : 1)})`; ctx.fillRect(0, 0, W, H);
+      });
+    });
+    // updrafts (red, rising, left) and downdrafts (blue, falling, right)
+    withAlpha(s.up * s.alpha, () => {
+      for (let i = 0; i < 2; i++) { const k = (t * .9 + i * .5) % 1, y = lerp(BASE - 20, s.top + 140, k); withAlpha(Math.sin(Math.PI * k), () => arrow(CX - 70 - i * 40, y + 90, 90, -1, C.up, 16)); }
+    });
+    withAlpha(s.down, () => {
+      for (let i = 0; i < 2; i++) { const k = (t * .9 + i * .5) % 1, y = lerp(s.top + 220, GROUND - 120, k); withAlpha(Math.sin(Math.PI * k), () => arrow(CX + 90 + i * 40, y - 90, 90, 1, C.cold, 16)); }
+    });
+    withAlpha(win(t, Q.upLbl, T('pause'), .3, .3) * s.up, () => pill('↑ updraft', 190, 820, 36, C.up, C.white, 26, 76));
+    withAlpha(win(t, Q.downLbl, T('pause'), .3, .3), () => pill('↓ downdraft', 890, 900, 36, C.cold, C.white, 26, 76));
+    withAlpha(win(t, Q.cumulus, Q.mature, .3, .3), () => pill('cumulus cloud', CX, s.top - 70, 36, 'rgba(255,255,255,.9)', C.ink, 26, 76));
+    withAlpha(win(t, Q.anvil - .2, Q.takeOver + 1, .3, .4), () => pill('anvil', CX + 300, TROPO + 110, 38, C.accent, C.white, 26, 80));
+    withAlpha(win(t, Q.rain + .2, Q.drag, .3, .3), () => text('rain + hail', CX + 250, 1200, 40, C.ink, 900));
+    const boom = win(t, Q.boom, Q.boom + 1.1, .05, .4);
+    at(820, 650, pop(t, Q.boom, .35) * boom, () => text('BOOM!', 0, 0, 96, '#fff6a8', 900), -.12);
+  });
+}
+function scenePause(t) {
+  const a = win(t, T('pause') - .1, T('cta') + .1, .35, .45); if (a <= 0) return;
+  withAlpha(a, () => {
+    ctx.fillStyle = 'rgba(255,255,255,.8)'; ctx.fillRect(0, 240, W, GROUND - 240);
+    at(540, 340, pop(t, T('pause'), .5) * (1 - prog(t, Q.ans, .3)), () => { ctx.save(); ctx.shadowColor = 'rgba(194,24,91,.35)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 8;
+      pill('❚❚  PAUSE!', 0, 0, 64, C.accent, C.white, 60, 130); ctx.restore(); }, Math.sin(t * 6) * .03);
+    withAlpha(prog(t, Q.question, .4), () => { text('Which stage has BOTH', 540, 500, 56, C.ink, 900); text('updrafts and downdrafts?', 540, 570, 56, C.ink, 900); });
+    const names = ['Cumulus', 'Mature', 'Dissipating'];
+    names.forEach((n, i) => {
+      const x = 190 + i * 350, sc = pop(t, T('pause') + .4 + i * .15, .5), right = i === 1, ans = prog(t, Q.ans, .3);
+      at(x, 1000, sc * (right ? 1 + .1 * ans : 1), () => {
+        withAlpha(1 - (right ? 0 : .55 * ans), () => {
+          rr(-160, -330, 320, 500, 36); ctx.fillStyle = '#eef6fd'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = '#b8d3ea'; ctx.stroke();
+          if (right && ans > 0) { ctx.lineWidth = 12 * ans; ctx.strokeStyle = C.gold; ctx.stroke(); }
+          ctx.save(); ctx.translate(0, 40); ctx.scale(.42, .42);
+          if (i === 0) cloud(0, 0, -260, 300, 0, 0, t);
+          if (i === 1) { ctx.strokeStyle = 'rgba(47,116,208,.7)'; ctx.lineWidth = 8; for (let k = 0; k < 10; k++) { ctx.beginPath(); ctx.moveTo(-150 + k * 32, 30 + (k % 3) * 40); ctx.lineTo(-160 + k * 32, 80 + (k % 3) * 40); ctx.stroke(); }
+            cloud(0, 0, -560, 380, 1, .75, t); }
+          if (i === 2) cloud(0, 0, -520, 330, .9, .2, t, .5);
+          ctx.restore();
+          text(`${i + 1}`, 0, -280, 40, C.muted, 900);
+          text(n, 0, 130, 42, C.ink, 900);
+        });
+        if (right) withAlpha(ans, () => { text('↑', -60, -60, 70, C.up, 900); text('↓', 60, -40, 70, C.cold, 900); });
+      });
+    });
+    at(540, 1290, pop(t, Q.strongest, .45), () => pill('strongest stage!', 0, 0, 44, C.good, C.white, 36, 96));
+  });
+}
+function sceneCTA(t) {
+  const a = prog(t, T('cta') - .1, .45); if (a <= 0) return;
+  withAlpha(a, () => {
+    const s = lerp(.9, 1, easeOut(prog(t, T('cta') - .1, .5)));
+    at(540, 900, s, () => {
+      ctx.save(); ctx.shadowColor = 'rgba(42,19,32,.25)'; ctx.shadowBlur = 50; ctx.shadowOffsetY = 16;
+      rr(-440, -500, 880, 1000, 60); ctx.fillStyle = C.white; ctx.fill(); ctx.restore();
+      ctx.save(); ctx.translate(0, -190); ctx.scale(.5, .5); cloud(0, 0, -440, 380, 1, .6, t);
+      const f = (t * 1.3) % 1 < .12 ? 1 : 0;
+      if (f) { ctx.strokeStyle = C.gold; ctx.lineWidth = 16; ctx.beginPath(); boltPath(30, -10, 220, 3).forEach((p, k) => k ? ctx.lineTo(p[0], p[1]) : ctx.moveTo(p[0], p[1])); ctx.stroke(); }
+      ctx.restore();
+      text('Ready to be a storm spotter?', 0, -10, 52, C.ink, 900);
+      text('STORM SPOTTER', 0, 85, 84, C.accent, 900);
+      text('ACADEMY', 0, 170, 84, C.accent, 900);
+      text('free · in your browser · no sign-up', 0, 245, 34, C.muted, 700);
+      const b = 1 + .04 * Math.sin(t * 6) * prog(t, Q.ctaPlay, .3);
+      at(0, 355, b, () => pill('▶  Link in description', 0, 0, 44, C.accent, C.white, 50, 104));
+      text('pinkdragon09.github.io/kids_learning_games', 0, 448, 30, C.muted, 700);
+    });
+  });
+}
+
+/* ---------- captions ---------- */
+const CAPS = TL.lines.map(l => {
+  const words = l.text.split(/\s+/), nW = l.words.length;
+  const times = words.map((_, k) => nW ? l.words[Math.min(nW - 1, Math.floor(k * nW / words.length))].t : l.start);
+  const chunks = []; let cur = [];
+  words.forEach((w, k) => {
+    cur.push(k);
+    if (cur.length >= 7 || (/[.!?,:]$/.test(w) && cur.length >= 3) || k === words.length - 1) { chunks.push(cur); cur = []; }
+  });
+  return { l, words, times, chunks };
+});
+function captionCard() {
+  ctx.save(); ctx.shadowColor = 'rgba(42,19,32,.2)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 8;
+  rr(50, 1520, 980, 260, 44); ctx.fillStyle = 'rgba(255,255,255,.96)'; ctx.fill(); ctx.restore();
+}
+function captions(t) {
+  if (t >= Q.countStart - .2 && t < T('answer')) {
+    const a = win(t, Q.countStart - .2, T('answer') + .05, .2, .2);
+    const per = (Q.countEnd - Q.countStart) / 3, k = Math.floor((t - Q.countStart) / per);
+    withAlpha(a, () => {
+      captionCard();
+      if (t < Q.countStart) { text('Think…', 540, 1650, 70, C.muted, 800); return; }
+      const n = 3 - clamp(k, 0, 2), f = ((t - Q.countStart) % per) / per;
+      ctx.lineWidth = 16; ctx.strokeStyle = C.accentSoft; ctx.beginPath(); ctx.arc(540, 1650, 90, 0, 7); ctx.stroke();
+      ctx.strokeStyle = C.accent; ctx.beginPath(); ctx.arc(540, 1650, 90, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - f)); ctx.stroke();
+      at(540, 1652, backOut(clamp(f * 3)), () => text(String(n), 0, 0, 110, C.ink, 900));
+    });
+    return;
+  }
+  const cap = CAPS.find((c, i) => t >= c.l.start - .15 && t < (CAPS[i + 1] ? CAPS[i + 1].l.start - .15 : TL.duration));
+  if (!cap || t > cap.l.end + .6) return;
+  let ci = 0; cap.chunks.forEach((ch, i) => { if (t >= cap.times[ch[0]] - .05) ci = i; });
+  const ch = cap.chunks[ci];
+  const a = Math.min(prog(t, cap.l.start - .15, .2), 1 - prog(t, cap.l.end + .3, .3));
+  withAlpha(a, () => {
+    captionCard();
+    ctx.font = `800 60px ${FONT}`;
+    const lines = [[]]; let w = 0;
+    ch.forEach(k => { const ww = ctx.measureText(cap.words[k] + ' ').width; if (w + ww > 900 && lines[lines.length - 1].length) { lines.push([]); w = 0; } lines[lines.length - 1].push(k); w += ww; });
+    lines.forEach((ln, li) => {
+      const full = ln.map(k => cap.words[k]).join(' '); let x = 540 - ctx.measureText(full).width / 2;
+      const y = 1650 + (li - (lines.length - 1) / 2) * 78;
+      ln.forEach(k => {
+        ctx.fillStyle = t >= cap.times[k] - .02 ? C.accent : C.ink; ctx.textAlign = 'left'; ctx.textBaseline = 'middle';
+        ctx.font = `800 60px ${FONT}`; ctx.fillText(cap.words[k], x, y);
+        x += ctx.measureText(cap.words[k] + ' ').width;
+      });
+    });
+  });
+}
+
+/* ---------- frame ---------- */
+function renderAt(t) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+  const s = storm(t);
+  // thunder shakes the scene a little
+  const shake = win(t, Q.boom, Q.boom + .5, .02, .3) * 8;
+  ctx.save(); ctx.translate(Math.sin(t * 90) * shake, Math.cos(t * 77) * shake);
+  sky(t, t < T('pause') ? s : null);
+  bubbleScene(t); ingredients(t); stormScene(t, s); stageRibbon(t);
+  scenePause(t); sceneCTA(t);
+  ctx.restore();
+  header(t);
+  captions(t);
+}
+window.renderAt = renderAt;
+window.frameJPEG = q => cv.toDataURL('image/jpeg', q || .92);
+
+const params = new URLSearchParams(location.search);
+if (params.has('render')) {
+  document.body.classList.add('render');
+} else {
+  const voice = document.getElementById('voice'); let start = null;
+  renderAt(params.has('t') ? +params.get('t') : Q.boom);
+  document.getElementById('play').onclick = () => {
+    document.body.classList.add('playing'); voice.currentTime = 0; voice.play().catch(() => {});
+    start = performance.now();
+    (function loop() {
+      const t = voice.paused || !isFinite(voice.duration) ? (performance.now() - start) / 1000 : voice.currentTime;
+      renderAt(Math.min(t, TL.duration));
+      if (t < TL.duration) requestAnimationFrame(loop); else document.body.classList.remove('playing');
+    })();
+  };
+}
+</script>
+</body>
+</html>

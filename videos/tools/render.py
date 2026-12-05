@@ -27,6 +27,15 @@ def sfx_track(events, n, sr=24000):
             x, v = env(.03, 160); put(t, .4 * rng.standard_normal(len(x)) * v)
         elif k == "buzz":
             x, v = env(.35, 6); put(t, .12 * np.sign(np.sin(2 * np.pi * 130 * x)) * v)
+        elif k in ("thunder", "thunderSoft"):
+            x, v = env(2.2, 2.2); w = rng.standard_normal(len(x))
+            for _ in range(3): w = np.convolve(w, np.ones(60) / 60, "same")
+            crack = np.exp(-40 * x) * rng.standard_normal(len(x)) * .3
+            put(t, (1.0 if k == "thunder" else .45) * (w * 9 + crack) * v)
+        elif k == "rain":
+            d = 16; x = np.arange(int(d * sr)) / sr; w = rng.standard_normal(len(x))
+            w = w - np.convolve(w, np.ones(8) / 8, "same")  # keep the hiss
+            put(t, .05 * w * np.minimum(1, x / 1.5) * np.minimum(1, (d - x) / 3))
         elif k == "tick":
             x, v = env(.05, 80); put(t, .35 * np.sin(2 * np.pi * 1600 * x) * v)
         elif k == "boing":
