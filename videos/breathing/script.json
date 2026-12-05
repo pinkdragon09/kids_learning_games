@@ -1,0 +1,15 @@
+{
+  "title": "How You Breathe",
+  "lead": 0.6, "gap": 0.5, "tail": 2.0,
+  "lines": [
+    {"id": "hook",     "text": "You take about twenty thousand breaths a day. But what actually pulls the air in? Meet your diaphragm!"},
+    {"id": "diaph",    "text": "The diaphragm is a dome-shaped muscle under your lungs. When it contracts, it flattens and moves down."},
+    {"id": "inhale",   "text": "That makes your chest bigger, so the air pressure inside drops. Air rushes in to fill the space!"},
+    {"id": "path",     "text": "The air flows down your trachea, into two bronchi, through tiny bronchioles, and into millions of air sacs called alveoli."},
+    {"id": "exchange", "text": "Each air sac is wrapped in tiny blood vessels. Oxygen moves into the blood, and carbon dioxide moves out."},
+    {"id": "exhale",   "text": "Then the diaphragm relaxes and domes back up. The chest gets smaller, the pressure rises, and air is pushed out.", "after": 0.6},
+    {"id": "pause",    "text": "Pause now! When your diaphragm contracts, does air rush in, or out?", "after": 4.0},
+    {"id": "answer",   "text": "In! A contracting diaphragm makes your chest bigger, so air flows in.", "after": 0.6},
+    {"id": "cta",      "text": "Want to try the breathing pump yourself? Play Body Lab. The link is in the description!"}
+  ]
+}
