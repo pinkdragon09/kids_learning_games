@@ -1,61 +1,69 @@
 # Kids Learning Games
 
-## Alice’s Algebra Arcade
+A collection of free learning games that run in the browser, grouped by
+subject. Each game is a single HTML file: no install, no server, no sign-up.
 
-A pink algebra adventure with 14 missions per set. Guided steps practice
-equations, fractions, formulas, special cases, and word problems. Set 2 adds
-illustrated story endings and themed animations after every completed mission.
-Alice can replay an animation, restart an exercise at any step, and resume
-saved progress in the same browser.
+**Play online:** [pinkdragon09.github.io/kids_learning_games](https://pinkdragon09.github.io/kids_learning_games/)
+lists every game.
 
-**Play online:** [Set 2 with story endings](https://pinkdragon09.github.io/kids_learning_games/Alice-Algebra-Arcade.html)
-or the [original question set](https://pinkdragon09.github.io/kids_learning_games/Alice-Algebra-Arcade-Set-1.html).
+## What's here
 
-**Play a downloaded copy:** download the repository and open
-[`Alice-Algebra-Arcade.html`](Alice-Algebra-Arcade.html) in Chrome. No install or
-server needed. The original question set is in
-[`Alice-Algebra-Arcade-Set-1.html`](Alice-Algebra-Arcade-Set-1.html).
+| Subject | Game | Status | Play | Folder |
+|---|---|---|---|---|
+| Math | Alice’s Algebra Arcade (Set 2, with story endings) | ✅ Ready | [Play](https://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/) | [`math/algebra-arcade`](math/algebra-arcade) |
+| Math | Alice’s Algebra Arcade (Set 1) | ✅ Ready | [Play](https://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/set-1.html) | [`math/algebra-arcade`](math/algebra-arcade) |
+| English | Grammar Detective (grade 6) | ✅ Ready | [Play](https://pinkdragon09.github.io/kids_learning_games/english/grammar-detective/) | [`english/grammar-detective`](english/grammar-detective) |
+| Science Olympiad | Meteorology: Storm Spotter Academy | ✅ Ready | [Play](https://pinkdragon09.github.io/kids_learning_games/science-olympiad/meteorology/) | [`science-olympiad/meteorology`](science-olympiad/meteorology) |
+| Science Olympiad | Heredity (genetics) | 🚧 Planned | | [`science-olympiad/heredity`](science-olympiad/heredity) |
+| Science Olympiad | Anatomy & Physiology | 🚧 Planned | | [`science-olympiad/anatomy-and-physiology`](science-olympiad/anatomy-and-physiology) |
+| Science Olympiad | Circuit Lab | 🚧 Planned | | [`science-olympiad/circuit-lab`](science-olympiad/circuit-lab) |
 
-Progress is saved in the same browser and device. The public website and
-downloaded or local-server copies keep separate progress.
+Each folder has its own README with what the game covers and how to edit it.
 
-**Edit the game:** see [`pink-algebra/README.md`](pink-algebra/README.md) for the
-source files, local server instructions, and verification details. The current
-standalone game includes its scripts, styles, and illustrations.
+![Alice’s Algebra Arcade story ending](math/algebra-arcade/images/alice-story-ending-preview.jpg)
 
-![Rose Potion story ending](alice-story-ending-preview.jpg)
+## Folder layout
 
-## Grammar Detective
+```
+index.html                  Home page listing every game
+math/
+  algebra-arcade/           Alice’s Algebra Arcade (index.html = Set 2, set-1.html)
+    images/                 Screenshots
+    source/                 Editable source files for the algebra game
+english/
+  grammar-detective/        Grammar Detective
+science-olympiad/           Science Olympiad Division B, 2027 events
+  meteorology/              Storm Spotter Academy
+  heredity/                 Planned
+  anatomy-and-physiology/   Planned
+  circuit-lab/              Planned
+```
 
-An interactive grammar game for 6th graders. Twenty case files (units) of ten
-clues (questions) each, covering nouns through quotation marks and a final mixed
-review. Every answer comes with a short explanation of the rule, and stars and
-detective ranks are saved in the browser.
+The `Alice-Algebra-Arcade.html`, `Alice-Algebra-Arcade-Set-1.html` and
+`Storm-Spotter-Academy.html` files at the top level only redirect to the
+games' new locations, so older links keep working.
 
-**Play online:** [Grammar Detective](https://pinkdragon09.github.io/kids_learning_games/).
+## Play a downloaded copy
 
-**Play a downloaded copy:** open [`index.html`](index.html) in Chrome. No install
-or server needed.
+Download the repository and open `index.html`, or any game's `index.html`, in
+Chrome.
 
-**Edit questions:** each question is one line in the `UNITS` list near the top
-of the script in `index.html`. Fields: `q` question, `s` sentence shown as
-evidence (`___` marks a blank), `o` four options, `a` index of the correct
-option, `w` explanation.
+## Saved progress
 
-## Storm Spotter Academy
+Each game saves progress in the browser and device it's played on. The website
+and a downloaded copy keep separate progress. Progress saved on the website
+before the games moved into folders is still there, because the site address
+is the same.
 
-A severe-weather training game for Division B Meteorology (2027 topic: severe
-storms). Its 22 missions cover station models and METAR codes, radar,
-soundings, forecast models, clouds, heat and drought, hail and floods,
-lightning, tornadoes, hurricanes, winter storms, NWS watches and warnings,
-historic storms, and recent case files. Questions with numbers are randomized
-each round, and XP, streaks and badges are saved in the browser.
+## Adding a new game
 
-**Play online:** [Storm Spotter Academy](https://pinkdragon09.github.io/kids_learning_games/Storm-Spotter-Academy.html).
-
-**Play a downloaded copy:** open
-[`Storm-Spotter-Academy.html`](Storm-Spotter-Academy.html) in Chrome. No install
-or server needed.
-
-All questions are original practice material. This game is not affiliated with
-or endorsed by Science Olympiad, Inc.
+1. Put the game in the folder for its subject, e.g.
+   `science-olympiad/heredity/index.html`. Start a new subject folder if none
+   fits.
+2. Add a README.md in that folder covering topics, how to play, and how to edit
+   the questions.
+3. Add a card to the top-level `index.html` (or switch a "coming soon" card to
+   a link), and add a row to the table above.
+4. Only publish original material. Past competition tests, answer keys, rules
+   manuals and other people's slides stay out of this public repo, but you can
+   link to their public sources.

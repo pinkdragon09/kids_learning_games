@@ -10,14 +10,14 @@ The illustration atlas was created with built-in imagegen and saved as `dist/end
 
 ## Play
 
-Play online in Chrome: [Set 2 with story endings](https://pinkdragon09.github.io/kids_learning_games/Alice-Algebra-Arcade.html) or the [original question set](https://pinkdragon09.github.io/kids_learning_games/Alice-Algebra-Arcade-Set-1.html).
+Play online in Chrome: [Set 2 with story endings](https://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/) or the [original question set](https://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/set-1.html).
 
-Open `../Alice-Algebra-Arcade.html` with Google Chrome for the updated self-contained game. The original question set is saved in `../Alice-Algebra-Arcade-Set-1.html` and `sets/set-1.js`.
+Open `../index.html` with Google Chrome for the updated self-contained game. The original question set is saved in `../set-1.html` and `sets/set-1.js`.
 
 To serve the current game locally, run from the workspace:
 
 ```sh
-python3 -m http.server 8834 --bind 127.0.0.1 --directory pink-algebra/dist
+python3 -m http.server 8834 --bind 127.0.0.1 --directory math/algebra-arcade/source/dist
 ```
 
 Then open `http://127.0.0.1:8834` in Chrome.
