@@ -1,0 +1,51 @@
+{
+  "title": "Why Minus a Negative Is a Plus",
+  "lead": 0.6,
+  "gap": 0.5,
+  "tail": 2.0,
+  "lines": [
+    {
+      "id": "hook",
+      "text": "Negative three minus negative five equals positive two? Let's prove it with a walk on the number line!"
+    },
+    {
+      "id": "rules",
+      "text": "The rules are simple. The first number is where you stand. Plus means face right. Minus means turn around, and face left."
+    },
+    {
+      "id": "rules2",
+      "text": "Then a positive number means walk forward, and a negative number means walk backward."
+    },
+    {
+      "id": "start",
+      "text": "So, start at negative three."
+    },
+    {
+      "id": "turn",
+      "text": "It says minus, so turn around. Now you face left."
+    },
+    {
+      "id": "walk",
+      "text": "Negative five? Walk backward five steps. One, two, three, four, five."
+    },
+    {
+      "id": "land",
+      "text": "You land on positive two! Subtracting a negative is the same as adding a positive.",
+      "after": 0.6
+    },
+    {
+      "id": "pause",
+      "text": "Pause now and try this one. Two minus negative three. Where do you land?",
+      "after": 4.0
+    },
+    {
+      "id": "answer",
+      "text": "Five! Stand on two, face left, and walk backward three steps.",
+      "after": 0.6
+    },
+    {
+      "id": "cta",
+      "text": "Want more practice? Play Algebra Arcade. The link is in the description!"
+    }
+  ]
+}

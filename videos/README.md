@@ -7,6 +7,7 @@ cloned voice.
 |---|---|---|
 | Punnett Square in 60 Seconds | [`punnett-square`](punnett-square) | Gene Lab |
 | AND, OR, NOT: How Computers Decide | [`logic-gates`](logic-gates) | Logic Lab |
+| Why Minus a Negative Is a Plus | [`negative-numbers`](negative-numbers) | Algebra Arcade |
 
 ## What each video folder holds
 
