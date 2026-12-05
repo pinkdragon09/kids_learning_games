@@ -41,3 +41,21 @@ or server needed.
 of the script in `index.html`. Fields: `q` question, `s` sentence shown as
 evidence (`___` marks a blank), `o` four options, `a` index of the correct
 option, `w` explanation.
+
+## Storm Spotter Academy
+
+A severe-weather training game for Division B Meteorology (2027 topic: severe
+storms). Its 22 missions cover station models and METAR codes, radar,
+soundings, forecast models, clouds, heat and drought, hail and floods,
+lightning, tornadoes, hurricanes, winter storms, NWS watches and warnings,
+historic storms, and recent case files. Questions with numbers are randomized
+each round, and XP, streaks and badges are saved in the browser.
+
+**Play online:** [Storm Spotter Academy](https://pinkdragon09.github.io/kids_learning_games/Storm-Spotter-Academy.html).
+
+**Play a downloaded copy:** open
+[`Storm-Spotter-Academy.html`](Storm-Spotter-Academy.html) in Chrome. No install
+or server needed.
+
+All questions are original practice material. This game is not affiliated with
+or endorsed by Science Olympiad, Inc.
