@@ -15,7 +15,7 @@ lists every game.
 | English | Grammar Detective (grade 6) | ✅ Ready | [Play](https://pinkdragon09.github.io/kids_learning_games/english/grammar-detective/) | [`english/grammar-detective`](english/grammar-detective) |
 | Science Olympiad | Meteorology: Storm Spotter Academy | ✅ Ready | [Play](https://pinkdragon09.github.io/kids_learning_games/science-olympiad/meteorology/) | [`science-olympiad/meteorology`](science-olympiad/meteorology) |
 | Science Olympiad | Heredity: Gene Lab (genetics) | ✅ Ready | [Play](https://pinkdragon09.github.io/kids_learning_games/science-olympiad/heredity/) | [`science-olympiad/heredity`](science-olympiad/heredity) |
-| Science Olympiad | Anatomy & Physiology | 🚧 Planned | | [`science-olympiad/anatomy-and-physiology`](science-olympiad/anatomy-and-physiology) |
+| Science Olympiad | Anatomy & Physiology: Body Lab | ✅ Ready | [Play](https://pinkdragon09.github.io/kids_learning_games/science-olympiad/anatomy-and-physiology/) | [`science-olympiad/anatomy-and-physiology`](science-olympiad/anatomy-and-physiology) |
 | Science Olympiad | Circuit Lab: Logic Lab (digital logic) | ✅ Ready | [Play](https://pinkdragon09.github.io/kids_learning_games/science-olympiad/circuit-lab/logic-lab.html) | [`science-olympiad/circuit-lab`](science-olympiad/circuit-lab) |
 | Science Olympiad | Circuit Lab: more tutorials | 🚧 Planned | | [`science-olympiad/circuit-lab`](science-olympiad/circuit-lab) |
 
@@ -36,7 +36,7 @@ english/
 science-olympiad/           Science Olympiad Division B, 2027 events
   meteorology/              Storm Spotter Academy
   heredity/                 Gene Lab
-  anatomy-and-physiology/   Planned
+  anatomy-and-physiology/   Body Lab
   circuit-lab/              Logic Lab (logic-lab.html); more planned
 ```
 

@@ -1,0 +1,1249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Body Lab · Anatomy tutorials</title>
+<style>
+:root{
+  --bg:#f6f9f8; --card:#ffffff; --card-2:#eef4f3; --ink:#15232a; --muted:#56656b; --line:#dbe5e3;
+  --accent:#0f766e; --accent-ink:#ffffff; --accent-soft:#dcf2ef;
+  --good:#1a7f4b; --good-soft:#e1f3e8; --bad:#b3402e; --bad-soft:#fbe5e1; --warn:#9a6a00;
+  --viz-series-1:#2f74d0; --viz-series-2:#e0762a; --viz-series-3:#8a4fd0; --viz-series-4:#17977a;
+  --A:#2f9e57; --T:#d6453d; --G:#d9a514; --C:#2f74d0; --U:#c2459b;
+  --foreground:#1d1a2b; --border:#a7a1b8;
+  --shadow:0 8px 24px rgba(10,50,45,.08);
+  --lung:#f2a7b8; --tissue:#f3c9b5; --tissue-dark:#c98f7b; --muscle:#c4534f; --muscle-soft:#e39a8f; --bone:#e8dcc4; --blood:#c8323f;
+  --liver:#9c4a3c; --gall:#5f9e5a; --stomach:#e8a07f; --pancreas:#e6c35c; --gut-1:#e7b48f; --gut-2:#c98a5f;
+  --serosa:#f1e3d3; --submucosa:#f6d8a8; --mucosa:#f4b3bf; --mucosa-dark:#b7606f; --skin:#f2d3bd; --thymus:#c9a0dc; --node:#3f9b6e;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --bg:#15131c; --card:#1f1c29; --card-2:#272336; --ink:#efeaf8; --muted:#aaa3bd; --line:#3a3449;
+  --accent:#4fd1c0; --accent-ink:#06201d; --accent-soft:#163a36;
+  --good:#5cc98c; --good-soft:#163324; --bad:#f08470; --bad-soft:#3d1e19; --warn:#e0b44a;
+  --viz-series-1:#6aa6f2; --viz-series-2:#f2a065; --viz-series-3:#b88cf0; --viz-series-4:#4fcfaa;
+  --A:#5cc97f; --T:#f07a70; --G:#f0c84a; --C:#6aa6f2; --U:#e47cc4;
+  --foreground:#efeaf8; --border:#7d7590; --shadow:0 8px 24px rgba(0,0,0,.35);
+  --lung:#c46e84; --tissue:#a8755f; --tissue-dark:#c98f7b; --muscle:#d96b66; --muscle-soft:#9a5a52; --bone:#8d826d; --blood:#e35a66;
+  --liver:#b8685a; --gall:#7fbf7a; --stomach:#b97556; --pancreas:#c9a640; --gut-1:#b88a66; --gut-2:#9c6a46;
+  --serosa:#5a4c40; --submucosa:#7a6440; --mucosa:#b8707e; --mucosa-dark:#e3a0ad; --skin:#7d6253; --thymus:#9b78ad; --node:#5cc48f; color-scheme:dark}}
+:root[data-theme="dark"]{
+  --bg:#15131c; --card:#1f1c29; --card-2:#272336; --ink:#efeaf8; --muted:#aaa3bd; --line:#3a3449;
+  --accent:#4fd1c0; --accent-ink:#06201d; --accent-soft:#163a36;
+  --good:#5cc98c; --good-soft:#163324; --bad:#f08470; --bad-soft:#3d1e19; --warn:#e0b44a;
+  --viz-series-1:#6aa6f2; --viz-series-2:#f2a065; --viz-series-3:#b88cf0; --viz-series-4:#4fcfaa;
+  --A:#5cc97f; --T:#f07a70; --G:#f0c84a; --C:#6aa6f2; --U:#e47cc4;
+  --foreground:#efeaf8; --border:#7d7590; --shadow:0 8px 24px rgba(0,0,0,.35);
+  --lung:#c46e84; --tissue:#a8755f; --tissue-dark:#c98f7b; --muscle:#d96b66; --muscle-soft:#9a5a52; --bone:#8d826d; --blood:#e35a66;
+  --liver:#b8685a; --gall:#7fbf7a; --stomach:#b97556; --pancreas:#c9a640; --gut-1:#b88a66; --gut-2:#9c6a46;
+  --serosa:#5a4c40; --submucosa:#7a6440; --mucosa:#b8707e; --mucosa-dark:#e3a0ad; --skin:#7d6253; --thymus:#9b78ad; --node:#5cc48f; color-scheme:dark}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.55 "Segoe UI",system-ui,-apple-system,sans-serif}
+button,select,input{font:inherit;color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+.top{border-bottom:1px solid var(--line);background:var(--card)}
+.topin{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;padding:12px 16px}
+.brand{display:flex;align-items:center;gap:10px;color:inherit;text-decoration:none;font-weight:700;font-size:20px}
+.logo{width:36px;height:36px;border-radius:10px;background:var(--accent);display:grid;place-items:center}
+.topmeta{color:var(--muted);font-size:14px;display:flex;gap:10px;align-items:center;flex-wrap:wrap}
+.topmeta select{padding:6px 10px;border-radius:8px;border:1px solid var(--line);background:var(--card)}
+.hero{padding:28px 0 8px}
+.eyebrow{font-size:13px;letter-spacing:.12em;text-transform:uppercase;color:var(--accent);font-weight:700;margin:0}
+.hero h1{font-size:clamp(30px,6vw,48px);line-height:1.08;margin:6px 0 10px;letter-spacing:-.02em}
+.hero p{margin:0;color:var(--muted);max-width:66ch}
+.modules{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:10px;margin:22px 0 18px}
+.mod{border:1px solid var(--line);background:var(--card);border-radius:12px;padding:10px 12px;text-align:left;cursor:pointer;display:flex;flex-direction:column;gap:2px}
+.mod b{font-size:15px}.mod span{font-size:13px;color:var(--muted)}
+.mod[aria-pressed="true"]{background:var(--accent);border-color:var(--accent);color:var(--accent-ink)}
+.mod[aria-pressed="true"] span{color:inherit;opacity:.85}
+.layout{display:grid;grid-template-columns:minmax(0,1fr) 290px;gap:20px;align-items:start;padding-bottom:48px}
+@media (max-width:900px){.layout{grid-template-columns:1fr}}
+.lessons{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:14px}
+.chip{border:1px solid var(--line);background:var(--card);border-radius:999px;padding:6px 12px;font-size:14px;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+.chip[aria-pressed="true"]{border-color:var(--accent);background:var(--accent-soft);font-weight:600}
+.chip .done{color:var(--good);font-weight:700}
+.badge{font-size:11px;font-weight:700;padding:1px 7px;border-radius:999px;background:var(--card-2);color:var(--muted);letter-spacing:.02em}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;box-shadow:var(--shadow)}
+.card+.card{margin-top:16px}
+.lhead{display:flex;justify-content:space-between;align-items:flex-start;gap:10px;flex-wrap:wrap}
+.lhead h2{margin:4px 0 0;font-size:clamp(22px,4vw,28px);line-height:1.2}
+.tag{font-size:13px;color:var(--muted)}
+.tabs{display:flex;gap:8px;margin:14px 0 4px}
+.tab{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:8px 14px;cursor:pointer}
+.tab[aria-pressed="true"]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+h3{margin:18px 0 8px;font-size:18px}
+.intro{font-size:18px}
+.stepbox{border:1px solid var(--line);border-radius:14px;background:var(--card-2);padding:14px;margin-top:8px}
+.stepctl{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.btn{border:1px solid var(--line);background:var(--card);border-radius:10px;padding:7px 13px;cursor:pointer}
+.btn:disabled{opacity:.45;cursor:default}
+.btn.primary{background:var(--accent);border-color:var(--accent);color:var(--accent-ink);font-weight:600}
+.btn.small{padding:4px 10px;font-size:14px}
+.btn:focus-visible,.chip:focus-visible,.mod:focus-visible,.tab:focus-visible,.opt:focus-visible{outline:3px solid var(--accent);outline-offset:2px}
+.count{font-size:14px;color:var(--muted);margin-left:auto}
+.dots{display:flex;gap:5px}
+.dots i{width:8px;height:8px;border-radius:50%;background:var(--line)}
+.dots i.on{background:var(--accent)}
+.figure{background:var(--card);border:1px solid var(--line);border-radius:12px;margin:12px 0;padding:10px;min-height:120px}
+.dg{display:block;overflow:visible}
+.dg text{fill:var(--foreground);font-size:13px}
+.steptitle{font-weight:700;font-size:17px;margin:4px 0}
+.predict{margin-top:10px;padding:10px 12px;border-left:4px solid var(--accent);background:var(--card);border-radius:0 10px 10px 0}
+.predict p{margin:0 0 6px}
+.reason{margin-top:6px;color:var(--ink)}
+details{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:10px 14px;background:var(--card)}
+summary{cursor:pointer;font-weight:600}
+details ul{margin:8px 0 0;padding-left:20px}details li{margin:6px 0}
+.example{background:var(--accent-soft);border-radius:12px;padding:12px 14px;margin-top:14px}
+.example b{display:block;font-size:13px;text-transform:uppercase;letter-spacing:.08em;color:var(--accent);margin-bottom:2px}
+.q{border:1px solid var(--line);border-radius:12px;padding:14px;margin-top:12px}
+.q p{margin:0 0 10px;font-weight:600}
+.opts{display:grid;gap:8px}
+.opt{text-align:left;border:1px solid var(--line);background:var(--card);border-radius:10px;padding:9px 12px;cursor:pointer}
+.opt.right{border-color:var(--good);background:var(--good-soft)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.fb{margin-top:8px;font-size:15px}.fb.ok{color:var(--good)}.fb.no{color:var(--bad)}
+.navrow{display:flex;justify-content:space-between;gap:10px;margin-top:18px;flex-wrap:wrap}
+.side .card{padding:16px}
+.side h3{margin-top:0}
+.pbar{height:8px;border-radius:99px;background:var(--line);overflow:hidden;margin:4px 0 10px}
+.pbar i{display:block;height:100%;background:var(--accent);transition:width .5s}
+.prow{font-size:14px;display:flex;justify-content:space-between}
+.ref{font-size:14px;display:grid;grid-template-columns:auto 1fr;gap:4px 10px}
+.ref b{color:var(--accent)}
+.muted{color:var(--muted);font-size:14px}
+/* labs */
+.lab{border:2px solid var(--accent-soft);border-radius:14px;padding:14px;margin-top:16px;background:var(--card)}
+.lab h3{margin:0 0 4px;display:flex;gap:8px;align-items:center}
+.lab h3::before{content:"LAB";font-size:11px;letter-spacing:.1em;background:var(--accent);color:var(--accent-ink);padding:2px 7px;border-radius:6px}
+.labrow{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:10px 0}
+.seg{display:inline-flex;border:1px solid var(--line);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:var(--card);padding:6px 12px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--accent);color:var(--accent-ink)}
+.labfig{width:100%;display:block;max-width:640px;margin:0 auto}
+.labfig text{fill:var(--foreground);font-size:13px}
+.readout{background:var(--card-2);border-radius:10px;padding:10px 12px;margin-top:8px}
+.readout b{color:var(--accent)}
+.bars{display:grid;gap:6px;margin-top:8px}
+.barrow{display:grid;grid-template-columns:110px 1fr 70px;gap:8px;align-items:center;font-size:14px}
+.barrow .track{height:16px;background:var(--line);border-radius:6px;overflow:hidden}
+.barrow .fill{height:100%;width:0;border-radius:6px;transition:width .7s ease}
+.seq{font-family:ui-monospace,"SFMono-Regular",Menlo,Consolas,monospace;display:flex;flex-wrap:wrap;gap:2px;align-items:center;position:relative}
+.base{width:26px;height:30px;display:grid;place-items:center;border-radius:6px;font-weight:700;color:#fff;font-size:15px;transition:transform .25s,opacity .3s}
+.base.A{background:var(--A)}.base.T{background:var(--T)}.base.G{background:var(--G);color:#2a2000}.base.C{background:var(--C)}.base.U{background:var(--U)}
+.base.empty{background:transparent;border:2px dashed var(--border);color:var(--muted)}
+.base.sel{outline:3px solid var(--accent);outline-offset:1px}
+.base.gap{margin-right:6px}
+button.base{border:0;cursor:pointer}
+.end{font-size:13px;color:var(--muted);width:26px;text-align:center}
+.bond{width:26px;height:14px;display:flex;justify-content:center;gap:3px}
+.bond i{width:2px;background:var(--border);height:100%}
+.aa{display:inline-flex;align-items:center;justify-content:center;min-width:44px;height:30px;padding:0 6px;border-radius:999px;background:var(--viz-series-3);color:#fff;font-size:13px;font-weight:700;animation:pop .4s ease both}
+.aa.stop{background:var(--bad)}
+.aa.diff{box-shadow:0 0 0 3px var(--warn)}
+.chain{display:flex;flex-wrap:wrap;gap:4px;min-height:34px;align-items:center}
+.verdict{font-weight:700;font-size:18px}
+.chartwrap{overflow-x:auto}
+input[type=range]{width:min(320px,100%);accent-color:var(--accent)}
+.stage-list{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.stage-list button{font-size:13px;padding:3px 9px;border-radius:999px;border:1px solid var(--line);background:var(--card);cursor:pointer}
+.stage-list button[aria-pressed="true"]{background:var(--accent-soft);border-color:var(--accent);font-weight:600}
+.ct{transition:transform .9s cubic-bezier(.45,.05,.3,1),opacity .6s}
+.ct rect{transition:fill .6s}
+.cellshape{transition:transform .9s cubic-bezier(.45,.05,.3,1),opacity .6s}
+.plate{transition:opacity .5s}
+@keyframes pop{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+@keyframes draw{to{stroke-dashoffset:0}}
+@keyframes pulse{50%{opacity:.6}}
+.pulse{animation:pulse 1.8s ease-in-out infinite}
+@keyframes fadein{from{opacity:0}to{opacity:1}}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important}}
+footer{border-top:1px solid var(--line);padding:18px 0 30px;color:var(--muted);font-size:14px}
+footer a{color:inherit}
+</style>
+</head>
+<body>
+<header class="top"><div class="topin wrap">
+  <a class="brand" href="../../index.html" title="All games">
+    <span class="logo"><svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round"><path d="M12 3v7"/><path d="M12 10c-2 0-3 1-4 3-1.5 3-3 6-4 6-1 0-1-3 0-7s3-6 5-6"/><path d="M12 10c2 0 3 1 4 3 1.5 3 3 6 4 6 1 0 1-3 0-7s-3-6-5-6"/></svg></span>
+    Body Lab</a>
+  <div class="topmeta">Anatomy &amp; Physiology · interactive tutorials
+    <label>Level <select id="level"><option value="0">Regional</option><option value="1">State &amp; Nationals</option></select></label>
+  </div>
+</div></header>
+
+<main class="wrap">
+  <section class="hero">
+    <p class="eyebrow">See it · predict it · try it</p>
+    <h1>Breathe. Digest. Defend.</h1>
+    <p>Step through animated diagrams of the respiratory, digestive and immune systems, pause to predict, play with seven hands-on labs, then check yourself with three questions per lesson. Choose your competition level at the top to see the lessons for it.</p>
+  </section>
+  <nav class="modules" id="modules" aria-label="Topics"></nav>
+  <div class="layout">
+    <div id="main"></div>
+    <aside class="side">
+      <div class="card"><h3>Your progress</h3><div id="progress"></div>
+        <button class="btn small" id="reset">Reset progress</button>
+        <p class="muted" id="savenote">Saved in this browser.</p></div>
+      <div class="card"><h3>Keep these nearby</h3>
+        <div class="ref">
+          <b>VC</b><span>IRV + TV + ERV</span>
+          <b>TLC</b><span>VC + RV</span>
+          <b>FRC</b><span>ERV + RV</span>
+          <b>TV × rate</b><span>minute ventilation</span>
+          <b>&lt; 0.70</b><span>FEV₁/FVC: obstruction</span>
+          <b>Right shift</b><span>↑CO₂ ↑H⁺ ↑temp ↑2,3-BPG: more O₂ unloaded</span>
+          <b>Layers</b><span>mucosa → submucosa → muscularis → serosa</span>
+          <b>Amylase</b><span>starch · <b style="display:inline">pepsin</b> protein · <b style="display:inline">lipase</b> fat</span>
+          <b>IgG</b><span>most common, crosses placenta</span>
+          <b>ACID</b><span>hypersensitivity types I–IV</span>
+        </div></div>
+    </aside>
+  </div>
+</main>
+<footer><div class="wrap">Original practice material for learning; not medical advice. Not affiliated with or endorsed by Science Olympiad, Inc. · <a href="../../index.html">All games</a></div></footer>
+
+<script>
+'use strict';
+const LESSONS=(()=>{
+const out=[];
+const Q=(prompt,options,answer,why)=>({prompt,options,answer,why});
+const G=(title,explain,ask,reason,fig)=>({title,explain,ask,reason,fig});
+const L=(module,id,title,level,intro,points,example,guide,questions,lab=null)=>out.push({module,id,title,level,intro,points,example,guide,questions,lab});
+
+/* ================= RESPIRATORY ================= */
+L(0,"a.i","Airway map: nose to alveoli",0,
+"Every breath follows the same route. The upper airway cleans and warms the air; the lower airway branches again and again until it reaches the alveoli, where gas exchange happens.",
+["The conducting zone (nose to the smallest bronchioles) moves, warms, moistens and filters air but exchanges no gas. Its air is the anatomical dead space, about 150 mL in an adult.",
+"The respiratory zone (respiratory bronchioles, alveolar ducts and alveoli) is where O₂ and CO₂ cross between air and blood.",
+"The larynx holds the vocal cords, and the epiglottis covers it during swallowing. C-shaped cartilage rings keep the trachea open, and cilia sweep mucus up toward the throat.",
+"The right lung has 3 lobes and the left has 2, leaving room for the heart. Two pleural membranes with fluid between them let the lungs slide smoothly against the chest wall."],
+"An inhaled peanut most often lodges in the right main bronchus, because it is wider, shorter and more vertical than the left.",
+[G("Nose and pharynx","The nasal cavity warms and moistens air, and hairs and mucus trap particles. Air then passes through the pharynx, which is shared with food.","Why does breathing cold air through your mouth irritate your throat more?","Mouth breathing skips the nose's warming, moistening and filtering, so colder, drier, dirtier air reaches the lower airway.",{s:"airway",hl:"nose"}),
+ G("Larynx and trachea","The larynx (voice box) sits on top of the trachea, and the epiglottis folds over it when you swallow. Cartilage rings hold the trachea open.","What would happen if the trachea were soft like the esophagus?","It could collapse when pressure inside drops during inhalation.",{s:"airway",hl:"trachea"}),
+ G("The bronchial tree","The trachea splits into the right and left main bronchi, then smaller bronchi and bronchioles. Bronchioles have no cartilage; smooth muscle in their walls sets their width.","Which airways narrow during an asthma attack?","The bronchioles: their smooth muscle tightens and their lining swells, so air flows less easily.",{s:"airway",hl:"bronchi"}),
+ G("Alveoli","Hundreds of millions of alveoli give a surface roughly the size of a tennis court. Thin type I cells form the exchange surface; type II cells make surfactant, which lowers surface tension so alveoli don't collapse.","Why are very premature babies at risk of collapsed alveoli?","Their type II cells may not yet make enough surfactant.",{s:"airway",hl:"alveoli"})],
+[Q("Which part of the airway exchanges gases with the blood?",["Trachea","Bronchi","Alveoli"],2,"Only the respiratory zone, mainly the alveoli, has a barrier thin enough, right next to capillaries."),
+ Q("What does surfactant do?",["Kills bacteria","Lowers surface tension in the alveoli","Carries oxygen in the blood"],1,"Surfactant from type II cells lowers surface tension so alveoli stay open."),
+ Q("Which lung has three lobes?",["Left","Right","Both"],1,"The right lung has three lobes; the left has two, next to the heart.")]);
+
+L(0,"a.ii","Breathing mechanics and ventilation",0,
+"Air only moves from higher pressure to lower pressure. Breathing muscles change the volume of the chest, and Boyle's law turns that volume change into a pressure change.",
+["Boyle's law: at a constant temperature, pressure × volume stays constant. A bigger chest means lower pressure inside the lungs.",
+"Inhaling is active: the diaphragm contracts and flattens, the external intercostal muscles lift the ribs, and lung pressure drops below the air pressure outside.",
+"Quiet exhaling is passive: the muscles relax and elastic recoil shrinks the lungs. Forced exhaling adds the internal intercostals and abdominal muscles.",
+"Minute ventilation = tidal volume × breathing rate. Alveolar ventilation = (tidal volume − dead space) × rate, the air that actually reaches the alveoli."],
+"At a 500 mL tidal volume, 150 mL dead space and 12 breaths per minute: minute ventilation = 500 × 12 = 6,000 mL/min, and alveolar ventilation = 350 × 12 = 4,200 mL/min.",
+[G("Inhale","The diaphragm contracts and moves down while the ribs move up and out. Chest volume grows, so pressure in the lungs drops a little below the air outside.","Does air rush in because the lungs pull it, or because the outside air pushes it?","The outside air pushes it in: air moves down the pressure difference the expanding chest creates.",{s:"chest",phase:"in"}),
+ G("Exhale","In quiet breathing the diaphragm relaxes and domes upward. Elastic recoil shrinks the lungs, lung pressure rises above the air outside, and air flows out.","Which muscles join in when you blow out birthday candles hard?","The internal intercostals and abdominal muscles, which pull the ribs down and push the diaphragm up.",{s:"chest",phase:"out"}),
+ G("Not all air reaches the alveoli","Part of every breath stays in the conducting airways. That's why alveolar ventilation is the more useful number.","Which helps alveolar ventilation more: doubling the rate or doubling the depth?","Doubling the depth. Dead space is subtracted once per breath, so fast, shallow breaths waste a bigger share of each breath.",{s:"chain",title:"Ventilation",items:["Tidal volume × rate = minute ventilation","Subtract dead space from each breath","(TV − dead space) × rate = alveolar ventilation"]})],
+[Q("When the diaphragm contracts, pressure inside the lungs…",["rises","falls below the air outside","stays the same"],1,"Contraction enlarges the chest, so by Boyle's law the pressure falls and air flows in."),
+ Q("Tidal volume 400 mL, rate 15 breaths/min. Minute ventilation?",["6,000 mL/min","4,000 mL/min","415 mL/min"],0,"400 × 15 = 6,000 mL/min."),
+ Q("Same breathing, with 150 mL dead space. Alveolar ventilation?",["3,750 mL/min","6,000 mL/min","2,250 mL/min"],0,"(400 − 150) × 15 = 3,750 mL/min.")],"breath");
+
+L(0,"a.iii","Patterns of breathing",0,
+"Breathing rate and depth change with what the body needs. Recognizing and naming each pattern is a common test question.",
+["Eupnea: normal, quiet breathing, about 12 to 20 breaths per minute in adults.",
+"Tachypnea: abnormally fast breathing. Bradypnea: abnormally slow breathing. Apnea: breathing stops for a while.",
+"Hyperpnea: deeper (and often faster) breathing that matches a higher demand, such as exercise. Blood CO₂ stays about normal.",
+"Hyperventilation: breathing more than the body needs, so CO₂ falls (respiratory alkalosis). Hypoventilation: breathing too little, so CO₂ rises (acidosis). Dyspnea is the feeling of being short of breath."],
+"A runner's breathing deepens during a race while blood CO₂ stays normal: hyperpnea. A nervous student breathing fast at rest, with tingling fingers from low CO₂: hyperventilation.",
+[G("Eupnea: even, regular breaths","A trace of lung volume over time shows regular waves of similar height, about one every 4 to 5 seconds.","On a trace, what shows how deep each breath is?","The height of each wave (the tidal volume). The spacing between waves shows the rate.",{s:"wave",p:"eupnea"}),
+ G("Tachypnea: fast breathing","Tachypnea packs more waves into the same time, and the waves are often shallow.","Is fast breathing always hyperventilation?","No. Fast, shallow breaths can still fail to clear CO₂, because so much of each breath stays in the dead space.",{s:"wave",p:"tachypnea"}),
+ G("Hyperpnea: deeper breathing","During exercise the waves get taller and somewhat faster. Ventilation rises in step with the CO₂ the muscles make.","Why doesn't blood CO₂ drop during hyperpnea?","The extra breathing matches the extra CO₂ produced, so the level stays about the same.",{s:"wave",p:"hyperpnea"}),
+ G("Apnea: a flat line","A flat stretch on the trace means no airflow. In sleep apnea, pauses of 10 seconds or more repeat through the night.","What happens to blood CO₂ during a long pause?","It rises (and O₂ falls), which strongly drives the next breath.",{s:"wave",p:"apnea"})],
+[Q("Deeper breathing that meets the demand of exercise is called…",["hyperpnea","hyperventilation","apnea"],0,"Hyperpnea matches demand; hyperventilation goes beyond it."),
+ Q("Hyperventilation makes blood CO₂…",["rise","fall","stay the same"],1,"Breathing more than needed blows off CO₂ and raises blood pH."),
+ Q("A trace shows 30 small waves per minute in a person at rest. This is…",["bradypnea","tachypnea","eupnea"],1,"30 breaths a minute at rest is faster than normal: tachypnea.")]);
+
+L(0,"a.iv","Reading a spirogram",0,
+"A spirometer records how much air moves in and out. Four volumes add up to the lung's total, and capacities are sums of two or more volumes.",
+["Volumes: tidal volume (TV, a quiet breath, about 500 mL), inspiratory reserve volume (IRV, the extra you can breathe in), expiratory reserve volume (ERV, the extra you can breathe out), and residual volume (RV, the air that always stays in the lungs).",
+"Capacities: inspiratory capacity IC = TV + IRV; functional residual capacity FRC = ERV + RV; vital capacity VC = IRV + TV + ERV; total lung capacity TLC = VC + RV.",
+"A spirometer can't measure RV, so it can't measure FRC or TLC either.",
+"Forced test: FEV₁ is the air blown out in the first second, and FVC is all the air blown out. An FEV₁/FVC ratio below about 0.70 suggests obstruction (asthma, COPD); a small TLC suggests restriction (fibrosis)."],
+"IRV 3,100 mL, TV 500 mL, ERV 1,200 mL, RV 1,200 mL. VC = 4,800 mL, TLC = 6,000 mL, IC = 3,600 mL and FRC = 2,400 mL.",
+[G("Tidal volume: the small waves","Quiet breathing makes small, regular waves. Their height is the tidal volume, about 500 mL in an adult.","What is the lung volume at the bottom of a quiet breath called?","Functional residual capacity (FRC): the air left after a normal exhale, ERV + RV.",{s:"spiro",hl:"TV"}),
+ G("Reserve volumes","A deepest-possible breath in rises above the normal peak by the IRV. A deepest-possible breath out falls below the normal trough by the ERV.","Which is usually larger, IRV or ERV?","IRV (about 3 L) is much larger than ERV (about 1.2 L).",{s:"spiro",hl:"IRV"}),
+ G("Vital capacity and residual volume","From the deepest breath in to the deepest breath out is the vital capacity, IRV + TV + ERV. The residual volume always stays behind.","Why isn't vital capacity the same as total lung capacity?","The residual volume stays in the lungs even after a maximal exhale; TLC = VC + RV.",{s:"spiro",hl:"VC"}),
+ G("Forced exhale: FEV₁/FVC","In a forced exhale, healthy lungs empty about 80% of their FVC in the first second. Narrowed airways slow this down.","FEV₁ 1.5 L and FVC 3.0 L. What does the ratio suggest?","1.5 ÷ 3.0 = 0.50, well below 0.70: an obstructive pattern.",{s:"spiro",hl:"fev"})],
+[Q("Vital capacity equals…",["TV + IRV","IRV + TV + ERV","ERV + RV"],1,"Vital capacity is everything you can move: IRV + TV + ERV."),
+ Q("Which volume can a simple spirometer NOT measure?",["Tidal volume","Residual volume","Expiratory reserve volume"],1,"Residual volume never leaves the lungs, so it never passes through the spirometer."),
+ Q("FEV₁ = 3.2 L and FVC = 4.0 L. The ratio is…",["0.80, normal","1.25, restrictive","0.80, obstructive"],0,"3.2 ÷ 4.0 = 0.80, which is normal.")],"spiro");
+
+L(0,"a.v","Gas exchange and oxygen transport",0,
+"Gases move by diffusion from higher to lower partial pressure. Hemoglobin then carries most of the oxygen, and the oxygen dissociation curve shows how easily it lets go.",
+["In the alveoli PO₂ is about 100 mmHg and PCO₂ about 40; blood arriving from the body has PO₂ about 40 and PCO₂ about 45. So O₂ diffuses into the blood and CO₂ diffuses out.",
+"About 98.5% of oxygen travels bound to hemoglobin in red blood cells; only about 1.5% dissolves in plasma. Each hemoglobin can carry four O₂.",
+"CO₂ travels mostly as bicarbonate (about 70%), some bound to hemoglobin (about 20%), and some dissolved (about 10%).",
+"The S-shaped dissociation curve shifts right with more CO₂, more acid (lower pH), higher temperature or more 2,3-BPG, so hemoglobin unloads more O₂ (the Bohr effect). Opposite changes, carbon monoxide and fetal hemoglobin shift it left."],
+"At a tissue PO₂ of 40 mmHg, blood is still about 75% saturated: it has unloaded about a quarter of its oxygen. In exercising muscle (PO₂ near 20, warmer and more acidic) saturation drops to roughly 20 to 30%, unloading far more.",
+[G("Diffusion across the alveolar wall","O₂ moves from alveolar air (PO₂ ≈ 100 mmHg) into capillary blood (≈ 40), and CO₂ moves the other way (45 → 40). The barrier is less than a micrometer thick.","Why does a thickened barrier (as in fibrosis) lower blood O₂?","Diffusion is slower across a thicker barrier, so blood can leave the capillary before it has fully loaded oxygen.",{s:"alveolus"}),
+ G("The S-shaped curve","At high PO₂ (lungs) the curve is flat: hemoglobin stays almost fully saturated even if PO₂ drops a little. At lower PO₂ (tissues) it is steep: a small drop releases a lot of oxygen.","Why is the flat top useful at high altitude?","Even when alveolar PO₂ falls somewhat, hemoglobin still loads almost fully.",{s:"curve",shift:"none"}),
+ G("Right shift: easier unloading","More CO₂, lower pH, higher temperature and more 2,3-BPG loosen hemoglobin's grip on O₂. Working muscles create exactly these conditions.","Does a right shift help loading in the lungs or unloading in the tissues?","Unloading in the tissues: at the same PO₂ the saturation is lower, so more O₂ is released.",{s:"curve",shift:"right"}),
+ G("Left shift: tighter binding","Fetal hemoglobin and carbon monoxide shift the curve left. Fetal hemoglobin lets a fetus pull oxygen from the mother's blood.","Why is carbon monoxide so dangerous?","CO binds hemoglobin over 200 times more tightly than O₂, blocking binding sites and making the remaining O₂ harder to unload.",{s:"curve",shift:"left"})],
+[Q("Most oxygen is carried in the blood…",["dissolved in plasma","bound to hemoglobin","as bicarbonate"],1,"About 98.5% rides on hemoglobin."),
+ Q("Which change shifts the curve to the right?",["Lower temperature","Lower pH","Fetal hemoglobin"],1,"More acid (lower pH) makes hemoglobin release O₂ more easily."),
+ Q("Most CO₂ is carried as…",["bicarbonate","carbon monoxide","bound to albumin"],0,"About 70% travels as bicarbonate ions.")],"o2");
+
+L(0,"a.vi","Exercise and high altitude",0,
+"The respiratory system adjusts within seconds to exercise and over days to the thin air at high altitude.",
+["During exercise breathing deepens and speeds up (hyperpnea). Minute ventilation can rise from about 6 L/min at rest to over 100 L/min in trained athletes.",
+"Working muscles are warmer, more acidic and higher in CO₂, which shifts the O₂ curve right and unloads more oxygen. Training also adds capillaries and mitochondria.",
+"At high altitude the air pressure, and so PO₂, is lower. Low blood PO₂ stimulates the peripheral chemoreceptors, causing hyperventilation, which blows off CO₂ and causes respiratory alkalosis.",
+"Over days the kidneys excrete bicarbonate to bring pH back toward normal, and they release erythropoietin (EPO), which raises red blood cell production. 2,3-BPG also rises."],
+"A climber arriving at 4,000 m breathes faster even at rest and may get a headache (acute mountain sickness). After about two weeks, extra red blood cells help carry more oxygen.",
+[G("Exercise","Breathing rises almost as soon as exercise begins and keeps pace with CO₂ production.","Why do you keep breathing hard for a few minutes after you stop?","The body repays its oxygen debt: it clears lactate and refills oxygen and energy stores.",{s:"chain",title:"During exercise",items:["Muscles make more CO₂ and H⁺","Chemoreceptors detect the change","Breathing gets deeper and faster","More O₂ in, more CO₂ out"]}),
+ G("Arriving at altitude","Within hours, low oxygen drives faster breathing.","Which receptors respond to low O₂: central or peripheral?","Peripheral chemoreceptors in the carotid and aortic bodies. Central chemoreceptors respond mainly to CO₂ and pH.",{s:"chain",title:"First hours at altitude",items:["Low air pressure → low PO₂","Peripheral chemoreceptors fire","Hyperventilation","CO₂ falls → respiratory alkalosis"]}),
+ G("Acclimatizing","Over days to weeks, the body adapts.","Why do some endurance athletes train at altitude?","Extra red blood cells made in response to EPO can improve oxygen delivery when they return to sea level.",{s:"chain",title:"Days to weeks",items:["Kidneys excrete bicarbonate → pH returns toward normal","Kidneys release EPO → more red blood cells","More 2,3-BPG → easier O₂ unloading"]})],
+[Q("At high altitude, hyperventilation causes…",["respiratory alkalosis","respiratory acidosis","no change in pH"],0,"Blowing off CO₂ lowers acid in the blood, raising pH."),
+ Q("Which hormone raises red blood cell production at altitude?",["Insulin","Erythropoietin (EPO)","Adrenaline"],1,"The kidneys release EPO when blood oxygen is low."),
+ Q("During exercise, the O₂ dissociation curve in muscle shifts…",["left","right","nowhere"],1,"Heat, acid and CO₂ shift it right, unloading more O₂.")]);
+
+L(0,"a.vii","Common lung disorders",0,
+"Most lung diseases either narrow the airways (obstructive), stiffen or shrink the lungs (restrictive), fill the alveoli with fluid, or disturb the control of breathing.",
+["Asthma: reversible narrowing from inflamed airways, mucus and smooth-muscle spasm, set off by allergens, cold air or exercise; wheezing. Treatment: avoid triggers, inhaled corticosteroids for control, and a quick-relief bronchodilator such as albuterol for attacks.",
+"COPD: long-lasting, mostly permanent obstruction, usually from smoking. It includes chronic bronchitis (inflamed airways, mucus, a cough that lasts for months) and emphysema (destroyed alveolar walls, lost elastic recoil, trapped air, a 'barrel chest'). Treatment: quit smoking, bronchodilators, oxygen, pulmonary rehabilitation.",
+"Pneumonia: an infection (bacterial, viral or fungal) that fills alveoli with fluid and pus; fever, cough, crackles. Treatment: antibiotics if bacterial; vaccines (pneumococcal, flu) help prevent it.",
+"Sleep apnea: repeated pauses in breathing during sleep. Obstructive apnea (most common): the throat collapses; treated with CPAP and weight loss. Central apnea: the brain doesn't send the signal to breathe.",
+"Cystic fibrosis: an inherited recessive mutation in the CFTR chloride channel makes thick, sticky mucus that clogs the airways and pancreas and invites infection. Treatment: airway clearance, enzyme pills and CFTR modulator drugs."],
+"A smoker whose FEV₁/FVC of 0.55 barely improves after a bronchodilator probably has COPD. A teenager whose low ratio returns to normal after albuterol more likely has asthma.",
+[G("Obstructive: hard to breathe out","In obstructive disease FEV₁ falls more than FVC, so the FEV₁/FVC ratio drops.","What is the key difference between asthma and COPD?","Asthma's narrowing is largely reversible; COPD's is mostly permanent.",{s:"cards",items:[["Asthma","Reversible narrowing, wheeze; steroids + albuterol"],["Chronic bronchitis","Mucus, long-lasting cough; quit smoking"],["Emphysema","Lost alveolar walls, trapped air; bronchodilators, O₂"]]}),
+ G("Alveoli and mucus","Some disorders fill or clog the airways instead of narrowing them.","Why does cystic fibrosis also affect digestion?","Thick mucus blocks the pancreatic ducts, so digestive enzymes can't reach the intestine.",{s:"cards",items:[["Pneumonia","Infected alveoli fill with fluid; antibiotics if bacterial"],["Cystic fibrosis","Faulty CFTR channel, thick mucus; airway clearance, modulators"]]}),
+ G("Sleep apnea","Breathing stops again and again during sleep, so sleep is broken and blood oxygen dips.","How does CPAP help obstructive sleep apnea?","A gentle, continuous air pressure holds the throat open like a splint.",{s:"cards",items:[["Obstructive sleep apnea","The throat collapses; CPAP, weight loss"],["Central sleep apnea","The brain's signal to breathe is missing"]]})],
+[Q("Which disorder destroys alveolar walls?",["Emphysema","Asthma","Pneumonia"],0,"Emphysema breaks down alveolar walls, cutting surface area and elastic recoil."),
+ Q("Cystic fibrosis is caused by a faulty…",["chloride channel (CFTR)","insulin receptor","hemoglobin gene"],0,"Mutations in CFTR make secretions thick and sticky."),
+ Q("Which treatment keeps the airway open in obstructive sleep apnea?",["CPAP","Antibiotics","Insulin"],0,"CPAP's steady air pressure splints the throat open.")]);
+
+L(0,"a.viii","More lung disorders",1,
+"State and Nationals add infections, fluid problems, cancers and dust diseases, along with their treatments.",
+["Tuberculosis (TB): Mycobacterium tuberculosis spreads in airborne droplets, forms granulomas and can stay hidden (latent). Found with skin or blood tests and chest X-rays; treated with several antibiotics for months (such as isoniazid and rifampin). The BCG vaccine is used in some countries.",
+"Pulmonary edema: fluid leaks into the alveoli, often because of left-sided heart failure; breathlessness and crackles. Treatment: oxygen, diuretics, and treating the cause. Pleurisy: inflamed pleura cause sharp chest pain that worsens with each breath; treat the cause and the pain.",
+"Lung cancer is mostly caused by smoking. Small cell lung cancer (about 15%) grows and spreads fast and is usually treated with chemotherapy and radiation. Non-small cell lung cancer (about 85%, such as adenocarcinoma) can be removed by surgery if found early; targeted drugs and immunotherapy are also used.",
+"Pulmonary fibrosis: scar tissue stiffens the lungs (restrictive), lowering lung volumes and slowing diffusion. Treatment: antifibrotic drugs, oxygen, and sometimes a lung transplant.",
+"Pneumoconioses are fibrosis from inhaled dust: silicosis (silica from mining or sandblasting), coal worker's pneumoconiosis ('black lung') and asbestosis (asbestos fibers, which also raise the risk of mesothelioma). Prevention: dust control, ventilation and masks."],
+"A retired shipyard worker with small, stiff lungs (low TLC but a normal FEV₁/FVC) and plaques on the pleura most likely has asbestosis, a restrictive disease.",
+[G("Infection and fluid","These disorders fill the lungs or inflame their lining.","Why do TB patients take several antibiotics for months?","TB bacteria grow slowly and can become resistant to a single drug.",{s:"cards",items:[["Tuberculosis","Airborne bacteria, granulomas; months of combined antibiotics"],["Pulmonary edema","Fluid in alveoli, often from heart failure; diuretics, O₂"],["Pleurisy","Inflamed pleura, sharp pain when breathing; treat the cause"]]}),
+ G("Lung cancer","The two main types behave differently.","Which type is more often treated with surgery?","Non-small cell lung cancer, when it is found before it spreads.",{s:"cards",items:[["Small cell (≈15%)","Fast-growing, spreads early; chemotherapy + radiation"],["Non-small cell (≈85%)","Slower; surgery if early, targeted drugs, immunotherapy"]]}),
+ G("Scarred, stiff lungs","Fibrosis and dust diseases are restrictive: the lungs can't expand fully.","Why can FEV₁/FVC look normal in fibrosis?","FEV₁ and FVC fall together. The problem is small, stiff lungs, not narrow airways.",{s:"cards",items:[["Pulmonary fibrosis","Scar tissue; antifibrotics, O₂, transplant"],["Silicosis","Silica dust from mining, sandblasting"],["Coal worker's lung","Coal dust: 'black lung'"],["Asbestosis","Asbestos fibers; mesothelioma risk"]]})],
+[Q("Which type of lung cancer is most common?",["Small cell","Non-small cell","Mesothelioma"],1,"About 85% of lung cancers are non-small cell."),
+ Q("Asbestosis, silicosis and coal worker's lung are examples of…",["obstructive disease","pneumoconiosis","viral infection"],1,"Pneumoconioses are lung fibrosis caused by inhaled dust."),
+ Q("Pulmonary edema is most often caused by…",["left-sided heart failure","a virus","stomach acid"],0,"A weak left heart backs blood up into the lungs, pushing fluid into the alveoli.")]);
+
+L(0,"a.ix","Blood chemistry and breathing control",1,
+"Breathing is controlled mainly by the amount of CO₂ in the blood, through its effect on pH.",
+["CO₂ + H₂O ⇌ H₂CO₃ ⇌ H⁺ + HCO₃⁻. The enzyme carbonic anhydrase in red blood cells speeds up the first step. More CO₂ means more H⁺ and a lower pH.",
+"The medulla's respiratory centers set the basic rhythm: the dorsal group drives inhaling, and the ventral group adds forced breathing. The pons smooths the switch between breathing in and out.",
+"Central chemoreceptors in the medulla sense pH changes in the cerebrospinal fluid caused by CO₂; they drive breathing from moment to moment. Peripheral chemoreceptors (carotid and aortic bodies) sense low PO₂ (below about 60 mmHg), high CO₂ and low pH.",
+"Stretch receptors in the lungs stop over-inflation (the Hering–Breuer reflex). The cortex lets you hold your breath on purpose, until rising CO₂ overrides it.",
+"Too little breathing lets CO₂ build up (respiratory acidosis); too much lowers CO₂ (respiratory alkalosis). The kidneys compensate slowly by keeping or excreting bicarbonate."],
+"Holding your breath: CO₂ rises → H⁺ rises in the cerebrospinal fluid → central chemoreceptors fire → the urge to breathe becomes overwhelming, usually long before oxygen gets dangerously low.",
+[G("The bicarbonate buffer","Carbon dioxide and water form carbonic acid, which splits into hydrogen ions and bicarbonate. The reaction runs either way.","If breathing doubles, which way does the reaction shift?","To the left: CO₂ is breathed out, H⁺ falls and pH rises.",{s:"chain",title:"Blood chemistry",items:["CO₂ + H₂O","⇌ H₂CO₃ (carbonic acid)","⇌ H⁺ + HCO₃⁻ (bicarbonate)"]}),
+ G("Control centers","The brainstem runs breathing automatically; the cortex can take over for a while.","Why can't you simply hold your breath until you pass out?","Rising CO₂ drives the chemoreceptors and medulla so hard that it overrides voluntary control.",{s:"cards",items:[["Medulla","Sets the basic rhythm"],["Pons","Smooths the switch between breaths"],["Chemoreceptors","Sense CO₂, pH and low O₂"],["Cortex","Voluntary control: talking, holding your breath"]]}),
+ G("A negative feedback loop","The response cancels out the change that started it.","Is this positive or negative feedback?","Negative feedback: breathing harder removes the extra CO₂ that triggered it.",{s:"chain",title:"Feedback",items:["CO₂ rises → pH falls","Chemoreceptors signal the medulla","Breathing gets faster and deeper","CO₂ is breathed out → pH returns to normal"]})],
+[Q("The main moment-to-moment stimulus for breathing is…",["low O₂","high CO₂ / low pH","high O₂"],1,"Central chemoreceptors respond to CO₂ through its effect on pH."),
+ Q("The basic breathing rhythm is set in the…",["medulla","cerebellum","spinal cord"],0,"The medulla's respiratory groups generate the rhythm."),
+ Q("Which enzyme speeds up CO₂ + H₂O → H₂CO₃?",["Carbonic anhydrase","Pepsin","Lipase"],0,"Carbonic anhydrase in red blood cells.")]);
+
+/* ================= DIGESTIVE ================= */
+L(1,"b.i–ii","The digestive tract and its helpers",0,
+"Digestion turns food into molecules small enough to absorb. The alimentary canal is one long tube from mouth to anus, and accessory organs add saliva, bile and enzymes.",
+["Alimentary canal: mouth → pharynx → esophagus → stomach → small intestine (duodenum, jejunum, ileum) → large intestine (cecum, colon, rectum) → anus. It is several meters long in an adult.",
+"Accessory organs: teeth, tongue, salivary glands, liver, gallbladder and pancreas. Food never passes through the liver, gallbladder or pancreas; their secretions reach the tube through ducts.",
+"Six jobs: ingestion, propulsion (swallowing and peristalsis), mechanical breakdown, chemical digestion, absorption and defecation.",
+"Most digestion and almost all nutrient absorption happen in the small intestine. The large intestine absorbs water and salts and is home to gut bacteria."],
+"A sandwich is chewed and mixed with saliva, swallowed, churned in the stomach for a few hours, digested and absorbed in the small intestine, and its leftovers are dried out in the colon over a day or more.",
+[G("Mouth and pharynx","Teeth chew (mechanical digestion), salivary amylase starts breaking down starch, and the tongue shapes a bolus and pushes it into the pharynx.","Which nutrient starts its chemical digestion in the mouth?","Carbohydrates (starch), broken down by salivary amylase.",{s:"gi",hl:"mouth"}),
+ G("Esophagus","A muscular tube behind the trachea. Waves of peristalsis carry the bolus to the stomach in seconds; then the lower esophageal sphincter closes to stop reflux.","Can you swallow while upside down?","Yes. Peristalsis, not gravity, moves food down the esophagus.",{s:"gi",hl:"esophagus"}),
+ G("Stomach","The stomach churns food with acid and pepsin into a soupy mix called chyme. The pyloric sphincter lets small amounts into the duodenum.","Why doesn't the stomach digest itself?","A thick, alkaline mucus layer protects its lining, and pepsin is released as inactive pepsinogen.",{s:"gi",hl:"stomach"}),
+ G("Small intestine, liver and pancreas","The duodenum receives bile (made by the liver, stored in the gallbladder) and pancreatic juice. Villi in the jejunum and ileum absorb nutrients.","Does food pass through the pancreas?","No. Accessory organs send their secretions through ducts; food stays inside the tube.",{s:"gi",hl:"small"}),
+ G("Large intestine","The large intestine absorbs water and salts, lets bacteria ferment fiber (making some vitamin K and B vitamins), and stores feces until defecation.","What happens if material moves through the colon too fast?","Less water is absorbed, causing diarrhea.",{s:"gi",hl:"large"})],
+[Q("Which is an accessory organ rather than part of the alimentary canal?",["Pancreas","Stomach","Ileum"],0,"The pancreas makes enzymes that reach the duodenum through a duct; food never passes through it."),
+ Q("Most nutrients are absorbed in the…",["stomach","small intestine","large intestine"],1,"Villi and microvilli give the small intestine a huge absorbing surface."),
+ Q("Bile is made by the ___ and stored in the ___.",["liver; gallbladder","gallbladder; liver","pancreas; liver"],0,"The liver makes bile; the gallbladder stores and concentrates it.")],"gut");
+
+L(1,"b.iii","Four layers of the gut wall",0,
+"From the esophagus to the anus, the wall of the alimentary canal is built from the same four layers.",
+["Mucosa (innermost): epithelium, a layer of connective tissue with lymphoid tissue (lamina propria), and a thin muscle layer (muscularis mucosae). It secretes, absorbs and protects.",
+"Submucosa: dense connective tissue with blood vessels, lymph vessels and the submucosal (Meissner's) nerve plexus, which controls secretion.",
+"Muscularis externa: inner circular and outer longitudinal smooth muscle (the stomach adds an inner oblique layer), with the myenteric (Auerbach's) plexus between them controlling peristalsis.",
+"Serosa (outermost): a slippery membrane, the visceral peritoneum. Most of the esophagus has adventitia, a fibrous connective tissue, instead."],
+"A tumor that has grown through the submucosa into the muscularis externa is more advanced than one still confined to the mucosa. Doctors stage digestive cancers by these layers.",
+[G("Mucosa","The innermost layer touches the food. Its epithelium changes from region to region to suit each job.","Which layer secretes enzymes and absorbs nutrients?","The mucosa: its epithelial cells line the lumen.",{s:"wall",hl:"mucosa"}),
+ G("Submucosa","Blood and lymph vessels run here, along with the submucosal nerve plexus.","If a drug blocked the submucosal (Meissner's) plexus, which function would change most?","Secretion and local blood flow, which that plexus controls.",{s:"wall",hl:"submucosa"}),
+ G("Muscularis externa","Two smooth-muscle layers squeeze in alternating waves: peristalsis.","Which muscle layer narrows the tube, and which shortens it?","Circular muscle narrows it; longitudinal muscle shortens it. Together they push food along.",{s:"wall",hl:"muscularis"}),
+ G("Serosa","A thin, slippery outer layer lets the organs slide past each other.","Why is most of the esophagus wrapped in adventitia instead of serosa?","Most of the esophagus lies in the chest, outside the abdominal cavity, so fibrous adventitia anchors it.",{s:"wall",hl:"serosa"})],
+[Q("Order from the lumen outward:",["mucosa, submucosa, muscularis externa, serosa","serosa, muscularis externa, submucosa, mucosa","submucosa, mucosa, serosa, muscularis externa"],0,"Mucosa, submucosa, muscularis externa, serosa."),
+ Q("The myenteric plexus mainly controls…",["peristalsis","acid secretion only","fat absorption"],0,"It sits between the two muscle layers and coordinates their contractions."),
+ Q("Which extra muscle layer does the stomach have?",["Oblique","Skeletal","Cardiac"],0,"An inner oblique layer helps the stomach churn.")],"wall");
+
+L(1,"b.iv","Comparing the linings",0,
+"The same four layers line the whole tract, but the innermost epithelium changes to match each region's job.",
+["Esophagus: stratified squamous epithelium, many layers of flat cells that stand up to rough, swallowed food. No absorption.",
+"Stomach: simple columnar epithelium of mucus cells, dotted with gastric pits that lead to glands. Parietal cells make HCl and intrinsic factor, chief cells make pepsinogen, and G cells make the hormone gastrin.",
+"Small intestine: simple columnar absorptive cells (enterocytes) with microvilli (the brush border), plus mucus-making goblet cells. Circular folds, villi and microvilli together multiply the surface area hundreds of times.",
+"Large intestine: simple columnar epithelium with many goblet cells in deep crypts and no villi. Mucus helps the drying feces slide along."],
+"With long-term acid reflux, the lower esophagus can switch from stratified squamous to stomach-like columnar cells (Barrett's esophagus), a change that raises cancer risk.",
+[G("Esophagus","Stacked, flat cells form a tough, wear-resistant surface.","Why does the esophagus need many layers of cells?","Rough food rubs cells off the surface; the stacked layers below replace them quickly.",{s:"lining",hl:"esophagus"}),
+ G("Stomach","Gastric pits lead to glands with specialized cells.","Which stomach cells make acid?","Parietal cells, which also make intrinsic factor for vitamin B₁₂ absorption.",{s:"lining",hl:"stomach"}),
+ G("Small intestine","Finger-like villi covered in brush-border cells absorb nutrients.","What would flattened villi do to absorption?","Shrink the surface area, so fewer nutrients get absorbed (this happens in celiac disease).",{s:"lining",hl:"small"}),
+ G("Large intestine","A flat surface with deep crypts full of goblet cells.","Why does the colon have so many goblet cells?","Their mucus lubricates the increasingly dry feces and protects the lining.",{s:"lining",hl:"large"})],
+[Q("Which region has villi?",["Small intestine","Large intestine","Esophagus"],0,"Villi are the small intestine's absorbing surface."),
+ Q("Which epithelium lines the esophagus?",["Stratified squamous","Simple columnar","Ciliated columnar"],0,"Many layers of flat cells resist abrasion."),
+ Q("Chief cells in the stomach secrete…",["pepsinogen","HCl","bile"],0,"Chief cells release pepsinogen, which acid turns into pepsin.")],"wall");
+
+L(1,"b.v","Mechanical vs chemical digestion",0,
+"Food is broken down two ways: physically into smaller pieces, and chemically into smaller molecules.",
+["Mechanical digestion breaks food into smaller pieces without changing its molecules: chewing, churning in the stomach, segmentation in the small intestine, and bile emulsifying fat.",
+"Chemical digestion uses enzymes to break bonds by hydrolysis (adding water), turning large molecules into units small enough to absorb.",
+"Mechanical breakdown speeds up chemical digestion by giving enzymes more surface to work on.",
+"Peristalsis pushes food forward; segmentation mixes it back and forth without moving it far."],
+"Bile is a classic trick question: it breaks fat into tiny droplets (mechanical: emulsification) but contains no digestive enzymes.",
+[G("Mechanical digestion","Physical forces break food into smaller pieces.","Is bile's action mechanical or chemical?","Mechanical: it emulsifies fat into droplets but doesn't break any chemical bonds.",{s:"cards",items:[["Chewing","Teeth cut and grind"],["Churning","Stomach muscles mix and mash"],["Segmentation","Small intestine mixes chyme back and forth"],["Emulsification","Bile breaks fat into droplets"]]}),
+ G("Chemical digestion","Enzymes split large molecules into their building blocks.","What molecule is used up when an enzyme splits a bond?","Water: digestive enzymes catalyze hydrolysis.",{s:"cards",items:[["Amylase","Starch → maltose"],["Pepsin, trypsin","Proteins → peptides"],["Lipase","Fats → fatty acids + monoglycerides"]]}),
+ G("Working together","Breaking food up mechanically helps enzymes work faster.","Why do crushed tablets act faster than whole ones?","More surface area lets them dissolve faster, the same reason chewing speeds digestion.",{s:"chain",title:"Teamwork",items:["Chew and churn","More surface area","Enzymes reach more molecules","Faster digestion and absorption"]})],
+[Q("Which is chemical digestion?",["Pepsin splitting a protein","Teeth grinding food","The stomach churning"],0,"Pepsin breaks peptide bonds: a chemical change."),
+ Q("Segmentation in the small intestine mainly…",["mixes chyme","absorbs water","makes bile"],0,"Segmentation mixes chyme with enzymes and the absorbing wall."),
+ Q("Digestive enzymes break bonds by…",["hydrolysis","dehydration synthesis","oxidation"],0,"Hydrolysis adds water across the bond.")]);
+
+L(1,"b.vi","Digesting carbohydrates, proteins and fats",0,
+"Each kind of nutrient has its own set of enzymes, and each is absorbed in its own way.",
+["Carbohydrates: salivary amylase (mouth) and pancreatic amylase (small intestine) split starch into maltose and other short sugars. Brush-border enzymes finish the job: maltase, sucrase and lactase release glucose, fructose and galactose.",
+"Proteins: pepsin starts in the acidic stomach. In the small intestine, pancreatic trypsin, chymotrypsin and carboxypeptidase, plus brush-border peptidases, produce amino acids and small peptides.",
+"Fats: bile salts emulsify fat, and pancreatic lipase splits triglycerides into fatty acids and monoglycerides. These form micelles, enter the intestinal cells, are rebuilt into triglycerides and packed into chylomicrons that enter lacteals (lymph vessels).",
+"Sugars and amino acids are absorbed into blood capillaries and travel through the hepatic portal vein to the liver first."],
+"Trypsin is released as inactive trypsinogen. Enteropeptidase on the duodenum's brush border activates it, and trypsin then activates the other pancreatic protein-digesting enzymes.",
+[G("Carbohydrates","Starch is broken down in two stages.","Where does starch digestion pause, and why?","In the stomach: acid inactivates salivary amylase.",{s:"chain",title:"Carbohydrates",items:["Starch","→ maltose (salivary and pancreatic amylase)","→ glucose (maltase on the brush border)","→ absorbed into blood"]}),
+ G("Proteins","Proteins are cut into smaller and smaller pieces.","Why does pepsin work in the stomach but not in the duodenum?","Pepsin needs a low pH, and bicarbonate from the pancreas neutralizes chyme in the duodenum.",{s:"chain",title:"Proteins",items:["Protein","→ peptides (pepsin, in the stomach)","→ smaller peptides (trypsin, chymotrypsin)","→ amino acids (peptidases) → blood"]}),
+ G("Fats","Fats need bile before enzymes can reach them.","Why do digested fats enter lymph instead of blood capillaries?","Chylomicrons are too big for blood capillaries, so they enter the leakier lacteals.",{s:"chain",title:"Fats",items:["Fat globule","→ small droplets (bile emulsifies)","→ fatty acids + monoglycerides (lipase)","→ chylomicrons → lacteals (lymph)"]})],
+[Q("Which enzyme digests protein in the stomach?",["Pepsin","Lipase","Amylase"],0,"Pepsin works best in strong acid."),
+ Q("Digested fats leave intestinal cells packed into…",["chylomicrons","glycogen","red blood cells"],0,"Chylomicrons carry rebuilt triglycerides into the lymph."),
+ Q("Lactase splits lactose into…",["glucose + galactose","glucose + fructose","two glucose"],0,"Lactose is a glucose–galactose disaccharide.")],"gut");
+
+L(1,"b.vii","Exercise and obesity",0,
+"Activity and body weight both change how the digestive system works and which diseases are likely.",
+["During hard exercise, the sympathetic nervous system sends blood away from the gut to the muscles. Digestion slows, and hard exercise right after a big meal can cause cramps or nausea.",
+"Regular moderate exercise speeds the movement of material through the colon, which helps prevent constipation and is linked to a lower risk of colon cancer.",
+"Obesity raises the risk of GERD (extra pressure on the stomach), gallstones, fatty liver disease (which can progress to cirrhosis), and cancers of the esophagus, colon, liver and pancreas.",
+"Fat tissue releases hormones and inflammatory signals. Losing weight through diet and exercise lowers these risks."],
+"A runner who eats a large meal just before a race may get cramps, because the muscles and the gut compete for the same blood.",
+[G("Exercise","Exercise affects the gut in the short term and the long term.","Why does digestion slow during a sprint?","'Fight-or-flight' sympathetic signals redirect blood from the gut to the skeletal muscles.",{s:"cards",items:[["During hard exercise","Less gut blood flow, slower digestion"],["Regular exercise","Faster colon movement, less constipation"],["Long term","Lower colon cancer risk"]]}),
+ G("Obesity","Extra body fat raises the risk of several digestive diseases.","How does extra abdominal fat lead to reflux?","It raises pressure on the stomach, pushing acid past the lower esophageal sphincter.",{s:"cards",items:[["GERD","Pressure pushes acid upward"],["Gallstones","Bile becomes overloaded with cholesterol"],["Fatty liver","Can progress to cirrhosis"],["Cancers","Esophagus, colon, liver, pancreas"]]})],
+[Q("Regular moderate exercise tends to…",["speed movement through the colon","stop bile production","raise GERD risk"],0,"Activity stimulates colon movement."),
+ Q("Which condition is NOT strongly linked to obesity?",["Lactose intolerance","Fatty liver disease","Gallstones"],0,"Lactose intolerance comes from low lactase, not body weight."),
+ Q("During intense exercise, blood flow to the gut…",["decreases","increases","stays the same"],0,"Blood is redirected to working muscles.")]);
+
+L(1,"b.viii","Digestive diseases, from cell to person",0,
+"For each disease, think about what goes wrong in the cells, which organ is affected, and how the whole person feels. Know the treatment too.",
+["Stomach and duodenal ulcers: open sores in the lining, usually caused by Helicobacter pylori bacteria or NSAID painkillers (like ibuprofen). Treatment: antibiotics for H. pylori, proton-pump inhibitors to cut acid, stopping NSAIDs.",
+"Digestive cancers begin when lining cells divide out of control (cell), form a tumor (organ), and may spread (whole person). Colon cancer often starts as a polyp, and a screening colonoscopy can remove polyps before they turn cancerous. Treatment: surgery, chemotherapy, radiation.",
+"Diarrhea: frequent, loose stools from infection, toxins or poor absorption. The main danger is dehydration; treat with oral rehydration solution (water, salt and sugar).",
+"Lactose intolerance: too little lactase, so undigested lactose is fermented by colon bacteria, causing gas, bloating and diarrhea. Treatment: less lactose, or lactase pills.",
+"Hepatitis: inflamed liver, usually from viruses (A and E spread through food or water; B, C and D through blood and body fluids); may cause jaundice. Vaccines prevent A and B; antivirals treat chronic B and C. Appendicitis: a blocked, inflamed appendix; pain moves from the navel to the lower right abdomen; treated by removing the appendix before it bursts."],
+"Lactose intolerance at each level. Cell: intestinal cells make little lactase. Organ: lactose stays in the gut and draws in water. Whole person: bloating and diarrhea after drinking milk.",
+[G("Ulcers and cancer","Damage to the lining can be an open sore or uncontrolled growth.","Which bacterium causes most ulcers?","Helicobacter pylori.",{s:"cards",items:[["Ulcers","H. pylori or NSAIDs; antibiotics + acid reducers"],["Digestive cancers","Polyps can become colon cancer; screening, surgery, chemotherapy"]]}),
+ G("Diarrhea and lactose intolerance","Both involve water moving into the gut.","Why does undigested lactose cause diarrhea?","It pulls water into the gut by osmosis, and bacteria ferment it into gas and acids.",{s:"cards",items:[["Diarrhea","Danger is dehydration; oral rehydration solution"],["Lactose intolerance","Low lactase; less lactose or lactase pills"]]}),
+ G("Hepatitis and appendicitis","An inflamed liver and an inflamed appendix.","Which hepatitis viruses have vaccines?","Hepatitis A and B (the B vaccine also protects against D).",{s:"cards",items:[["Hepatitis","Viral liver inflammation, jaundice; vaccines A and B, antivirals"],["Appendicitis","Pain moves to the lower right; appendectomy"]]})],
+[Q("Oral rehydration solution mainly treats…",["dehydration from diarrhea","ulcers","hepatitis"],0,"Salt and sugar help the gut absorb water."),
+ Q("Pain that moves from the navel to the lower right abdomen suggests…",["appendicitis","GERD","celiac disease"],0,"That classic pain path points to appendicitis."),
+ Q("Hepatitis means inflammation of the…",["liver","pancreas","appendix"],0,"'Hepat-' means liver, and '-itis' means inflammation.")]);
+
+L(1,"b.ix","More digestive diseases",1,
+"State and Nationals add reflux, ulcer disease, colon pouches, inflammatory bowel disease and celiac disease.",
+["GERD: stomach acid keeps flowing back into the esophagus through a weak lower esophageal sphincter, causing heartburn; it can lead to Barrett's esophagus. Treatment: lifestyle changes, antacids, H₂ blockers and proton-pump inhibitors.",
+"Peptic ulcer disease: ulcers in the stomach or duodenum (mostly H. pylori or NSAIDs) that can bleed or perforate. Treatment: antibiotics for H. pylori plus a proton-pump inhibitor.",
+"Diverticular disease: small pouches in the colon wall (diverticulosis), linked to low-fiber diets. When they become inflamed or infected (diverticulitis): lower-left pain and fever. A high-fiber diet helps prevent it; antibiotics or surgery treat it.",
+"Inflammatory bowel disease: ulcerative colitis inflames only the colon's mucosa, continuously from the rectum upward. Crohn's disease can strike anywhere from mouth to anus, in patches ('skip lesions'), through the whole wall, often at the end of the ileum. Treatment: anti-inflammatory drugs, immune suppressants, biologics, and surgery when needed.",
+"Celiac disease: an autoimmune reaction to gluten (in wheat, barley and rye) flattens the small intestine's villi, so nutrients aren't absorbed. Treatment: a strict, lifelong gluten-free diet."],
+"Continuous inflammation that starts at the rectum and stays in the mucosa → ulcerative colitis. Patchy, full-thickness inflammation in the ileum with fistulas → Crohn's disease.",
+[G("Acid problems","Acid in the wrong place damages the lining.","Why does long-term GERD raise cancer risk?","Acid can change the esophageal lining (Barrett's esophagus), which can progress to cancer.",{s:"cards",items:[["GERD","Weak sphincter, heartburn; proton-pump inhibitors"],["Peptic ulcer disease","H. pylori or NSAIDs; antibiotics + PPI"]]}),
+ G("Inflammatory bowel disease","Two diseases with different patterns.","Which inflammatory bowel disease can affect the mouth?","Crohn's disease can affect any part of the digestive tract.",{s:"cards",items:[["Ulcerative colitis","Colon only, continuous from the rectum, mucosa only"],["Crohn's disease","Anywhere, patchy skip lesions, full thickness"]]}),
+ G("Pouches and gluten","Diet matters for both of these.","Which diet change helps prevent diverticular disease, and which treats celiac disease?","More fiber helps prevent diverticular disease; cutting out gluten treats celiac disease.",{s:"cards",items:[["Diverticular disease","Colon pouches; fiber prevents, antibiotics treat"],["Celiac disease","Gluten flattens villi; gluten-free diet"]]})],
+[Q("Skip lesions that go through the whole wall describe…",["Crohn's disease","ulcerative colitis","GERD"],0,"Crohn's is patchy and transmural."),
+ Q("Celiac disease damages the…",["villi of the small intestine","lower esophageal sphincter","appendix"],0,"The immune reaction to gluten flattens the villi."),
+ Q("Proton-pump inhibitors work by…",["reducing stomach acid","breaking down gluten","speeding up peristalsis"],0,"They block the parietal cells' acid pump.")]);
+
+L(1,"b.x","Liver and pancreas",1,
+"Two accessory organs do much of the chemical work of digestion and process what is absorbed.",
+["Liver: makes bile (bile salts emulsify fat); processes nutrients arriving through the hepatic portal vein; stores glycogen, iron and vitamins; breaks down drugs and alcohol; makes plasma proteins (albumin and clotting factors); and turns ammonia into urea.",
+"Kupffer cells are macrophages that line the liver's sinusoids. They remove bacteria arriving from the gut, worn-out red blood cells and debris.",
+"Exocrine pancreas (acinar cells): pancreatic juice with amylase, lipase, protein-digesting enzymes (as inactive trypsinogen and chymotrypsinogen) and nucleases. Duct cells add bicarbonate to neutralize stomach acid.",
+"Endocrine pancreas (islets): insulin and glucagon control blood sugar. The gut hormones secretin (bicarbonate release) and CCK (enzyme and bile release) coordinate the response to chyme."],
+"A fatty meal reaches the duodenum → CCK is released → the gallbladder contracts to release bile, and the pancreas releases lipase.",
+[G("The liver","The body's chemical processing plant.","Why does blood from the intestines go to the liver before the heart?","The hepatic portal vein lets the liver process nutrients and remove toxins and bacteria first.",{s:"gi",hl:"liver"}),
+ G("Kupffer cells","Resident immune cells in the liver.","What type of cell is a Kupffer cell?","A macrophage: a resident phagocyte in the liver sinusoids.",{s:"cards",items:[["Where","Lining the liver's sinusoids"],["What","Macrophages: phagocytes"],["Job","Remove gut bacteria, old red blood cells and debris"]]}),
+ G("The pancreas","One organ with two kinds of jobs.","Which pancreatic product neutralizes stomach acid?","Bicarbonate from the duct cells, released in response to secretin.",{s:"gi",hl:"pancreas"})],
+[Q("Kupffer cells are…",["liver macrophages","pancreatic enzyme cells","bile duct cells"],0,"They are phagocytes in the liver sinusoids."),
+ Q("Which hormone makes the gallbladder release bile?",["CCK","Insulin","Gastrin"],0,"Cholecystokinin (CCK) is released when fat enters the duodenum."),
+ Q("The liver converts toxic ammonia into…",["urea","glucose","bile"],0,"Urea is then excreted by the kidneys.")]);
+
+/* ================= IMMUNE ================= */
+L(2,"c.i","Organs of the immune system",0,
+"Immune cells are made in some organs, trained in others, and meet invaders in still others.",
+["Primary lymphoid organs are where lymphocytes mature. Red bone marrow makes all blood cells and matures B cells; the thymus matures T cells and teaches them to ignore 'self'.",
+"Secondary lymphoid organs are where immune responses start. Lymph nodes filter lymph; the spleen filters blood and removes old red blood cells; tonsils, the appendix and Peyer's patches (MALT) guard the mucous membranes.",
+"Lymph vessels return fluid to the blood and carry antigens and immune cells to the lymph nodes.",
+"Skin is the largest barrier organ: tough keratin, acidic sweat, oils and resident immune cells (Langerhans cells) defend it."],
+"Swollen, tender lymph nodes in your neck during a sore throat show lymphocytes multiplying in the nodes that drain the infected area.",
+[G("Primary organs","Bone marrow and thymus produce and train lymphocytes.","Where do T cells mature?","In the thymus (the 'T' in T cell).",{s:"immap",hl:"primary"}),
+ G("Lymph nodes","Hundreds of nodes along the lymph vessels act as checkpoints.","Why do nodes swell during an infection?","Lymphocytes that recognize the germ multiply inside them.",{s:"immap",hl:"nodes"}),
+ G("Spleen","The spleen filters the blood.","Why are people without a spleen more vulnerable to some bacteria?","The spleen filters encapsulated bacteria from the blood and makes antibodies against them.",{s:"immap",hl:"spleen"}),
+ G("Skin and mucosal tissue","Barriers and their guards.","What is MALT?","Mucosa-associated lymphoid tissue, such as tonsils and Peyer's patches, guarding the mucous membranes.",{s:"immap",hl:"skin"})],
+[Q("Which is a primary lymphoid organ?",["Thymus","Spleen","Lymph node"],0,"Lymphocytes mature in primary organs: bone marrow and thymus."),
+ Q("Which organ filters the blood?",["Spleen","Thymus","Tonsil"],0,"The spleen filters blood; lymph nodes filter lymph."),
+ Q("B cells mature in the…",["bone marrow","thymus","spleen"],0,"B cells mature in the bone marrow.")]);
+
+L(2,"c.ii","Innate immunity",0,
+"Innate defenses are ready from birth, act within minutes, and attack anything that looks foreign.",
+["Barriers: skin, mucus, cilia, stomach acid, lysozyme in tears and saliva, and friendly microbes keep most germs out.",
+"Pattern recognition: Toll-like receptors (TLRs) on macrophages and dendritic cells detect molecules shared by many microbes (PAMPs), such as bacterial lipopolysaccharide or viral RNA, and switch on inflammation.",
+"Inflammation: mast cells release histamine; blood vessels widen (redness, heat) and leak (swelling); pain follows; white blood cells move in.",
+"Complement: about 30 blood proteins that coat microbes so phagocytes can grab them (C3b), call in white blood cells (C3a, C5a), and punch holes in microbial membranes (the membrane attack complex, C5b–C9).",
+"Innate cells: neutrophils (first to arrive, the most common white blood cell), macrophages (eat and present antigens), dendritic cells (link to adaptive immunity), natural killer cells (kill virus-infected and cancer cells), eosinophils (parasites), and basophils and mast cells (histamine)."],
+"A splinter: within minutes the area turns red, warm and swollen as mast cells release histamine and neutrophils arrive. Pus is mostly dead neutrophils.",
+[G("Barriers","The first line of defense keeps germs out.","Is stomach acid part of innate or adaptive immunity?","Innate: it is a non-specific chemical barrier.",{s:"cards",items:[["Skin","Tough, dry, acidic"],["Mucus and cilia","Trap and sweep away particles"],["Chemicals","Stomach acid, lysozyme in tears"],["Friendly microbes","Crowd out harmful ones"]]}),
+ G("Inflammation","Damaged tissue calls for help.","What causes the swelling?","Leaky capillaries let fluid flow into the tissue.",{s:"chain",title:"Inflammation",items:["Injury or infection","Mast cells release histamine","Vessels widen and leak","Redness, heat, swelling, pain","White blood cells arrive"]}),
+ G("Complement","Blood proteins that help in three ways.","Which complement job helps phagocytes grab bacteria?","Opsonization: C3b coats the microbe.",{s:"cards",items:[["Opsonize","C3b coats microbes for phagocytes"],["Recruit","C3a, C5a call in white blood cells"],["Destroy","C5b–C9 punch holes in membranes"]]}),
+ G("Innate cells","Each innate cell has a specialty.","Which innate cell kills virus-infected cells without antibodies?","Natural killer (NK) cells.",{s:"cards",items:[["Neutrophils","First responders, phagocytes"],["Macrophages","Eat microbes, present antigen"],["Dendritic cells","Carry antigen to T cells"],["NK cells","Kill infected and cancer cells"]]})],
+[Q("Toll-like receptors recognize…",["patterns shared by many microbes","one specific antigen","the body's own proteins"],0,"TLRs detect common microbial molecules (PAMPs)."),
+ Q("The most common first responders at an infection are…",["neutrophils","plasma cells","memory T cells"],0,"Neutrophils arrive first and in the largest numbers."),
+ Q("The membrane attack complex is part of…",["complement","antibodies","mucus"],0,"C5b–C9 form pores in microbial membranes.")]);
+
+L(2,"c.iii","Adaptive immunity",0,
+"Adaptive immunity targets one specific invader, takes days to build the first time, and remembers.",
+["Each lymphocyte recognizes one specific antigen. The first response takes days; afterward, memory cells respond much faster.",
+"B cells make antibodies. When a B cell's receptor binds its antigen and gets help from a helper T cell, it multiplies into plasma cells (antibody factories) and memory B cells. This is humoral immunity.",
+"T cells recognize antigen pieces displayed on MHC molecules. Helper T cells (CD4) read MHC class II on antigen-presenting cells and direct the response; cytotoxic T cells (CD8) read MHC class I and kill infected or cancer cells. This is cell-mediated immunity.",
+"Antibody classes: IgG (most common in blood; crosses the placenta), IgM (made first; five units joined), IgA (in mucus, tears and breast milk), IgE (allergies and parasites), IgD (on naive B cells).",
+"Active immunity: your own body makes the antibodies (infection or vaccine); it lasts. Passive immunity: you receive ready-made antibodies (through the placenta, breast milk or an injection); it works immediately but fades."],
+"A tetanus shot after a deep cut can include both: tetanus immune globulin (passive, protects right now) and the vaccine (active, builds memory).",
+[G("Antigen presentation","Dendritic cells carry pieces of the invader to the lymph nodes and show them to T cells.","Why is losing CD4 helper T cells so harmful, as in HIV?","Helper T cells activate both B cells and cytotoxic T cells.",{s:"chain",title:"Starting a response",items:["Dendritic cell engulfs a microbe","Shows antigen pieces on MHC II","Helper T cell (CD4) recognizes it","Helper T cell activates B cells and cytotoxic T cells"]}),
+ G("B cells and antibodies","Humoral immunity works through antibodies in the blood and fluids.","What do plasma cells make?","Large amounts of antibody.",{s:"chain",title:"Humoral immunity",items:["B cell binds its antigen","Helper T cell gives the go-ahead","Plasma cells make antibodies","Memory B cells remain"]}),
+ G("Cytotoxic T cells","Cell-mediated immunity checks every cell.","Which MHC class do almost all body cells display?","MHC class I, which lets cytotoxic T cells inspect every cell.",{s:"cards",items:[["Helper T (CD4)","Reads MHC II; directs the response"],["Cytotoxic T (CD8)","Reads MHC I; kills infected cells"]]}),
+ G("Antibody classes","Five classes, each with a specialty.","Which antibody protects a newborn through breast milk?","IgA.",{s:"cards",items:[["IgG","Most common; crosses the placenta"],["IgM","First made; pentamer"],["IgA","Mucus, tears, breast milk"],["IgE","Allergies, parasites"],["IgD","On naive B cells"]]})],
+[Q("Which cells kill virus-infected cells directly?",["Cytotoxic T cells (CD8)","Plasma cells","Helper T cells"],0,"CD8 T cells recognize MHC I with viral pieces and kill the cell."),
+ Q("Which antibody crosses the placenta?",["IgG","IgM","IgE"],0,"IgG gives newborns months of protection."),
+ Q("A vaccine produces…",["active immunity","passive immunity","no memory"],0,"Your own immune system responds and makes memory cells.")]);
+
+L(2,"c.iv","The immune response and allergies",0,
+"The first meeting with a germ is slow; the second is fast. Allergies use the same machinery against harmless things.",
+["Primary response (first exposure): a lag of about 1 to 2 weeks, IgM first, then IgG, with a modest peak.",
+"Secondary response (later exposure): memory cells respond within days with a faster, bigger and longer-lasting IgG response. This is why vaccines work.",
+"Fever, swollen lymph nodes and tiredness are signs of the response at work, driven by cytokines such as IL-1 and TNF.",
+"An allergy is an immune overreaction to a harmless antigen (an allergen). The first exposure makes IgE that attaches to mast cells (sensitization). On later exposures, the allergen links IgE molecules together and mast cells release histamine within minutes."],
+"Hay fever: pollen → IgE-coated mast cells in the nose release histamine → sneezing, itching and a runny nose. Antihistamines block histamine's receptors.",
+[G("First exposure","The adaptive response takes time to build.","Which antibody appears first in a primary response?","IgM.",{s:"response",mode:"primary"}),
+ G("Second exposure","Memory cells give a quicker, stronger answer.","Why is the second response so much faster?","Memory B and T cells already exist and multiply quickly.",{s:"response",mode:"secondary"}),
+ G("Allergy","An immediate reaction to a harmless substance.","Why is there no reaction the first time?","The first exposure only sensitizes: IgE must be made and attached to mast cells first.",{s:"chain",title:"Allergic reaction",items:["First exposure: IgE is made","IgE coats mast cells","Later exposure: allergen links the IgE","Mast cells release histamine → symptoms"]})],
+[Q("Compared with the primary response, the secondary response is…",["faster and larger","slower and smaller","the same"],0,"Memory cells make it faster and stronger."),
+ Q("Allergies involve which antibody?",["IgE","IgA","IgD"],0,"IgE on mast cells triggers histamine release."),
+ Q("Which cell releases histamine in an allergic reaction?",["Mast cell","Plasma cell","Neutrophil"],0,"Mast cells, armed with IgE.")],"immune");
+
+L(2,"c.v-a","Immunodeficiencies",0,
+"When part of the immune system is missing or destroyed, ordinary infections become dangerous.",
+["HIV infects helper T cells (CD4). As CD4 counts fall, the body can't fight infections; AIDS is diagnosed when CD4 drops below 200 cells/mm³ or an AIDS-defining illness appears. HIV spreads through blood, sex, and from mother to baby. Treatment: antiretroviral therapy (ART). Prevention: condoms, PrEP, testing and clean needles.",
+"Common variable immunodeficiency (CVID): B cells don't make enough antibodies, causing repeated sinus, ear and lung infections, often noticed in teens or adults. Treatment: regular immunoglobulin (antibody) infusions.",
+"Severe combined immunodeficiency (SCID, 'bubble boy disease'): inherited defects leave babies with almost no working T cells, so antibody responses fail too. Treatment: a bone marrow (stem cell) transplant; gene therapy for some types. Newborn screening catches it early.",
+"Immunodeficiencies are either genetic (primary, inherited) or acquired (secondary: from infection, malnutrition, chemotherapy or immune-suppressing drugs)."],
+"A baby with repeated severe infections and poor growth in the first months, whose newborn screen showed almost no T cells, most likely has SCID.",
+[G("HIV and AIDS","A virus that targets the immune system's coordinators.","Why do people with AIDS get infections that healthy people don't?","Without helper T cells, both antibody and killer-T-cell responses fail.",{s:"chain",title:"HIV",items:["HIV enters CD4 helper T cells","The virus copies itself","CD4 count falls","Opportunistic infections: AIDS"]}),
+ G("Genetic immunodeficiencies","Inherited defects in B or T cells.","Which one is treated with antibody infusions?","CVID, because the main problem is too few antibodies.",{s:"cards",items:[["CVID","Too few antibodies; immunoglobulin infusions"],["SCID","Almost no T cells; stem cell transplant"]]})],
+[Q("HIV mainly destroys…",["CD4 helper T cells","red blood cells","B cells"],0,"HIV uses the CD4 molecule to enter helper T cells."),
+ Q("SCID is usually treated with…",["a bone marrow (stem cell) transplant","antihistamines","insulin"],0,"New stem cells can build a working immune system."),
+ Q("CVID is mainly a problem with…",["making antibodies","skin barriers","complement only"],0,"B cells don't mature into enough antibody-making plasma cells.")]);
+
+L(2,"c.v-b","Autoimmunity and hypersensitivity",0,
+"Sometimes the immune system attacks the body itself, or overreacts. Hypersensitivities are sorted into four types by how they work.",
+["Autoimmune disease: the immune system attacks 'self'. Multiple sclerosis attacks myelin in the brain and spinal cord (vision loss, weakness, numbness); treated with disease-modifying drugs. Rheumatoid arthritis inflames joint linings on both sides of the body, with morning stiffness; treated with methotrexate and biologics.",
+"Hashimoto thyroiditis destroys the thyroid → too little thyroid hormone (tired, cold, weight gain); treated with levothyroxine. Graves' disease: antibodies switch on the TSH receptor → too much hormone (anxious, heat intolerance, bulging eyes); treated with antithyroid drugs, radioactive iodine or surgery.",
+"Type I (immediate, IgE and mast cells): hay fever, hives (urticaria) and anaphylaxis. Antihistamines treat hives; anaphylaxis is a whole-body emergency treated with epinephrine.",
+"Type II (antibodies against cells or receptors): myasthenia gravis (antibodies block acetylcholine receptors → muscle weakness that worsens with use; treated with pyridostigmine), Graves' disease, transfusion reactions.",
+"Type III (immune complexes deposit in tissue): the Arthus reaction (local, at an injection site) and serum sickness (whole body: fever, rash and joint pain days after receiving foreign proteins). Type IV (delayed, T cells, 48–72 hours): contact dermatitis (poison ivy, nickel) and the TB skin test."],
+"Remember 'ACID': type I Allergic (anaphylactic), type II Cytotoxic (antibody), type III Immune complex, type IV Delayed (T cell).",
+[G("Autoimmune diseases","The immune system targets the body's own tissues.","Hashimoto and Graves both affect the thyroid. What's the key difference?","Hashimoto destroys the thyroid (too little hormone); Graves' antibodies stimulate it (too much).",{s:"cards",items:[["Multiple sclerosis","Myelin in brain and spinal cord"],["Rheumatoid arthritis","Joint linings, symmetric"],["Hashimoto thyroiditis","Thyroid destroyed → low hormone"],["Graves' disease","TSH receptor switched on → high hormone"]]}),
+ G("Four types of hypersensitivity","Sorted by the part of the immune system that causes the damage.","Which type doesn't involve antibodies?","Type IV, delayed hypersensitivity, is driven by T cells.",{s:"cards",items:[["Type I · Immediate","IgE + mast cells, minutes"],["Type II · Antibody","IgG/IgM against cells or receptors"],["Type III · Immune complex","Complexes deposit in tissue"],["Type IV · Delayed","T cells, 48–72 hours"]]}),
+ G("Examples of each type","Match each condition to its mechanism.","Why does a poison ivy rash take a day or two to appear?","Type IV reactions need T cells to be recruited and activated, which takes 48–72 hours.",{s:"cards",items:[["I","Anaphylaxis, hives, hay fever"],["II","Myasthenia gravis, Graves', transfusion reaction"],["III","Arthus reaction, serum sickness"],["IV","Poison ivy, nickel allergy, TB skin test"]]})],
+[Q("Anaphylaxis is treated first with…",["epinephrine","antibiotics","levothyroxine"],0,"Epinephrine opens airways and supports blood pressure."),
+ Q("A nickel allergy rash from a belt buckle is type…",["IV","I","II"],0,"Contact dermatitis is a delayed, T-cell reaction."),
+ Q("In myasthenia gravis, antibodies block…",["acetylcholine receptors","insulin receptors","TSH receptors"],0,"Blocked receptors weaken muscle contraction.")],"hyper");
+
+L(2,"c.vi","Transplants and rejection",1,
+"A transplanted organ is only accepted if the immune system can be kept from attacking it.",
+["Autograft: tissue moved within the same person (such as a skin graft), so no rejection. Isograft: from an identical twin. Allograft: from another person, the most common organ transplant. Xenograft: from another species (such as pig heart valves).",
+"Rejection happens because the recipient's T cells see the donor's HLA (MHC) proteins as foreign. Hyperacute rejection takes minutes to hours (antibodies already in the blood); acute rejection takes days to months (mainly T cells); chronic rejection takes months to years (scarred blood vessels).",
+"Prevention: match ABO blood type and HLA, crossmatch for existing antibodies, and give lifelong immune-suppressing drugs (such as tacrolimus, cyclosporine and steroids).",
+"Graft-versus-host disease can follow a bone marrow transplant, when donor T cells attack the recipient's body."],
+"A burn patient's own thigh skin grafted onto the arm is an autograft and needs no immune suppression. A kidney from a brother is an allograft and does.",
+[G("Types of grafts","Who the tissue comes from decides the rejection risk.","Why isn't an autograft rejected?","Its HLA proteins are the patient's own, so T cells see nothing foreign.",{s:"cards",items:[["Autograft","Same person: no rejection"],["Isograft","Identical twin"],["Allograft","Another person: most transplants"],["Xenograft","Another species"]]}),
+ G("Rejection timing","Rejection can happen fast or slowly.","Which rejection is caused by antibodies already in the blood?","Hyperacute rejection.",{s:"cards",items:[["Hyperacute","Minutes–hours; existing antibodies"],["Acute","Days–months; T cells"],["Chronic","Months–years; scarred vessels"]]}),
+ G("Preventing rejection","Matching first, then medicine.","What's the downside of immune-suppressing drugs?","They prevent rejection but raise the risk of infections and some cancers.",{s:"chain",title:"Prevention",items:["Match ABO blood type and HLA","Crossmatch for existing antibodies","Lifelong immunosuppressants (e.g., tacrolimus)"]})],
+[Q("A kidney from an unrelated donor is an…",["allograft","autograft","xenograft"],0,"Same species, different person: allograft."),
+ Q("Rejection is mainly triggered by differences in…",["HLA (MHC) proteins","blood sugar","hemoglobin"],0,"T cells recognize foreign HLA."),
+ Q("Tacrolimus is used to…",["prevent rejection","treat allergies","kill bacteria"],0,"It's an immunosuppressant that blocks T-cell activation.")]);
+
+L(2,"c.vii","Cancer immunotherapy",1,
+"Immunotherapy helps the immune system find and destroy cancer cells.",
+["Monoclonal antibodies are lab-made antibodies aimed at one target. Rituximab binds CD20 on B-cell lymphomas; trastuzumab binds HER2 on some breast cancers. They mark cells for destruction or block growth signals.",
+"Checkpoint inhibitors (such as anti-PD-1 and anti-CTLA-4 drugs) release the 'brakes' that cancer cells use to switch T cells off, so the T cells attack the tumor.",
+"CAR-T cell therapy: a patient's T cells are collected, engineered to carry a chimeric antigen receptor (often against CD19 on B-cell leukemias and lymphomas), multiplied and infused back.",
+"Side effects include cytokine release syndrome after CAR-T and autoimmune-like inflammation with checkpoint inhibitors."],
+"A child with relapsed B-cell leukemia receives CAR-T cells aimed at CD19. The engineered cells destroy cancerous and normal B cells alike, so the child may need antibody infusions afterward.",
+[G("CAR-T therapy","Engineering a patient's own T cells.","Why might CAR-T against CD19 wipe out normal B cells too?","Normal B cells also carry CD19.",{s:"chain",title:"CAR-T",items:["Collect the patient's T cells","Add a gene for a receptor against the cancer (e.g., CD19)","Grow millions of CAR-T cells","Infuse them: they find and kill the cancer cells"]}),
+ G("Checkpoint inhibitors","Taking the brakes off T cells.","How does blocking PD-1 help?","PD-1 is an off switch that tumors press with PD-L1; blocking it keeps T cells active.",{s:"cards",items:[["Tumor trick","PD-L1 switches off T cells"],["Drug","Anti-PD-1 blocks the switch"],["Result","T cells attack the tumor"]]}),
+ G("Monoclonal antibodies","Identical antibodies against one target.","What does 'monoclonal' mean?","All the antibodies are identical copies from one cell clone, so they bind exactly one target.",{s:"cards",items:[["Rituximab","CD20 on B-cell lymphoma"],["Trastuzumab","HER2 on some breast cancers"]]})],
+[Q("CAR-T therapy modifies a patient's…",["T cells","red blood cells","B cells"],0,"The T cells get a new receptor."),
+ Q("Checkpoint inhibitors work by…",["releasing the brakes on T cells","killing every fast-growing cell","replacing the bone marrow"],0,"They block off-switches such as PD-1."),
+ Q("Rituximab targets…",["CD20 on B cells","HER2","PD-1"],0,"CD20 is a B-cell marker.")]);
+
+L(2,"c.viii","More autoimmune disorders",1,
+"State and Nationals add four more autoimmune diseases, each with telltale signs and treatments.",
+["Systemic lupus erythematosus (SLE): antibodies against cell nuclei form immune complexes that damage the skin (a butterfly rash across the cheeks), joints, kidneys and blood cells; more common in women. Treatment: hydroxychloroquine, steroids, immunosuppressants and sun protection.",
+"Dermatomyositis: inflamed muscles and skin; weak shoulder and hip muscles, a purple rash on the eyelids and knuckles. Treatment: corticosteroids and immunosuppressants.",
+"Scleroderma (systemic sclerosis): too much collagen hardens and tightens the skin and can scar the lungs, kidneys and gut; Raynaud's phenomenon (fingers turn white then blue in the cold). Treatment targets each organ: vasodilators for Raynaud's, immunosuppressants.",
+"Psoriasis: T-cell signals make skin cells multiply too fast, forming thick, silvery-scaled plaques on elbows, knees and scalp, with pitted nails. Psoriatic arthritis adds joint inflammation. Treatment: topical steroids, light therapy, methotrexate and biologics."],
+"A young woman with joint pain, a rash across her cheeks and nose after sun exposure, and protein in her urine most likely has lupus.",
+[G("Lupus and dermatomyositis","Skin rashes plus deeper organ damage.","Which hypersensitivity type damages the kidneys in lupus?","Type III: immune complexes lodge in the kidney's filters.",{s:"cards",items:[["Lupus (SLE)","Butterfly rash, joints, kidneys; hydroxychloroquine"],["Dermatomyositis","Weak shoulders and hips, purple eyelid rash; steroids"]]}),
+ G("Scleroderma and psoriasis","Skin that is too tight, or that grows too fast.","What is Raynaud's phenomenon?","Spasms of the small arteries in the fingers, in cold or stress, turning them white then blue.",{s:"cards",items:[["Scleroderma","Excess collagen, tight skin, Raynaud's"],["Psoriasis","Silvery plaques, nail pits; may cause arthritis"]]})],
+[Q("A butterfly rash across the cheeks suggests…",["lupus","psoriasis","scleroderma"],0,"The malar (butterfly) rash is a classic sign of lupus."),
+ Q("Thick, silvery plaques on the elbows and knees describe…",["psoriasis","dermatomyositis","lupus"],0,"Fast-growing skin cells pile up as scaly plaques."),
+ Q("Hard, tight skin from too much collagen is…",["scleroderma","myasthenia gravis","celiac disease"],0,"'Sclero' means hard, and 'derma' means skin.")]);
+
+return out;
+})();
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const $=s=>document.querySelector(s);
+const reduceMotion=window.matchMedia&&matchMedia('(prefers-reduced-motion: reduce)').matches;
+
+/* ===== step diagrams (one per guided step) ===== */
+/* ---- scene drawing: every guided step names a scene and what to highlight ---- */
+const SW=440,HL='var(--accent)';
+const M=!reduceMotion;
+function tx(x,y,s,o={}){return `<text x="${x}" y="${y}" text-anchor="${o.a||'middle'}"${o.b?' font-weight="700"':''}${o.size?` font-size="${o.size}"`:''}${o.fill?` style="fill:${o.fill}"`:''}>${esc(s)}</text>`;}
+function wrapText(s,max){const out=[];let cur='';for(const w of String(s).split(' ')){if(cur&&(cur+' '+w).length>max){out.push(cur);cur=w;}else cur=cur?cur+' '+w:w;}if(cur)out.push(cur);return out;}
+function arrowHead(x,y,ang,col){const a=ang*Math.PI/180,s=8;return `<path d="M ${x} ${y} L ${x-s*Math.cos(a-.45)} ${y-s*Math.sin(a-.45)} L ${x-s*Math.cos(a+.45)} ${y-s*Math.sin(a+.45)} Z" fill="${col}"/>`;}
+function arrow(x1,y1,x2,y2,col='var(--foreground)',w=2){return `<g><line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${w}"/>${arrowHead(x2,y2,Math.atan2(y2-y1,x2-x1)*180/Math.PI,col)}</g>`;}
+function leader(x1,y1,x2,y2,label,on,anchor){
+  const w=label.length*(on?7.6:7.1)+8,ly=y1;
+  const lx=anchor==='end'?(x2>x1?x1+4:x1-w):(x2<x1?x1-4:x1+w);
+  return `<g><line x1="${lx}" y1="${ly}" x2="${x2}" y2="${y2}" stroke="${on?HL:'var(--border)'}" stroke-width="${on?2:1}"/>${tx(x1,y1+4,label,{a:anchor,b:on,fill:on?HL:''})}</g>`;}
+const hlAttr=on=>on?` stroke="${HL}" stroke-width="3" class="pulse"`:'';
+const LUNG_L='M 205 150 C 160 140 100 175 96 250 C 94 285 125 296 162 287 C 195 279 205 252 206 205 Z';
+const LUNG_R='M 235 150 C 280 140 340 175 344 250 C 346 285 315 296 278 287 C 245 279 235 252 234 205 Z';
+
+function scAirway(hl){
+  const on={nose:['nose','pharynx'],trachea:['larynx','trachea'],bronchi:['bronchi'],alveoli:['alveoli']}[hl]||[];
+  const h=k=>on.includes(k);
+  let b='';
+  b+=`<g><path d="${LUNG_L}" fill="var(--lung)" fill-opacity=".55"/><path d="${LUNG_R}" fill="var(--lung)" fill-opacity=".55"/></g>`;
+  b+=`<g><path d="M 70 302 Q 220 258 370 302" fill="none" stroke="var(--muscle)" stroke-width="6" stroke-linecap="round"/></g>`;
+  b+=`<g><path d="M 178 30 Q 205 16 236 30 Q 242 46 228 58 L 190 58 Q 174 48 178 30 Z" fill="var(--tissue)"${hlAttr(h('nose'))}/></g>`;
+  b+=`<g><path d="M 214 56 L 217 100" stroke="var(--tissue-dark)" stroke-width="12" stroke-linecap="round"${h('pharynx')?` class="pulse" style="stroke:${HL}"`:''}/></g>`;
+  b+=`<g><rect x="207" y="98" width="22" height="22" rx="5" fill="var(--tissue-dark)"${hlAttr(h('larynx'))}/></g>`;
+  let rings='';for(let y=124;y<168;y+=7)rings+=`<line x1="211" y1="${y}" x2="225" y2="${y}" stroke="var(--card)" stroke-width="2"/>`;
+  b+=`<g><rect x="211" y="120" width="14" height="50" rx="3" fill="var(--tissue-dark)"${hlAttr(h('trachea'))}/>${rings}</g>`;
+  const br=h('bronchi')?HL:'var(--tissue-dark)';
+  b+=`<g${h('bronchi')?' class="pulse"':''}><path d="M 218 168 L 176 200 M 218 168 L 262 200" stroke="${br}" stroke-width="9" stroke-linecap="round" fill="none"/>
+     <path d="M 176 200 L 150 226 M 176 200 L 172 242 M 150 226 L 134 252 M 150 226 L 156 264 M 262 200 L 288 226 M 262 200 L 266 242 M 288 226 L 304 252 M 288 226 L 282 264" stroke="${br}" stroke-width="4" stroke-linecap="round" fill="none"/></g>`;
+  let alv='';[[0,0],[20,-6],[-18,-8],[10,17],[-12,15],[28,12],[-28,10],[2,-22]].forEach(([dx,dy])=>alv+=`<circle cx="${382+dx}" cy="${92+dy}" r="11" fill="var(--lung)" stroke="${h('alveoli')?HL:'var(--border)'}" stroke-width="${h('alveoli')?2.5:1}"/>`);
+  b+=`<g${h('alveoli')?' class="pulse"':''}><line x1="282" y1="264" x2="368" y2="112" stroke="var(--border)" stroke-dasharray="4 4"/>${alv}<circle cx="382" cy="92" r="48" fill="none" stroke="var(--border)"/></g>`;
+  b+=leader(20,36,178,40,'Nasal cavity',h('nose'),'start');
+  b+=leader(20,80,210,80,'Pharynx',h('pharynx'),'start');
+  b+=leader(20,112,206,110,'Larynx',h('larynx'),'start');
+  b+=leader(20,146,210,146,'Trachea',h('trachea'),'start');
+  b+=leader(20,196,172,203,'Bronchi',h('bronchi'),'start');
+  b+=leader(20,240,150,240,'Bronchioles',h('bronchi'),'start');
+  b+=`<g>${tx(382,160,'Alveoli',{b:h('alveoli'),fill:h('alveoli')?HL:''})}</g>`;
+  b+=`<g>${tx(220,326,'Diaphragm',{size:13})}</g>`;
+  b+=`<g>${tx(100,326,'Right lung: 3 lobes',{size:11})}${tx(345,326,'Left lung: 2 lobes',{size:11})}</g>`;
+  if(M){const p='M 206 34 L 214 58 L 217 100 L 218 168 L 176 200 L 150 226 L 156 264';
+    b+=`<g>${[0,1,2].map(i=>`<circle r="4" fill="var(--viz-series-1)"><animateMotion dur="3s" begin="${i}s" repeatCount="indefinite" path="${p}"/></circle>`).join('')}</g>`;}
+  return {body:b,height:334,width:SW};
+}
+function scChest(phase){
+  const inh=phase==='in';
+  const s0=inh?1:1.1,s1=inh?1.1:1,d0=inh?'M 70 300 Q 220 238 370 300':'M 70 300 Q 220 272 370 300',d1=inh?'M 70 300 Q 220 272 370 300':'M 70 300 Q 220 238 370 300';
+  let ribs='';for(let i=0;i<6;i++){const y=130+i*26;ribs+=`<path d="M 218 ${y-14} Q 150 ${y-20} 92 ${y+18}" fill="none" stroke="var(--bone)" stroke-width="5" stroke-linecap="round"/><path d="M 222 ${y-14} Q 290 ${y-20} 348 ${y+18}" fill="none" stroke="var(--bone)" stroke-width="5" stroke-linecap="round"/>`;}
+  let b=`<g>${ribs}</g>`;
+  b+=`<g><g transform="translate(220 260)"><g transform="scale(${s1})">${M?`<animateTransform attributeName="transform" type="scale" from="${s0}" to="${s1}" dur="1.4s" fill="freeze"/>`:''}<g transform="translate(-220 -260)"><path d="${LUNG_L}" fill="var(--lung)" fill-opacity=".7"/><path d="${LUNG_R}" fill="var(--lung)" fill-opacity=".7"/></g></g></g></g>`;
+  b+=`<g><rect x="211" y="60" width="14" height="95" rx="3" fill="var(--tissue-dark)"/></g>`;
+  b+=`<g><path d="${d1}" fill="none" stroke="var(--muscle)" stroke-width="7" stroke-linecap="round">${M?`<animate attributeName="d" from="${d0}" to="${d1}" dur="1.4s" fill="freeze"/>`:''}</path></g>`;
+  b+=inh?arrow(218,14,218,54,'var(--viz-series-1)',3):arrow(218,54,218,14,'var(--viz-series-1)',3);
+  b+=`<g>${tx(240,30,inh?'Air flows in':'Air flows out',{a:'start',b:true})}</g>`;
+  b+=inh?arrow(220,246,220,284,'var(--muscle)',3):arrow(220,284,220,250,'var(--muscle)',3);
+  b+=`<g>${tx(220,320,inh?'Diaphragm contracts and flattens':'Diaphragm relaxes and domes up',{b:true})}</g>`;
+  b+=`<g>${tx(20,70,inh?'Chest volume ↑':'Chest volume ↓',{a:'start'})}${tx(20,92,inh?'Lung pressure ↓':'Lung pressure ↑',{a:'start'})}${tx(20,114,inh?'(below atmospheric)':'(above atmospheric)',{a:'start',size:12})}</g>`;
+  return {body:b,height:332,width:SW};
+}
+function wavePath(fn,x0=40,x1=420){let d='';for(let x=x0;x<=x1;x+=2){const y=fn(x-x0);d+=(x===x0?'M':' L')+` ${x} ${y.toFixed(1)}`;}return d;}
+function scWave(p){
+  const base=150,sp={eupnea:[30,80],tachypnea:[16,34],hyperpnea:[60,62],apnea:[30,80]}[p];
+  const f=x=>{if(p==='apnea'&&x>150&&x<290)return base;return base-sp[0]*(1-Math.cos(2*Math.PI*x/sp[1]))/2;};
+  const names={eupnea:'Eupnea: normal, regular',tachypnea:'Tachypnea: fast and often shallow',hyperpnea:'Hyperpnea: deeper (exercise)',apnea:'Apnea: a pause in breathing'};
+  let b=`<g><line x1="40" y1="160" x2="420" y2="160" stroke="var(--border)"/><line x1="40" y1="40" x2="40" y2="160" stroke="var(--border)"/>${tx(230,184,'Time →',{size:12})}${tx(30,100,'Volume',{size:12,a:'end'})}</g>`;
+  if(p!=='eupnea')b+=`<path d="${wavePath(x=>base-30*(1-Math.cos(2*Math.PI*x/80))/2)}" fill="none" stroke="var(--border)" stroke-width="1.5" stroke-dasharray="4 4"/>`;
+  b+=`<path d="${wavePath(f)}" fill="none" stroke="${HL}" stroke-width="3"/>`;
+  b+=`<g>${tx(230,24,names[p],{b:true})}</g>`;
+  if(p!=='eupnea')b+=`<g>${tx(420,200,'dashed = normal breathing',{a:'end',size:11})}</g>`;
+  return {body:b,height:210,width:SW};
+}
+const SPIRO_N={IRV:3100,TV:500,ERV:1200,RV:1200};
+function spiroBody(d,hl,opt={}){
+  const top=d.IRV+d.TV+d.ERV+d.RV,Y=v=>255-v/6500*215,frc=d.ERV+d.RV,pk=frc+d.TV;
+  const pts=[];let x=30;
+  const tid=n=>{for(let i=0;i<n;i++){pts.push([x,frc]);pts.push([x+12,pk]);x+=24;}};
+  tid(4);pts.push([x,frc]);pts.push([x+22,top]);pts.push([x+46,d.RV]);x+=60;tid(3);pts.push([x,frc]);
+  let b=`<g><line x1="26" y1="255" x2="300" y2="255" stroke="var(--border)"/><line x1="26" y1="30" x2="26" y2="255" stroke="var(--border)"/>${[0,2000,4000,6000].map(v=>`<line x1="22" y1="${Y(v)}" x2="26" y2="${Y(v)}" stroke="var(--border)"/>${tx(20,Y(v)+4,v/1000+' L',{a:'end',size:10})}`).join('')}</g>`;
+  b+=`<g><path class="${opt.cls||''}" d="${pts.map((p,i)=>(i?'L':'M')+` ${p[0]} ${Y(p[1]).toFixed(1)}`).join(' ')}" fill="none" stroke="var(--viz-series-1)" stroke-width="2.5" stroke-linejoin="round"/></g>`;
+  const br=(x,v0,v1,label,on)=>`<g${on?' class="pulse"':''}><line x1="${x}" y1="${Y(v0)}" x2="${x}" y2="${Y(v1)}" stroke="${on?HL:'var(--border)'}" stroke-width="${on?4:2}"/><line x1="${x-4}" y1="${Y(v0)}" x2="${x+4}" y2="${Y(v0)}" stroke="${on?HL:'var(--border)'}" stroke-width="2"/><line x1="${x-4}" y1="${Y(v1)}" x2="${x+4}" y2="${Y(v1)}" stroke="${on?HL:'var(--border)'}" stroke-width="2"/>${tx(x+7,(Y(v0)+Y(v1))/2+4,label,{a:'start',size:11,b:on,fill:on?HL:''})}</g>`;
+  const H=k=>hl==='all'||(hl==='TV'&&k==='TV')||(hl==='IRV'&&(k==='IRV'||k==='ERV'))||(hl==='VC'&&(k==='VC'||k==='RV'));
+  b+=br(312,frc+d.TV,top,'IRV',H('IRV'))+br(312,frc,frc+d.TV,'TV',H('TV'))+br(312,d.RV,frc,'ERV',H('ERV'))+br(312,0,d.RV,'RV',H('RV'));
+  b+=br(362,d.RV,top,'VC',H('VC'))+br(404,0,top,'TLC',hl==='all');
+  b+=`<g><line x1="26" y1="${Y(frc)}" x2="300" y2="${Y(frc)}" stroke="var(--border)" stroke-dasharray="3 5"/>${tx(296,Y(frc)-5,'FRC',{a:'end',size:10})}</g>`;
+  return b;
+}
+function fevBody(list){
+  const X=t=>50+t/6*350,Y=v=>250-v/5000*200;
+  let b=`<g><line x1="50" y1="250" x2="410" y2="250" stroke="var(--border)"/><line x1="50" y1="40" x2="50" y2="250" stroke="var(--border)"/>${[0,1,2,3,4,5,6].map(t=>tx(X(t),266,t+' s',{size:10})).join('')}${[0,1,2,3,4,5].map(v=>tx(44,Y(v*1000)+4,v,{a:'end',size:10})).join('')}${tx(18,145,'Liters out',{size:11,a:'middle'})}</g>`;
+  b+=`<g><line x1="${X(1)}" y1="40" x2="${X(1)}" y2="250" stroke="var(--border)" stroke-dasharray="4 4"/>${tx(X(1)+4,52,'1 second',{a:'start',size:11})}</g>`;
+  list.forEach((c,i)=>{const tau=-1/Math.log(1-c.ratio);let d='';for(let t=0;t<=6.001;t+=.1)d+=(t?' L':'M')+` ${X(t).toFixed(1)} ${Y(c.FVC*(1-Math.exp(-t/tau))).toFixed(1)}`;
+    const fev=c.FVC*c.ratio;
+    b+=`<path d="${d}" fill="none" stroke="${c.color}" stroke-width="3" ${c.dash?'stroke-dasharray="7 5"':''}/>`;
+    b+=`<g><circle cx="${X(1)}" cy="${Y(fev)}" r="5" fill="${c.color}"/>${tx(X(6),Y(c.FVC)-8,`${c.label}: FEV₁/FVC ${c.ratio.toFixed(2)}`,{a:'end',size:12,b:true,fill:c.color})}</g>`;});
+  return b;
+}
+function scSpiro(hl){
+  if(hl==='fev')return {body:fevBody([{FVC:4800,ratio:.8,label:'Healthy',color:'var(--viz-series-1)'},{FVC:3000,ratio:.5,label:'Obstructed',color:'var(--viz-series-2)',dash:true}])+`<g>${tx(230,24,'Forced exhale after a full breath in',{b:true})}</g>`,height:276,width:SW};
+  return {body:spiroBody(SPIRO_N,hl),height:270,width:SW};
+}
+const sat=(p,p50)=>p<=0?0:100*Math.pow(p,2.7)/(Math.pow(p,2.7)+Math.pow(p50,2.7));
+function curvePath(p50,X,Y){let d='';for(let p=0;p<=100;p+=1)d+=(p?' L':'M')+` ${X(p).toFixed(1)} ${Y(sat(p,p50)).toFixed(1)}`;return d;}
+function curveAxes(X,Y){return `<g><line x1="${X(0)}" y1="${Y(0)}" x2="${X(100)}" y2="${Y(0)}" stroke="var(--border)"/><line x1="${X(0)}" y1="${Y(0)}" x2="${X(0)}" y2="${Y(100)}" stroke="var(--border)"/>${[0,20,40,60,80,100].map(p=>tx(X(p),Y(0)+16,p,{size:10})).join('')}${[0,50,100].map(s=>tx(X(0)-6,Y(s)+4,s+'%',{a:'end',size:10})).join('')}${tx(X(50),Y(0)+34,'PO₂ (mmHg)',{size:12})}</g>`+
+  `<g><line x1="${X(40)}" y1="${Y(0)}" x2="${X(40)}" y2="${Y(100)}" stroke="var(--border)" stroke-dasharray="4 4"/>${tx(X(40),Y(100)-6,'Resting tissue',{size:10})}<line x1="${X(100)}" y1="${Y(0)}" x2="${X(100)}" y2="${Y(100)}" stroke="var(--border)" stroke-dasharray="4 4"/>${tx(X(100)-2,Y(100)-6,'Lungs',{size:10,a:'end'})}</g>`;}
+function scCurve(shift){
+  const X=p=>60+p*3.5,Y=s=>240-s*2;
+  let b=curveAxes(X,Y);
+  b+=`<path d="${curvePath(26.8,X,Y)}" fill="none" stroke="${shift==='none'?HL:'var(--border)'}" stroke-width="${shift==='none'?3:2}" ${shift==='none'?'':'stroke-dasharray="6 5"'}/>`;
+  if(shift!=='none'){const p50=shift==='right'?36:18,col=shift==='right'?'var(--viz-series-2)':'var(--viz-series-4)';
+    b+=`<path d="${curvePath(p50,X,Y)}" fill="none" stroke="${col}" stroke-width="3"/>`;
+    b+=shift==='right'?arrow(X(28),Y(55),X(42),Y(55),col,2.5):arrow(X(32),Y(55),X(18),Y(55),col,2.5);
+    b+=`<g>${tx(X(100),Y(18),shift==='right'?'Right shift: ↑CO₂, ↑H⁺, ↑temp, ↑2,3-BPG':'Left shift: fetal Hb, CO, cold, alkaline',{a:'end',size:12,b:true,fill:col})}</g>`;}
+  else b+=`<g><circle cx="${X(40)}" cy="${Y(sat(40,26.8))}" r="5" fill="${HL}"/>${tx(X(40)+8,Y(sat(40,26.8))+16,'≈75% at 40 mmHg',{a:'start',size:12})}<circle cx="${X(100)}" cy="${Y(sat(100,26.8))}" r="5" fill="${HL}"/>${tx(X(100)-8,Y(sat(100,26.8))+18,'≈97% in lungs',{a:'end',size:12})}</g>`;
+  b+=`<g>${tx(230,22,'Hemoglobin saturation vs PO₂',{b:true})}</g>`;
+  return {body:b,height:286,width:SW};
+}
+function scAlveolus(){
+  let b=`<g><circle cx="130" cy="150" r="96" fill="var(--lung)" fill-opacity=".45" stroke="var(--border)"/>${tx(120,140,'Alveolus',{b:true})}${tx(120,162,'PO₂ ≈ 100',{size:12})}${tx(120,180,'PCO₂ ≈ 40',{size:12})}</g>`;
+  b+=`<g><rect x="250" y="30" width="70" height="240" rx="30" fill="var(--blood)" fill-opacity=".18" stroke="var(--blood)"/>${tx(345,48,'Blood in',{a:'start',size:12,b:true})}${tx(345,66,'PO₂ 40, PCO₂ 45',{a:'start',size:11})}${tx(345,238,'Blood out',{a:'start',size:12,b:true})}${tx(345,256,'PO₂ ≈ 100, PCO₂ 40',{a:'start',size:11})}</g>`;
+  if(M)b+=`<g>${[0,1,2,3].map(i=>`<ellipse rx="12" ry="7" fill="var(--blood)"><animateMotion dur="4s" begin="${i}s" repeatCount="indefinite" path="M 285 40 L 285 262"/></ellipse>`).join('')}</g>`;
+  else b+=`<g>${[70,130,190,240].map(y=>`<ellipse cx="285" cy="${y}" rx="12" ry="7" fill="var(--blood)"/>`).join('')}</g>`;
+  b+=arrow(200,118,262,118,'var(--viz-series-1)',3)+`<g>${tx(230,108,'O₂',{b:true,fill:'var(--viz-series-1)'})}</g>`;
+  b+=arrow(262,190,200,190,'var(--viz-series-2)',3)+`<g>${tx(230,182,'CO₂',{b:true,fill:'var(--viz-series-2)'})}</g>`;
+  b+=`<g>${tx(232,292,'Thin wall: type I cells + capillary',{size:12})}</g>`;
+  return {body:b,height:302,width:SW};
+}
+function scChain(title,items){
+  let y=40,b=`<g>${tx(220,22,title,{b:true})}</g>`;
+  items.forEach((it,i)=>{const lines=wrapText(it,46),h=18+lines.length*18;
+    b+=`<g><rect x="30" y="${y}" width="380" height="${h}" rx="10" fill="var(--accent-soft)" stroke="var(--accent)" stroke-opacity=".35"/>${lines.map((l,k)=>tx(220,y+22+k*18,l,{size:14})).join('')}</g>`;
+    y+=h;if(i<items.length-1){b+=arrow(220,y+2,220,y+18,'var(--accent)',2);y+=22;}});
+  return {body:b,height:y+10,width:SW};
+}
+function scCards(items){
+  const n=items.length,cols=n>=4?2:1,cw=cols===2?205:410,max=cols===2?24:50;let b='',y=10,col=0,rowH=0;
+  items.forEach(([t,s],i)=>{const lines=wrapText(s,max),h=40+lines.length*17,x=15+col*(cw+10),c=`var(--viz-series-${i%4+1})`;
+    b+=`<g><rect x="${x}" y="${y}" width="${cw}" height="${h}" rx="10" fill="var(--card-2)" stroke="var(--line)"/><rect x="${x}" y="${y}" width="6" height="${h}" rx="3" fill="${c}"/>${tx(x+16,y+23,t,{a:'start',b:true,size:14})}${lines.map((l,k)=>tx(x+16,y+42+k*17,l,{a:'start',size:13})).join('')}</g>`;
+    rowH=Math.max(rowH,h);col++;if(col===cols){col=0;y+=rowH+10;rowH=0;}});
+  if(col)y+=rowH+10;
+  return {body:b,height:y,width:SW};
+}
+function giParts(on){
+  const h=k=>on.includes(k),st=(k,col,w)=>`fill="none" stroke="${h(k)?HL:col}" stroke-width="${w}" stroke-linecap="round" stroke-linejoin="round"${h(k)?' class="pulse"':''}`;
+  let b='';
+  b+=`<g><path d="M 140 302 L 136 214 Q 136 204 146 204 L 306 204 Q 316 204 316 214 L 314 296 Q 300 318 240 316" ${st('large','var(--gut-2)',16)}/><path d="M 138 304 L 130 322" ${st('large','var(--gut-2)',6)}/></g>`;
+  b+=`<g><path d="M 246 194 C 300 204 300 226 232 226 C 166 226 166 242 232 244 C 298 246 298 262 232 264 C 168 264 168 282 228 284 C 196 288 170 294 146 296" ${st('small','var(--gut-1)',10)}/></g>`;
+  b+=`<g><path d="M 118 120 C 150 98 238 108 242 124 C 236 150 196 166 154 170 C 128 172 108 150 118 120 Z" fill="var(--liver)"${hlAttr(h('liver'))}/><ellipse cx="176" cy="172" rx="11" ry="7" fill="var(--gall)"${hlAttr(h('liver'))}/></g>`;
+  b+=`<g><path d="M 222 42 L 224 112" ${st('esophagus','var(--tissue-dark)',10)}/></g>`;
+  b+=`<g><path d="M 224 108 C 258 94 304 108 302 140 C 300 176 266 194 240 186 C 226 182 226 168 238 161 C 252 153 254 132 224 122 Z" fill="var(--stomach)"${hlAttr(h('stomach'))}/></g>`;
+  b+=`<g><path d="M 206 196 C 236 189 270 191 296 183 L 298 193 C 270 203 236 206 206 207 Z" fill="var(--pancreas)"${hlAttr(h('pancreas'))}/></g>`;
+  b+=`<g><ellipse cx="222" cy="30" rx="30" ry="12" fill="var(--tissue)"${hlAttr(h('mouth'))}/></g>`;
+  return b;
+}
+function scGI(hl){
+  const on={mouth:['mouth'],esophagus:['esophagus'],stomach:['stomach'],small:['small'],large:['large'],liver:['liver'],pancreas:['pancreas']}[hl]||[];
+  const h=k=>on.includes(k);
+  let b=giParts(on);
+  b+=leader(20,30,192,30,'Mouth',h('mouth'),'start')+leader(20,128,122,128,'Liver',h('liver'),'start')+leader(20,176,165,174,'Gallbladder',h('liver'),'start')+leader(20,250,136,250,'Large intestine',h('large'),'start')+leader(20,318,130,320,'Appendix',false,'start');
+  b+=leader(420,76,228,76,'Esophagus',h('esophagus'),'end')+leader(420,130,300,130,'Stomach',h('stomach'),'end')+leader(420,190,296,188,'Pancreas',h('pancreas'),'end')+leader(420,250,290,250,'Small intestine',h('small'),'end')+leader(420,312,300,310,'Rectum',h('large'),'end');
+  return {body:b,height:332,width:SW};
+}
+const WALL_R={serosa:128,longitudinal:120,circular:104,submucosa:86,mucosa:68};
+function wallBody(hl,clickable){
+  const cx=150,cy=150,on=k=>k===hl||(hl==='muscularis'&&(k==='longitudinal'||k==='circular'));
+  const ring=(k,r,fill)=>`<g${on(k)?' class="pulse"':''}><circle cx="${cx}" cy="${cy}" r="${r}" fill="${fill}" stroke="${on(k)?HL:'var(--border)'}" stroke-width="${on(k)?3:1}"${clickable?` data-layer="${k==='longitudinal'||k==='circular'?'muscularis':k}" style="cursor:pointer"`:''}/></g>`;
+  let b=ring('serosa',128,'var(--serosa)')+ring('longitudinal',120,'var(--muscle-soft)')+ring('circular',104,'var(--muscle)')+ring('submucosa',86,'var(--submucosa)');
+  let d='';for(let i=0;i<=180;i++){const a=i/180*2*Math.PI,r=56+10*Math.max(0,Math.sin(a*16));d+=(i?'L':'M')+` ${(cx+r*Math.cos(a)).toFixed(1)} ${(cy+r*Math.sin(a)).toFixed(1)} `;}
+  b+=`<g${on('mucosa')?' class="pulse"':''}><circle cx="${cx}" cy="${cy}" r="68" fill="var(--mucosa)" stroke="${on('mucosa')?HL:'var(--border)'}" stroke-width="${on('mucosa')?3:1}"${clickable?' data-layer="mucosa" style="cursor:pointer"':''}/><path d="${d}Z" fill="var(--card)" stroke="var(--mucosa-dark)"${clickable?' data-layer="mucosa" style="cursor:pointer"':''}/></g>`;
+  b+=`<g>${tx(cx,cy+4,'Lumen',{size:12})}</g>`;
+  const L=(y,ang,r,label,k)=>{const a=ang*Math.PI/180;return leader(300,y,cx+r*Math.cos(a),cy+r*Math.sin(a),label,on(k),'start');};
+  b+=L(30,-62,124,'Serosa',on('serosa')?'serosa':'serosa')+L(80,-28,112,'Muscularis: longitudinal','longitudinal')+L(112,-12,96,'Muscularis: circular','circular')+L(170,10,78,'Submucosa','submucosa')+L(220,40,62,'Mucosa','mucosa');
+  return b;
+}
+function scWall(hl){return {body:wallBody(hl,false),height:300,width:SW};}
+function liningBody(hl){
+  const P=[['esophagus','Esophagus','Stratified squamous',10,10],['stomach','Stomach','Simple columnar + gastric pits',225,10],['small','Small intestine','Columnar cells on villi',10,150],['large','Large intestine','Columnar + goblet cells, crypts',225,150]];
+  let b='';
+  P.forEach(([k,t,s,x,y])=>{const on=k===hl;
+    let art='';const bx=x+12,by=y+50,bw=181;
+    if(k==='esophagus'){for(let r=0;r<5;r++)for(let c=0;c<9;c++)art+=`<ellipse cx="${bx+10+c*20+(r%2)*8}" cy="${by+8+r*12}" rx="${r<2?10:8}" ry="${r<2?3.5:5}" fill="var(--mucosa)" stroke="var(--mucosa-dark)" stroke-width=".7"/>`;}
+    if(k==='stomach'){for(let c=0;c<12;c++){const pit=c>=5&&c<=6;art+=`<rect x="${bx+c*15}" y="${by+(pit?22:6)}" width="13" height="${pit?40:56}" rx="2" fill="var(--mucosa)" stroke="var(--mucosa-dark)" stroke-width=".7"/>`;}art+=tx(bx+90,by+16,'pit',{size:10});}
+    if(k==='small'){for(let v=0;v<3;v++){const vx=bx+20+v*60;art+=`<path d="M ${vx} ${by+70} L ${vx} ${by+14} Q ${vx+16} ${by-6} ${vx+32} ${by+14} L ${vx+32} ${by+70}" fill="var(--mucosa)" stroke="var(--mucosa-dark)"/>`;for(let m=0;m<6;m++)art+=`<line x1="${vx+2+m*5.5}" y1="${by+8-(m>0&&m<5?4:0)}" x2="${vx+2+m*5.5}" y2="${by+2-(m>0&&m<5?4:0)}" stroke="var(--mucosa-dark)"/>`;}}
+    if(k==='large'){art+=`<rect x="${bx}" y="${by}" width="${bw}" height="66" fill="var(--mucosa)" stroke="var(--mucosa-dark)"/>`;[40,110].forEach(cxp=>{art+=`<rect x="${bx+cxp}" y="${by}" width="26" height="56" fill="var(--card)" stroke="var(--mucosa-dark)"/>`;for(let g=0;g<3;g++)art+=`<ellipse cx="${bx+cxp-6}" cy="${by+12+g*16}" rx="5" ry="6" fill="var(--card)" stroke="var(--mucosa-dark)" stroke-width=".7"/><ellipse cx="${bx+cxp+32}" cy="${by+12+g*16}" rx="5" ry="6" fill="var(--card)" stroke="var(--mucosa-dark)" stroke-width=".7"/>`;});}
+    b+=`<g data-region="${k}"${on?' class="pulse"':''}><rect x="${x}" y="${y}" width="205" height="130" rx="10" fill="var(--card)" stroke="${on?HL:'var(--line)'}" stroke-width="${on?3:1}"/>${tx(x+12,y+20,t,{a:'start',b:true,size:13,fill:on?HL:''})}${tx(x+12,y+37,s,{a:'start',size:11})}${art}</g>`;});
+  return b;
+}
+function scLining(hl){return {body:liningBody(hl),height:290,width:SW};}
+function scImmap(hl){
+  const on=k=>({primary:['marrow','thymus'],nodes:['nodes'],spleen:['spleen'],skin:['skin','tonsils']}[hl]||[]).includes(k);
+  const sk=on('skin');
+  let b=`<g><circle cx="220" cy="44" r="26" fill="var(--skin)" stroke="${sk?HL:'var(--border)'}" stroke-width="${sk?3:1}"/><rect x="208" y="66" width="24" height="16" fill="var(--skin)"/><rect x="172" y="80" width="96" height="130" rx="26" fill="var(--skin)" stroke="${sk?HL:'var(--border)'}" stroke-width="${sk?3:1}"/>
+    <path d="M 176 92 L 140 190 M 264 92 L 300 190" stroke="var(--skin)" stroke-width="18" stroke-linecap="round"/><rect x="186" y="200" width="30" height="122" rx="12" fill="var(--skin)" stroke="${sk?HL:'var(--border)'}" stroke-width="${sk?3:1}"/><rect x="224" y="200" width="30" height="122" rx="12" fill="var(--skin)" stroke="${sk?HL:'var(--border)'}" stroke-width="${sk?3:1}"/></g>`;
+  b+=`<g${on('marrow')?' class="pulse"':''}><rect x="196" y="214" width="10" height="90" rx="5" fill="var(--bone)" stroke="${on('marrow')?HL:'var(--border)'}" stroke-width="${on('marrow')?3:1}"/><rect x="234" y="214" width="10" height="90" rx="5" fill="var(--bone)" stroke="${on('marrow')?HL:'var(--border)'}" stroke-width="${on('marrow')?3:1}"/><rect x="199" y="226" width="4" height="66" fill="var(--blood)"/><rect x="237" y="226" width="4" height="66" fill="var(--blood)"/></g>`;
+  b+=`<g${on('thymus')?' class="pulse"':''}><path d="M 214 96 C 204 104 206 124 216 122 L 220 104 L 224 122 C 234 124 236 104 226 96 Z" fill="var(--thymus)" stroke="${on('thymus')?HL:'var(--border)'}" stroke-width="${on('thymus')?3:1}"/></g>`;
+  b+=`<g${on('spleen')?' class="pulse"':''}><ellipse cx="250" cy="146" rx="11" ry="18" fill="var(--blood)" fill-opacity=".75" stroke="${on('spleen')?HL:'var(--border)'}" stroke-width="${on('spleen')?3:1}"/></g>`;
+  b+=`<g${on('tonsils')?' class="pulse"':''}><ellipse cx="212" cy="60" rx="4" ry="6" fill="var(--node)" stroke="${on('tonsils')?HL:'none'}" stroke-width="2"/><ellipse cx="228" cy="60" rx="4" ry="6" fill="var(--node)" stroke="${on('tonsils')?HL:'none'}" stroke-width="2"/></g>`;
+  const nodes=[[204,76],[236,76],[182,96],[258,96],[214,162],[226,170],[204,204],[236,204]];
+  b+=`<g${on('nodes')?' class="pulse"':''}><path d="M 204 76 L 182 96 L 214 162 L 204 204 M 236 76 L 258 96 L 226 170 L 236 204 M 214 162 L 226 170" fill="none" stroke="var(--node)" stroke-width="1.5"/>${nodes.map(([x,y])=>`<circle cx="${x}" cy="${y}" r="${on('nodes')?6:4.5}" fill="var(--node)" stroke="${on('nodes')?HL:'none'}" stroke-width="2"/>`).join('')}</g>`;
+  b+=leader(20,60,206,60,'Tonsils (MALT)',on('tonsils'),'start')+leader(20,110,212,110,'Thymus',on('thymus'),'start')+leader(20,250,196,250,'Bone marrow',on('marrow'),'start')+leader(20,300,186,300,'Skin',sk,'start');
+  b+=leader(420,86,240,78,'Lymph nodes',on('nodes'),'end')+leader(420,146,262,146,'Spleen',on('spleen'),'end')+leader(420,204,240,204,'Lymph nodes (groin)',on('nodes'),'end');
+  return {body:b,height:334,width:SW};
+}
+function respCurves(mode){
+  const g=(d,c,w,h)=>h*Math.exp(-Math.pow((d-c)/w,2));
+  const sig=(d,c,w,h)=>h/(1+Math.exp(-(d-c)/w));
+  if(mode==='primary')return{IgM:d=>g(d,11,4,45),IgG:d=>sig(d,17,2.5,60)*Math.exp(-Math.max(0,d-26)/40)};
+  return{IgM:d=>g(d,11,4,45)+g(d,37,3,15),IgG:d=>(d<30?sig(d,17,2.5,60)*Math.exp(-Math.max(0,d-26)/40):sig(30,17,2.5,60)*Math.exp(-4/40)+sig(d,35,1.4,170)*Math.exp(-Math.max(0,d-42)/50))};
+}
+function scResponse(mode){
+  const X=d=>50+d*6.2,Y=v=>250-v*0.95,c=respCurves(mode);
+  let b=`<g><line x1="50" y1="250" x2="420" y2="250" stroke="var(--border)"/><line x1="50" y1="40" x2="50" y2="250" stroke="var(--border)"/>${[0,10,20,30,40,50,60].map(d=>tx(X(d),266,d,{size:10})).join('')}${tx(235,284,'Days',{size:12})}${tx(18,150,'Antibody',{size:11})}</g>`;
+  const path=f=>{let d='';for(let t=0;t<=60;t+=.5)d+=(t?' L':'M')+` ${X(t).toFixed(1)} ${Y(f(t)).toFixed(1)}`;return d;};
+  b+=`<path d="${path(c.IgM)}" fill="none" stroke="var(--viz-series-4)" stroke-width="3"/>`;
+  b+=`<path d="${path(c.IgG)}" fill="none" stroke="var(--viz-series-1)" stroke-width="3"/>`;
+  b+=arrow(X(0),60,X(0),82,'var(--bad)',2.5)+`<g>${tx(X(0)+6,56,'1st exposure',{a:'start',size:11,b:true})}</g>`;
+  if(mode==='secondary')b+=arrow(X(30),60,X(30),82,'var(--bad)',2.5)+`<g>${tx(X(30)+6,56,'2nd exposure',{a:'start',size:11,b:true})}</g>`;
+  b+=`<g>${tx(420,26,'IgM',{a:'end',b:true,fill:'var(--viz-series-4)'})}${tx(380,26,'IgG',{a:'end',b:true,fill:'var(--viz-series-1)'})}</g>`;
+  return {body:b,height:292,width:SW};
+}
+function scene(f){
+  switch(f.s){
+    case 'airway':return scAirway(f.hl);
+    case 'chest':return scChest(f.phase);
+    case 'wave':return scWave(f.p);
+    case 'spiro':return scSpiro(f.hl);
+    case 'curve':return scCurve(f.shift);
+    case 'alveolus':return scAlveolus();
+    case 'chain':return scChain(f.title,f.items);
+    case 'cards':return scCards(f.items);
+    case 'gi':return scGI(f.hl);
+    case 'wall':return scWall(f.hl);
+    case 'lining':return scLining(f.hl);
+    case 'immap':return scImmap(f.hl);
+    case 'response':return scResponse(f.mode);
+  }
+  return {body:tx(220,40,'(diagram)'),height:60,width:SW};
+}
+function diagram(l,s){return scene(l.guide[s].fig);}
+
+
+/* ===== state ===== */
+const MODULES=[
+  {name:'Respiratory system',sub:'Airways, ventilation, gas exchange'},
+  {name:'Digestive system',sub:'Organs, enzymes, diseases'},
+  {name:'Immune system',sub:'Innate, adaptive, disorders'},
+  {name:'All labs',sub:'Seven hands-on simulators',labs:true}];
+const LEVELS=['All levels','State & Nationals','Nationals only'];
+const LABS_INFO=[
+  ['breath','Breathing pump'],['spiro','Spirogram reader'],['o2','Oxygen dissociation curve'],
+  ['gut','Digestion journey'],['wall','Gut wall explorer'],['immune','Immune response timeline'],['hyper','Hypersensitivity sorter']];
+const KEY='body-lab-v1';
+let S={level:0,module:0,lesson:{},tab:'learn',steps:{},ans:{},lab:'breath'};
+try{const d=JSON.parse(localStorage.getItem(KEY)||'null');if(d&&typeof d==='object')S=Object.assign(S,d);}catch(e){$('#savenote').textContent='Progress can’t be saved in this browser.';}
+function save(){try{localStorage.setItem(KEY,JSON.stringify(S));}catch(e){}}
+const byId=Object.fromEntries(LESSONS.map(l=>[l.id,l]));
+const eligible=l=>l.level<=S.level;
+const lessonsOf=m=>LESSONS.filter(l=>l.module===m&&eligible(l));
+const solved=l=>(S.ans[l.id]||[]).filter((a,i)=>a===l.questions[i].answer).length;
+let stopTimers=[];
+function clearTimers(){stopTimers.forEach(f=>f());stopTimers=[];}
+
+/* ===== rendering ===== */
+function renderModules(){
+  $('#modules').innerHTML=MODULES.map((m,i)=>`<button class="mod" data-m="${i}" aria-pressed="${S.module===i}"><b>${i<3?(i+1)+'. ':''}${esc(m.name)}</b><span>${esc(m.sub)}</span></button>`).join('');
+  document.querySelectorAll('.mod').forEach(b=>b.onclick=()=>{S.module=+b.dataset.m;S.tab='learn';save();render();});
+}
+function currentLesson(){
+  const list=lessonsOf(S.module);if(!list.length)return null;
+  let l=byId[S.lesson[S.module]];if(!l||!list.includes(l))l=list[0];return l;
+}
+function render(){
+  if(!MODULES[S.module])S.module=0;
+  clearTimers();renderModules();renderProgress();
+  const main=$('#main');
+  if(MODULES[S.module].labs){renderLabsPage(main);return;}
+  const list=lessonsOf(S.module),l=currentLesson();
+  if(!l){main.innerHTML='<div class="card">No lessons at this level.</div>';return;}
+  const chips=list.map(x=>`<button class="chip" data-l="${esc(x.id)}" aria-pressed="${x===l}">${solved(x)===3?'<span class="done" aria-label="complete">✓</span>':''}${esc(x.title)}${x.level?`<span class="badge">${x.level===1?'S/N':'N'}</span>`:''}</button>`).join('');
+  main.innerHTML=`<div class="lessons" role="list">${chips}</div><div class="card" id="lesson"></div>`;
+  main.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{S.lesson[S.module]=b.dataset.l;S.tab='learn';save();render();window.scrollTo({top:$('#modules').offsetTop-8,behavior:reduceMotion?'auto':'smooth'});});
+  renderLesson(l,list);
+}
+function renderLesson(l,list){
+  const box=$('#lesson'),i=list.indexOf(l);
+  box.innerHTML=`<div class="lhead"><div><div class="tag">Rule ${esc(l.id)} · ${LEVELS[l.level]}</div><h2>${esc(l.title)}</h2></div><div class="tag">${solved(l)}/3 solved</div></div>
+  <div class="tabs" role="tablist"><button class="tab" data-t="learn" aria-pressed="${S.tab==='learn'}">Learn &amp; explore</button><button class="tab" data-t="practice" aria-pressed="${S.tab==='practice'}">Practice · 3 questions</button></div>
+  <div id="tabbody"></div>
+  <div class="navrow"><button class="btn" id="prevL" ${i<=0?'disabled':''}>← Previous lesson</button><button class="btn" id="nextL" ${i>=list.length-1?'disabled':''}>Next lesson →</button></div>`;
+  box.querySelectorAll('.tab').forEach(b=>b.onclick=()=>{S.tab=b.dataset.t;save();render();});
+  $('#prevL').onclick=()=>{S.lesson[S.module]=list[i-1].id;S.tab='learn';save();render();};
+  $('#nextL').onclick=()=>{S.lesson[S.module]=list[i+1].id;S.tab='learn';save();render();};
+  if(S.tab==='practice')renderPractice(l,$('#tabbody'));else renderLearn(l,$('#tabbody'));
+}
+function renderLearn(l,host){
+  host.innerHTML=`<p class="intro">${esc(l.intro)}</p>
+  <h3>See it step by step</h3>
+  <div class="stepbox">
+    <div class="stepctl"><button class="btn" id="sPrev">◀ Back</button><button class="btn primary" id="sNext">Next ▶</button><button class="btn" id="sPlay">▶ Play all</button><span class="dots" id="sDots"></span><span class="count" id="sCount"></span></div>
+    <div class="figure" id="fig"></div>
+    <div class="steptitle" id="sTitle"></div><div id="sExplain"></div>
+    <div class="predict"><p><b>Pause and predict:</b> <span id="sAsk"></span></p><button class="btn small" id="sReveal">Reveal reasoning</button><div class="reason" id="sReason" hidden></div></div>
+  </div>
+  <details open><summary>Key ideas</summary><ul>${l.points.map(p=>`<li>${esc(p)}</li>`).join('')}</ul></details>
+  <div class="example"><b>Worked example</b>${esc(l.example)}</div>
+  ${l.lab?`<div id="labhost"></div>`:''}
+  <div class="navrow"><span></span><button class="btn primary" id="toPractice">Try the three questions →</button></div>`;
+  $('#toPractice').onclick=()=>{S.tab='practice';save();render();};
+  bindSteps(l);
+  if(l.lab)mountLab(l.lab,$('#labhost'));
+}
+function bindSteps(l){
+  let idx=Math.min(Math.max(+S.steps[l.id]||0,0),l.guide.length-1),playing=null,lastW=0;
+  const fig=$('#fig');
+  const draw=(animate)=>{
+    const w=Math.max(280,Math.min(720,Math.floor(fig.clientWidth-20)));lastW=w;
+    const d=diagram(l,idx,w);
+    fig.innerHTML=`<svg class="dg" viewBox="0 0 ${d.width||w} ${d.height}" width="100%" style="max-width:640px;margin:0 auto" role="img" aria-label="${esc(l.guide[idx].title)}">${d.body}</svg>`;
+    if(animate&&!reduceMotion)animateIn(fig.firstChild);
+  };
+  const show=(animate=true)=>{
+    const s=l.guide[idx];
+    $('#sTitle').textContent=s.title;$('#sExplain').textContent=s.explain;$('#sAsk').textContent=s.ask;
+    $('#sReason').textContent=s.reason;$('#sReason').hidden=true;$('#sReveal').textContent='Reveal reasoning';
+    $('#sCount').textContent=`Step ${idx+1} of ${l.guide.length}`;
+    $('#sDots').innerHTML=l.guide.map((_,k)=>`<i class="${k<=idx?'on':''}"></i>`).join('');
+    $('#sPrev').disabled=idx===0;$('#sNext').disabled=idx===l.guide.length-1;
+    draw(animate);
+  };
+  const go=d=>{idx=Math.min(Math.max(idx+d,0),l.guide.length-1);S.steps[l.id]=idx;save();show();};
+  const stop=()=>{if(playing){clearInterval(playing);playing=null;$('#sPlay').textContent='▶ Play all';}};
+  $('#sPrev').onclick=()=>{stop();go(-1);};$('#sNext').onclick=()=>{stop();go(1);};
+  $('#sReveal').onclick=()=>{const r=$('#sReason');r.hidden=!r.hidden;$('#sReveal').textContent=r.hidden?'Reveal reasoning':'Hide reasoning';};
+  $('#sPlay').onclick=()=>{
+    if(playing){stop();return;}
+    if(idx===l.guide.length-1){idx=-1;}
+    go(1);$('#sPlay').textContent='❚❚ Pause';
+    playing=setInterval(()=>{if(idx>=l.guide.length-1){stop();return;}go(1);},4200);
+  };
+  const ro=new ResizeObserver(()=>{const w=Math.max(280,Math.min(720,Math.floor(fig.clientWidth-20)));if(Math.abs(w-lastW)>24)draw(false);});
+  ro.observe(fig);stopTimers.push(()=>{stop();ro.disconnect();});
+  show();
+}
+function animateIn(svg){
+  let i=0;
+  for(const n of svg.children){
+    const d=Math.min(i*45,1100),t=n.tagName.toLowerCase();
+    if(t==='line'||(t==='path'&&n.getAttribute('fill')==='none')){n.setAttribute('pathLength','1');n.style.strokeDasharray='1';n.style.strokeDashoffset='1';n.style.animation=`draw .55s ${d}ms ease forwards`;}
+    else n.style.animation=`pop .45s ${d}ms ease both`;
+    i++;
+  }
+}
+function renderPractice(l,host){
+  const ans=S.ans[l.id]||(S.ans[l.id]=[null,null,null]);
+  host.innerHTML=l.questions.map((q,qi)=>`<div class="q"><p>${qi+1}. ${esc(q.prompt)}</p><div class="opts">${q.options.map((o,oi)=>`<button class="opt" data-q="${qi}" data-o="${oi}">${esc(o)}</button>`).join('')}</div><div class="fb" id="fb${qi}" aria-live="polite"></div></div>`).join('');
+  const paint=qi=>{
+    const q=l.questions[qi],a=ans[qi],fb=$('#fb'+qi);
+    host.querySelectorAll(`.opt[data-q="${qi}"]`).forEach(b=>{const o=+b.dataset.o;b.classList.toggle('right',a===o&&o===q.answer);b.classList.toggle('wrong',a===o&&o!==q.answer);});
+    if(a===null||a===undefined){fb.textContent='';fb.className='fb';}
+    else if(a===q.answer){fb.textContent='Correct. '+q.why;fb.className='fb ok';}
+    else{fb.textContent='Not yet. Try another choice.';fb.className='fb no';}
+  };
+  host.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const qi=+b.dataset.q;ans[qi]=+b.dataset.o;save();paint(qi);renderProgress();
+    const t=document.querySelector('.lhead .tag:last-child');if(t)t.textContent=`${solved(l)}/3 solved`;
+    document.querySelectorAll('.chip').forEach(c=>{if(c.dataset.l===l.id&&solved(l)===3&&!c.querySelector('.done'))c.insertAdjacentHTML('afterbegin','<span class="done" aria-label="complete">✓</span>');});});
+  l.questions.forEach((_,qi)=>paint(qi));
+}
+function renderProgress(){
+  let html='',tq=0,tok=0;
+  MODULES.slice(0,3).forEach((m,i)=>{const list=lessonsOf(i),done=list.filter(l=>solved(l)===3).length;list.forEach(l=>{tq+=3;tok+=solved(l);});
+    html+=`<div class="prow"><span>${esc(m.name)}</span><span>${done}/${list.length}</span></div><div class="pbar"><i style="width:${list.length?done/list.length*100:0}%"></i></div>`;});
+  $('#progress').innerHTML=`<p class="muted" style="margin:0 0 8px">${tok} of ${tq} questions correct at the ${['Regional','State & Nationals','State & Nationals'][S.level]} level.</p>`+html;
+}
+function renderLabsPage(main){
+  main.innerHTML=`<div class="lessons">${LABS_INFO.map(([k,t])=>`<button class="chip" data-k="${k}" aria-pressed="${S.lab===k}">${esc(t)}</button>`).join('')}</div><div class="card"><div id="labhost"></div></div>`;
+  main.querySelectorAll('.chip').forEach(b=>b.onclick=()=>{S.lab=b.dataset.k;save();render();});
+  mountLab(S.lab,$('#labhost'));
+}
+S.level=Math.min(+S.level||0,1);
+$('#level').value=String(S.level);
+$('#level').onchange=e=>{S.level=+e.target.value;save();render();};
+$('#reset').onclick=()=>{if(confirm('Reset all Body Lab progress in this browser?')){S.ans={};S.steps={};save();render();}};
+
+/* ===== labs ===== */
+function mountLab(key,host){
+  const title=(LABS_INFO.find(x=>x[0]===key)||[key,key])[1];
+  host.innerHTML=`<div class="lab"><h3>${esc(title)}</h3><div class="labbody"></div></div>`;
+  (LABS[key]||(()=>{}))(host.querySelector('.labbody'),timerGroup());
+}
+const gcd=(a,b)=>b?gcd(b,a%b):a;
+const SVGNS='http://www.w3.org/2000/svg';
+function sv(tag,attrs={},parent){const n=document.createElementNS(SVGNS,tag);for(const k in attrs)n.setAttribute(k,attrs[k]);if(parent)parent.appendChild(n);return n;}
+function timerGroup(){let fns=[];const T={
+  later(fn,ms){const t=setTimeout(fn,ms);fns.push(()=>clearTimeout(t));return t;},
+  every(fn,ms){const t=setInterval(fn,ms);fns.push(()=>clearInterval(t));return t;},
+  push(f){fns.push(f);},clear(){const f=fns;fns=[];f.forEach(x=>x());}};
+  stopTimers.push(()=>T.clear());return T;}
+function seg(options,value,onchange){
+  const w=document.createElement('div');w.className='seg';
+  options.forEach(([v,label])=>{const b=document.createElement('button');b.textContent=label;b.setAttribute('aria-pressed',v===value);b.onclick=()=>{w.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed','false'));b.setAttribute('aria-pressed','true');onchange(v);};w.appendChild(b);});
+  return w;
+}
+function barsHTML(rows){return `<div class="bars">${rows.map(r=>`<div class="barrow"><span>${r.label}</span><div class="track"><div class="fill" style="background:${r.color}" data-w="${r.pct}"></div></div><span>${r.value}</span></div>`).join('')}</div>`;}
+function growBars(host){requestAnimationFrame(()=>requestAnimationFrame(()=>host.querySelectorAll('.fill').forEach(f=>f.style.width=f.dataset.w+'%')));}
+
+const LABS={};
+
+/* --- Breathing pump --- */
+LABS.breath=(host,T)=>{
+  let rate=12,tv=500,dead=150,raf=null;
+  host.innerHTML=`<p class="muted">Change the breathing rate and depth and watch the chest, the volume trace and the ventilation numbers respond.</p>
+  <div class="labrow"><label>Rate <b id="br-rv"></b> breaths/min<br><input type="range" id="br-r" min="4" max="40" step="1"></label>
+  <label>Tidal volume <b id="br-tv"></b> mL<br><input type="range" id="br-t" min="200" max="2000" step="50"></label>
+  <label>Dead space <b id="br-dv"></b> mL<br><input type="range" id="br-d" min="100" max="300" step="10"></label></div>
+  <svg class="labfig" id="br-svg" viewBox="0 0 610 320" role="img" aria-label="Breathing animation"></svg>
+  <div class="readout" id="br-out" aria-live="polite"></div>`;
+  const svg=host.querySelector('#br-svg');
+  svg.innerHTML=`<g id="br-lungs"><path d="${LUNG_L}" fill="var(--lung)" fill-opacity=".7"/><path d="${LUNG_R}" fill="var(--lung)" fill-opacity=".7"/></g>
+   <rect x="211" y="60" width="14" height="95" rx="3" fill="var(--tissue-dark)"/>
+   <path id="br-dia" fill="none" stroke="var(--muscle)" stroke-width="7" stroke-linecap="round"/>
+   <text id="br-phase" x="220" y="40" text-anchor="middle" font-weight="700"></text>
+   <rect x="420" y="70" width="185" height="170" rx="8" fill="var(--card-2)"/>
+   <text x="512" y="90" text-anchor="middle" font-size="13">Lung volume (last 20 s)</text>
+   <polyline id="br-trace" fill="none" stroke="var(--viz-series-1)" stroke-width="2"/>`;
+  svg.querySelector('#br-lungs').setAttribute('transform','');
+  const lungs=svg.querySelector('#br-lungs'),dia=svg.querySelector('#br-dia'),trace=svg.querySelector('#br-trace'),ph=svg.querySelector('#br-phase');
+  lungs.style.transformOrigin='220px 260px';
+  const hist=[];let t0=performance.now(),last=0;
+  const pattern=()=>rate<10?'Bradypnea (slow)':tv>=900?'Hyperpnea (deep)':rate>24?'Tachypnea (fast)':'Eupnea (normal)';
+  const out=()=>{const mv=tv*rate,av=Math.max(0,tv-dead)*rate;
+    host.querySelector('#br-out').innerHTML=`<b>Pattern:</b> ${pattern()}<br><b>Minute ventilation</b> = ${tv} × ${rate} = ${(mv/1000).toFixed(1)} L/min<br><b>Alveolar ventilation</b> = (${tv} − ${dead}) × ${rate} = ${(av/1000).toFixed(1)} L/min <span class="muted">(${mv?Math.round(av/mv*100):0}% of each breath reaches the alveoli)</span>`;};
+  const frame=now=>{
+    const t=(now-t0)/1000,period=60/rate,phase=(t%period)/period,v=tv*(1-Math.cos(2*Math.PI*phase))/2;
+    lungs.style.transform=`scale(${1+v/2000*0.18})`;
+    const dy=v/2000*45;dia.setAttribute('d',`M 70 300 Q 220 ${238+dy} 370 300`);
+    ph.textContent=phase<.5?'Inhaling: lung pressure below atmospheric':'Exhaling: lung pressure above atmospheric';
+    if(now-last>100){last=now;hist.push(v);if(hist.length>200)hist.shift();
+      trace.setAttribute('points',hist.map((h,i)=>`${428+i*0.85},${228-h/2000*120}`).join(' '));}
+    raf=requestAnimationFrame(frame);};
+  T.push(()=>cancelAnimationFrame(raf));
+  const bind=(id,lab,get,set)=>{const r=host.querySelector(id);r.value=get();host.querySelector(lab).textContent=get();r.oninput=()=>{set(+r.value);host.querySelector(lab).textContent=r.value;out();};};
+  bind('#br-r','#br-rv',()=>rate,v=>rate=v);bind('#br-t','#br-tv',()=>tv,v=>tv=v);bind('#br-d','#br-dv',()=>dead,v=>dead=v);
+  out();
+  if(reduceMotion){frame(performance.now());cancelAnimationFrame(raf);}else raf=requestAnimationFrame(frame);
+};
+
+/* --- Spirogram reader --- */
+const PATIENTS={
+  normal:{name:'Healthy',IRV:3100,TV:500,ERV:1200,RV:1200,ratio:.80,note:'All volumes in the normal range and FEV₁/FVC ≈ 0.80.'},
+  obstructive:{name:'Obstructive (e.g., COPD)',IRV:2200,TV:500,ERV:800,RV:2700,ratio:.50,note:'Air is trapped: RV is high, and FEV₁/FVC is low (0.50). Air can get in but can’t get out fast.'},
+  restrictive:{name:'Restrictive (e.g., fibrosis)',IRV:1800,TV:400,ERV:700,RV:900,ratio:.88,note:'Every volume is small (TLC is low), but FEV₁/FVC is normal or high: stiff lungs, open airways.'}};
+LABS.spiro=(host,T)=>{
+  let cur='normal',mystery=null;
+  host.innerHTML=`<p class="muted">Pick a patient to see their spirogram and forced-exhale test, or try a mystery patient and diagnose the pattern yourself.</p>
+  <div class="labrow" id="sp-pick"></div><div class="labrow"><button class="btn primary" id="sp-mys">Mystery patient</button><span id="sp-guess"></span></div>
+  <svg class="labfig" id="sp-a" viewBox="0 0 440 270" role="img" aria-label="Spirogram"></svg>
+  <svg class="labfig" id="sp-b" viewBox="0 0 440 276" role="img" aria-label="Forced exhale curve"></svg>
+  <div class="readout" id="sp-out" aria-live="polite"></div>`;
+  const draw=(k,hide)=>{
+    const d=PATIENTS[k],VC=d.IRV+d.TV+d.ERV,TLC=VC+d.RV,FEV=VC*d.ratio;
+    const a=host.querySelector('#sp-a');a.innerHTML=spiroBody(d,'all',{cls:'sp-trace'});
+    const p=a.querySelector('.sp-trace');if(p&&!reduceMotion){const L=p.getTotalLength();p.style.strokeDasharray=L;p.style.strokeDashoffset=L;p.getBoundingClientRect();p.style.transition='stroke-dashoffset 2.4s ease';p.style.strokeDashoffset=0;}
+    host.querySelector('#sp-b').innerHTML=fevBody([{FVC:4800,ratio:.8,label:'Healthy',color:'var(--border)',dash:true},{FVC:VC,ratio:d.ratio,label:hide?'Patient':d.name.split(' (')[0],color:'var(--viz-series-2)'}]);
+    host.querySelector('#sp-out').innerHTML=`TV ${d.TV} · IRV ${d.IRV} · ERV ${d.ERV} · RV ${d.RV} mL<br><b>VC</b> ${VC} mL · <b>TLC</b> ${TLC} mL · <b>FEV₁</b> ${Math.round(FEV)} mL · <b>FVC</b> ${VC} mL · <b>FEV₁/FVC</b> ${d.ratio.toFixed(2)}`+(hide?'<br><b>Your diagnosis?</b> Use the buttons above.':`<br><b>${esc(d.name)}:</b> ${esc(d.note)}`);
+  };
+  const pick=seg([['normal','Healthy'],['obstructive','Obstructive'],['restrictive','Restrictive']],cur,v=>{mystery=null;host.querySelector('#sp-guess').innerHTML='';cur=v;draw(v,false);});
+  host.querySelector('#sp-pick').append(pick);
+  host.querySelector('#sp-mys').onclick=()=>{
+    const keys=Object.keys(PATIENTS);mystery=keys[Math.floor(Math.random()*3)];draw(mystery,true);
+    const g=host.querySelector('#sp-guess');g.innerHTML=keys.map(k=>`<button class="btn small" data-k="${k}">${k[0].toUpperCase()+k.slice(1)}</button>`).join(' ');
+    g.querySelectorAll('button').forEach(b=>b.onclick=()=>{const ok=b.dataset.k===mystery;draw(mystery,false);g.innerHTML=`<span class="fb ${ok?'ok':'no'}">${ok?'✓ Correct!':'✗ Not quite.'} It was ${esc(PATIENTS[mystery].name)}.</span>`;});
+  };
+  draw(cur,false);
+};
+
+/* --- Oxygen dissociation curve --- */
+LABS.o2=(host,T)=>{
+  let pH=7.4,temp=37,bpg=1,fetal=false;
+  host.innerHTML=`<p class="muted">Change the conditions in the blood and watch the curve shift. The dashed curve is normal adult blood. (A simplified model.)</p>
+  <div class="labrow"><label>pH <b id="o-phv"></b><br><input type="range" id="o-ph" min="7.0" max="7.8" step="0.01"></label>
+  <label>Temperature <b id="o-tv"></b> °C<br><input type="range" id="o-t" min="34" max="42" step="0.5"></label></div>
+  <div class="labrow"><span>2,3-BPG:</span><span id="o-bpg"></span><label class="muted"><input type="checkbox" id="o-fetal"> Fetal hemoglobin</label></div>
+  <svg class="labfig" id="o-svg" viewBox="0 0 440 286" role="img" aria-label="Oxygen dissociation curve"></svg>
+  <div class="readout" id="o-out" aria-live="polite"></div>`;
+  const X=p=>60+p*3.5,Y=s=>240-s*2,svg=host.querySelector('#o-svg');
+  svg.innerHTML=curveAxes(X,Y)+`<path d="${curvePath(26.8,X,Y)}" fill="none" stroke="var(--border)" stroke-width="2" stroke-dasharray="6 5"/><path id="o-cur" fill="none" stroke="var(--accent)" stroke-width="3.5" style="transition:d .5s"/><g id="o-dots"></g><line x1="${X(20)}" y1="${Y(0)}" x2="${X(20)}" y2="${Y(100)}" stroke="var(--border)" stroke-dasharray="2 4"/>${tx(X(20),Y(100)+12,'Exercising muscle',{size:9})}`;
+  const upd=()=>{
+    const p50=(fetal?19:26.8)*Math.pow(10,-0.48*(pH-7.4))*Math.pow(10,0.024*(temp-37))*bpg;
+    svg.querySelector('#o-cur').setAttribute('d',curvePath(p50,X,Y));
+    const s100=sat(100,p50),s40=sat(40,p50),s20=sat(20,p50);
+    svg.querySelector('#o-dots').innerHTML=[[100,s100],[40,s40],[20,s20]].map(([p,s])=>`<circle cx="${X(p)}" cy="${Y(s)}" r="5" fill="var(--accent)" style="transition:all .5s"/>`).join('');
+    host.querySelector('#o-phv').textContent=pH.toFixed(2);host.querySelector('#o-tv').textContent=temp;
+    const shift=p50>28.5?'Shifted RIGHT: hemoglobin lets go of O₂ more easily.':p50<25?'Shifted LEFT: hemoglobin holds on to O₂ more tightly.':'About normal.';
+    host.querySelector('#o-out').innerHTML=`<b>P50</b> (PO₂ at 50% saturation) = ${p50.toFixed(1)} mmHg. ${shift}<br>Saturation in lungs (100 mmHg): <b>${s100.toFixed(0)}%</b> · resting tissue (40): <b>${s40.toFixed(0)}%</b> · exercising muscle (20): <b>${s20.toFixed(0)}%</b><br>O₂ unloaded from lungs to resting tissue: <b>${(s100-s40).toFixed(0)}%</b> of capacity; to exercising muscle: <b>${(s100-s20).toFixed(0)}%</b>.`;
+  };
+  const r1=host.querySelector('#o-ph'),r2=host.querySelector('#o-t');r1.value=pH;r2.value=temp;
+  r1.oninput=()=>{pH=+r1.value;upd();};r2.oninput=()=>{temp=+r2.value;upd();};
+  host.querySelector('#o-bpg').append(seg([[0.88,'Low'],[1,'Normal'],[1.15,'High']],1,v=>{bpg=v;upd();}));
+  host.querySelector('#o-fetal').onchange=e=>{fetal=e.target.checked;upd();};
+  upd();
+};
+
+/* --- Digestion journey --- */
+const STOPS=[
+  {at:[222,30],name:'Mouth',time:'Seconds to a minute',mech:'Teeth chew; the tongue forms a bolus.',chem:'Salivary amylase starts breaking starch into maltose.',abs:'Almost nothing is absorbed.',n:[8,0,0]},
+  {at:[223,78],name:'Esophagus',time:'About 5–10 seconds',mech:'Peristalsis pushes the bolus down.',chem:'No digestion here.',abs:'None.',n:[8,0,0]},
+  {at:[262,146],name:'Stomach',time:'2–4 hours',mech:'Three muscle layers churn food into chyme.',chem:'HCl and pepsin start protein digestion; acid stops salivary amylase.',abs:'A little water, alcohol and some drugs.',n:[8,18,4]},
+  {at:[250,198],name:'Duodenum',time:'Minutes',mech:'Bile emulsifies fat into droplets.',chem:'Pancreatic amylase, trypsin, chymotrypsin and lipase go to work; bicarbonate neutralizes the acid.',abs:'Iron and some nutrients.',n:[60,60,60]},
+  {at:[232,262],name:'Jejunum & ileum',time:'3–5 hours',mech:'Segmentation mixes chyme against the villi.',chem:'Brush-border enzymes (maltase, sucrase, lactase, peptidases) finish digestion.',abs:'Sugars and amino acids into blood; fats into lacteals; vitamin B₁₂ and bile salts in the ileum.',n:[100,100,100]},
+  {at:[310,240],name:'Large intestine',time:'12–36 hours',mech:'Slow mass movements push material along.',chem:'Bacteria ferment fiber, making gas, vitamin K and some B vitamins.',abs:'Water and electrolytes; feces form.',n:[100,100,100]}];
+LABS.gut=(host,T)=>{
+  let i=-1;
+  host.innerHTML=`<p class="muted">Follow a bite of food. At each stop, see what happens to it and how much of each nutrient has been digested.</p>
+  <div class="labrow"><button class="btn primary" id="gu-next">▶ Swallow a bite</button><button class="btn" id="gu-auto">Play the whole trip</button><button class="btn" id="gu-reset">Reset</button></div>
+  <svg class="labfig" id="gu-svg" viewBox="0 0 440 332" role="img" aria-label="Digestive tract"></svg>
+  <div class="readout" id="gu-out" aria-live="polite">Press “Swallow a bite” to start.</div><div id="gu-bars"></div>`;
+  const svg=host.querySelector('#gu-svg');
+  svg.innerHTML=giParts([])+`<circle id="gu-bolus" r="10" fill="var(--viz-series-3)" stroke="#fff" stroke-width="2" style="transition:transform 1.2s cubic-bezier(.45,.05,.3,1)"/>`;
+  const bolus=svg.querySelector('#gu-bolus');bolus.style.transform='translate(222px,-30px)';
+  const bars=host.querySelector('#gu-bars');
+  bars.innerHTML=barsHTML([['Carbohydrates','var(--viz-series-1)'],['Proteins','var(--viz-series-2)'],['Fats','var(--viz-series-4)']].map(([l,c])=>({label:l,pct:0,value:'0%',color:c})));
+  const show=()=>{
+    const s=STOPS[i];bolus.style.transform=`translate(${s.at[0]}px,${s.at[1]}px)`;
+    host.querySelector('#gu-out').innerHTML=`<b>${i+1}. ${esc(s.name)}</b> <span class="muted">· ${esc(s.time)}</span><br><b>Mechanical:</b> ${esc(s.mech)}<br><b>Chemical:</b> ${esc(s.chem)}<br><b>Absorbed:</b> ${esc(s.abs)}`;
+    bars.querySelectorAll('.barrow').forEach((r,k)=>{r.querySelector('.fill').style.width=s.n[k]+'%';r.lastElementChild.textContent=s.n[k]+'%';});
+    host.querySelector('#gu-next').textContent=i<STOPS.length-1?'Next stop ▶':'Trip complete';
+    host.querySelector('#gu-next').disabled=i>=STOPS.length-1;
+  };
+  host.querySelector('#gu-next').onclick=()=>{if(i<STOPS.length-1){i++;show();}};
+  host.querySelector('#gu-auto').onclick=()=>{T.clear();i=-1;const go=()=>{if(i<STOPS.length-1){i++;show();T.later(go,reduceMotion?50:2600);}};go();};
+  host.querySelector('#gu-reset').onclick=()=>{T.clear();i=-1;bolus.style.transform='translate(222px,-30px)';host.querySelector('#gu-out').textContent='Press “Swallow a bite” to start.';host.querySelector('#gu-next').disabled=false;host.querySelector('#gu-next').textContent='▶ Swallow a bite';bars.querySelectorAll('.fill').forEach(f=>f.style.width='0');bars.querySelectorAll('.barrow').forEach(r=>r.lastElementChild.textContent='0%');};
+};
+
+/* --- Gut wall explorer --- */
+const LAYER_INFO={
+  mucosa:['Mucosa','Epithelium, lamina propria and a thin muscularis mucosae. Secretes, absorbs and protects.'],
+  submucosa:['Submucosa','Connective tissue with blood and lymph vessels and the submucosal (Meissner’s) plexus, which controls secretion.'],
+  muscularis:['Muscularis externa','Inner circular and outer longitudinal smooth muscle, with the myenteric (Auerbach’s) plexus between them, drive peristalsis.'],
+  serosa:['Serosa','Slippery outer membrane (visceral peritoneum). Most of the esophagus has fibrous adventitia instead.']};
+const REGION_INFO={
+  esophagus:'Esophagus: stratified squamous epithelium resists abrasion; skeletal muscle in the upper third of the muscularis; mostly adventitia outside.',
+  stomach:'Stomach: simple columnar mucus cells with gastric pits; parietal cells (HCl, intrinsic factor), chief cells (pepsinogen); an extra oblique muscle layer.',
+  small:'Small intestine: villi with enterocytes and a microvilli brush border, goblet cells; crypts with stem cells and Paneth cells; Peyer’s patches in the ileum.',
+  large:'Large intestine: no villi; straight crypts packed with goblet cells; the longitudinal muscle gathers into three bands (taeniae coli).'};
+LABS.wall=(host,T)=>{
+  let layer='mucosa',region='small';
+  host.innerHTML=`<p class="muted">Click a layer of the wall, then pick a region to see how its lining changes.</p>
+  <svg class="labfig" id="wl-svg" viewBox="0 0 440 300" role="img" aria-label="Gut wall cross-section"></svg>
+  <div class="readout" id="wl-out" aria-live="polite"></div>
+  <div class="labrow" id="wl-reg"></div>
+  <svg class="labfig" id="wl-lin" viewBox="0 0 440 290" role="img" aria-label="Linings by region"></svg>
+  <div class="readout" id="wl-reg-out" aria-live="polite"></div>`;
+  const draw=()=>{
+    const s=host.querySelector('#wl-svg');s.innerHTML=wallBody(layer,true);
+    s.querySelectorAll('[data-layer]').forEach(e=>e.addEventListener('click',()=>{layer=e.dataset.layer;draw();}));
+    const [t,d]=LAYER_INFO[layer];host.querySelector('#wl-out').innerHTML=`<b>${esc(t)}</b>: ${esc(d)}`;
+    const l=host.querySelector('#wl-lin');l.innerHTML=liningBody(region);
+    l.querySelectorAll('[data-region]').forEach(g=>{g.style.cursor='pointer';g.addEventListener('click',()=>{region=g.dataset.region;draw();regSeg();});});
+    host.querySelector('#wl-reg-out').textContent=REGION_INFO[region];
+  };
+  const regSeg=()=>{const r=host.querySelector('#wl-reg');r.innerHTML='';r.append(seg([['esophagus','Esophagus'],['stomach','Stomach'],['small','Small intestine'],['large','Large intestine']],region,v=>{region=v;draw();}));};
+  regSeg();draw();
+};
+
+/* --- Immune response timeline --- */
+const IMM={
+  first:{name:'First infection',f:{Germ:d=>100*Math.exp(-Math.pow((d-6)/3.2,2)),Innate:d=>70*Math.exp(-Math.pow((d-4)/2.6,2)),IgM:d=>45*Math.exp(-Math.pow((d-11)/4,2)),IgG:d=>60/(1+Math.exp(-(d-16)/2.5))},
+    ev:[[0,'Germ gets past the barriers.'],[2,'Innate response: inflammation, neutrophils, macrophages. You may get a fever.'],[5,'Dendritic cells reach the lymph nodes and activate helper T cells and B cells.'],[10,'IgM antibodies peak.'],[15,'IgG rises and cytotoxic T cells clear infected cells. The germ is gone.'],[24,'Memory B and T cells remain for years.']]},
+  second:{name:'Same germ again (memory)',f:{Germ:d=>22*Math.exp(-Math.pow((d-3)/1.6,2)),Innate:d=>35*Math.exp(-Math.pow((d-2.5)/2,2)),IgM:d=>12*Math.exp(-Math.pow((d-6)/3,2)),IgG:d=>18+170/(1+Math.exp(-(d-5)/1.3))},
+    ev:[[0,'The same germ returns.'],[2,'Memory B and T cells recognize it at once.'],[4,'Plasma cells pour out IgG: a much bigger, faster response.'],[7,'The germ is cleared, often before you feel sick. Vaccines set up exactly this.']]}};
+LABS.immune=(host,T)=>{
+  let raf=null;
+  host.innerHTML=`<p class="muted">Run an infection and watch the innate and adaptive responses unfold. Then run it again with memory cells.</p>
+  <div class="labrow"><button class="btn primary" data-k="first">▶ First infection</button><button class="btn primary" data-k="second">▶ Same germ again</button></div>
+  <svg class="labfig" id="im-svg" viewBox="0 0 440 280" role="img" aria-label="Immune response over time"></svg>
+  <div class="readout" id="im-out" aria-live="polite">Press a button to start.</div>`;
+  const svg=host.querySelector('#im-svg'),X=d=>50+d*12,Y=v=>240-v*1.0,COL={Germ:'var(--bad)',Innate:'var(--viz-series-3)',IgM:'var(--viz-series-4)',IgG:'var(--viz-series-1)'};
+  const axes=()=>`<line x1="50" y1="240" x2="410" y2="240" stroke="var(--border)"/><line x1="50" y1="30" x2="50" y2="240" stroke="var(--border)"/>${[0,5,10,15,20,25,30].map(d=>tx(X(d),256,d,{size:10})).join('')}${tx(230,274,'Days after exposure',{size:11})}`+Object.keys(COL).map((k,i)=>`<rect x="${60+i*90}" y="12" width="14" height="6" fill="${COL[k]}"/>${tx(78+i*90,19,k==='Germ'?'Germ level':k,{a:'start',size:11})}`).join('');
+  svg.innerHTML=axes();
+  const run=k=>{
+    cancelAnimationFrame(raf);const sc=IMM[k];svg.innerHTML=axes();
+    const lines=Object.keys(COL).map(c=>{const e=sv('polyline',{fill:'none',stroke:COL[c],'stroke-width':3,'stroke-linejoin':'round'},svg);return [c,e];});
+    const cur=sv('line',{y1:30,y2:240,stroke:'var(--border)','stroke-dasharray':'3 3'},svg);
+    const start=performance.now(),dur=reduceMotion?0:7000;let shown=-1;
+    const step=now=>{const D=dur?Math.min(30,(now-start)/dur*30):30;
+      lines.forEach(([c,e])=>{const pts=[];for(let d=0;d<=D;d+=.25)pts.push(`${X(d).toFixed(1)},${Y(Math.min(200,sc.f[c](d))).toFixed(1)}`);e.setAttribute('points',pts.join(' '));});
+      cur.setAttribute('x1',X(D));cur.setAttribute('x2',X(D));
+      const evs=sc.ev.filter(e=>e[0]<=D);if(evs.length-1!==shown){shown=evs.length-1;host.querySelector('#im-out').innerHTML=`<b>${esc(sc.name)}</b><br>`+evs.map(e=>`Day ${e[0]}: ${esc(e[1])}`).join('<br>');}
+      if(D<30)raf=requestAnimationFrame(step);};
+    raf=requestAnimationFrame(step);
+  };
+  T.push(()=>cancelAnimationFrame(raf));
+  host.querySelectorAll('[data-k]').forEach(b=>b.onclick=()=>run(b.dataset.k));
+};
+
+/* --- Hypersensitivity sorter --- */
+const HYPER=[
+  ['Hay fever','Sneezing within minutes of pollen',1,'IgE on mast cells releases histamine within minutes.'],
+  ['Peanut anaphylaxis','Throat swelling, falling blood pressure',1,'A body-wide IgE and mast-cell reaction; treat with epinephrine.'],
+  ['Hives (urticaria)','Itchy welts soon after a bee sting',1,'Mast cells release histamine in the skin.'],
+  ['Myasthenia gravis','Antibodies block acetylcholine receptors',2,'Antibodies against a receptor on cells: type II.'],
+  ['Graves’ disease','Antibodies switch on the TSH receptor',2,'Antibodies against a cell receptor: type II.'],
+  ['Transfusion reaction','Wrong blood type is given',2,'Antibodies attack the donor’s red blood cells.'],
+  ['Arthus reaction','Swollen, sore injection site hours later',3,'Immune complexes form locally in vessel walls.'],
+  ['Serum sickness','Fever, rash and joint pain a week after an antiserum',3,'Circulating immune complexes deposit around the body.'],
+  ['Lupus kidney damage','Antibody–antigen clumps lodge in the kidneys',3,'Immune complexes deposit in the kidney’s filters.'],
+  ['Poison ivy rash','Itchy blisters two days after a hike',4,'T cells take 48–72 hours: delayed, type IV.'],
+  ['Nickel allergy','Rash under a metal belt buckle',4,'Contact dermatitis is T-cell mediated.'],
+  ['TB skin test','A firm bump 48–72 hours after the test',4,'Memory T cells react slowly: type IV.']];
+LABS.hyper=(host,T)=>{
+  let deck=[],i=0,score=0,answered=false;
+  host.innerHTML=`<p class="muted">Sort each condition into its hypersensitivity type. Remember ACID: Allergic · Cytotoxic (antibody) · Immune complex · Delayed.</p>
+  <div id="hy-card"></div><div class="labrow" id="hy-btns"></div><div class="readout" id="hy-out" aria-live="polite"></div>`;
+  const TYPES=['I · Immediate (IgE)','II · Antibody vs cells','III · Immune complex','IV · Delayed (T cell)'];
+  const start=()=>{deck=HYPER.map(x=>x).sort(()=>Math.random()-.5);i=0;score=0;show();};
+  const show=()=>{answered=false;
+    if(i>=deck.length){host.querySelector('#hy-card').innerHTML=`<div class="example"><b>Finished</b>You sorted ${score} of ${deck.length} correctly.</div>`;host.querySelector('#hy-btns').innerHTML='<button class="btn primary" id="hy-again">Play again</button>';host.querySelector('#hy-again').onclick=start;host.querySelector('#hy-out').textContent='';return;}
+    const [n,d]=deck[i];
+    host.querySelector('#hy-card').innerHTML=`<div class="example" style="animation:pop .35s both"><b>Case ${i+1} of ${deck.length} · score ${score}</b><span style="font-size:20px;font-weight:700">${esc(n)}</span><br>${esc(d)}</div>`;
+    host.querySelector('#hy-btns').innerHTML=TYPES.map((t,k)=>`<button class="btn" data-t="${k+1}">${esc(t)}</button>`).join('');
+    host.querySelector('#hy-out').textContent='';
+    host.querySelectorAll('#hy-btns [data-t]').forEach(b=>b.onclick=()=>{if(answered)return;answered=true;const ok=+b.dataset.t===deck[i][2];if(ok)score++;
+      b.classList.add(ok?'primary':'');
+      host.querySelector('#hy-out').innerHTML=`<span class="fb ${ok?'ok':'no'}">${ok?'✓ Correct.':'✗ It’s type '+['I','II','III','IV'][deck[i][2]-1]+'.'}</span> ${esc(deck[i][3])} <button class="btn small" id="hy-next">Next →</button>`;
+      host.querySelector('#hy-next').onclick=()=>{i++;show();};});
+  };
+  start();
+};
+
+render();
+</script>
+</body>
+</html>
