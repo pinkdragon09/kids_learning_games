@@ -10,8 +10,8 @@ lists every game.
 
 | Subject | Game | Status | Play | Folder |
 |---|---|---|---|---|
-| Math | Player1’s Algebra Arcade (Set 2, with story endings) | ✅ Ready | [Play](https://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/) | [`math/algebra-arcade`](math/algebra-arcade) |
-| Math | Player1’s Algebra Arcade (Set 1) | ✅ Ready | [Play](https://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/set-1.html) | [`math/algebra-arcade`](math/algebra-arcade) |
+| Math | Algebra Arcade (Set 2, with story endings) | ✅ Ready | [Play](https://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/) | [`math/algebra-arcade`](math/algebra-arcade) |
+| Math | Algebra Arcade (Set 1) | ✅ Ready | [Play](https://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/set-1.html) | [`math/algebra-arcade`](math/algebra-arcade) |
 | English | Grammar Detective (grade 6) | ✅ Ready | [Play](https://pinkdragon09.github.io/kids_learning_games/english/grammar-detective/) | [`english/grammar-detective`](english/grammar-detective) |
 | Science Olympiad | Meteorology: Storm Spotter Academy | ✅ Ready | [Play](https://pinkdragon09.github.io/kids_learning_games/science-olympiad/meteorology/) | [`science-olympiad/meteorology`](science-olympiad/meteorology) |
 | Science Olympiad | Heredity: Gene Lab (genetics) | ✅ Ready | [Play](https://pinkdragon09.github.io/kids_learning_games/science-olympiad/heredity/) | [`science-olympiad/heredity`](science-olympiad/heredity) |
