@@ -1,7 +1,7 @@
 (() => {
 'use strict';
 const quests = window.ALGEBRA_QUESTS;
-const STORE_KEY = window.ALGEBRA_SET?.id ? `alice-algebra-arcade-${window.ALGEBRA_SET.id}` : 'alice-algebra-arcade-v1';
+const STORE_KEY = window.ALGEBRA_SET?.id ? `algebra-arcade-${window.ALGEBRA_SET.id}` : 'algebra-arcade-v1';
 const worlds = [{id:'equations',name:'Equation garden',label:'WORLD 01 · EQUATION GARDEN',icon:'✿'},{id:'formulas',name:'Formula studio',label:'WORLD 02 · FORMULA STUDIO',icon:'ƒ'},{id:'stories',name:'Story city',label:'WORLD 03 · STORY CITY',icon:'◇'}];
 const $ = selector => document.querySelector(selector);
 const esc = text => String(text ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -92,7 +92,7 @@ function checkAnswer() {
   wrongText=step.feedback||step.wrongFeedback||'Not quite yet. Follow the hint, check your arithmetic, and try again.';
  }
  r.attempts++;
- if(correct){r.solved=true;r.feedback={kind:'success',title:step.success||['That’s it, Alice!','A lovely bit of algebra!','You’ve got the idea!'][p.step%3],text:step.explanation};}
+ if(correct){r.solved=true;r.feedback={kind:'success',title:step.success||['That’s it, Player1!','A lovely bit of algebra!','You’ve got the idea!'][p.step%3],text:step.explanation};}
  else r.feedback={kind:'wrong',title:'Keep going — you can retry',text:wrongText};
  save();renderStep();
 }
@@ -111,7 +111,7 @@ function endingHtml(q) {
  const index=sceneOrder.indexOf(ending.scene);
  if(index<0)return '';
  const particles=ending.particles.map((symbol,i)=>`<span class="scene-particle particle-${i}" aria-hidden="true">${esc(symbol)}</span>`).join('');
- return `<section class="story-ending" id="story-ending" aria-labelledby="ending-title"><div class="ending-scene scene-${ending.scene}" id="ending-scene" role="img" aria-label="${esc(ending.action)}"><span class="scene-art" aria-hidden="true" style="--sprite-x:${index%4/3*100}%;--sprite-y:${Math.floor(index/4)/3*100}%"></span>${particles}<span class="scene-sparkle sparkle-one" aria-hidden="true">✦</span><span class="scene-sparkle sparkle-two" aria-hidden="true">✧</span><span class="scene-caption">${esc(ending.action)}</span></div><div class="ending-copy"><span class="eyebrow">ALICE’S STORY · CHAPTER ${quests.indexOf(q)+1}</span><h4 id="ending-title" tabindex="-1">${esc(ending.title)}</h4><p>${esc(ending.text)}</p><p class="ending-lesson"><span aria-hidden="true">✦</span> ${esc(ending.lesson)}</p><button class="text-button" id="replay-story" type="button"><span aria-hidden="true">↻</span> Replay animation</button><span class="animation-status" role="status" id="animation-status"></span></div></section>`;
+ return `<section class="story-ending" id="story-ending" aria-labelledby="ending-title"><div class="ending-scene scene-${ending.scene}" id="ending-scene" role="img" aria-label="${esc(ending.action)}"><span class="scene-art" aria-hidden="true" style="--sprite-x:${index%4/3*100}%;--sprite-y:${Math.floor(index/4)/3*100}%"></span>${particles}<span class="scene-sparkle sparkle-one" aria-hidden="true">✦</span><span class="scene-sparkle sparkle-two" aria-hidden="true">✧</span><span class="scene-caption">${esc(ending.action)}</span></div><div class="ending-copy"><span class="eyebrow">PLAYER1’S STORY · CHAPTER ${quests.indexOf(q)+1}</span><h4 id="ending-title" tabindex="-1">${esc(ending.title)}</h4><p>${esc(ending.text)}</p><p class="ending-lesson"><span aria-hidden="true">✦</span> ${esc(ending.lesson)}</p><button class="text-button" id="replay-story" type="button"><span aria-hidden="true">↻</span> Replay animation</button><span class="animation-status" role="status" id="animation-status"></span></div></section>`;
 }
 function playEnding() {
  const scene=$('#ending-scene');

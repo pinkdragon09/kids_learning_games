@@ -1,4 +1,4 @@
-# Alice’s Algebra Arcade — Set 2
+# Player1’s Algebra Arcade — Set 2
 
 Set 2 has 14 fresh missions and 52 guided steps at the same level: 8 equations, 4 formula challenges, and 2 word problems. Includes no solution and infinitely many solutions, fractions, denominator restrictions, formula special cases, a bookmark fundraiser, and equal garden perimeters.
 
@@ -26,7 +26,7 @@ Then open `http://127.0.0.1:8834` in Chrome.
 
 - Restart exercise resets that exercise at any step and preserves earned gems.
 - Redo this step resets the current step.
-- Numbered step buttons let Alice practice or revisit any step; all steps must be completed to earn a gem.
+- Numbered step buttons let Player1 practice or revisit any step; all steps must be completed to earn a gem.
 - Start a new adventure resets the current set after a confirmation inside the game.
 - Each set has its own progress record. Set 2 starts fresh and does not overwrite the original set’s browser storage.
 - The public website, downloaded file, and local server use separate browser storage. Progress stays in the same browser and device. Fonts fall back to system fonts without internet.

@@ -10,8 +10,8 @@ lists every game.
 
 | Subject | Game | Status | Play | Folder |
 |---|---|---|---|---|
-| Math | Alice’s Algebra Arcade (Set 2, with story endings) | ✅ Ready | [Play](https://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/) | [`math/algebra-arcade`](math/algebra-arcade) |
-| Math | Alice’s Algebra Arcade (Set 1) | ✅ Ready | [Play](https://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/set-1.html) | [`math/algebra-arcade`](math/algebra-arcade) |
+| Math | Player1’s Algebra Arcade (Set 2, with story endings) | ✅ Ready | [Play](https://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/) | [`math/algebra-arcade`](math/algebra-arcade) |
+| Math | Player1’s Algebra Arcade (Set 1) | ✅ Ready | [Play](https://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/set-1.html) | [`math/algebra-arcade`](math/algebra-arcade) |
 | English | Grammar Detective (grade 6) | ✅ Ready | [Play](https://pinkdragon09.github.io/kids_learning_games/english/grammar-detective/) | [`english/grammar-detective`](english/grammar-detective) |
 | Science Olympiad | Meteorology: Storm Spotter Academy | ✅ Ready | [Play](https://pinkdragon09.github.io/kids_learning_games/science-olympiad/meteorology/) | [`science-olympiad/meteorology`](science-olympiad/meteorology) |
 | Science Olympiad | Heredity: Gene Lab (genetics) | ✅ Ready | [Play](https://pinkdragon09.github.io/kids_learning_games/science-olympiad/heredity/) | [`science-olympiad/heredity`](science-olympiad/heredity) |
@@ -21,14 +21,14 @@ lists every game.
 
 Each folder has its own README with what the game covers and how to edit it.
 
-![Alice’s Algebra Arcade story ending](math/algebra-arcade/images/alice-story-ending-preview.jpg)
+![Player1’s Algebra Arcade story ending](math/algebra-arcade/images/algebra-story-ending-preview.jpg)
 
 ## Folder layout
 
 ```
 index.html                  Home page listing every game
 math/
-  algebra-arcade/           Alice’s Algebra Arcade (index.html = Set 2, set-1.html)
+  algebra-arcade/           Player1’s Algebra Arcade (index.html = Set 2, set-1.html)
     images/                 Screenshots
     source/                 Editable source files for the algebra game
 english/
@@ -40,9 +40,8 @@ science-olympiad/           Science Olympiad Division B, 2027 events
   circuit-lab/              Logic Lab (logic-lab.html); more planned
 ```
 
-The `Alice-Algebra-Arcade.html`, `Alice-Algebra-Arcade-Set-1.html` and
-`Storm-Spotter-Academy.html` files at the top level only redirect to the
-games' new locations, so older links keep working.
+The `Storm-Spotter-Academy.html` file at the top level only redirects to the
+game's new location, so older links keep working.
 
 ## Play a downloaded copy
 

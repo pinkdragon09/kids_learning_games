@@ -2,8 +2,8 @@
 <html lang="en">
 <head>
 <meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#e62e83"><meta name="description" content="Alice's pink algebra arcade: guided equation puzzles, formula challenges, and word-problem missions.">
-<title>Alice’s Algebra Arcade</title>
+<meta name="theme-color" content="#e62e83"><meta name="description" content="Player1's pink algebra arcade: guided equation puzzles, formula challenges, and word-problem missions.">
+<title>Player1’s Algebra Arcade</title>
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23e62e83'/%3E%3Ctext x='32' y='45' text-anchor='middle' font-family='Georgia' font-size='48' fill='white'%3Ex%3C/text%3E%3C/svg%3E">
 <style>
 @import url('https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Outfit:wght@400;500;600;700;800&display=swap');
@@ -20,7 +20,7 @@
 <body>
 <div class="sparkle-field" aria-hidden="true">＋ &nbsp; × &nbsp; ÷ &nbsp; ＝</div>
 <header class="masthead">
-<a class="brand" href="#" id="brand-home" aria-label="Alice's Algebra Arcade, return to mission"><span class="brand-icon" aria-hidden="true">x<span>★</span></span><span>Alice’s<span class="brand-sub">ALGEBRA ARCADE</span></span></a>
+<a class="brand" href="#" id="brand-home" aria-label="Player1's Algebra Arcade, return to mission"><span class="brand-icon" aria-hidden="true">x<span>★</span></span><span>Player1’s<span class="brand-sub">ALGEBRA ARCADE</span></span></a>
 <div class="header-right"><span class="header-note">A little practice. A lot of sparkle.</span><button class="collection-pill" id="collection-button" aria-label="View gem collection"><span aria-hidden="true">✦</span> <strong id="gem-count">0</strong><span>/ 14 gems</span></button></div>
 </header>
 <main class="layout">
@@ -33,13 +33,13 @@
 <section class="play-area" aria-label="Practice exercise">
 <div class="welcome-row"><div><span class="eyebrow" id="world-label">WORLD 01 · EQUATION GARDEN</span><h2 id="quest-title">Signs & sparkles</h2></div><span class="quest-number" id="quest-number">01<span>/ 14</span></span></div>
 <article class="quest-card" id="quest-card"><div class="card-top"><span class="skill-tag" id="skill-tag">Distributive property</span><button id="restart-button" class="restart-button"><span aria-hidden="true">↻</span> Restart exercise</button></div><div id="problem-area"></div><div id="step-area"></div></article>
-<div class="practice-footer"><span><span aria-hidden="true">♡</span> No timer. No lost points. Just learning.</span><span>Made for Alice</span></div>
+<div class="practice-footer"><span><span aria-hidden="true">♡</span> No timer. No lost points. Just learning.</span><span>Made for Player1</span></div>
 </section>
 </main>
 <dialog id="reset-dialog"><form method="dialog"><span class="dialog-symbol" aria-hidden="true">✦</span><h2>A fresh adventure?</h2><p>This resets your gems and all exercise progress on this browser. You can replay one exercise with its Restart button.</p><div class="dialog-actions"><button class="secondary" value="cancel">Keep my progress</button><button class="primary" value="reset">Start fresh</button></div></form></dialog>
 <dialog id="collection-dialog"><form method="dialog"><span class="dialog-symbol" aria-hidden="true">✦</span><h2>Your gem collection</h2><div id="collection-content"></div><button class="primary" value="close">Back to the arcade</button></form></dialog>
 <div id="toast" role="status" aria-live="polite"></div><div id="confetti" aria-hidden="true"></div>
-<noscript>Please enable JavaScript to play Alice’s Algebra Arcade.</noscript>
+<noscript>Please enable JavaScript to play Player1’s Algebra Arcade.</noscript>
 <script>
 /* Algebra practice data. Plain Unicode math keeps every card readable without a math library. */
 window.ALGEBRA_NOTES = [
@@ -645,7 +645,7 @@ window.ALGEBRA_QUESTS = [
 (() => {
 'use strict';
 const quests = window.ALGEBRA_QUESTS;
-const STORE_KEY = 'alice-algebra-arcade-v1';
+const STORE_KEY = 'algebra-arcade-v1';
 const worlds = [{id:'equations',name:'Equation garden',label:'WORLD 01 · EQUATION GARDEN',icon:'✿'},{id:'formulas',name:'Formula studio',label:'WORLD 02 · FORMULA STUDIO',icon:'ƒ'},{id:'stories',name:'Story city',label:'WORLD 03 · STORY CITY',icon:'◇'}];
 const $ = selector => document.querySelector(selector);
 const esc = text => String(text ?? '').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -734,7 +734,7 @@ function checkAnswer() {
   wrongText=step.feedback||step.wrongFeedback||'Not quite yet. Follow the hint, check your arithmetic, and try again.';
  }
  r.attempts++;
- if(correct){r.solved=true;r.feedback={kind:'success',title:step.success||['That’s it, Alice!','A lovely bit of algebra!','You’ve got the idea!'][p.step%3],text:step.explanation};}
+ if(correct){r.solved=true;r.feedback={kind:'success',title:step.success||['That’s it, Player1!','A lovely bit of algebra!','You’ve got the idea!'][p.step%3],text:step.explanation};}
  else r.feedback={kind:'wrong',title:'Keep going — you can retry',text:wrongText};
  save();renderStep();
 }
