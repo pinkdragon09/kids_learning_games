@@ -1,0 +1,15 @@
+{
+  "title": "Solve Equations with a Balance Scale",
+  "lead": 0.6, "gap": 0.5, "tail": 2.0,
+  "lines": [
+    {"id": "hook",   "text": "Two x plus three equals eleven. What is x? Let's solve it with a balance scale!"},
+    {"id": "equal",  "text": "An equation is like a balance. Both sides weigh the same, so the scale stays level."},
+    {"id": "rule",   "text": "Here's the golden rule. Whatever you do to one side, you must do to the other side."},
+    {"id": "step1",  "text": "First, take away three from both sides. Now two x equals eight."},
+    {"id": "step2",  "text": "Next, split both sides into two equal groups. One x equals four!"},
+    {"id": "check",  "text": "Let's check. Two times four is eight, plus three is eleven. It balances!", "after": 0.6},
+    {"id": "pause",  "text": "Pause now and try this one. Three x plus two equals seventeen. What is x?", "after": 4.0},
+    {"id": "answer", "text": "x equals five! Take away two to get three x equals fifteen, then divide by three.", "after": 0.6},
+    {"id": "cta",    "text": "Want more equations to solve? Play Algebra Arcade. The link is in the description!"}
+  ]
+}

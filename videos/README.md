@@ -11,6 +11,7 @@ cloned voice.
 | How Thunderstorms Are Born | [`thunderstorms`](thunderstorms) | Storm Spotter Academy |
 | How You Breathe | [`breathing`](breathing) | Body Lab |
 | Spot the Run-On Sentence | [`run-on-sentences`](run-on-sentences) | Grammar Detective |
+| Solve Equations with a Balance Scale | [`balance-equations`](balance-equations) | Algebra Arcade |
 
 ## What each video folder holds
 
