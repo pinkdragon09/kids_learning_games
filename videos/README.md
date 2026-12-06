@@ -15,6 +15,7 @@ in `script.json` and `render.py` uses it. The Heredity Challenge Shorts share
 | Spot the Run-On Sentence | [`run-on-sentences`](run-on-sentences) | Grammar Detective |
 | Solve Equations with a Balance Scale | [`balance-equations`](balance-equations) | Algebra Arcade |
 | How to Read a Pedigree: X-Linked Dominant (3 min, landscape) | [`pedigree-x-linked`](pedigree-x-linked) | Gene Lab |
+| The People Behind the Units (3 min, landscape) | [`electricity-history`](electricity-history) | Circuit Lab |
 | Series-Parallel Circuits, Step by Step (3 min, landscape) | [`series-parallel-circuits`](series-parallel-circuits) | Circuit Lab |
 | Voltage Dividers and the Mystery Resistor (3 min, landscape) | [`voltage-dividers`](voltage-dividers) | Circuit Lab |
 | Resistor Color Codes and Building Any Resistance (3 min, landscape) | [`resistor-color-codes`](resistor-color-codes) | Circuit Lab |

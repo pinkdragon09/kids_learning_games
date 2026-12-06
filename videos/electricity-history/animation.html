@@ -1,0 +1,670 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The People Behind the Units · animation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #10241f; }
+  body { display: grid; place-items: center; font-family: system-ui, sans-serif; }
+  canvas { width: 100vw; max-height: 100vh; aspect-ratio: 16 / 9; display: block; object-fit: contain; }
+  #play { position: fixed; inset: 0; margin: auto; width: 200px; height: 200px; border-radius: 50%;
+          border: 0; background: #176851; color: #fff; font-size: 32px; font-weight: 800; cursor: pointer;
+          box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+  body.render #play, body.playing #play { display: none; }
+  body.render { display: block; background: #fff; }
+  body.render canvas { width: 1920px; max-height: none; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<button id="play" type="button">▶ Play</button>
+<audio id="voice" src="audio/narration.wav" preload="auto"></audio>
+<script src="timeline.js"></script>
+<script>
+/* The People Behind the Units (Circuit Lab, Episode 1, landscape 1920x1080). Timeline strip under the header, a scene for each scientist on the left, a units panel on the right that adds one row per scientist, captions at the bottom.
+   renderAt(t) redraws the frame from the time alone. Cue times come from the
+   Whisper word timings in timeline.js (wt(id, regex, n, fallbackFrac)), so
+   re-recording a line re-syncs it. */
+const TL = window.TIMELINE;
+const W = 1920, H = 1080;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+
+const C = {
+  bg: '#f4f8f6', bg2: '#e3f1eb', ink: '#14302a', muted: '#58706a', line: '#d3e3dc',
+  accent: '#176851', soft: '#dcefe7', white: '#ffffff', wire: '#2b3b37',
+  res: '#d0476b', resSoft: '#fbe3ea', amp: '#e69b00', ampSoft: 'rgba(230,155,0,.18)',
+  volt: '#2f74d0', voltSoft: '#e1ecfb', good: '#1a7f4b', bad: '#b3402e', badSoft: '#fbe5e1', gold: '#f2b705'
+};
+const FONT = 'ui-rounded, "SF Pro Rounded", "Avenir Next", system-ui, sans-serif';
+
+/* ---------- timing helpers ---------- */
+const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+const T = id => L[id].start, E = id => L[id].end;
+function wt(id, re, n = 0, frac = 0) {
+  const hits = L[id].words.filter(w => re.test(w.w));
+  return hits.length ? hits[Math.min(n, hits.length - 1)].t : L[id].start + frac * (L[id].end - L[id].start);
+}
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const prog = (t, t0, d) => d <= 0 ? (t >= t0 ? 1 : 0) : clamp((t - t0) / d);
+const lerp = (a, b, k) => a + (b - a) * k;
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const easeInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const backOut = x => { const c1 = 1.9, c3 = c1 + 1; return x <= 0 ? 0 : 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const pop = (t, t0, d = .45) => backOut(prog(t, t0, d));
+const win = (t, a, b, fi = .35, fo = .35) => Math.min(prog(t, a, fi), 1 - prog(t, b - fo, fo));
+
+
+/* ---------- cue sheet ---------- */
+const Q = {
+  hookPeople: wt('hook', /people/i, 0, .4),
+  frYear: wt('franklin', /seventeen|^17/i, 0, .2), frKite: wt('franklin', /kite/i, 0, .55), frBolt: wt('franklin', /lightning/i, 0, .8),
+  frPos: wt('franklin2', /positive/i, 0, .35), frNeg: wt('franklin2', /negative/i, 0, .45), frNever: wt('franklin2', /never/i, 0, .75),
+  coYear: wt('coulomb', /seventeen|^17/i, 0, .1), coForce: wt('coulomb', /force/i, 0, .4), coTwist: wt('coulomb', /twisting/i, 0, .7), coBal: wt('coulomb', /balance/i, 0, .95),
+  coWeak: wt('coulomb2', /weaker/i, 0, .25), coUnit: wt('coulomb2', /coulomb/i, 0, .65),
+  voYear: wt('volta', /eighteen|^18/i, 0, .15), voBat: wt('volta', /battery/i, 0, .45), voDisc: wt('volta', /discs/i, 0, .7), voCard: wt('volta', /cardboard/i, 0, .9),
+  voPile: wt('volta2', /pile/i, 0, .2), voSteady: wt('volta2', /steady/i, 0, .4), voUnit: wt('volta2', /^volt\b/i, 0, .7),
+  amYear: wt('ampere', /eighteen|^18/i, 0, .1), amWires: wt('ampere', /wires/i, 0, .4), amAttr: wt('ampere', /attract/i, 0, .65), amRep: wt('ampere', /repel/i, 0, .75), amMag: wt('ampere', /magnets/i, 0, .95),
+  amLink: wt('ampere2', /magnetism/i, 0, .35), amUnit: wt('ampere2', /ampere/i, 0, .6),
+  ohYear: wt('ohm', /eighteen|^18/i, 0, .1), ohDep: wt('ohm', /depends/i, 0, .55),
+  ohLaw: wt('ohm2', /equals/i, 0, .3), ohUnit: wt('ohm2', /^ohm\b/i, 0, .7),
+  kiYear: wt('kirch', /eighteen|^18/i, 0, .1), kiRules: wt('kirch', /rules/i, 0, .75),
+  kiJunc: wt('kirch2', /junction/i, 0, .3), kiOut: wt('kirch2', /out/i, 0, .45), kiLoop: wt('kirch2', /loop/i, 0, .6), kiDrop: wt('kirch2', /drops/i, 0, .95),
+  kiNoUnit: wt('kirch3', /unit/i, 0, .25), kiSolve: wt('kirch3', /solve/i, 0, .8),
+  waName: wt('watt', /Watt/i, 0, .2), waSteam: wt('watt', /steam/i, 0, .35), waUnit: wt('watt', /power/i, 0, .75),
+  why: wt('why', /easier/i, 0, .6),
+  a1: wt('ans1', /voltage/i, 0, .2), a2: wt('ans1', /current/i, 0, .7), a3: wt('ans2', /resistance/i, 0, .25), a4: wt('ans2', /charge/i, 0, .9),
+  m1Wrong: T('m1') + .4, m1Right: wt('m1', /^amps/i, 1, .6), m1Form: wt('m1b', /one|^1/i, 0, .6),
+  m2Wrong: T('m2') + .4, m2Right: wt('m2', /push/i, 0, .55), m2Form: wt('m2b', /twenty|^24/i, 0, .85),
+  r1: wt('recap', /coulomb/i, 0, .15), r2: wt('recap', /volta/i, 0, .45), r3: wt('recap', /amp/i, 0, .75),
+  r4: wt('recap2', /ohm/i, 0, .05), r5: wt('recap2', /^kirch|^kirk|^kerch/i, 0, .6)
+};
+Q.countStart = E('pause') + .25; Q.countEnd = T('ans1') - .2;
+
+const SFX = [
+  [T('hook') + .1, 'whoosh'], [Q.hookPeople, 'pop'], [T('intro'), 'whoosh'],
+  [Q.frYear, 'chime'], [Q.frKite, 'pop'], [Q.frBolt, 'buzz'], [Q.frPos, 'pop'], [Q.frNeg, 'pop'], [Q.frNever, 'boing'],
+  [Q.coYear, 'chime'], [Q.coTwist, 'pop'], [Q.coWeak, 'pop'], [Q.coUnit, 'ding'],
+  [Q.voYear, 'chime'], [Q.voDisc, 'pop'], [Q.voSteady, 'sparkle'], [Q.voUnit, 'ding'],
+  [Q.amYear, 'chime'], [Q.amAttr, 'pop'], [Q.amRep, 'boing'], [Q.amUnit, 'ding'],
+  [Q.ohYear, 'chime'], [Q.ohLaw, 'pop'], [Q.ohUnit, 'ding'],
+  [Q.kiYear, 'chime'], [Q.kiJunc, 'pop'], [Q.kiLoop, 'pop'], [Q.kiNoUnit, 'ding'],
+  [Q.waName, 'chime'], [Q.waUnit, 'ding'], [Q.why, 'sparkle'],
+  [T('pause'), 'boing'],
+  ...[0, 1, 2].map(k => [Q.countStart + k * (Q.countEnd - Q.countStart) / 3, 'tick']),
+  [T('ans1'), 'chime'], [Q.a1, 'ding'], [Q.a2, 'ding'], [Q.a3, 'ding'], [Q.a4, 'sparkle'],
+  [T('mixups'), 'whoosh'], [Q.m1Wrong, 'buzz'], [Q.m1Right, 'ding'], [Q.m1Form, 'pop'], [Q.m2Wrong, 'buzz'], [Q.m2Right, 'ding'], [Q.m2Form, 'pop'],
+  [T('recap'), 'whoosh'], [Q.r1, 'tick'], [Q.r2, 'tick'], [Q.r3, 'tick'], [Q.r4, 'tick'], [Q.r5, 'tick'], [T('cta') + .1, 'chime']
+].map(([t, kind]) => ({ t: +t.toFixed(3), kind }));
+window.SFX = SFX;
+
+function arrow(x1, y1, x2, y2, color, lw = 7, head = 22) {
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - Math.cos(a) * head * .6, y2 - Math.sin(a) * head * .6); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - Math.cos(a - .45) * head, y2 - Math.sin(a - .45) * head);
+  ctx.lineTo(x2 - Math.cos(a + .45) * head, y2 - Math.sin(a + .45) * head); ctx.closePath(); ctx.fill();
+}
+function chargeBall(x, y, r, sign, color) {
+  ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = color; ctx.fill();
+  text(sign, x, y + 2, r * 1.3, C.white, 900);
+}
+
+/* ---------- the timeline strip ---------- */
+const SCI = [
+  { k: 'franklin', name: 'Franklin', year: 1752, cue: () => Q.frYear, row: () => Q.frPos, unit: '+ and −', qty: 'charge names', col: C.res },
+  { k: 'watt', name: 'Watt', year: 1769, cue: () => Q.waName, row: () => Q.waUnit, unit: 'watt (W)', qty: 'power', col: C.gold },
+  { k: 'coulomb', name: 'Coulomb', year: 1785, cue: () => Q.coYear, row: () => Q.coUnit, unit: 'coulomb (C)', qty: 'charge', col: C.res },
+  { k: 'volta', name: 'Volta', year: 1800, cue: () => Q.voYear, row: () => Q.voUnit, unit: 'volt (V)', qty: 'voltage', col: C.volt },
+  { k: 'ampere', name: 'Ampère', year: 1820, cue: () => Q.amYear, row: () => Q.amUnit, unit: 'ampere (A)', qty: 'current', col: C.amp },
+  { k: 'ohm', name: 'Ohm', year: 1827, cue: () => Q.ohYear, row: () => Q.ohUnit, unit: 'ohm (Ω)', qty: 'resistance', col: C.res },
+  { k: 'kirch', name: 'Kirchhoff', year: 1845, cue: () => Q.kiYear, row: () => Q.kiNoUnit, unit: 'no unit', qty: 'circuit laws', col: C.accent }
+];
+const yearX = y => 150 + (y - 1745) / 110 * 1620;
+function currentSci(t) {
+  const order = [['franklin', 'franklin'], ['coulomb', 'coulomb'], ['volta', 'volta'], ['ampere', 'ampere'], ['ohm', 'ohm'], ['kirch', 'kirch'], ['watt', 'watt']];
+  let cur = null; order.forEach(([k, line]) => { if (t >= T(line) - .2) cur = k; });
+  return t < T('why') - .2 ? cur : null;
+}
+function timelineStrip(t) {
+  const a = win(t, T('intro'), T('pause') - .2, .5, .4); if (a <= 0) return;
+  const Y = 158;
+  withAlpha(a, () => {
+    const g = easeOut(prog(t, T('intro') + .2, 1.6));
+    ctx.strokeStyle = C.line; ctx.lineWidth = 10; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(110, Y); ctx.lineTo(lerp(110, 1810, g), Y); ctx.stroke();
+    [1750, 1775, 1800, 1825, 1850].forEach(y => withAlpha(prog(t, T('intro') + .2 + (yearX(y) - 110) / 1700 * 1.6, .3), () => {
+      ctx.fillStyle = C.line; ctx.fillRect(yearX(y) - 2, Y - 16, 4, 32);
+    }));
+    const cur = currentSci(t);
+    SCI.forEach(s => {
+      const k = pop(t, s.cue() - .1, .5); if (k <= 0) return;
+      const x = yearX(s.year), on = s.k === cur;
+      at(x, Y, k, () => {
+        if (on) { ctx.beginPath(); ctx.arc(0, 0, 26, 0, 7); ctx.fillStyle = C.soft; ctx.fill(); }
+        ctx.beginPath(); ctx.arc(0, 0, on ? 17 : 13, 0, 7); ctx.fillStyle = on ? C.accent : C.white; ctx.fill();
+        ctx.lineWidth = 5; ctx.strokeStyle = s.k === 'watt' ? C.gold : C.accent; ctx.stroke();
+        text(s.name, 0, -44, on ? 28 : 24, on ? C.accent : C.ink, 900);
+        text(String(s.year), 0, 44, 22, C.muted, 800);
+      });
+    });
+  });
+}
+
+/* ---------- right panel: units named for scientists ---------- */
+function unitsPanel(t) {
+  const X = 1090, Y = 240, Wp = 770, Hp = 680;
+  const a = win(t, T('intro') + .3, T('pause') - .2, .5, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    card(X, Y, Wp, Hp, 30);
+    text('Units named for scientists', X + Wp / 2, Y + 46, 32, C.accent, 900);
+    ctx.fillStyle = C.line; ctx.fillRect(X + 30, Y + 82, Wp - 60, 3);
+    const order = ['franklin', 'coulomb', 'volta', 'ampere', 'ohm', 'kirch', 'watt'].map(k => SCI.find(s => s.k === k));
+    const shown = order.filter(s => t >= s.row() - .15);
+    shown.forEach((s, i) => {
+      const y = Y + 132 + i * 80, k = pop(t, s.row() - .15, .4);
+      withAlpha(clamp(k * 1.5), () => {
+        if (i === shown.length - 1 && t < T('why') - .2) { rr(X + 18, y - 36, Wp - 36, 72, 16); ctx.fillStyle = C.soft; ctx.fill(); }
+        text(String(s.year), X + 40, y, 22, C.muted, 800, 'left');
+        text(s.name, X + 110, y, 32, C.ink, 900, 'left');
+        pill(s.unit, X + 430, y, 27, s.k === 'kirch' ? C.line : C.white, s.col, 18, 52);
+        ctx.lineWidth = 3; ctx.strokeStyle = s.col; const w = tw(s.unit, 27) + 36; rr(X + 430 - w / 2, y - 26, w, 52, 26); ctx.stroke();
+        text(s.qty, X + Wp - 36, y, 27, C.muted, 800, 'right');
+      });
+    });
+  });
+}
+
+/* ---------- left stage: one scene per scientist ---------- */
+const SX = 60, SY = 240, SW = 980, SH = 680, CX = SX + SW / 2, CYs = SY + 360;
+const SCENES = [
+  ['franklin', () => T('franklin'), () => T('coulomb'), '1752 · Benjamin Franklin', 'Showed that lightning is electricity'],
+  ['coulomb', () => T('coulomb'), () => T('volta'), '1785 · Charles-Augustin de Coulomb', 'Measured the force between charges'],
+  ['volta', () => T('volta'), () => T('ampere'), '1800 · Alessandro Volta', 'Built the first battery: the voltaic pile'],
+  ['ampere', () => T('ampere'), () => T('ohm'), '1820 · André-Marie Ampère', 'Currents push and pull on each other'],
+  ['ohm', () => T('ohm'), () => T('kirch'), '1827 · Georg Simon Ohm', 'Linked voltage, current and resistance'],
+  ['kirch', () => T('kirch'), () => T('watt'), '1845 · Gustav Kirchhoff', 'Two rules for every circuit'],
+  ['watt', () => T('watt'), () => T('why'), '1769 · James Watt', 'Improved the steam engine'],
+  ['why', () => T('why'), () => T('pause'), 'Why it matters', 'The name helps you remember the quantity']
+];
+function stage(t) {
+  const a = win(t, T('intro') + .3, T('pause') - .2, .5, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    card(SX, SY, SW, SH, 30);
+    if (t < T('franklin') - .2) {
+      withAlpha(prog(t, T('intro') + .4, .5), () => {
+        text('A trip through time', CX, CYs - 60, 64, C.ink, 900);
+        text('1750  →  1850', CX, CYs + 30, 52, C.accent, 900);
+        text('one discovery at a time', CX, CYs + 110, 34, C.muted, 800);
+      });
+      return;
+    }
+    SCENES.forEach(([k, t0, t1, title, sub]) => {
+      const s = win(t, t0() - .25, t1() - .15, .35, .3); if (s <= 0) return;
+      withAlpha(s, () => {
+        text(title, CX, SY + 52, 36, C.accent, 900);
+        ctx.fillStyle = C.line; ctx.fillRect(SX + 40, SY + 88, SW - 80, 3);
+        ctx.save(); ctx.beginPath(); rr(SX, SY + 92, SW, SH - 172, 0); ctx.clip();
+        ctx.translate(CX, CYs); SCENE_FN[k](t); ctx.restore();
+        ctx.fillStyle = C.line; ctx.fillRect(SX + 40, SY + SH - 80, SW - 80, 3);
+        text(sub, CX, SY + SH - 40, 32, C.ink, 800);
+      });
+    });
+  });
+}
+const SCENE_FN = {
+  franklin(t) {
+    // storm cloud and lightning
+    ctx.fillStyle = '#9aa9a5';
+    [[-300, -150, 70], [-230, -175, 80], [-160, -150, 64], [-235, -125, 70]].forEach(([x, y, r]) => { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fill(); });
+    const fl = win(t, Q.frBolt - .1, Q.frBolt + 1.4, .1, .4) * (.6 + .4 * Math.abs(Math.sin(t * 18)));
+    withAlpha(fl, () => { ctx.fillStyle = C.gold; ctx.beginPath();
+      [[-240, -100], [-280, -10], [-240, -10], [-290, 110], [-200, -30], [-245, -30], [-205, -100]].forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); ctx.fill(); });
+    // kite, string, key and a stick figure
+    const kk = pop(t, Q.frKite - .3, .6), sway = Math.sin(t * 1.6) * 8;
+    withAlpha(kk, () => {
+      const kx = -20 + sway, ky = -150;
+      ctx.strokeStyle = C.wire; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(kx, ky + 80);
+      ctx.quadraticCurveTo(120, 60, 300, 120); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(kx, ky - 80); ctx.lineTo(kx + 58, ky); ctx.lineTo(kx, ky + 80); ctx.lineTo(kx - 58, ky); ctx.closePath();
+      ctx.fillStyle = C.res; ctx.fill();
+      ctx.strokeStyle = C.white; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(kx, ky - 80); ctx.lineTo(kx, ky + 80); ctx.moveTo(kx - 58, ky); ctx.lineTo(kx + 58, ky); ctx.stroke();
+      ctx.fillStyle = C.gold; ctx.beginPath(); ctx.arc(150, 70, 13, 0, 7); ctx.fill(); ctx.fillRect(160, 66, 30, 8);
+      text('key', 150, 108, 24, C.muted, 800);
+      ctx.strokeStyle = C.ink; ctx.lineWidth = 6; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.arc(330, 60, 22, 0, 7); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(330, 82); ctx.lineTo(330, 170); ctx.moveTo(330, 110); ctx.lineTo(300, 125); ctx.moveTo(330, 110); ctx.lineTo(360, 140);
+      ctx.moveTo(330, 170); ctx.lineTo(305, 225); ctx.moveTo(330, 170); ctx.lineTo(355, 225); ctx.stroke();
+    });
+    // positive and negative
+    at(-120, 120, pop(t, Q.frPos - .1), () => { chargeBall(0, 0, 40, '+', C.res); text('positive', 0, 70, 28, C.res, 900); });
+    at(10, 150, pop(t, Q.frNeg - .1), () => { chargeBall(0, 0, 40, '−', C.volt); text('negative', 0, 70, 28, C.volt, 900); });
+    withAlpha(prog(t, Q.frNever - .1, .3), () => at(-245, 30, pop(t, Q.frNever - .1), () => pill('⚠ Never fly a kite near a storm!', 0, 0, 28, C.badSoft, C.bad, 20, 58)));
+  },
+  coulomb(t) {
+    // torsion balance (left) and a force vs distance graph (right)
+    const bx = -230, by = -40;
+    ctx.strokeStyle = C.line; ctx.lineWidth = 4; rr(bx - 190, by - 200, 380, 420, 30); ctx.stroke();
+    ctx.fillStyle = C.wire; ctx.fillRect(bx - 22, by - 214, 44, 24);
+    const twist = prog(t, Q.coTwist - .2, 1) * .5 * (1 + .25 * Math.sin(t * 3));
+    ctx.strokeStyle = C.wire; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(bx, by - 190); ctx.lineTo(bx, by + 40); ctx.stroke();
+    withAlpha(prog(t, Q.coTwist - .3, .4), () => text('twisting wire', bx + 12, by - 120, 24, C.muted, 800, 'left'));
+    const ex = Math.cos(twist) * 150, ey = Math.sin(twist) * 34;
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 7; ctx.beginPath(); ctx.moveTo(bx - ex, by + 40 - ey); ctx.lineTo(bx + ex, by + 40 + ey); ctx.stroke();
+    ctx.beginPath(); ctx.arc(bx - ex, by + 40 - ey, 16, 0, 7); ctx.fillStyle = C.muted; ctx.fill();
+    chargeBall(bx + ex, by + 40 + ey, 22, '+', C.res);
+    withAlpha(prog(t, Q.coForce - .2, .4), () => {
+      chargeBall(bx + 150, by + 150, 22, '+', C.res);
+      arrow(bx + ex + 4, by + 40 + ey - 26, bx + ex + 4, by + ey - 30, C.res, 5, 16);
+    });
+    withAlpha(prog(t, Q.coBal - .3, .4), () => text('torsion balance', bx, by + 245, 28, C.accent, 900));
+    // graph
+    const gx = 70, gy = 170, gw = 340, gh = 330;
+    withAlpha(prog(t, Q.coWeak - .4, .5), () => {
+      ctx.strokeStyle = C.ink; ctx.lineWidth = 4;
+      ctx.beginPath(); ctx.moveTo(gx, gy - gh); ctx.lineTo(gx, gy); ctx.lineTo(gx + gw, gy); ctx.stroke();
+      text('force', gx - 14, gy - gh + 10, 24, C.muted, 800, 'right');
+      text('distance →', gx + gw, gy + 30, 24, C.muted, 800, 'right');
+      const k = prog(t, Q.coWeak - .2, 1.6);
+      ctx.strokeStyle = C.res; ctx.lineWidth = 7; ctx.beginPath();
+      for (let i = 0; i <= 60 * k; i++) { const d = .6 + i / 60 * 3.4, f = 1 / (d * d); const x = gx + (d - .6) / 3.4 * gw, y = gy - f / (1 / .36) * (gh - 20); i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); }
+      ctx.stroke();
+      withAlpha(prog(t, Q.coWeak + .8, .4), () => text('farther apart = weaker', gx + gw / 2 + 10, gy - gh / 2 - 20, 26, C.res, 900));
+    });
+  },
+  volta(t) {
+    const px = -110, top = -215, layer = 25, n = 5;
+    const kd = prog(t, Q.voDisc - .3, 1.2);
+    // circuit wire to a bulb
+    const lit = prog(t, Q.voSteady - .2, .5);
+    withAlpha(prog(t, Q.voPile - .3, .4), () => {
+      const loop = [[px, top - 10], [px, top - 40], [300, top - 40], [300, 200], [px, 200], [px, top + n * 3 * layer + 10]];
+      wire(loop, C.wire, 7);
+      if (lit > 0) withAlpha(lit, () => flow([[px, top - 30], [px, top - 40], [300, top - 40], [300, 200], [px, 200]], t, 90, 8, 50));
+      ctx.fillStyle = C.white; ctx.beginPath(); ctx.arc(300, 40, 48, 0, 7); ctx.fill();
+      withAlpha(lit, () => { const g = ctx.createRadialGradient(300, 40, 10, 300, 40, 110); g.addColorStop(0, 'rgba(242,183,5,.6)'); g.addColorStop(1, 'rgba(242,183,5,0)'); ctx.fillStyle = g; ctx.beginPath(); ctx.arc(300, 40, 110, 0, 7); ctx.fill(); });
+      ctx.beginPath(); ctx.arc(300, 40, 42, 0, 7); ctx.fillStyle = lit > .5 ? '#ffe680' : C.white; ctx.fill(); ctx.strokeStyle = C.ink; ctx.lineWidth = 5; ctx.stroke();
+      ctx.fillStyle = C.muted; ctx.fillRect(284, 80, 32, 22);
+      text('steady current', 130, 40, 28, C.amp, 900);
+    });
+    for (let i = 0; i < n * 3; i++) {
+      const kind = i % 3, k = clamp(kd * n * 3 - i); if (k <= 0) continue;
+      const y = top + i * layer, colr = kind === 0 ? '#d98a3d' : kind === 1 ? '#9aa4a8' : '#a57a52', h = kind === 2 ? 12 : 18;
+      withAlpha(k, () => { rr(px - 95, y + (layer - h) / 2 - (1 - k) * 30, 190, h, 6); ctx.fillStyle = colr; ctx.fill(); });
+    }
+    withAlpha(prog(t, Q.voDisc, .4), () => {
+      [[0, 'copper', '#b86a22', -150], [1, 'zinc', C.muted, -80]].forEach(([i, s, col, ly]) => {
+        ctx.strokeStyle = col; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(px - 100, top + layer * (i + .5)); ctx.lineTo(px - 140, ly); ctx.stroke();
+        text(s, px - 150, ly, 28, col, 900, 'right'); });
+    });
+    withAlpha(prog(t, Q.voCard - .3, .4), () => { ctx.strokeStyle = '#8a5a32'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(px - 100, top + layer * 2.5); ctx.lineTo(px - 140, -10); ctx.stroke();
+      text('salty wet card', px - 150, -10, 28, '#8a5a32', 900, 'right'); });
+    withAlpha(prog(t, Q.voPile - .2, .4), () => pill('voltaic pile', 110, -120, 28, C.voltSoft, C.volt, 20, 56));
+  },
+  ampere(t) {
+    const rep = t >= Q.amRep - .2, k = easeInOut(prog(t, rep ? Q.amRep - .2 : Q.amAttr - .3, .9));
+    const d = rep ? lerp(100, 200, k) : lerp(150, 100, k);
+    const up = -1, dirB = rep ? 1 : -1;
+    [[-d, up], [d, dirB]].forEach(([x, dir]) => {
+      ctx.strokeStyle = 'rgba(47,116,208,.25)'; ctx.lineWidth = 3;
+      [40, 70].forEach(r => { ctx.beginPath(); ctx.ellipse(x, 0, r, r * .3, 0, 0, 7); ctx.stroke(); });
+      wire([[x, -185], [x, 145]], C.wire, 9);
+      flow(dir < 0 ? [[x, 145], [x, -185]] : [[x, -185], [x, 145]], t, 110, 9, 50);
+      arrow(x + 40 * (x < 0 ? -1 : 1), dir < 0 ? 60 : -60, x + 40 * (x < 0 ? -1 : 1), dir < 0 ? -60 : 60, C.amp, 6, 20);
+    });
+    withAlpha(prog(t, Q.amAttr - .2, .4) * (rep ? 1 - prog(t, Q.amRep - .2, .3) : 1), () => {
+      arrow(-d - 120, -150, -d - 40, -150, C.good); arrow(d + 120, -150, d + 40, -150, C.good);
+      pill('same direction → attract', 0, 200, 28, C.soft, C.good, 20, 56);
+    });
+    withAlpha(prog(t, Q.amRep - .1, .4), () => {
+      arrow(-d - 30, -150, -d - 110, -150, C.bad); arrow(d + 30, -150, d + 110, -150, C.bad);
+      pill('opposite directions → repel', 0, 200, 28, C.badSoft, C.bad, 20, 56);
+    });
+    withAlpha(prog(t, Q.amLink - .2, .4), () => pill('electricity + magnetism', 0, -232, 26, C.voltSoft, C.volt, 18, 52));
+  },
+  ohm(t) {
+    const L0 = -300, R0 = 300, Tt = -170, B = 90;
+    wire([[L0, -100], [L0, Tt], [R0, Tt], [R0, B], [L0, B], [L0, -20]]);
+    battery(L0, -60, 'V'); resistor(-70, Tt, 130, Tt, 'R', { labelOff: 58 });
+    flow([[L0, -100], [L0, Tt], [R0, Tt], [R0, B], [L0, B], [L0, -20]], t, 80);
+    withAlpha(prog(t, Q.ohDep - .3, .4), () => badge('I', R0 + 50, -60, 40, C.amp, C.white));
+    withAlpha(prog(t, Q.ohLaw - .3, .4), () => at(0, 170, pop(t, Q.ohLaw - .3), () => pill('V = I × R', 0, 0, 56, C.soft, C.accent, 40, 96)));
+  },
+  kirch(t) {
+    // junction rule (left)
+    const jx = -240, jy = -10;
+    withAlpha(prog(t, Q.kiRules - .5, .5), () => {
+      wire([[jx - 190, jy], [jx, jy]]); wire([[jx, jy], [jx + 150, jy - 110]]); wire([[jx, jy], [jx + 150, jy + 110]]);
+      ctx.fillStyle = C.wire; ctx.beginPath(); ctx.arc(jx, jy, 13, 0, 7); ctx.fill();
+      flow([[jx - 190, jy], [jx, jy]], t, 120); flow([[jx, jy], [jx + 150, jy - 110]], t, 40); flow([[jx, jy], [jx + 150, jy + 110]], t, 80);
+      withAlpha(prog(t, Q.kiJunc - .2, .4), () => {
+        badge('3 A in', jx - 110, jy - 50, 28, C.amp, C.white);
+        badge('1 A', jx + 160, jy - 150, 28, C.amp, C.white); badge('2 A', jx + 160, jy + 150, 28, C.amp, C.white);
+      });
+      withAlpha(prog(t, Q.kiOut - .1, .4), () => text('in = out:  3 = 1 + 2', jx, 205, 30, C.amp, 900));
+    });
+    // loop rule (right)
+    const lx = 250, L0 = lx - 160, R0 = lx + 160, Tt = -140, B = 110;
+    withAlpha(prog(t, Q.kiRules - .3, .5), () => {
+      wire([[L0, -60], [L0, Tt], [R0, Tt], [R0, B], [L0, B], [L0, 0]]);
+      battery(L0, -20, ''); text('9 V', L0 - 64, -20, 30, C.volt, 900, 'right');
+      resistor(lx - 60, Tt, lx + 60, Tt, ''); resistor(R0, -75, R0, 45, '');
+      withAlpha(prog(t, Q.kiLoop - .2, .4), () => {
+        badge('drop 4 V', lx, Tt - 48, 26, C.volt, C.voltSoft); badge('drop 5 V', R0 - 10, B + 46, 26, C.volt, C.voltSoft);
+        ctx.strokeStyle = C.accent; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(lx, (Tt + B) / 2, 48, -2.6, 2.2); ctx.stroke(); arrow(lx + 48 * Math.cos(2.0), (Tt + B) / 2 + 48 * Math.sin(2.0), lx + 48 * Math.cos(2.4), (Tt + B) / 2 + 48 * Math.sin(2.4), C.accent, 5, 18);
+      });
+      withAlpha(prog(t, Q.kiDrop - .1, .4), () => text('gain = drops:  9 = 4 + 5', lx, 205, 30, C.volt, 900));
+    });
+    withAlpha(prog(t, Q.kiNoUnit - .2, .4), () => at(0, -230 + 0, pop(t, Q.kiNoUnit - .2), () => pill('no unit, but you use his rules all the time!', 0, 0, 26, C.soft, C.accent, 20, 52)));
+  },
+  watt(t) {
+    // a turning gear with steam puffs, then a glowing bulb for power
+    at(-170, 0, 1, () => {
+      ctx.rotate(t * .8); ctx.fillStyle = C.muted; ctx.beginPath();
+      for (let i = 0; i < 24; i++) { const a = i / 24 * Math.PI * 2, r = i % 2 ? 110 : 135; ctx.lineTo(Math.cos(a) * r, Math.sin(a) * r); }
+      ctx.closePath(); ctx.fill(); ctx.beginPath(); ctx.arc(0, 0, 40, 0, 7); ctx.fillStyle = C.white; ctx.fill();
+    });
+    for (let i = 0; i < 4; i++) { const ph = (t * .5 + i / 4) % 1;
+      withAlpha((1 - ph) * .7 * prog(t, Q.waSteam - .2, .4), () => { ctx.beginPath(); ctx.arc(-330 + ph * 40, -100 - ph * 140, 24 + ph * 30, 0, 7); ctx.fillStyle = '#c7d3cf'; ctx.fill(); }); }
+    withAlpha(prog(t, Q.waSteam - .2, .4), () => text('steam engine', -170, 190, 30, C.muted, 900));
+    withAlpha(prog(t, Q.waUnit - .3, .4), () => {
+      const g = ctx.createRadialGradient(200, -20, 10, 200, -20, 140); g.addColorStop(0, 'rgba(242,183,5,.55)'); g.addColorStop(1, 'rgba(242,183,5,0)');
+      ctx.fillStyle = g; ctx.beginPath(); ctx.arc(200, -20, 140, 0, 7); ctx.fill();
+      ctx.beginPath(); ctx.arc(200, -20, 62, 0, 7); ctx.fillStyle = '#ffe680'; ctx.fill(); ctx.strokeStyle = C.ink; ctx.lineWidth = 5; ctx.stroke();
+      ctx.fillStyle = C.muted; ctx.fillRect(176, 40, 48, 32);
+      text('power = how fast energy is used', 210, 150, 28, C.amp, 900);
+    });
+  },
+  why(t) {
+    const rows = [['Volta', 'volt', C.volt], ['Ampère', 'amp', C.amp], ['Ohm', 'ohm', C.res], ['Coulomb', 'coulomb', C.res]];
+    text('name  →  unit  →  what it measures', 0, -200, 34, C.muted, 800);
+    rows.forEach(([n, u, col], i) => withAlpha(prog(t, T('why') + .3 + i * .35, .4), () => {
+      const y = -110 + i * 80;
+      text(n, -60, y, 40, C.ink, 900, 'right'); text('→', 0, y, 36, C.muted, 900); text(u, 60, y, 40, col, 900, 'left');
+    }));
+    withAlpha(prog(t, Q.why - .2, .4), () => pill('easier to remember!', 0, 200, 32, C.soft, C.accent, 24, 64));
+  }
+};
+
+/* ---------- your turn: match the scientist to the quantity ---------- */
+const MATCH_L = [['Volta', () => Q.a1, 2, 'V', C.volt], ['Ampère', () => Q.a2, 3, 'A', C.amp], ['Ohm', () => Q.a3, 1, 'Ω', C.res], ['Coulomb', () => Q.a4, 0, 'C', C.res]];
+const MATCH_R = ['charge', 'resistance', 'voltage', 'current'];
+function matchBoard(t) {
+  const a = win(t, T('pause') - .1, T('mixups') - .1, .4, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    card(160, 175, 1600, 750, 36);
+    text('Your turn: match each scientist to what their unit measures', W / 2, 245, 40, C.accent, 900);
+    ctx.fillStyle = C.line; ctx.fillRect(220, 285, 1480, 3);
+    const LX = 560, RX = 1360, ys = [395, 510, 625, 740];
+    MATCH_L.forEach(([n, cue, j, sym, col], i) => {
+      const k = pop(t, T('pause') + .3 + i * .25, .45), done = t >= cue() - .1;
+      at(LX, ys[i], k, () => { const w = 250; rr(-w / 2, -40, w, 80, 40); ctx.fillStyle = done ? col : C.white; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = col; ctx.stroke(); text(n, 0, 2, 38, done ? C.white : col, 900); });
+      if (done) {
+        const g = easeOut(prog(t, cue() - .1, .6)), x1 = LX + 135, y1 = ys[i], x2 = RX - 135, y2 = ys[j];
+        ctx.strokeStyle = col; ctx.lineWidth = 7; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(lerp(x1, x2, g), lerp(y1, y2, g)); ctx.stroke();
+        withAlpha(prog(t, cue() + .4, .3), () => { const mx = (x1 + x2) / 2, my = (y1 + y2) / 2; ctx.beginPath(); ctx.arc(mx, my, 32, 0, 7); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = col; ctx.stroke(); text(sym, mx, my + 2, 34, col, 900); });
+      }
+    });
+    MATCH_R.forEach((q, j) => {
+      const k = pop(t, T('pause') + 1.3 + j * .25, .45), hit = MATCH_L.find(m => m[2] === j), done = t >= hit[1]() + .3;
+      at(RX, ys[j], k, () => { const w = 250; rr(-w / 2, -40, w, 80, 40); ctx.fillStyle = done ? C.soft : C.white; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = done ? hit[4] : C.line; ctx.stroke(); text(q, 0, 2, 36, C.ink, 900); });
+    });
+    withAlpha(win(t, T('pause') + .5, T('ans1'), .4, .3), () => text('?', W / 2, 570, 140, C.line, 900));
+    sparkles(RX, ys[0], 120, t, Q.a4 + .3);
+  });
+}
+
+/* ---------- mix-ups, recap and end cards ---------- */
+function mixupsCard(t) {
+  const a = win(t, T('mixups') - .1, T('recap') - .1, .4, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    card(140, 160, 1640, 760, 36);
+    text('2 common mix-ups', W / 2, 235, 58, C.bad, 900);
+    const rows = [
+      [T('m1'), Q.m1Wrong, Q.m1Right, Q.m1Form, 'Amps and amp hours', 'amps = amp hours', 'A: how fast charge flows  ·  Ah: how much charge', '1 A for 1 hour = 1 Ah'],
+      [T('m2'), Q.m2Wrong, Q.m2Right, Q.m2Form, 'Volts and watts', 'volts = watts', 'V: the push  ·  W: power, how fast energy is used', '12 V × 2 A = 24 W']
+    ];
+    rows.forEach(([t0, tw0, tr0, tf0, title, wrong, right, form], i) => {
+      const y = 330 + i * 300, k = pop(t, t0 - .1, .45);
+      withAlpha(clamp(k * 1.4), () => {
+        text(`${i + 1}. ${title}`, 220, y, 42, C.ink, 900, 'left');
+        at(440, y + 95, pop(t, tw0 - .2, .4), () => {
+          rr(-220, -42, 440, 84, 22); ctx.fillStyle = C.badSoft; ctx.fill();
+          text(wrong, 20, 2, 36, C.bad, 900); text('✗', -180, 2, 40, C.bad, 900);
+          ctx.strokeStyle = C.bad; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(-130, 2); ctx.lineTo(180, 2); ctx.stroke();
+        });
+        at(1200, y + 95, pop(t, tr0 - .2, .4), () => {
+          rr(-500, -42, 1000, 84, 22); ctx.fillStyle = C.soft; ctx.fill();
+          text('✓', -460, 2, 40, C.good, 900); text(right, 20, 2, 33, C.good, 900);
+        });
+        at(1200, y + 190, pop(t, tf0 - .2, .4), () => pill(form, 0, 0, 34, C.white, C.accent, 26, 70));
+        sparkles(1200, y + 190, 130, t, tf0);
+      });
+    });
+  });
+}
+function recapCard(t) {
+  const a = win(t, T('recap') - .1, T('cta') - .1, .4, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    card(260, 160, 1400, 760, 36);
+    text('Recap: the people behind the units', W / 2, 240, 52, C.ink, 900);
+    const rows = [[Q.r1, '1785', 'Coulomb', 'force between charges', C.res], [Q.r2, '1800', 'Volta', 'the first battery', C.volt],
+      [Q.r3, '1820', 'Ampère', 'currents and magnetism', C.amp], [Q.r4, '1827', 'Ohm', 'V = I × R', C.res], [Q.r5, '1845', 'Kirchhoff', 'rules for every circuit', C.accent]];
+    rows.forEach(([cue, yr, n, s, col], i) => {
+      const k = pop(t, cue - .2, .45), y = 345 + i * 112;
+      at(420, y, k, () => { rr(-75, -34, 150, 68, 34); ctx.fillStyle = col; ctx.fill(); text(yr, 0, 2, 32, C.white, 900); });
+      withAlpha(k, () => { text(n, 530, y, 46, C.ink, 900, 'left'); text(s, 1560, y, 38, col, 900, 'right'); });
+    });
+  });
+}
+function ctaCard(t) {
+  const a = prog(t, T('cta') - .1, .5); if (a <= 0) return;
+  withAlpha(a, () => {
+    card(360, 260, 1200, 520, 36);
+    text('Practice more, free', W / 2, 360, 60, C.ink, 900);
+    text('interactive games · no sign-up', W / 2, 440, 36, C.muted, 800);
+    pill('pinkdragon09.github.io/kids_learning_games', W / 2, 560, 40, C.soft, C.accent, 34, 84);
+    text('Circuit Lab · Episode 1', W / 2, 690, 34, C.accent, 900);
+  });
+}
+function hookCard(t) {
+  const a = win(t, 0, T('intro') - .1, .3, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    const k = pop(t, T('hook') - .3, .7);
+    at(W / 2, 430, k, () => {
+      text('The People Behind the Units', 0, -60, 96, C.ink, 900);
+      text('who gave electricity its names?', 0, 50, 56, C.accent, 900);
+    });
+    const units = [['volt', C.volt], ['ampere', C.amp], ['ohm', C.res], ['coulomb', C.res], ['watt', C.gold]];
+    let x = W / 2 - 560;
+    units.forEach(([u, col], i) => withAlpha(prog(t, Q.hookPeople - .2 + i * .18, .4), () => {
+      const w = tw(u, 40) + 60; rr(x, 640, w, 80, 40); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = col; ctx.stroke();
+      text(u, x + w / 2, 682, 40, col, 900); x += w + 40;
+    }));
+  });
+}
+
+function scenes(t) {
+  hookCard(t); timelineStrip(t); stage(t); unitsPanel(t);
+  matchBoard(t); mixupsCard(t); recapCard(t); ctaCard(t);
+}
+const EPISODE = 1, SHOW_TITLE = 'The People Behind the Units';
+function partLabel(t) {
+  return t < T('why') - .2 ? 'Part 1 · The timeline' : t < T('pause') - .2 ? 'Why it matters' : t < T('mixups') ? 'Part 2 · Your turn' : t < T('recap') ? 'Common mix-ups' : 'Recap';
+}
+const PREVIEW_T = () => T('ampere') + 3;
+
+/* ---------- drawing primitives ---------- */
+function rr(x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+function text(s, x, y, size, color = C.ink, weight = 800, align = 'center') {
+  ctx.font = `${weight} ${size}px ${FONT}`; ctx.fillStyle = color;
+  ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y);
+}
+function tw(s, size, weight = 800) { ctx.font = `${weight} ${size}px ${FONT}`; return ctx.measureText(s).width; }
+function withAlpha(a, fn) { if (a <= 0.001) return; ctx.save(); ctx.globalAlpha *= clamp(a); fn(); ctx.restore(); }
+function at(x, y, s, fn) { if (s <= 0.001) return; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); fn(); ctx.restore(); }
+function pill(s, x, y, size, bg, fg, padX = size * .7, h = size * 1.8, align = 'center') {
+  const w = tw(s, size) + padX * 2, x0 = align === 'left' ? x : x - w / 2;
+  rr(x0, y - h / 2, w, h, h / 2); ctx.fillStyle = bg; ctx.fill(); text(s, x0 + w / 2, y + size * .04, size, fg);
+  return w;
+}
+function card(x, y, w, h, r = 28, fill = C.white) {
+  ctx.save(); ctx.shadowColor = 'rgba(10,50,40,.12)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 8;
+  rr(x, y, w, h, r); ctx.fillStyle = fill; ctx.fill(); ctx.restore();
+}
+function star(r, color) {
+  ctx.beginPath();
+  for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, rad = i % 2 ? r * .42 : r; ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad); }
+  ctx.closePath(); ctx.fillStyle = color; ctx.fill();
+}
+function sparkles(x, y, r, t, t0, n = 8) {
+  const k = prog(t, t0, .9); if (k <= 0 || k >= 1) return;
+  for (let i = 0; i < n; i++) {
+    const a = i / n * Math.PI * 2 + .3, d = r * (.6 + .7 * easeOut(k));
+    withAlpha(1 - k, () => at(x + Math.cos(a) * d, y + Math.sin(a) * d, 1 - k * .5, () => star(14, C.gold)));
+  }
+}
+
+/* ---------- circuit parts ---------- */
+function wire(pts, color = C.wire, lw = 8) {
+  ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
+}
+// zigzag resistor between (x1,y1) and (x2,y2); covers its own stretch of wire
+function resistor(x1, y1, x2, y2, label, opt = {}) {
+  const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, nx = -uy, ny = ux, n = 6, amp = 26;
+  ctx.strokeStyle = C.bg; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  if (opt.glow) { ctx.save(); ctx.globalAlpha *= opt.glow; ctx.strokeStyle = opt.glowColor || C.gold; ctx.lineWidth = 44; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.restore(); }
+  ctx.strokeStyle = opt.color || C.res; ctx.lineWidth = 8; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x1, y1);
+  for (let i = 0; i < n; i++) { const k = (i + .5) / n, s = i % 2 ? -1 : 1; ctx.lineTo(x1 + dx * k + nx * amp * s, y1 + dy * k + ny * amp * s); }
+  ctx.lineTo(x2, y2); ctx.stroke();
+  if (label) {
+    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, off = opt.labelOff || 58;
+    const lx = mx + (opt.labelSide === 'left' ? -1 : 1) * Math.abs(nx) * off + (Math.abs(nx) < .5 ? 0 : 0),
+          ly = my + (Math.abs(ny) > .5 ? -off : 0);
+    text(label, Math.abs(ny) > .5 ? mx : lx, Math.abs(ny) > .5 ? ly : my, opt.size || 44, opt.color || C.res, 900, Math.abs(ny) > .5 ? 'center' : (opt.labelSide === 'left' ? 'right' : 'left'));
+  }
+}
+function battery(x, y, label) {   // vertical, + on top
+  ctx.fillStyle = C.bg; ctx.fillRect(x - 60, y - 40, 120, 80);
+  ctx.strokeStyle = C.ink; ctx.lineCap = 'round';
+  ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(x - 52, y - 16); ctx.lineTo(x + 52, y - 16); ctx.stroke();
+  ctx.lineWidth = 13; ctx.beginPath(); ctx.moveTo(x - 26, y + 16); ctx.lineTo(x + 26, y + 16); ctx.stroke();
+  text('+', x + 70, y - 22, 40, C.amp, 900);
+  if (label) text(label, x - 78, y, 46, C.volt, 900, 'right');
+}
+// charge dots moving along a polyline, speed in px/s
+function flow(pts, t, speed, r = 9, spacing = 56, color = C.amp) {
+  if (speed <= 0) return;
+  const seg = []; let tot = 0;
+  for (let i = 0; i < pts.length - 1; i++) { const l = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); seg.push(l); tot += l; }
+  const off = ((t * speed) % spacing + spacing) % spacing;
+  ctx.fillStyle = color;
+  for (let d = off; d < tot; d += spacing) {
+    let k = 0, acc = 0; while (k < seg.length - 1 && acc + seg[k] < d) { acc += seg[k]; k++; }
+    const f = (d - acc) / seg[k];
+    ctx.beginPath(); ctx.arc(pts[k][0] + (pts[k + 1][0] - pts[k][0]) * f, pts[k][1] + (pts[k + 1][1] - pts[k][1]) * f, r, 0, 7); ctx.fill();
+  }
+}
+function badge(s, x, y, size, color, bg, a = 1) { withAlpha(a, () => pill(s, x, y, size, bg, color, size * .55, size * 1.7)); }
+
+/* ---------- background and header ---------- */
+function background(t) {
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, C.bg); g.addColorStop(1, C.bg2);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 12; i++) {
+    const x = (i * 337 + 80) % W, y = (i * 211 + 120 + t * 9 * (1 + i % 3)) % H;
+    ctx.beginPath(); ctx.arc(x, y, 9 + (i % 4) * 6, 0, 7); ctx.fillStyle = 'rgba(23,104,81,.05)'; ctx.fill();
+  }
+}
+function header(t) {
+  ctx.fillStyle = C.accent; ctx.fillRect(0, 0, W * clamp(t / TL.duration), 8);
+  pill(`CIRCUIT LAB  ·  EPISODE ${EPISODE}`, 60, 62, 22, C.soft, C.accent, 18, 44, 'left');
+  text(SHOW_TITLE, 420, 63, 34, C.ink, 900, 'left');
+  const part = partLabel(t);
+  text(part, W - 60, 63, 28, C.muted, 800, 'right');
+}
+
+/* ---------- captions ---------- */
+const CAPS = TL.lines.map(l => {
+  const words = l.text.split(/\s+/), nW = l.words.length;
+  const times = words.map((_, k) => nW ? l.words[Math.min(nW - 1, Math.floor(k * nW / words.length))].t : l.start);
+  const chunks = []; let cur = [];
+  words.forEach((w, k) => {
+    cur.push(k);
+    if (cur.length >= 11 || (/[.!?]$/.test(w) && cur.length >= 3) || k === words.length - 1) { chunks.push(cur); cur = []; }
+  });
+  return { l, words, times, chunks };
+});
+const CY = 1000;
+function captionCard() {
+  ctx.save(); ctx.shadowColor = 'rgba(10,50,40,.12)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 6;
+  rr(120, CY - 52, W - 240, 104, 34); ctx.fillStyle = 'rgba(255,255,255,.97)'; ctx.fill(); ctx.restore();
+}
+function captions(t) {
+  if (t >= Q.countStart - .2 && t < T('ans1')) {
+    const a = win(t, Q.countStart - .2, T('ans1') + .05, .2, .2);
+    const per = (Q.countEnd - Q.countStart) / 3, k = Math.floor((t - Q.countStart) / per);
+    withAlpha(a, () => {
+      captionCard();
+      if (t < Q.countStart) { text('Think…', W / 2, CY, 48, C.muted, 800); return; }
+      const n = 3 - clamp(k, 0, 2), f = ((t - Q.countStart) % per) / per;
+      text('Pause and solve!', W / 2 - 120, CY, 44, C.bad, 900, 'right');
+      ctx.lineWidth = 10; ctx.strokeStyle = C.soft; ctx.beginPath(); ctx.arc(W / 2 + 40, CY, 38, 0, 7); ctx.stroke();
+      ctx.strokeStyle = C.accent; ctx.beginPath(); ctx.arc(W / 2 + 40, CY, 38, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - f)); ctx.stroke();
+      at(W / 2 + 40, CY + 2, backOut(clamp(f * 3)), () => text(String(n), 0, 0, 50, C.ink, 900));
+    });
+    return;
+  }
+  const cap = CAPS.find((c, i) => t >= c.l.start - .15 && t < (CAPS[i + 1] ? CAPS[i + 1].l.start - .15 : TL.duration));
+  if (!cap || t > cap.l.end + .6) return;
+  let ci = 0; cap.chunks.forEach((ch, i) => { if (t >= cap.times[ch[0]] - .05) ci = i; });
+  const ch = cap.chunks[ci];
+  const a = Math.min(prog(t, cap.l.start - .15, .2), 1 - prog(t, cap.l.end + .3, .3));
+  withAlpha(a, () => {
+    captionCard();
+    let size = 44; while (tw(ch.map(k => cap.words[k]).join(' '), size) > W - 320 && size > 28) size -= 2;
+    const full = ch.map(k => cap.words[k]).join(' '); let x = W / 2 - tw(full, size) / 2;
+    ch.forEach(k => {
+      const said = t >= cap.times[k] - .02;
+      text(cap.words[k], x, CY + 2, size, said ? C.accent : C.ink, 800, 'left');
+      x += tw(cap.words[k] + ' ', size);
+    });
+  });
+}
+
+/* ---------- frame ---------- */
+function renderAt(t) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+  background(t); header(t);
+  scenes(t);
+  captions(t);
+}
+window.renderAt = renderAt;
+window.frameJPEG = q => cv.toDataURL('image/jpeg', q || .92);
+
+/* ---------- browser preview ---------- */
+const params = new URLSearchParams(location.search);
+if (params.has('render')) {
+  document.body.classList.add('render');
+} else {
+  const voice = document.getElementById('voice'); let start = null;
+  renderAt(params.has('t') ? +params.get('t') : PREVIEW_T());
+  document.getElementById('play').onclick = () => {
+    document.body.classList.add('playing'); voice.currentTime = 0; voice.play().catch(() => {});
+    start = performance.now();
+    (function loop() {
+      const t = voice.paused || !isFinite(voice.duration) ? (performance.now() - start) / 1000 : voice.currentTime;
+      renderAt(Math.min(t, TL.duration));
+      if (t < TL.duration) requestAnimationFrame(loop); else document.body.classList.remove('playing');
+    })();
+  };
+}
+</script>
+</body>
+</html>

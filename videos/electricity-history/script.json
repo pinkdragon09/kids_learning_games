@@ -1,0 +1,138 @@
+{
+ "title": "The People Behind the Units",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.9,
+ "tail": 3.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Volts, amps and ohms are all named after real people. Today, let's meet the scientists behind the units of electricity."
+  },
+  {
+   "id": "intro",
+   "text": "We'll travel through time, one discovery at a time. Watch the timeline grow as we go."
+  },
+  {
+   "id": "franklin",
+   "text": "Our story starts in seventeen fifty two. Benjamin Franklin's famous kite experiment showed that lightning is electricity."
+  },
+  {
+   "id": "franklin2",
+   "text": "Franklin also named the two kinds of charge positive and negative. And please, never fly a kite near a storm!",
+   "after": 1.0
+  },
+  {
+   "id": "coulomb",
+   "text": "In seventeen eighty five, Charles Coulomb measured the force between electric charges with a twisting wire called a torsion balance."
+  },
+  {
+   "id": "coulomb2",
+   "text": "He found the force gets weaker quickly as the charges move apart. The coulomb, our unit of charge, honors him.",
+   "after": 1.0
+  },
+  {
+   "id": "volta",
+   "text": "In the year eighteen hundred, Alessandro Volta built the first battery. He stacked metal discs with salty, wet cardboard between them."
+  },
+  {
+   "id": "volta2",
+   "text": "It was called the voltaic pile, and it gave a steady electric current. The volt, our unit of voltage, is named for him.",
+   "after": 1.0
+  },
+  {
+   "id": "ampere",
+   "text": "In eighteen twenty, André-Marie Ampère showed that two wires carrying current can attract or repel each other, just like magnets."
+  },
+  {
+   "id": "ampere2",
+   "text": "His work linked electricity and magnetism. The ampere, or amp, our unit of current, is named for him.",
+   "after": 1.0
+  },
+  {
+   "id": "ohm",
+   "text": "In eighteen twenty seven, Georg Ohm found how current depends on voltage and resistance."
+  },
+  {
+   "id": "ohm2",
+   "text": "Today we write it as voltage equals current times resistance. The ohm, our unit of resistance, carries his name.",
+   "after": 1.0
+  },
+  {
+   "id": "kirch",
+   "text": "In eighteen forty five, a young student named Gustav Kirchhoff wrote two rules that work for any circuit."
+  },
+  {
+   "id": "kirch2",
+   "text": "First, current flowing into a junction equals current flowing out. Second, around any loop, the voltage gains equal the voltage drops."
+  },
+  {
+   "id": "kirch3",
+   "text": "Kirchhoff has no unit named after him, but his laws help you solve every circuit.",
+   "after": 1.0
+  },
+  {
+   "id": "watt",
+   "text": "One more name: James Watt improved the steam engine. The watt, our unit of power, is named in his honor.",
+   "after": 1.0
+  },
+  {
+   "id": "why",
+   "text": "Why does this matter? When you know who discovered what, it's easier to remember what each unit measures.",
+   "after": 1.0
+  },
+  {
+   "id": "pause",
+   "text": "Your turn! Match each scientist to what their unit measures: Volta, Ampère, Ohm and Coulomb. Pause and try it.",
+   "after": 7.0
+  },
+  {
+   "id": "ans1",
+   "text": "Volta goes with voltage, the push on the charges. Ampère goes with current, the flow of charge.",
+   "after": 1.0
+  },
+  {
+   "id": "ans2",
+   "text": "Next, Ohm goes with resistance, which slows the current down. And Coulomb goes with charge itself.",
+   "after": 1.2
+  },
+  {
+   "id": "mixups",
+   "text": "Before we finish, watch out for two common mix-ups."
+  },
+  {
+   "id": "m1",
+   "text": "The first mix-up is amps and amp hours. Amps measure how fast charge is flowing right now."
+  },
+  {
+   "id": "m1b",
+   "text": "Amp hours measure how much charge a battery holds. One amp for one hour is one amp hour.",
+   "after": 1.0
+  },
+  {
+   "id": "m2",
+   "text": "The second mix-up is volts and watts. Volts measure the push, but watts measure power, how fast energy is used."
+  },
+  {
+   "id": "m2b",
+   "text": "Power equals volts times amps. So twelve volts at two amps is twenty four watts.",
+   "after": 1.2
+  },
+  {
+   "id": "recap",
+   "text": "To recap: Coulomb measured the force between charges, Volta built the first battery, and Ampère linked current with magnetism."
+  },
+  {
+   "id": "recap2",
+   "text": "Then Ohm connected voltage, current and resistance, and Kirchhoff gave us two rules for every circuit.",
+   "after": 1.0
+  },
+  {
+   "id": "cta",
+   "text": "Practice more circuits for free with the link below. See you next time!"
+  }
+ ]
+}
