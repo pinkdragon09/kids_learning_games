@@ -1,0 +1,46 @@
+{
+ "title": "Watch or Warning?",
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Tornado watch, or tornado warning? Knowing the difference can save your life."
+  },
+  {
+   "id": "plan",
+   "text": "Here's the strategy. Ask one question. Is the storm only possible, or is it happening right now?"
+  },
+  {
+   "id": "watch",
+   "text": "A watch means the ingredients are ready. Storms could form. Be prepared, and keep an eye on the sky."
+  },
+  {
+   "id": "warning",
+   "text": "A warning means it's happening now, or very soon. Radar or a spotter has found it. Take shelter right away!"
+  },
+  {
+   "id": "tacos",
+   "text": "Think of tacos. A watch means you have the ingredients. A warning means the tacos are ready!"
+  },
+  {
+   "id": "radar",
+   "text": "How does radar find a tornado? On velocity radar, green moves toward the radar, and red moves away. Red right next to green means spinning wind."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! Radar shows a spinning storm heading for your town. Watch or warning?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "A warning! Go to the lowest floor, to an inside room away from windows.",
+   "after": 0.6
+  },
+  {
+   "id": "cta",
+   "text": "Ready to be a storm spotter? Play Storm Spotter Academy. The link is in the description!"
+  }
+ ]
+}

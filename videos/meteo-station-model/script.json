@@ -1,0 +1,54 @@
+{
+ "title": "Read a Station Model",
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "This little circle holds a whole weather report. Can you read it?"
+  },
+  {
+   "id": "plan",
+   "text": "Here's the strategy. Read it one piece at a time. Temperature, dew point, clouds, pressure, then wind."
+  },
+  {
+   "id": "temp",
+   "text": "Top left is the temperature. Seventy eight degrees Fahrenheit."
+  },
+  {
+   "id": "dew",
+   "text": "Bottom left is the dew point. Sixty five. When the two are close, the air is humid."
+  },
+  {
+   "id": "cover",
+   "text": "The circle shows cloud cover. Half filled means half the sky has clouds."
+  },
+  {
+   "id": "press",
+   "text": "Top right is the pressure, written as three digits. Put a decimal before the last digit, then add a ten or a nine in front."
+  },
+  {
+   "id": "pressEx",
+   "text": "So zero eight four becomes ten oh eight point four millibars. Use ten if the code is under five hundred, and nine if it's over."
+  },
+  {
+   "id": "wind",
+   "text": "The wind line points to where the wind comes from. Each long barb is ten knots, and each short barb is five."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! Two long barbs and one short barb. How fast is the wind?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "Twenty five knots! Ten plus ten plus five.",
+   "after": 0.6
+  },
+  {
+   "id": "cta",
+   "text": "Ready to be a storm spotter? Play Storm Spotter Academy. The link is in the description!"
+  }
+ ]
+}

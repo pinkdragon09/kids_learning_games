@@ -1,0 +1,17 @@
+{
+  "title": "How High Is the Cloud Base? ☁️ #Shorts",
+  "description": "Science Olympiad, Division B, Meteorology · Storm Spotter Academy\n\nFind the height of the cloud base from the temperature and dew point.\n\nStep by step:\n1. Rising air cools faster than its dew point drops, so the gap shrinks about 1 °C every 125 m.\n2. Spread = temperature − dew point = 30 − 22 = 8 °C.\n3. Cloud base ≈ spread × 125 m = 8 × 125 = 1,000 m.\n\nSmall spread → low clouds, muggy air. Big spread → high clouds, dry air.\n\n⛈️ Practice it in Storm Spotter Academy, a free meteorology training game (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/science-olympiad/meteorology/\n\n💻 On GitHub:\nhttps://github.com/pinkdragon09/kids_learning_games/tree/main/science-olympiad/meteorology\n\nNarration is an AI voice clone of Helen's own voice.\n\n#Meteorology #Weather #ScienceOlympiad #Shorts",
+  "tags": [
+    "cloud base",
+    "dew point",
+    "lifting condensation level",
+    "LCL",
+    "clouds",
+    "humidity",
+    "meteorology",
+    "Science Olympiad",
+    "Storm Spotter Academy"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

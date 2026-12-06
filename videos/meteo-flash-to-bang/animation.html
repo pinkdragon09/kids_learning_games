@@ -1,0 +1,162 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How Far Away Is the Lightning? · animation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #15131c; }
+  body { display: grid; place-items: center; font-family: system-ui, sans-serif; }
+  canvas { height: 100vh; max-width: 100vw; aspect-ratio: 9 / 16; display: block; }
+  #play { position: fixed; inset: 0; margin: auto; width: 220px; height: 220px; border-radius: 50%;
+          border: 0; background: #6b3fc4; color: #fff; font-size: 34px; font-weight: 800; cursor: pointer;
+          box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+  body.render #play, body.playing #play { display: none; }
+  body.render { display: block; background: #fff; }
+  body.render canvas { height: auto; width: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<button id="play" type="button">▶ Play</button>
+<audio id="voice" src="audio/narration.wav" preload="auto"></audio>
+<script src="timeline.js"></script>
+<script src="../tools/short-kit.js"></script>
+<script>
+/* Shared bits for the Storm Spotter Academy Shorts. */
+const K = KIT, { C, T, E, wt, prog, win, pop, lerp, easeOut, easeInOut, at, withAlpha, text, pill, card, fraction, sparkles, cross, check } = K;
+const ctx = K.ctx;
+K.tag = 'STORM SPOTTER ACADEMY  ·  METEOROLOGY';
+const SKY = { storm: '#5d6478', stormDark: '#3f4558', cloud: '#ffffff', bolt: '#f2c200', sky: '#cfe3f7', rain: '#4a90d9', red: '#d23b2f', green: '#1f9d55' };
+
+function cloudShape(w, h, fill, edge) {
+  ctx.beginPath();
+  ctx.ellipse(-w * .25, 0, w * .28, h * .42, 0, 0, 7); ctx.ellipse(w * .08, -h * .18, w * .32, h * .5, 0, 0, 7);
+  ctx.ellipse(w * .32, h * .05, w * .24, h * .36, 0, 0, 7); ctx.rect(-w * .5, 0, w, h * .4);
+  ctx.fillStyle = fill; ctx.fill();
+  if (edge) { ctx.lineWidth = 4; ctx.strokeStyle = edge; ctx.stroke(); }
+}
+function bolt(s = 1, color = SKY.bolt) {
+  ctx.save(); ctx.scale(s, s); ctx.beginPath();
+  ctx.moveTo(10, -60); ctx.lineTo(-22, 8); ctx.lineTo(2, 8); ctx.lineTo(-14, 62); ctx.lineTo(30, -12); ctx.lineTo(6, -12); ctx.lineTo(22, -60); ctx.closePath();
+  ctx.fillStyle = color; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#b88a00'; ctx.stroke(); ctx.restore();
+}
+function stormCloud(s = 1, t = 0, flash = 0) {
+  ctx.save(); ctx.scale(s, s);
+  cloudShape(240, 120, flash > 0 ? '#8a90a6' : SKY.storm);
+  if (flash > 0) withAlpha(flash, () => at(0, 110, 1.2, () => bolt(1)));
+  ctx.restore();
+}
+function house(s = 1) {
+  ctx.save(); ctx.scale(s, s);
+  ctx.fillStyle = '#f4e3c4'; ctx.fillRect(-70, -20, 140, 110);
+  ctx.beginPath(); ctx.moveTo(-90, -15); ctx.lineTo(0, -95); ctx.lineTo(90, -15); ctx.closePath(); ctx.fillStyle = '#b3402e'; ctx.fill();
+  ctx.fillStyle = '#7a4a2a'; ctx.fillRect(-18, 30, 36, 60);
+  ctx.fillStyle = '#9ec9f0'; ctx.fillRect(-55, 5, 28, 26); ctx.fillRect(27, 5, 28, 26);
+  ctx.restore();
+}
+K.cta = {
+  head: 'Ready to be a storm spotter?', name: 'STORM SPOTTER ACADEMY',
+  icon: t => at(0, -240, 1, () => { stormCloud(1.1, t, (Math.sin(t * 3) > .7) ? 1 : 0); })
+};
+/* How Far Away Is the Lightning? seconds / 5 = miles, / 3 = km; 40 s -> 8 miles. */
+K.title = 'How Far Away Is the Lightning?';
+const Q = {
+  flash: wt('hook', /flash/i, 0, .15), count: wt('hook', /count/i, 0, .35), thunder: wt('hook', /thunder/i, 0, .55),
+  light: wt('why', /light/i, 0, .1), slow: wt('why', /slow/i, 0, .4), mile5: wt('why', /five|5/i, 0, .9),
+  s1: wt('plan', /count/i, 0, .35), s2: wt('plan', /divide/i, 0, .75),
+  ex: T('example'), three: wt('example', /three|3/i, 0, .85),
+  km: wt('km', /three|3/i, 0, .45), five: wt('km', /five|5/i, 0, .85),
+  no: wt('danger', /no/i, 0, .3), ten: wt('danger', /ten|10/i, 0, .7),
+  roars: wt('rule', /indoors/i, 0, .35), thirty: wt('rule', /thirty|30/i, 0, .7),
+  ans: T('answer'), within: wt('answer', /within/i, 0, .6)
+};
+K.sfx = [[Q.flash, 'thunderSoft'], [Q.light, 'whoosh'], [Q.s1, 'pop'], [Q.s2, 'pop'], [Q.three, 'ding'], [Q.five, 'ding'],
+  [Q.no, 'buzz'], [Q.ten, 'pop'], [Q.roars, 'thunderSoft'], [Q.thirty, 'tick'], [Q.ans, 'chime'], [Q.within, 'buzz']];
+
+// the scene: storm on the left, a kid on the right, a sound wave travelling between them
+function scene(t) {
+  const y0 = 640, a = 1 - prog(t, T('cta') - .3, .3); if (a <= 0) return;
+  withAlpha(a, () => {
+    K.rr(60, y0 - 170, 960, 340, 40); ctx.fillStyle = SKY.sky; ctx.fill();
+    ctx.fillStyle = '#7cbf6a'; K.rr(60, y0 + 110, 960, 60, 0); ctx.fill();
+    const flashes = [Q.flash, Q.roars];
+    const fl = Math.max(...flashes.map(f => win(t, f, f + .45, .02, .3)));
+    at(250, y0 - 60, 1, () => stormCloud(.95, t, fl));
+    if (fl > 0) withAlpha(fl * .35, () => { ctx.fillStyle = '#fff'; K.rr(60, y0 - 170, 960, 340, 40); ctx.fill(); });
+    // kid
+    at(860, y0 + 40, 1, () => {
+      ctx.beginPath(); ctx.arc(0, -55, 30, 0, 7); ctx.fillStyle = '#f2c9a0'; ctx.fill();
+      K.rr(-36, -22, 72, 90, 26); ctx.fillStyle = C.accent; ctx.fill();
+      ctx.fillStyle = C.ink; ctx.beginPath(); ctx.arc(-10, -58, 4, 0, 7); ctx.arc(10, -58, 4, 0, 7); ctx.fill();
+    });
+    // sound wave crossing from the storm to the kid over the counted seconds
+    const sw = prog(t, Q.flash, Math.max(1, Q.thunder - Q.flash));
+    if (sw > 0 && sw < 1) for (let i = 0; i < 3; i++) {
+      const r = lerp(40, 560, sw) - i * 30; if (r <= 0) continue;
+      ctx.strokeStyle = `rgba(95,90,112,${.5 - i * .15})`; ctx.lineWidth = 6; ctx.beginPath(); ctx.arc(250, y0 + 60, r, -.5, .5); ctx.stroke();
+    }
+    withAlpha(win(t, Q.thunder, Q.thunder + 1.2, .1, .4), () => text('BOOM!', 700, y0 - 110, 48, C.bad, 900));
+    // stopwatch
+    const secs = Math.min(15, Math.floor(15 * prog(t, Q.count, Math.max(1, Q.thunder - Q.count))));
+    withAlpha(prog(t, Q.count - .2, .3), () => at(560, y0 + 30, 1, () => {
+      ctx.beginPath(); ctx.arc(0, 0, 70, 0, 7); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 8; ctx.strokeStyle = C.ink; ctx.stroke();
+      ctx.fillStyle = C.ink; ctx.fillRect(-12, -92, 24, 18);
+      text(String(t > T('pause') ? (t > Q.ans ? 40 : 40) : secs), 0, -4, 60, C.ink, 900); text('sec', 0, 40, 22, C.muted, 800);
+    }));
+    // light vs sound
+    withAlpha(win(t, Q.light, T('plan'), .3, .3), () => {
+      text('light: instant ⚡', 540, y0 + 230, 44, '#b88a00', 900);
+      withAlpha(prog(t, Q.slow, .3), () => text('sound: 1 mile every 5 seconds', 540, y0 + 300, 44, C.ink, 900));
+    });
+  });
+}
+
+function maths(t) {
+  const y = 1000;
+  const k1 = win(t, T('example') - .1, T('danger'), .3, .3);
+  if (k1 > 0) withAlpha(k1, () => {
+    at(540, y, pop(t, Q.ex, .45), () => text('15 s ÷ 5 = 3 miles', 0, 0, 72, C.accent, 900));
+    withAlpha(prog(t, Q.km - .3, .3), () => text('15 s ÷ 3 = 5 km', 540, y + 110, 60, C.muted, 900));
+    sparkles(540, y, 280, t, Q.three);
+  });
+  // distance bar 0..12 miles with the 10-mile danger zone
+  const k2 = win(t, T('danger') - .1, T('cta'), .3, .3);
+  if (k2 > 0) withAlpha(k2, () => {
+    const x0 = 120, x1 = 960, by = 1090, mx = m => lerp(x0, x1, m / 12);
+    withAlpha(prog(t, Q.ten - .2, .4), () => { K.rr(x0, by - 40, mx(10) - x0, 80, 20); ctx.fillStyle = 'rgba(210,59,47,.18)'; ctx.fill(); text('lightning can reach: 10 miles', mx(5), by - 130, 34, C.bad, 900); });
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(x0, by); ctx.lineTo(x1, by); ctx.stroke();
+    for (let m = 0; m <= 12; m += 2) { ctx.beginPath(); ctx.moveTo(mx(m), by - 14); ctx.lineTo(mx(m), by + 14); ctx.stroke(); text(String(m), mx(m), by + 44, 30, C.muted, 800); }
+    text('miles from the storm', 540, by + 95, 28, C.muted, 800);
+    const marker = (m, label, col, a) => withAlpha(a, () => at(mx(m), by, 1, () => {
+      ctx.beginPath(); ctx.arc(0, 0, 22, 0, 7); ctx.fillStyle = col; ctx.fill(); text(label, 0, -60, 34, col, 900);
+    }));
+    marker(3, 'you: 3 mi', C.accent, win(t, Q.no - .2, T('pause'), .3, .3));
+    marker(8, '8 mi', C.bad, prog(t, Q.ans, .4));
+    withAlpha(win(t, T('pause'), Q.ans + .2, .3, .2), () => text('40 s ÷ 5 = ?', 540, by + 190, 64, C.accent, 900));
+    withAlpha(prog(t, Q.ans, .3), () => text('40 s ÷ 5 = 8 miles', 540, by + 190, 64, C.bad, 900));
+    withAlpha(prog(t, Q.within, .3), () => pill('still in danger: stay inside!', 540, by + 285, 36, C.bad, C.white, 26, 70));
+  });
+  // safety rule card
+  const k3 = win(t, T('rule') - .1, T('pause'), .3, .3);
+  if (k3 > 0) withAlpha(k3, () => {
+    at(540, 1340, pop(t, T('rule'), .5), () => {
+      card(-440, -80, 880, 160, 36, C.ink);
+      text('When thunder roars, go indoors!', 0, -24, 44, C.white, 900);
+      withAlpha(prog(t, Q.thirty - .2, .3), () => text('wait 30 min after the last thunder', 0, 36, 32, C.gold, 800));
+    });
+  });
+}
+
+K.scenes = t => {
+  K.strategy([
+    ['Count seconds: flash → bang', Q.s1, T('example'), T('km')],
+    ['÷ 5 = miles   (÷ 3 = km)', Q.s2, T('example'), T('danger')]
+  ], t, 250, T('cta'));
+  scene(t); maths(t);
+};
+K.pauseY = 1430;
+K.start(Q.ans + 1);
+</script>
+</body>
+</html>

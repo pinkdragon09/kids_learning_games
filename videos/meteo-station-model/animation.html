@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Read a Station Model · animation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #15131c; }
+  body { display: grid; place-items: center; font-family: system-ui, sans-serif; }
+  canvas { height: 100vh; max-width: 100vw; aspect-ratio: 9 / 16; display: block; }
+  #play { position: fixed; inset: 0; margin: auto; width: 220px; height: 220px; border-radius: 50%;
+          border: 0; background: #6b3fc4; color: #fff; font-size: 34px; font-weight: 800; cursor: pointer;
+          box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+  body.render #play, body.playing #play { display: none; }
+  body.render { display: block; background: #fff; }
+  body.render canvas { height: auto; width: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<button id="play" type="button">▶ Play</button>
+<audio id="voice" src="audio/narration.wav" preload="auto"></audio>
+<script src="timeline.js"></script>
+<script src="../tools/short-kit.js"></script>
+<script>
+/* Shared bits for the Storm Spotter Academy Shorts. */
+const K = KIT, { C, T, E, wt, prog, win, pop, lerp, easeOut, easeInOut, at, withAlpha, text, pill, card, fraction, sparkles, cross, check } = K;
+const ctx = K.ctx;
+K.tag = 'STORM SPOTTER ACADEMY  ·  METEOROLOGY';
+const SKY = { storm: '#5d6478', stormDark: '#3f4558', cloud: '#ffffff', bolt: '#f2c200', sky: '#cfe3f7', rain: '#4a90d9', red: '#d23b2f', green: '#1f9d55' };
+
+function cloudShape(w, h, fill, edge) {
+  ctx.beginPath();
+  ctx.ellipse(-w * .25, 0, w * .28, h * .42, 0, 0, 7); ctx.ellipse(w * .08, -h * .18, w * .32, h * .5, 0, 0, 7);
+  ctx.ellipse(w * .32, h * .05, w * .24, h * .36, 0, 0, 7); ctx.rect(-w * .5, 0, w, h * .4);
+  ctx.fillStyle = fill; ctx.fill();
+  if (edge) { ctx.lineWidth = 4; ctx.strokeStyle = edge; ctx.stroke(); }
+}
+function bolt(s = 1, color = SKY.bolt) {
+  ctx.save(); ctx.scale(s, s); ctx.beginPath();
+  ctx.moveTo(10, -60); ctx.lineTo(-22, 8); ctx.lineTo(2, 8); ctx.lineTo(-14, 62); ctx.lineTo(30, -12); ctx.lineTo(6, -12); ctx.lineTo(22, -60); ctx.closePath();
+  ctx.fillStyle = color; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#b88a00'; ctx.stroke(); ctx.restore();
+}
+function stormCloud(s = 1, t = 0, flash = 0) {
+  ctx.save(); ctx.scale(s, s);
+  cloudShape(240, 120, flash > 0 ? '#8a90a6' : SKY.storm);
+  if (flash > 0) withAlpha(flash, () => at(0, 110, 1.2, () => bolt(1)));
+  ctx.restore();
+}
+function house(s = 1) {
+  ctx.save(); ctx.scale(s, s);
+  ctx.fillStyle = '#f4e3c4'; ctx.fillRect(-70, -20, 140, 110);
+  ctx.beginPath(); ctx.moveTo(-90, -15); ctx.lineTo(0, -95); ctx.lineTo(90, -15); ctx.closePath(); ctx.fillStyle = '#b3402e'; ctx.fill();
+  ctx.fillStyle = '#7a4a2a'; ctx.fillRect(-18, 30, 36, 60);
+  ctx.fillStyle = '#9ec9f0'; ctx.fillRect(-55, 5, 28, 26); ctx.fillRect(27, 5, 28, 26);
+  ctx.restore();
+}
+K.cta = {
+  head: 'Ready to be a storm spotter?', name: 'STORM SPOTTER ACADEMY',
+  icon: t => at(0, -240, 1, () => { stormCloud(1.1, t, (Math.sin(t * 3) > .7) ? 1 : 0); })
+};
+/* Read a Station Model: T 78, Td 65, half cover, 084 -> 1008.4 mb, wind from SW at 25 kt. */
+K.title = 'Read a Station Model';
+const Q = {
+  s1: wt('plan', /temperature/i, 0, .45), s2: wt('plan', /dew/i, 0, .55), s3: wt('plan', /clouds/i, 0, .65),
+  s4: wt('plan', /pressure/i, 0, .78), s5: wt('plan', /wind/i, 0, .9),
+  temp: wt('temp', /seventy|78/i, 0, .6), dewN: wt('dew', /sixty|65/i, 0, .45), humid: wt('dew', /humid/i, 0, .9),
+  half: wt('cover', /half/i, 0, .45),
+  digits: wt('press', /three|3/i, 0, .35), decimal: wt('press', /decimal/i, 0, .55), ten: wt('press', /ten|10/i, 0, .8),
+  becomes: wt('pressEx', /becomes/i, 0, .25), under: wt('pressEx', /under/i, 0, .65), over: wt('pressEx', /over/i, 0, .9),
+  from: wt('wind', /from/i, 0, .3), long: wt('wind', /long/i, 0, .6), short: wt('wind', /short/i, 0, .85),
+  ans: T('answer'), sum: wt('answer', /plus/i, 0, .5)
+};
+K.sfx = [[T('hook') + .2, 'pop'], [Q.s1, 'pop'], [Q.s2, 'pop'], [Q.s3, 'pop'], [Q.s4, 'pop'], [Q.s5, 'pop'], [Q.temp, 'ding'], [Q.dewN, 'ding'],
+  [Q.half, 'ding'], [Q.decimal, 'click'], [Q.ten, 'pop'], [Q.becomes, 'ding'], [Q.from, 'whoosh'], [Q.long, 'pop'], [Q.short, 'pop'],
+  [Q.ans, 'chime'], [Q.sum, 'sparkle']];
+
+// which part of the model is being explained
+const PARTS = [['temp', T('temp'), T('dew')], ['dew', T('dew'), T('cover')], ['cover', T('cover'), T('press')],
+  ['press', T('press'), T('wind')], ['wind', T('wind'), T('cta')]];
+function hot(t, name) { const p = PARTS.find(p => p[0] === name); return win(t, p[1] - .1, p[2], .3, .3); }
+
+function model(t) {
+  const k = easeInOut(prog(t, T('plan') - .3, .8));
+  const cx = 560, cy = lerp(880, 1000, k), s = lerp(2.0, 1.55, k);
+  at(cx, cy, s * pop(t, T('hook'), .6), () => {
+    const ring = (x, y, w, h, a) => withAlpha(a, () => { K.rr(x - w / 2, y - h / 2, w, h, 16); ctx.fillStyle = 'rgba(242,183,5,.25)'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = C.gold; ctx.stroke(); });
+    // wind shaft toward the SE (the direction the wind comes FROM), barbs on the end
+    const ang = Math.PI * .25, L = 170, ex = Math.cos(ang) * L, ey = Math.sin(ang) * L;
+    const hw = hot(t, 'wind');
+    if (hw > 0) withAlpha(hw * .9, () => { ctx.strokeStyle = 'rgba(242,183,5,.45)'; ctx.lineWidth = 22; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(Math.cos(ang) * 50, Math.sin(ang) * 50); ctx.lineTo(ex, ey); ctx.stroke(); });
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 5; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(Math.cos(ang) * 50, Math.sin(ang) * 50); ctx.lineTo(ex, ey); ctx.stroke();
+    // barbs: perpendicular, on the clockwise side of the shaft
+    const px = Math.cos(ang + Math.PI / 2), py = Math.sin(ang + Math.PI / 2), ux = Math.cos(ang), uy = Math.sin(ang);
+    const barb = (d, len, a) => withAlpha(a, () => {
+      const bx = ux * (L - d), by = uy * (L - d);
+      ctx.beginPath(); ctx.moveTo(bx, by); ctx.lineTo(bx + px * len + ux * len * .35, by + py * len + uy * len * .35); ctx.stroke();
+    });
+    barb(0, 60, 1); barb(22, 60, 1); barb(44, 32, 1);
+    const pulse = (t0, d) => withAlpha(win(t, t0, T('cta'), .2, .3), () => { ctx.save(); ctx.strokeStyle = C.bad; ctx.lineWidth = 7; barb(d, d === 44 ? 32 : 60, 1); ctx.restore(); });
+    pulse(Q.long, 0); pulse(Q.long + .25, 22); pulse(Q.short, 44);
+    withAlpha(win(t, Q.from, T('pause'), .3, .3), () => text('wind from SE', ex + 24, ey - 6, 24, C.accent, 900, 'left'));
+    // station circle, half filled (cloud cover)
+    ring(0, 0, 130, 130, hot(t, 'cover'));
+    ctx.beginPath(); ctx.arc(0, 0, 50, 0, 7); ctx.fillStyle = C.white; ctx.fill();
+    ctx.beginPath(); ctx.moveTo(0, -50); ctx.arc(0, 0, 50, -Math.PI / 2, Math.PI / 2); ctx.closePath(); ctx.fillStyle = C.ink; ctx.fill();
+    ctx.beginPath(); ctx.arc(0, 0, 50, 0, 7); ctx.lineWidth = 5; ctx.strokeStyle = C.ink; ctx.stroke();
+    // numbers
+    ring(-115, -62, 100, 64, hot(t, 'temp')); text('78', -115, -60, 50, C.bad, 900);
+    ring(-115, 66, 100, 64, hot(t, 'dew')); text('65', -115, 68, 50, SKY.green, 900);
+    ring(118, -62, 110, 64, hot(t, 'press')); text('084', 118, -60, 50, C.ink, 900);
+    // hook question marks
+    withAlpha(1 - prog(t, T('plan') - .2, .4), () => {
+      [[-115, -120], [-115, 125], [118, -120], [0, 95]].forEach(([x, y], i) => at(x, y, pop(t, T('hook') + .6 + i * .15, .4), () => {
+        ctx.beginPath(); ctx.arc(0, 0, 20, 0, 7); ctx.fillStyle = C.gold; ctx.fill(); text('?', 0, 2, 26, C.ink, 900);
+      }));
+    });
+  });
+}
+
+// the explanation line under the model
+function callout(t) {
+  const y = 1400, show = (a, b, fn) => { const k = win(t, a, b, .3, .3); if (k > 0) withAlpha(k, fn); };
+  show(T('temp'), T('dew'), () => text('Temperature  =  78 °F', 540, y, 56, C.bad, 900));
+  show(T('dew'), T('cover'), () => {
+    text('Dew point  =  65 °F', 540, y - 30, 56, SKY.green, 900);
+    withAlpha(prog(t, Q.humid - .2, .3), () => text('only 13° apart → humid', 540, y + 40, 38, C.muted, 800));
+  });
+  show(T('cover'), T('press'), () => text('½ filled  =  50% cloud cover', 540, y, 52, C.ink, 900));
+  show(T('press'), T('wind'), () => {
+    const step = Q.decimal > t ? 0 : Q.becomes > t ? 1 : 2;
+    const parts = ['084', '08.4', '1008.4 mb'];
+    text(parts.slice(0, step + 1).join('  →  '), 540, y - 30, 50, C.ink, 900);
+    withAlpha(prog(t, Q.under - .2, .3), () => text('under 500 → add 10   ·   over 500 → add 9', 540, y + 40, 32, C.muted, 800));
+  });
+  show(T('wind'), T('pause'), () => {
+    text('long barb = 10 kt   ·   short barb = 5 kt', 540, y, 40, C.ink, 900);
+  });
+  show(T('answer') - .05, T('cta'), () => {
+    at(540, y, pop(t, Q.ans - .1, .5), () => { K.rr(-330, -54, 660, 108, 54); ctx.fillStyle = C.accent; ctx.fill(); text('10 + 10 + 5 = 25 knots', 0, 2, 50, C.white, 900); });
+    sparkles(540, y, 300, t, Q.sum, 12);
+  });
+}
+
+K.scenes = t => {
+  K.strategy([
+    ['Temperature  (top left)', Q.s1, T('temp'), T('dew')],
+    ['Dew point  (bottom left)', Q.s2, T('dew'), T('cover')],
+    ['Cloud cover  (circle)', Q.s3, T('cover'), T('press')],
+    ['Pressure  (top right)', Q.s4, T('press'), T('wind')],
+    ['Wind  (barbs)', Q.s5, T('wind'), T('answer') + .3]
+  ], t, 250, T('cta'));
+  model(t); callout(t);
+};
+K.pauseY = 1400;
+K.start(Q.short + 1);
+</script>
+</body>
+</html>

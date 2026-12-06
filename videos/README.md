@@ -20,6 +20,11 @@ in `script.json` and `render.py` uses it. The Heredity Challenge Shorts share
 | Heredity Challenge: At Least One? Flip It! | [`heredity-at-least-one`](heredity-at-least-one) | Gene Lab |
 | Heredity Challenge: When 3:1 Becomes 2:1 | [`heredity-lethal-allele`](heredity-lethal-allele) | Gene Lab |
 | Heredity Challenge: Why Some Labs Are Yellow | [`heredity-epistasis`](heredity-epistasis) | Gene Lab |
+| Meteorology: Read a Station Model | [`meteo-station-model`](meteo-station-model) | Storm Spotter Academy |
+| Meteorology: How Far Away Is the Lightning? | [`meteo-flash-to-bang`](meteo-flash-to-bang) | Storm Spotter Academy |
+| Meteorology: How High Is the Cloud Base? | [`meteo-cloud-base`](meteo-cloud-base) | Storm Spotter Academy |
+| Meteorology: The Dangerous Side of a Hurricane | [`meteo-hurricane-side`](meteo-hurricane-side) | Storm Spotter Academy |
+| Meteorology: Watch or Warning? | [`meteo-watch-warning`](meteo-watch-warning) | Storm Spotter Academy |
 
 ## What each video folder holds
 

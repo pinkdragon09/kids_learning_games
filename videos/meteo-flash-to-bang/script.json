@@ -1,0 +1,50 @@
+{
+ "title": "How Far Away Is the Lightning?",
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "You see a flash of lightning. Then you count to fifteen before the thunder. How far away is the storm?"
+  },
+  {
+   "id": "why",
+   "text": "Light reaches you almost instantly. But sound is slow. It travels about one mile every five seconds."
+  },
+  {
+   "id": "plan",
+   "text": "Here's the strategy. Count the seconds from flash to bang, then divide by five to get miles."
+  },
+  {
+   "id": "example",
+   "text": "Fifteen seconds divided by five is three miles."
+  },
+  {
+   "id": "km",
+   "text": "Using kilometers? Divide by three instead. Fifteen divided by three is five kilometers."
+  },
+  {
+   "id": "danger",
+   "text": "Is three miles safe? No! Lightning can strike ten miles away from a storm."
+  },
+  {
+   "id": "rule",
+   "text": "Remember. When thunder roars, go indoors. Then wait thirty minutes after the last thunder before going back out."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! You count forty seconds. How many miles away is the lightning?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "Eight miles! Forty divided by five. That's within ten miles, so lightning can still reach you. Stay inside!",
+   "after": 0.6
+  },
+  {
+   "id": "cta",
+   "text": "Ready to be a storm spotter? Play Storm Spotter Academy. The link is in the description!"
+  }
+ ]
+}

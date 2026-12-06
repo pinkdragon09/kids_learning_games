@@ -1,0 +1,42 @@
+{
+ "title": "The Most Dangerous Side of a Hurricane",
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A hurricane with one hundred mile per hour winds is moving north at twenty miles per hour. Which side has the strongest winds?"
+  },
+  {
+   "id": "spin",
+   "text": "In the Northern Hemisphere, hurricanes spin counterclockwise."
+  },
+  {
+   "id": "plan",
+   "text": "Here's the strategy. Where the wind blows the same way the storm moves, add the storm's speed. Where it blows the opposite way, subtract."
+  },
+  {
+   "id": "east",
+   "text": "On the east side, the winds blow north, the same way the storm moves. One hundred plus twenty is one hundred twenty."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! On the west side, the winds blow south. How fast are they?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "Eighty miles per hour! One hundred minus twenty.",
+   "after": 0.6
+  },
+  {
+   "id": "right",
+   "text": "So the right side of a hurricane is the most dangerous. It also brings the highest storm surge."
+  },
+  {
+   "id": "cta",
+   "text": "Ready to be a storm spotter? Play Storm Spotter Academy. The link is in the description!"
+  }
+ ]
+}

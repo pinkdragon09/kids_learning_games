@@ -1,0 +1,50 @@
+{
+ "title": "How High Is the Cloud Base?",
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "It's thirty degrees Celsius, and the dew point is twenty two. How high up will the clouds form?"
+  },
+  {
+   "id": "dew",
+   "text": "The dew point is the temperature where air is saturated, and water vapor turns into cloud droplets."
+  },
+  {
+   "id": "rise",
+   "text": "When a bubble of air rises, it cools. Its temperature drops much faster than its dew point."
+  },
+  {
+   "id": "meet",
+   "text": "Every hundred and twenty five meters, the gap between them shrinks by about one degree. When they meet, a cloud forms."
+  },
+  {
+   "id": "plan",
+   "text": "So here's the strategy. Find the spread, temperature minus dew point. Then multiply by one hundred twenty five meters."
+  },
+  {
+   "id": "spread",
+   "text": "Thirty minus twenty two is a spread of eight degrees."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! What is eight times one hundred twenty five?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "One thousand meters! The cloud base is about one kilometer up.",
+   "after": 0.6
+  },
+  {
+   "id": "tip",
+   "text": "A small spread means low clouds and muggy air. A big spread means high clouds and dry air."
+  },
+  {
+   "id": "cta",
+   "text": "Ready to be a storm spotter? Play Storm Spotter Academy. The link is in the description!"
+  }
+ ]
+}

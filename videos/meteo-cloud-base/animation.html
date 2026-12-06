@@ -1,0 +1,164 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>How High Is the Cloud Base? · animation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #15131c; }
+  body { display: grid; place-items: center; font-family: system-ui, sans-serif; }
+  canvas { height: 100vh; max-width: 100vw; aspect-ratio: 9 / 16; display: block; }
+  #play { position: fixed; inset: 0; margin: auto; width: 220px; height: 220px; border-radius: 50%;
+          border: 0; background: #6b3fc4; color: #fff; font-size: 34px; font-weight: 800; cursor: pointer;
+          box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+  body.render #play, body.playing #play { display: none; }
+  body.render { display: block; background: #fff; }
+  body.render canvas { height: auto; width: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<button id="play" type="button">▶ Play</button>
+<audio id="voice" src="audio/narration.wav" preload="auto"></audio>
+<script src="timeline.js"></script>
+<script src="../tools/short-kit.js"></script>
+<script>
+/* Shared bits for the Storm Spotter Academy Shorts. */
+const K = KIT, { C, T, E, wt, prog, win, pop, lerp, easeOut, easeInOut, at, withAlpha, text, pill, card, fraction, sparkles, cross, check } = K;
+const ctx = K.ctx;
+K.tag = 'STORM SPOTTER ACADEMY  ·  METEOROLOGY';
+const SKY = { storm: '#5d6478', stormDark: '#3f4558', cloud: '#ffffff', bolt: '#f2c200', sky: '#cfe3f7', rain: '#4a90d9', red: '#d23b2f', green: '#1f9d55' };
+
+function cloudShape(w, h, fill, edge) {
+  ctx.beginPath();
+  ctx.ellipse(-w * .25, 0, w * .28, h * .42, 0, 0, 7); ctx.ellipse(w * .08, -h * .18, w * .32, h * .5, 0, 0, 7);
+  ctx.ellipse(w * .32, h * .05, w * .24, h * .36, 0, 0, 7); ctx.rect(-w * .5, 0, w, h * .4);
+  ctx.fillStyle = fill; ctx.fill();
+  if (edge) { ctx.lineWidth = 4; ctx.strokeStyle = edge; ctx.stroke(); }
+}
+function bolt(s = 1, color = SKY.bolt) {
+  ctx.save(); ctx.scale(s, s); ctx.beginPath();
+  ctx.moveTo(10, -60); ctx.lineTo(-22, 8); ctx.lineTo(2, 8); ctx.lineTo(-14, 62); ctx.lineTo(30, -12); ctx.lineTo(6, -12); ctx.lineTo(22, -60); ctx.closePath();
+  ctx.fillStyle = color; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#b88a00'; ctx.stroke(); ctx.restore();
+}
+function stormCloud(s = 1, t = 0, flash = 0) {
+  ctx.save(); ctx.scale(s, s);
+  cloudShape(240, 120, flash > 0 ? '#8a90a6' : SKY.storm);
+  if (flash > 0) withAlpha(flash, () => at(0, 110, 1.2, () => bolt(1)));
+  ctx.restore();
+}
+function house(s = 1) {
+  ctx.save(); ctx.scale(s, s);
+  ctx.fillStyle = '#f4e3c4'; ctx.fillRect(-70, -20, 140, 110);
+  ctx.beginPath(); ctx.moveTo(-90, -15); ctx.lineTo(0, -95); ctx.lineTo(90, -15); ctx.closePath(); ctx.fillStyle = '#b3402e'; ctx.fill();
+  ctx.fillStyle = '#7a4a2a'; ctx.fillRect(-18, 30, 36, 60);
+  ctx.fillStyle = '#9ec9f0'; ctx.fillRect(-55, 5, 28, 26); ctx.fillRect(27, 5, 28, 26);
+  ctx.restore();
+}
+K.cta = {
+  head: 'Ready to be a storm spotter?', name: 'STORM SPOTTER ACADEMY',
+  icon: t => at(0, -240, 1, () => { stormCloud(1.1, t, (Math.sin(t * 3) > .7) ? 1 : 0); })
+};
+/* How High Is the Cloud Base? (T - Td) x 125 m; 30 - 22 = 8 -> 1000 m. */
+K.title = 'How High Is the Cloud Base?';
+const Q = {
+  q: wt('hook', /how/i, 0, .6), sat: wt('dew', /saturated/i, 0, .5), drops: wt('dew', /droplets/i, 0, .9),
+  rise: T('rise'), faster: wt('rise', /faster/i, 0, .6),
+  gap: wt('meet', /gap/i, 0, .4), meet: wt('meet', /meet/i, 0, .8), cloudW: wt('meet', /cloud/i, 1, .92),
+  s1: wt('plan', /spread/i, 0, .45), s2: wt('plan', /multiply/i, 0, .8),
+  eight: wt('spread', /eight|8/i, 0, .8), ans: T('answer'), km: wt('answer', /kilometer/i, 0, .8),
+  small: wt('tip', /small/i, 0, .1), big: wt('tip', /big/i, 0, .6)
+};
+K.sfx = [[Q.q, 'pop'], [Q.sat, 'ding'], [Q.rise, 'whoosh'], [Q.gap, 'tick'], [Q.cloudW, 'sparkle'], [Q.s1, 'pop'], [Q.s2, 'pop'],
+  [Q.eight, 'ding'], [Q.ans, 'chime'], [Q.km, 'sparkle'], [Q.small, 'pop'], [Q.big, 'pop']];
+
+// altitude chart: 0..1250 m on the left, a parcel rising up it
+const X0 = 170, Y0 = 1130, Y1 = 560, ym = m => lerp(Y0, Y1, m / 1250);
+function chart(t) {
+  const a = win(t, T('rise') - .2, T('tip'), .4, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(X0, Y0); ctx.lineTo(X0, Y1 - 30); ctx.stroke();
+    for (let m = 0; m <= 1250; m += 250) { ctx.beginPath(); ctx.moveTo(X0 - 12, ym(m)); ctx.lineTo(X0, ym(m)); ctx.stroke(); text(m + ' m', X0 - 22, ym(m), 26, C.muted, 800, 'right'); }
+    ctx.fillStyle = '#7cbf6a'; ctx.fillRect(X0, Y0, 860, 22);
+    // parcel climbs from the rise line to the meeting point, the tracks drawn behind it
+    const climb = easeInOut(prog(t, Q.rise + .3, Math.max(2, Q.meet - Q.rise)));
+    const alt = 1000 * climb, Tp = 30 - alt / 100, Td = 22 - alt / 500;
+    ctx.lineWidth = 6;
+    const xT = c => lerp(420, 980, (c - 17) / 15);
+    ctx.setLineDash([10, 8]);
+    ctx.strokeStyle = C.bad; ctx.beginPath(); ctx.moveTo(xT(30), Y0); ctx.lineTo(xT(Tp), ym(alt)); ctx.stroke();
+    ctx.strokeStyle = SKY.green; ctx.beginPath(); ctx.moveTo(xT(22), Y0); ctx.lineTo(xT(Td), ym(alt)); ctx.stroke();
+    ctx.setLineDash([]);
+    const dot = (x, y, col, lab, side) => { ctx.beginPath(); ctx.arc(x, y, 16, 0, 7); ctx.fillStyle = col; ctx.fill(); text(lab, x + side * 34, y, 34, col, 900, side > 0 ? 'left' : 'right'); };
+    const done = climb >= 1;
+    if (!done) { dot(xT(Td), ym(alt), SKY.green, 'Td ' + Td.toFixed(0) + '°', -1); dot(xT(Tp), ym(alt), C.bad, 'T ' + Tp.toFixed(0) + '°', 1); }
+    else {
+      const k = pop(t, Q.meet, .6);
+      at(xT(20), ym(1000) - 10, k, () => cloudShape(280, 110, C.white, '#b8c4d6'));
+      text('T = Td = 20°', xT(20), ym(1000) + 70, 34, C.ink, 900);
+    }
+    withAlpha(win(t, Q.gap, T('plan'), .3, .3), () => pill('gap shrinks 1° every 125 m', 600, 1250, 36, C.accent, C.white, 24, 70));
+    // cloud base line
+    withAlpha(prog(t, Q.ans, .4), () => {
+      ctx.strokeStyle = C.accent; ctx.lineWidth = 4; ctx.setLineDash([14, 10]); ctx.beginPath(); ctx.moveTo(X0, ym(1000)); ctx.lineTo(1000, ym(1000)); ctx.stroke(); ctx.setLineDash([]);
+      text('cloud base ≈ 1,000 m', 700, ym(1000) - 30, 32, C.accent, 900, 'left');
+    });
+  });
+}
+
+function intro(t) {
+  const a = 1 - prog(t, T('rise') - .3, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    at(540, 760, pop(t, T('hook'), .5), () => {
+      card(-420, -170, 840, 340, 40);
+      text('Temperature', -200, -90, 40, C.muted, 800); text('30 °C', -200, 0, 92, C.bad, 900);
+      text('Dew point', 200, -90, 40, C.muted, 800); text('22 °C', 200, 0, 92, SKY.green, 900);
+      withAlpha(prog(t, Q.q - .2, .3), () => text('cloud base = ? m', 0, 110, 46, C.accent, 900));
+    });
+    withAlpha(win(t, T('dew'), T('rise'), .3, .3), () => {
+      at(540, 1150, 1, () => {
+        cloudShape(260, 110, C.white, '#b8c4d6');
+        text('air cools to its dew point', 0, -120, 40, C.ink, 900);
+        withAlpha(prog(t, Q.drops - .3, .3), () => text('→ vapor condenses into droplets', 0, 130, 36, C.muted, 800));
+      });
+    });
+  });
+}
+
+function maths(t) {
+  const y = 1260;
+  withAlpha(win(t, T('spread') - .1, T('tip'), .3, .3), () => {
+    text('spread = 30 − 22 = 8°', 540, y, 56, C.ink, 900);
+    withAlpha(win(t, T('pause') - .2, Q.ans, .3, .2), () => text('8 × 125 m = ?', 540, y + 90, 60, C.accent, 900));
+    withAlpha(prog(t, Q.ans, .3), () => {
+      at(540, y + 90, pop(t, Q.ans, .5), () => { K.rr(-300, -50, 600, 100, 50); ctx.fillStyle = C.accent; ctx.fill(); text('8 × 125 = 1,000 m', 0, 2, 48, C.white, 900); });
+      sparkles(540, y + 90, 280, t, Q.km);
+    });
+  });
+  // tip: two side-by-side panels
+  const k = win(t, T('tip') - .1, T('cta'), .3, .3);
+  if (k > 0) withAlpha(k, () => {
+    const panel = (x, t0, title, sub, h, col) => withAlpha(prog(t, t0 - .2, .4), () => at(x, 960, pop(t, t0, .5), () => {
+      card(-220, -300, 440, 600, 36);
+      ctx.fillStyle = '#7cbf6a'; ctx.fillRect(-200, 220, 400, 18);
+      at(0, lerp(200, -200, h), 1, () => cloudShape(240, 90, C.white, '#b8c4d6'));
+      ctx.strokeStyle = col; ctx.lineWidth = 4; ctx.setLineDash([8, 8]); ctx.beginPath(); ctx.moveTo(0, 220); ctx.lineTo(0, lerp(200, -200, h) + 40); ctx.stroke(); ctx.setLineDash([]);
+      text(title, 0, -250, 40, col, 900); text(sub, 0, 270, 30, C.muted, 800);
+    }));
+    panel(300, Q.small, 'small spread', 'low clouds · muggy', .15, SKY.green);
+    panel(780, Q.big, 'big spread', 'high clouds · dry', .9, C.bad);
+  });
+}
+
+K.scenes = t => {
+  K.strategy([
+    ['Spread = T − dew point', Q.s1, T('spread'), T('pause')],
+    ['× 125 m = cloud base', Q.s2, T('pause'), T('tip')]
+  ], t, 250, T('cta'));
+  intro(t); chart(t); maths(t);
+};
+K.pauseY = 1470;
+K.start(Q.ans + 1);
+</script>
+</body>
+</html>
