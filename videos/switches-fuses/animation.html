@@ -1,0 +1,732 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Switches, Relays, Fuses and GFCIs · animation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #10241f; }
+  body { display: grid; place-items: center; font-family: system-ui, sans-serif; }
+  canvas { width: 100vw; max-height: 100vh; aspect-ratio: 16 / 9; display: block; object-fit: contain; }
+  #play { position: fixed; inset: 0; margin: auto; width: 200px; height: 200px; border-radius: 50%;
+          border: 0; background: #176851; color: #fff; font-size: 32px; font-weight: 800; cursor: pointer;
+          box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+  body.render #play, body.playing #play { display: none; }
+  body.render { display: block; background: #fff; }
+  body.render canvas { width: 1920px; max-height: none; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<button id="play" type="button">▶ Play</button>
+<audio id="voice" src="audio/narration.wav" preload="auto"></audio>
+<script src="timeline.js"></script>
+<script>
+/* Switches, Relays, Fuses and GFCIs (Circuit Lab Episode 7, landscape 1920x1080). renderAt(t) redraws the frame from the time alone; cue times come from the Whisper word timings in timeline.js, so re-recording a line re-syncs it. Layout: concept cards (switches, relay, fuse, breaker, GFCI), the 3-way stair-light circuit with a truth table, then the fuse problem with a step-by-step math panel on the right, captions at the bottom. */
+const TL = window.TIMELINE;
+const W = 1920, H = 1080;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+
+const C = {
+  bg: '#f4f8f6', bg2: '#e3f1eb', ink: '#14302a', muted: '#58706a', line: '#d3e3dc',
+  accent: '#176851', soft: '#dcefe7', white: '#ffffff', wire: '#2b3b37',
+  res: '#d0476b', resSoft: '#fbe3ea', amp: '#e69b00', ampSoft: 'rgba(230,155,0,.18)',
+  volt: '#2f74d0', voltSoft: '#e1ecfb', good: '#1a7f4b', bad: '#b3402e', badSoft: '#fbe5e1', gold: '#f2b705'
+};
+const FONT = 'ui-rounded, "SF Pro Rounded", "Avenir Next", system-ui, sans-serif';
+
+/* ---------- timing helpers ---------- */
+const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+const T = id => L[id].start, E = id => L[id].end;
+function wt(id, re, n = 0, frac = 0) {
+  const hits = L[id].words.filter(w => re.test(w.w));
+  return hits.length ? hits[Math.min(n, hits.length - 1)].t : L[id].start + frac * (L[id].end - L[id].start);
+}
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const prog = (t, t0, d) => d <= 0 ? (t >= t0 ? 1 : 0) : clamp((t - t0) / d);
+const lerp = (a, b, k) => a + (b - a) * k;
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const easeInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const backOut = x => { const c1 = 1.9, c3 = c1 + 1; return x <= 0 ? 0 : 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const pop = (t, t0, d = .45) => backOut(prog(t, t0, d));
+const win = (t, a, b, fi = .35, fo = .35) => Math.min(prog(t, a, fi), 1 - prog(t, b - fo, fo));
+
+
+/* ---------- cue sheet ---------- */
+const Q = {
+  spst: wt('spst', /simplest/i, 0, .1), spstOpen: wt('spst', /opens/i, 0, .55), spstBtn: wt('spst', /button/i, 0, .95),
+  spdt: wt('spdt', /double/i, 0, .3), spdtTwo: wt('spdt', /outputs/i, 0, .6), spdtOther: wt('spdt', /other/i, 0, .95),
+  relMag: wt('relay', /magnet/i, 0, .35), relCur: wt('relay', /current/i, 0, .55), relEm: wt('relay', /electromagnet/i, 0, .95),
+  relPull: wt('relay2', /pulls/i, 0, .2), relClose: wt('relay2', /closes/i, 0, .45), relTiny: wt('relay2', /tiny/i, 0, .7), relBig: wt('relay2', /lamp/i, 0, .9),
+  fuseThin: wt('fuse', /thin/i, 0, .35), fuseMuch: wt('fuse', /much/i, 0, .6), fuseBreak: wt('fuse', /breaks/i, 0, .8),
+  brkTrip: wt('breaker', /trips/i, 0, .55), brkReset: wt('breaker', /reset/i, 0, .8),
+  gfOut: wt('gfci', /out/i, 0, .6), gfBack: wt('gfci', /back/i, 0, .95),
+  gfMatch: wt('gfci2', /match/i, 0, .2), gfLeak: wt('gfci2', /leaking/i, 0, .4), gfPerson: wt('gfci2', /person/i, 0, .55), gfOff: wt('gfci2', /shuts/i, 0, .75),
+  stDown: wt('stairs', /downstairs/i, 0, .45), stUp: wt('stairs', /upstairs/i, 0, .65), stLight: wt('stairs', /light/i, 0, .95),
+  twDouble: wt('threeway', /double/i, 0, .3), twWires: wt('threeway', /wires/i, 0, .55), tw3: wt('threeway', /three|^3/i, 0, .85),
+  stOff: wt('start', /off/i, 0, .3), stDiff: wt('start', /different/i, 0, .6),
+  faFlip: wt('flipa', /downstairs/i, 0, .2), faOn: wt('flipa', /^on/i, 0, .95),
+  fbUp: wt('flipb', /upstairs/i, 0, .3), fbOn: wt('flipb', /^on/i, 0, .55), fbBoth: wt('flipb', /both/i, 0, .8), fbOff: wt('flipb', /off/i, 0, .95),
+  xr: wt('xor', /exclusive/i, 0, .3), xrOne: wt('xor', /exactly/i, 0, .7),
+  q1W: wt('q1', /watts/i, 0, .55), q1V: wt('q1', /volt/i, 0, .9),
+  ask15: wt('ask', /fifteen|^15/i, 0, .25), ask5: wt('ask', /^five|^5\b/i, 0, .8),
+  plan1: wt('plan', /power/i, 0, .2), plan2: wt('plan', /current/i, 0, .5), plan3: wt('plan', /compare/i, 0, .85),
+  s1P: wt('s1', /times/i, 0, .4), s1I: wt('s1', /divided/i, 0, .9),
+  s2Ans: wt('s2', /^ten|^10\b/i, 0, .9),
+  s3Ans: wt('s3', /fine/i, 0, .95), s3bBlow: wt('s3b', /melt/i, 0, .8),
+  whyHuge: wt('why', /huge/i, 0, .3), whyHot: wt('why', /hot/i, 0, .9),
+  a1Ans: wt('ans1', /fifteen|^15/i, 0, .85),
+  a2Lim: wt('ans2', /limit/i, 0, .3), a2Room: wt('ans2', /room/i, 0, .7),
+  m1Wrong: wt('m1', /multiplying/i, 0, .3), m1Right: wt('m1', /divide/i, 0, .75),
+  m2Wrong: wt('m2', /shocks/i, 0, .35), m2Right: wt('m2', /people/i, 0, .95)
+};
+Q.countStart = E('pause') + .25; Q.countEnd = T('ans1') - .2;
+// three-way switch states (0 = not flipped, 1 = flipped) over time
+function swState(t) {
+  if (t < Q.faFlip) return [0, 0];
+  if (t < T('flipb')) return [1, 0];
+  if (t < Q.fbUp) return [0, 0];
+  if (t < Q.fbBoth) return [0, 1];
+  if (t < T('xor') + .3) return [1, 1];
+  const k = Math.floor(Math.max(0, t - T('xor') - .3) / 1.3) % 4;  // max(0): t - xor - .3 can round to -1e-15
+  return [[0, 0], [1, 0], [0, 1], [1, 1]][k];
+}
+const SW_TIMES = [Q.faFlip, T('flipb'), Q.fbUp, Q.fbBoth];
+
+const SFX = [
+  [T('hook') + .1, 'whoosh'], [T('spst'), 'whoosh'], [Q.spstOpen, 'click'], [T('spdt'), 'pop'], [Q.spdtOther, 'click'],
+  [T('relay'), 'whoosh'], [Q.relCur, 'click'], [Q.relEm, 'ding'], [Q.relPull, 'click'], [Q.relClose, 'pop'], [Q.relBig, 'sparkle'],
+  [T('fuse'), 'whoosh'], [Q.fuseMuch, 'buzz'], [Q.fuseBreak, 'pop'], [Q.brkTrip, 'click'], [Q.brkReset, 'click'],
+  [T('gfci'), 'whoosh'], [Q.gfLeak, 'buzz'], [Q.gfOff, 'click'],
+  [T('stairs'), 'chime'], [Q.twWires, 'pop'], ...SW_TIMES.map(s => [s, 'click']), [Q.faOn, 'ding'], [Q.fbOn, 'ding'], [Q.xr, 'sparkle'],
+  [T('q1'), 'chime'], [Q.q1W, 'pop'], [Q.ask5, 'boing'],
+  [Q.plan1, 'tick'], [Q.plan2, 'tick'], [Q.plan3, 'tick'],
+  [Q.s1P, 'pop'], [Q.s1I, 'pop'], [Q.s2Ans, 'ding'], [Q.s3Ans, 'ding'], [Q.s3bBlow, 'buzz'], [Q.whyHot, 'pop'],
+  [T('pause'), 'boing'],
+  ...[0, 1, 2].map(k => [Q.countStart + k * (Q.countEnd - Q.countStart) / 3, 'tick']),
+  [T('ans1'), 'chime'], [Q.a1Ans, 'ding'], [Q.a2Lim, 'pop'], [Q.a2Room, 'pop'],
+  [T('mistakes'), 'whoosh'], [Q.m1Wrong, 'buzz'], [Q.m1Right, 'ding'], [Q.m2Wrong, 'buzz'], [Q.m2Right, 'ding'], [T('recap'), 'whoosh'], [T('cta') + .1, 'chime']
+].map(([t, kind]) => ({ t: +t.toFixed(3), kind }));
+window.SFX = SFX;
+
+/* ---------- drawing primitives ---------- */
+function rr(x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+function text(s, x, y, size, color = C.ink, weight = 800, align = 'center') {
+  ctx.font = `${weight} ${size}px ${FONT}`; ctx.fillStyle = color;
+  ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y);
+}
+function tw(s, size, weight = 800) { ctx.font = `${weight} ${size}px ${FONT}`; return ctx.measureText(s).width; }
+function withAlpha(a, fn) { if (a <= 0.001) return; ctx.save(); ctx.globalAlpha *= clamp(a); fn(); ctx.restore(); }
+function at(x, y, s, fn) { if (s <= 0.001) return; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); fn(); ctx.restore(); }
+function pill(s, x, y, size, bg, fg, padX = size * .7, h = size * 1.8, align = 'center') {
+  const w = tw(s, size) + padX * 2, x0 = align === 'left' ? x : x - w / 2;
+  rr(x0, y - h / 2, w, h, h / 2); ctx.fillStyle = bg; ctx.fill(); text(s, x0 + w / 2, y + size * .04, size, fg);
+  return w;
+}
+function card(x, y, w, h, r = 28, fill = C.white) {
+  ctx.save(); ctx.shadowColor = 'rgba(10,50,40,.12)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 8;
+  rr(x, y, w, h, r); ctx.fillStyle = fill; ctx.fill(); ctx.restore();
+}
+function star(r, color) {
+  ctx.beginPath();
+  for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, rad = i % 2 ? r * .42 : r; ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad); }
+  ctx.closePath(); ctx.fillStyle = color; ctx.fill();
+}
+function sparkles(x, y, r, t, t0, n = 8) {
+  const k = prog(t, t0, .9); if (k <= 0 || k >= 1) return;
+  for (let i = 0; i < n; i++) {
+    const a = i / n * Math.PI * 2 + .3, d = r * (.6 + .7 * easeOut(k));
+    withAlpha(1 - k, () => at(x + Math.cos(a) * d, y + Math.sin(a) * d, 1 - k * .5, () => star(14, C.gold)));
+  }
+}
+
+/* ---------- circuit parts ---------- */
+function wire(pts, color = C.wire, lw = 8) {
+  ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
+}
+// zigzag resistor between (x1,y1) and (x2,y2); covers its own stretch of wire
+function resistor(x1, y1, x2, y2, label, opt = {}) {
+  const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, nx = -uy, ny = ux, n = 6, amp = 26;
+  ctx.strokeStyle = C.bg; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  if (opt.glow) { ctx.save(); ctx.globalAlpha *= opt.glow; ctx.strokeStyle = opt.glowColor || C.gold; ctx.lineWidth = 44; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.restore(); }
+  ctx.strokeStyle = opt.color || C.res; ctx.lineWidth = 8; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x1, y1);
+  for (let i = 0; i < n; i++) { const k = (i + .5) / n, s = i % 2 ? -1 : 1; ctx.lineTo(x1 + dx * k + nx * amp * s, y1 + dy * k + ny * amp * s); }
+  ctx.lineTo(x2, y2); ctx.stroke();
+  if (label) {
+    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, off = opt.labelOff || 58;
+    const lx = mx + (opt.labelSide === 'left' ? -1 : 1) * Math.abs(nx) * off + (Math.abs(nx) < .5 ? 0 : 0),
+          ly = my + (Math.abs(ny) > .5 ? -off : 0);
+    text(label, Math.abs(ny) > .5 ? mx : lx, Math.abs(ny) > .5 ? ly : my, opt.size || 44, opt.color || C.res, 900, Math.abs(ny) > .5 ? 'center' : (opt.labelSide === 'left' ? 'right' : 'left'));
+  }
+}
+function battery(x, y, label) {   // vertical, + on top
+  ctx.fillStyle = C.bg; ctx.fillRect(x - 60, y - 40, 120, 80);
+  ctx.strokeStyle = C.ink; ctx.lineCap = 'round';
+  ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(x - 52, y - 16); ctx.lineTo(x + 52, y - 16); ctx.stroke();
+  ctx.lineWidth = 13; ctx.beginPath(); ctx.moveTo(x - 26, y + 16); ctx.lineTo(x + 26, y + 16); ctx.stroke();
+  text('+', x + 70, y - 22, 40, C.amp, 900);
+  if (label) text(label, x - 78, y, 46, C.volt, 900, 'right');
+}
+// charge dots moving along a polyline, speed in px/s
+function flow(pts, t, speed, r = 9, spacing = 56, color = C.amp) {
+  if (speed <= 0) return;
+  const seg = []; let tot = 0;
+  for (let i = 0; i < pts.length - 1; i++) { const l = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); seg.push(l); tot += l; }
+  const off = ((t * speed) % spacing + spacing) % spacing;
+  ctx.fillStyle = color;
+  for (let d = off; d < tot; d += spacing) {
+    let k = 0, acc = 0; while (k < seg.length - 1 && acc + seg[k] < d) { acc += seg[k]; k++; }
+    const f = (d - acc) / seg[k];
+    ctx.beginPath(); ctx.arc(pts[k][0] + (pts[k + 1][0] - pts[k][0]) * f, pts[k][1] + (pts[k + 1][1] - pts[k][1]) * f, r, 0, 7); ctx.fill();
+  }
+}
+function badge(s, x, y, size, color, bg, a = 1) { withAlpha(a, () => pill(s, x, y, size, bg, color, size * .55, size * 1.7)); }
+
+/* ---------- parts for this episode ---------- */
+function lamp(x, y, on, r = 34) {
+  if (on > 0) withAlpha(on, () => {
+    const g = ctx.createRadialGradient(x, y, r * .3, x, y, r * 2.6); g.addColorStop(0, 'rgba(255,214,64,.95)'); g.addColorStop(1, 'rgba(255,214,64,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y, r * 2.6, 0, 7); ctx.fill();
+  });
+  ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = on > .5 ? '#fff3b0' : C.white; ctx.fill();
+  ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke();
+  const d = r * .7; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(x - d, y - d); ctx.lineTo(x + d, y + d); ctx.moveTo(x + d, y - d); ctx.lineTo(x - d, y + d); ctx.stroke();
+}
+// a switch lever from pivot (px,py) to the point (ex,ey)
+function lever(px, py, ex, ey, contacts) {
+  ctx.fillStyle = C.bg; ctx.beginPath(); ctx.arc(px, py, 16, 0, 7); ctx.fill();
+  (contacts || []).forEach(([x, y]) => { ctx.beginPath(); ctx.arc(x, y, 11, 0, 7); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = C.ink; ctx.stroke(); });
+  ctx.strokeStyle = C.ink; ctx.lineWidth = 9; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(px, py); ctx.lineTo(ex, ey); ctx.stroke();
+  ctx.beginPath(); ctx.arc(px, py, 12, 0, 7); ctx.fillStyle = C.ink; ctx.fill();
+}
+// smooth 0/1 state from a list of toggle times
+function toggled(t, t0, period) { if (t < t0) return 0; const ph = (t - t0) % (2 * period); return ph < period ? easeInOut(clamp(ph / .25)) : 1 - easeInOut(clamp((ph - period) / .25)); }
+function acSource(x, y, label) {
+  ctx.fillStyle = C.white; ctx.beginPath(); ctx.arc(x, y, 50, 0, 7); ctx.fill(); ctx.lineWidth = 7; ctx.strokeStyle = C.ink; ctx.stroke();
+  ctx.lineWidth = 6; ctx.beginPath(); for (let i = 0; i <= 30; i++) { const u = i / 30; ctx.lineTo(x - 28 + 56 * u, y - 14 * Math.sin(u * Math.PI * 2)); } ctx.stroke();
+  if (label) text(label, x - 70, y, 44, C.volt, 900, 'right');
+}
+// fuse symbol: a tube with a thin wire; melt = 0..1
+function fuseSym(x1, x2, y, melt, label, opt = {}) {
+  const w = x2 - x1;
+  ctx.fillStyle = C.bg; ctx.fillRect(x1 - 4, y - 34, w + 8, 68);
+  rr(x1, y - 30, w, 60, 30); ctx.fillStyle = 'rgba(220,236,250,.9)'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = '#8aa1b5'; ctx.stroke();
+  ctx.fillStyle = '#b8c2c8'; ctx.fillRect(x1, y - 30, 26, 60); ctx.fillRect(x2 - 26, y - 30, 26, 60);
+  const hot = opt.hot || 0;
+  ctx.strokeStyle = hot > 0 ? `rgb(${Math.round(lerp(43, 240, hot))},${Math.round(lerp(59, 80, hot))},${Math.round(lerp(55, 30, hot))})` : C.wire;
+  ctx.lineWidth = 4;
+  if (melt < .5) { ctx.beginPath(); ctx.moveTo(x1 + 26, y); ctx.lineTo(x2 - 26, y); ctx.stroke(); }
+  else {
+    const g = 26 * (melt - .5) * 2, m = (x1 + x2) / 2;
+    ctx.beginPath(); ctx.moveTo(x1 + 26, y); ctx.lineTo(m - g, y + 4); ctx.moveTo(m + g, y + 4); ctx.lineTo(x2 - 26, y); ctx.stroke();
+    ctx.fillStyle = '#6b4a2b'; [[-g * .4, 10], [g * .5, 14]].forEach(([dx, dy]) => { ctx.beginPath(); ctx.arc(m + dx, y + dy, 4, 0, 7); ctx.fill(); });
+  }
+  if (label) text(label, (x1 + x2) / 2, y - 62, opt.size || 36, opt.color || C.ink, 900);
+}
+function boom(x, y, t, t0) {
+  const k = prog(t, t0, .6); if (k <= 0 || k >= 1) return;
+  withAlpha(1 - k, () => at(x, y, .6 + k, () => { star(46, '#ffb020'); star(26, '#fff3b0'); }));
+}
+
+/* ---------- part 1: switches ---------- */
+function switchPanels(t) {
+  const a = win(t, T('spst') - .2, T('relay') - .1, .4, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    // SPST
+    at(500, 520, pop(t, T('spst'), .5), () => {
+      card(-400, -330, 800, 640, 30);
+      text('SINGLE THROW (SPST)', 0, -280, 38, C.accent, 900);
+      const s = toggled(t, Q.spstOpen, 1.4), closed = 1 - s;       // starts closed, then flips open/closed
+      wire([[-300, -50], [-300, -150], [-130, -150]]); wire([[0, -150], [300, -150], [300, 120], [-300, 120], [-300, 50]]);
+      battery(-300, 0, '');
+      const ang = lerp(0, -.55, s), L = 130;
+      lever(-130, -150, -130 + L * Math.cos(ang), -150 + L * Math.sin(ang), [[0, -150]]);
+      lamp(170, -150, closed > .9 ? 1 : 0);
+      if (closed > .95) flow([[-300, -60], [-300, -150], [300, -150], [300, 120], [-300, 120], [-300, 40]], t, 110);
+      text(closed > .5 ? 'closed: ON' : 'open: OFF', -65, -40, 34, closed > .5 ? C.good : C.bad, 900);
+      withAlpha(prog(t, Q.spstOpen, .4), () => text('one path: open or closed', 0, 200, 36, C.muted, 800));
+      withAlpha(prog(t, Q.spstBtn - .3, .4), () => text('like an on/off button', 0, 255, 36, C.ink, 900));
+    });
+    // SPDT
+    at(1420, 520, pop(t, T('spdt'), .5), () => {
+      card(-400, -330, 800, 640, 30);
+      text('DOUBLE THROW (SPDT)', 0, -280, 38, C.accent, 900);
+      const s = toggled(t, Q.spdtOther - .4, 1.4);
+      wire([[-300, -50], [-300, -150], [-130, -150]]);
+      wire([[0, -210], [300, -210], [300, 120], [-300, 120], [-300, 50]]); wire([[0, -90], [300, -90]]);
+      battery(-300, 0, '');
+      const U = [0, -210], D = [0, -90], e = [lerp(U[0], D[0], s), lerp(U[1], D[1], s)];
+      lever(-130, -150, lerp(-130, e[0], 1), e[1], [U, D]);
+      lamp(150, -210, s < .1 ? 1 : 0, 30); lamp(150, -90, s > .9 ? 1 : 0, 30);
+      if (s < .05) flow([[-300, -60], [-300, -150], [0, -210], [300, -210], [300, 120], [-300, 120], [-300, 40]], t, 110);
+      if (s > .95) flow([[-300, -60], [-300, -150], [0, -90], [300, -90], [300, 120], [-300, 120], [-300, 40]], t, 110);
+      withAlpha(prog(t, Q.spdt - .2, .4), () => text('1 in', -170, -205, 30, C.muted, 900));
+      withAlpha(prog(t, Q.spdtTwo - .2, .4), () => { text('A', 150, -158, 28, C.muted, 900); text('B', 150, -38, 28, C.muted, 900); });
+      withAlpha(prog(t, Q.spdtTwo, .4), () => text('one input, two outputs', 0, 200, 36, C.muted, 800));
+      withAlpha(prog(t, Q.spdtOther - .3, .4), () => text('this path OR that path', 0, 255, 36, C.ink, 900));
+    });
+  });
+}
+
+/* ---------- part 1b: the relay ---------- */
+function relayPanel(t) {
+  const a = win(t, T('relay') - .2, T('fuse') - .1, .4, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    card(140, 170, 1640, 750, 36);
+    text('RELAY: a switch flipped by a magnet', W / 2, 225, 42, C.accent, 900);
+    const press = prog(t, Q.relCur - .3, .3), mag = prog(t, Q.relEm - .4, .5), pull = easeInOut(prog(t, Q.relPull - .1, .5));
+    // control circuit (left)
+    text('control circuit', 300, 300, 32, C.muted, 900);
+    wire([[300, 520], [300, 380], [440, 380]]); wire([[540, 380], [700, 380], [700, 420]]); wire([[700, 660], [700, 780], [300, 780], [300, 620]]);
+    battery(300, 570, ''); text('small', 220, 570, 30, C.volt, 900, 'right');
+    // push button
+    const by = lerp(-30, 0, press);
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(440, 380 + by - 6); ctx.lineTo(540, 380 + by - 6); ctx.stroke();
+    ctx.beginPath(); ctx.moveTo(490, 380 + by - 6); ctx.lineTo(490, 330 + by); ctx.stroke();
+    [[440, 380], [540, 380]].forEach(([x, y]) => { ctx.beginPath(); ctx.arc(x, y, 9, 0, 7); ctx.fillStyle = C.ink; ctx.fill(); });
+    withAlpha(prog(t, Q.relCur - .3, .3), () => text('press', 560, 330, 26, C.amp, 900, 'left'));
+    // coil around an iron core
+    ctx.fillStyle = '#9aa3a0'; rr(678, 410, 44, 260, 10); ctx.fill();
+    ctx.strokeStyle = mag > .5 ? C.amp : '#b5651d'; ctx.lineWidth = 7;
+    for (let i = 0; i < 9; i++) { const y = 425 + i * 28; ctx.beginPath(); ctx.ellipse(700, y, 38, 10, 0, 0, Math.PI); ctx.stroke(); }
+    if (press > .9) flow([[300, 520], [300, 380], [700, 380], [700, 780], [300, 780], [300, 620]], t, 60, 7, 48);
+    withAlpha(mag, () => {
+      ctx.strokeStyle = 'rgba(47,116,208,.55)'; ctx.lineWidth = 4; ctx.setLineDash([10, 10]);
+      [70, 110, 150].forEach(r => { ctx.beginPath(); ctx.ellipse(700, 540, r, 170 + r * .3, 0, 0, 7); ctx.stroke(); });
+      ctx.setLineDash([]);
+      text('electromagnet', 700, 860, 32, C.volt, 900);
+    });
+    // arm and load circuit (right)
+    text('separate load circuit', 1300, 300, 32, C.muted, 900);
+    const ang = lerp(-.15, .172, pull), px = 880, py = 720, L = 294;
+    const ex = px - L * Math.sin(ang), ey = py - L * Math.cos(ang);
+    wire([[830, 430], [830, 360], [1500, 360], [1500, 470]]); wire([[1500, 610], [1500, 780], [1220, 780]]); wire([[1100, 780], [px, 780], [px, py]]);
+    ctx.fillStyle = C.wire; ctx.beginPath(); ctx.arc(830, 430, 12, 0, 7); ctx.fill();
+    // big supply on the bottom wire, drawn sideways
+    ctx.fillStyle = C.bg2; ctx.fillRect(1110, 740, 100, 80);
+    ctx.strokeStyle = C.ink; ctx.lineCap = 'round'; ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(1140, 730); ctx.lineTo(1140, 830); ctx.stroke();
+    ctx.lineWidth = 13; ctx.beginPath(); ctx.moveTo(1175, 755); ctx.lineTo(1175, 805); ctx.stroke();
+    wire([[1100, 780], [1140, 780]], C.wire, 8); wire([[1175, 780], [1220, 780]], C.wire, 8);
+    text('big supply', 1160, 870, 30, C.volt, 900);
+    lever(px, py, ex, ey, []);
+    text('metal arm', px + 120, py - 40, 28, C.muted, 900, 'left');
+    const on = prog(t, Q.relClose - .2, .3) * (pull > .95 ? 1 : 0);
+    lamp(1500, 540, on, 58);
+    if (on > .5) flow([[830, 430], [830, 360], [1500, 360], [1500, 780], [px, 780], [px, py]], t, 150, 10, 60);
+    withAlpha(prog(t, Q.relTiny - .2, .4), () => pill('tiny signal → big lamp or motor', 1190, 540, 30, C.soft, C.accent, 24, 58));
+  });
+}
+
+/* ---------- part 2: fuse, breaker, GFCI ---------- */
+function safetyPanels(t) {
+  const a = win(t, T('fuse') - .2, T('gfci') - .1, .4, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    // fuse
+    at(500, 520, pop(t, T('fuse'), .5), () => {
+      card(-400, -330, 800, 640, 30);
+      text('FUSE', 0, -280, 40, C.accent, 900);
+      const amps = t < Q.fuseMuch - .3 ? 5 : Math.round(lerp(5, 25, prog(t, Q.fuseMuch - .3, 1.0)));
+      const melt = prog(t, Q.fuseBreak - .5, .5), hot = prog(t, Q.fuseMuch - .3, 1.0);
+      fuseSym(-260, 260, -90, melt, '15 A fuse', { hot, size: 34 });
+      wire([[-360, -90], [-260, -90]]); wire([[260, -90], [360, -90]]);
+      if (melt < .5) flow([[-360, -90], [360, -90]], t, 40 + amps * 14, 8, 50);
+      boom(0, -90, t, Q.fuseBreak - .1);
+      text(`I = ${amps} A`, 0, 30, 54, amps > 15 ? C.bad : C.amp, 900);
+      withAlpha(prog(t, Q.fuseThin, .4), () => text('a thin wire inside', 0, 110, 34, C.muted, 800));
+      withAlpha(prog(t, Q.fuseBreak - .2, .4), () => text('too much current → it melts', 0, 175, 36, C.bad, 900));
+      withAlpha(prog(t, Q.fuseBreak + .3, .4), () => text('used once, then replaced', 0, 240, 34, C.ink, 900));
+    });
+    // breaker
+    at(1420, 520, pop(t, T('breaker'), .5), () => {
+      card(-400, -330, 800, 640, 30);
+      text('CIRCUIT BREAKER', 0, -280, 40, C.accent, 900);
+      const trip = prog(t, Q.brkTrip - .2, .3) * (1 - prog(t, Q.brkReset, .4));
+      rr(-110, -200, 220, 300, 24); ctx.fillStyle = '#2b3b37'; ctx.fill();
+      rr(-55, -150, 110, 200, 14); ctx.fillStyle = '#41524d'; ctx.fill();
+      const hy = lerp(-90, -10, trip);
+      rr(-45, hy - 40, 90, 80, 14); ctx.fillStyle = trip > .5 ? C.bad : C.good; ctx.fill();
+      text(trip > .5 ? 'OFF' : 'ON', 0, hy + 2, 30, C.white, 900);
+      text('15 A', 0, 75, 30, C.white, 900);
+      withAlpha(prog(t, Q.brkTrip - .2, .4), () => text(trip > .5 ? 'TRIPPED!' : 'reset → ON', 0, 160, 44, trip > .5 ? C.bad : C.good, 900));
+      withAlpha(prog(t, Q.brkReset, .4), () => text('reusable: just reset it', 0, 240, 34, C.ink, 900));
+    });
+  });
+}
+function gfciPanel(t) {
+  const a = win(t, T('gfci') - .2, T('stairs') - .1, .4, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    card(140, 170, 1640, 750, 36);
+    text('GFCI: a ground fault outlet', W / 2, 225, 42, C.accent, 900);
+    const leak = prog(t, Q.gfLeak - .2, .4), off = prog(t, Q.gfOff - .1, .3);
+    // outlet
+    rr(300, 330, 250, 400, 30); ctx.fillStyle = '#fbfbf7'; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = C.line; ctx.stroke();
+    [[425, 420], [425, 640]].forEach(([x, y]) => { ctx.fillStyle = C.ink; ctx.fillRect(x - 40, y - 26, 14, 44); ctx.fillRect(x + 26, y - 26, 14, 52); ctx.beginPath(); ctx.arc(x, y + 44, 12, Math.PI, 0); ctx.fill(); });
+    rr(375, 505, 100, 40, 10); ctx.fillStyle = off > .5 ? C.bad : '#e9eef0'; ctx.fill(); text(off > .5 ? 'TRIP' : 'TEST', 425, 526, 22, off > .5 ? C.white : C.ink, 900);
+    // wires out and back
+    const outA = '5.000 A', backA = leak > .5 ? '4.995 A' : '5.000 A';
+    wire([[550, 420], [1350, 420], [1350, 470]], off > .5 ? C.line : '#b3402e'); wire([[1350, 610], [1350, 660], [550, 660]], off > .5 ? C.line : C.wire);
+    if (off < .5) { flow([[550, 420], [1350, 420], [1350, 470]], t, 120); flow([[1350, 610], [1350, 660], [550, 660]], t, 120 * (1 - .15 * leak)); }
+    // appliance
+    rr(1280, 470, 140, 140, 24); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke();
+    text('device', 1350, 540, 30, C.ink, 900);
+    const box = (x, y, lab, val, col) => { rr(x - 150, y - 46, 300, 92, 20); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = col; ctx.stroke();
+      text(lab, x, y - 20, 24, C.muted, 900); text(val, x, y + 18, 40, col, 900); };
+    withAlpha(prog(t, Q.gfOut - .2, .4), () => box(900, 345, 'going out', outA, C.amp));
+    withAlpha(prog(t, Q.gfBack - .2, .4), () => box(900, 735, 'coming back', backA, leak > .5 ? C.bad : C.amp));
+    // compare sign
+    withAlpha(prog(t, Q.gfBack, .4), () => {
+      const eq = leak < .5;
+      text(eq ? 'out = back  ✓' : 'out ≠ back!', 900, 540, 50, eq ? C.good : C.bad, 900);
+    });
+    // leak through a person
+    withAlpha(leak, () => {
+      const x = 1620, y = 560;
+      ctx.strokeStyle = C.ink; ctx.lineWidth = 8; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.arc(x, y - 110, 30, 0, 7); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(x, y - 80); ctx.lineTo(x, y + 40); ctx.moveTo(x, y - 50); ctx.lineTo(1430, y - 20); ctx.moveTo(x, y - 50); ctx.lineTo(x + 50, y + 10);
+      ctx.moveTo(x, y + 40); ctx.lineTo(x - 35, y + 130); ctx.moveTo(x, y + 40); ctx.lineTo(x + 35, y + 130); ctx.stroke();
+      if (off < .5) flow([[1430, y - 20], [x, y - 50], [x, y + 40], [x - 35, y + 130], [x - 35, y + 190]], t, 70, 7, 40, C.bad);
+      wire([[x - 80, y + 200], [x + 10, y + 200]], C.ink, 6); wire([[x - 62, y + 216], [x - 8, y + 216]], C.ink, 6); wire([[x - 46, y + 232], [x - 24, y + 232]], C.ink, 6);
+      text('5 mA leaking', x - 35, 860, 30, C.bad, 900);
+    });
+    withAlpha(off, () => pill('OFF in a split second', 425, 800, 32, C.badSoft, C.bad, 24, 64));
+  });
+}
+
+/* ---------- part 3: stair-light puzzle ---------- */
+const AX = 360, BXP = 900, SY = 520, TU = 420, TD = 620, CA = 480, CB = 780, LY = 800;
+function stairs(t) {
+  const a = win(t, T('stairs') - .2, T('q1') - .1, .4, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    const k = pop(t, T('stairs'), .6);
+    const [fa, fb] = swState(t);
+    // A: not flipped = upper wire; B: not flipped = lower wire
+    const aUp = fa === 0, bUp = fb === 1, on = aUp === bUp;
+    const ready = prog(t, Q.twDouble - .3, .5);
+    withAlpha(k, () => {
+      text('downstairs', AX, 300, 34, C.accent, 900); text('upstairs', BXP, 300, 34, C.accent, 900);
+      text('A', AX, 345, 30, C.muted, 900); text('B', BXP, 345, 30, C.muted, 900);
+      wire([[180, 610], [180, SY], [AX, SY]]); wire([[BXP, SY], [990, SY], [990, LY], [180, LY], [180, 710]]);
+      battery(180, 660, '');
+      lamp(590, LY, (ready > .5 && on) ? 1 : 0, 40);
+    });
+    withAlpha(ready, () => {
+      wire([[CA, TU], [CB, TU]]); wire([[CA, TD], [CB, TD]]);
+      text('two wires', (CA + CB) / 2, TU - 34, 28, C.muted, 900);
+      const aE = aUp ? [CA, TU] : [CA, TD], bE = bUp ? [CB, TU] : [CB, TD];
+      lever(AX, SY, aE[0], aE[1], [[CA, TU], [CA, TD]]);
+      lever(BXP, SY, bE[0], bE[1], [[CB, TU], [CB, TD]]);
+      if (on) { const y = aUp ? TU : TD; flow([[180, 600], [180, SY], [AX, SY], [CA, y], [CB, y], [BXP, SY], [990, SY], [990, LY], [180, LY], [180, 720]], t, 120); }
+      else { // show the break
+        withAlpha(prog(t, Q.stDiff - .2, .4), () => text('no complete path', 590, 710, 32, C.bad, 900));
+      }
+    });
+    withAlpha(win(t, Q.tw3 - .2, T('start'), .3, .3), () => pill('3-way wiring', 590, 710, 32, C.soft, C.accent, 24, 64));
+  });
+}
+function truthPanel(t) {
+  const a = win(t, T('start') - .2, T('q1') - .1, .4, .4); if (a <= 0) return;
+  const X = 1090, Y = 205, Wp = 760;
+  withAlpha(a, () => {
+    card(X, Y, Wp, 735, 30);
+    text('Which switch was flipped?', X + Wp / 2, Y + 44, 32, C.accent, 900);
+    ctx.fillStyle = C.line; ctx.fillRect(X + 30, Y + 78, Wp - 60, 3);
+    const cx = [X + 150, X + 360, X + 590];
+    text('A (down)', cx[0], Y + 125, 30, C.muted, 900); text('B (up)', cx[1], Y + 125, 30, C.muted, 900); text('Light', cx[2], Y + 125, 30, C.muted, 900);
+    const rows = [[0, 0, 'off', Q.stOff], [1, 0, 'on', Q.faOn], [0, 1, 'on', Q.fbOn], [1, 1, 'off', Q.fbOff]];
+    const [fa, fb] = swState(t);
+    rows.forEach(([ra, rb, lit, c], i) => {
+      const kr = pop(t, c - .2, .4); if (kr <= 0) return;
+      const y = Y + 205 + i * 100;
+      withAlpha(clamp(kr * 1.5), () => {
+        if (ra === fa && rb === fb && t > c) { rr(X + 24, y - 42, Wp - 48, 84, 18); ctx.fillStyle = C.soft; ctx.fill(); }
+        text(String(ra), cx[0], y, 50, C.ink, 900); text(String(rb), cx[1], y, 50, C.ink, 900);
+        lamp(cx[2] - 50, y, lit === 'on' ? 1 : 0, 22);
+        text(lit.toUpperCase(), cx[2] + 30, y, 40, lit === 'on' ? C.good : C.muted, 900, 'left');
+      });
+    });
+    withAlpha(prog(t, Q.stOff - .4, .4), () => text('0 = not flipped   1 = flipped', X + Wp / 2, Y + 610, 26, C.muted, 800));
+    withAlpha(prog(t, Q.xr - .2, .5), () => { pill('Light = A XOR B', X + Wp / 2, Y + 672, 36, C.voltSoft, C.volt, 30, 70); });
+    sparkles(X + Wp / 2, Y + 672, 160, t, Q.xr);
+  });
+}
+
+/* ---------- part 4: the fuse problem ---------- */
+function fuseCircuit(t) {
+  const p2 = t >= T('pause') - .3;
+  const show = p2 ? win(t, T('pause') - .3, T('mistakes') - .2, .5, .5) : win(t, T('q1') - .2, T('pause') - .3, .5, .5);
+  if (show <= 0) return;
+  const TOPY = 360, BOTY = 780, SX = 250, DX = 860;
+  withAlpha(show, () => {
+    withAlpha(pop(t, (p2 ? T('pause') : T('q1')) - .2), () => {
+      wire([[SX, 520], [SX, TOPY], [DX, TOPY], [DX, 480]]); wire([[DX, 660], [DX, BOTY], [SX, BOTY], [SX, 620]]);
+      acSource(SX, 570, '120 V');
+      rr(DX - 125, 480, 250, 180, 26); ctx.fillStyle = C.white; ctx.fill(); ctx.lineWidth = 6; ctx.strokeStyle = C.ink; ctx.stroke();
+      text(p2 ? 'space heater' : 'hair dryer', DX, 540, 32, C.ink, 900);
+      text(p2 ? '1800 W' : '1200 W', DX, 595, 44, C.res, 900);
+    });
+    // which fuse is in the circuit
+    const five = !p2 && t >= T('s3b') - .1;
+    const blowT = Q.s3bBlow;
+    const melt = five ? prog(t, blowT - .3, .4) : 0;
+    const label = p2 ? '15 A fuse' : five ? '5 A fuse' : '15 A fuse';
+    withAlpha(pop(t, p2 ? T('pause') : Q.ask15 - .2), () => fuseSym(400, 620, TOPY, melt, label, { size: 34, color: five ? C.bad : C.ink, hot: five ? prog(t, T('s3b'), 1) : (p2 ? .6 * prog(t, Q.a2Lim, .6) : 0) }));
+    boom(510, TOPY, t, blowT);
+    // current
+    const on = p2 ? prog(t, Q.a1Ans, .4) : prog(t, Q.s2Ans - .2, .4) * (melt > .5 ? 0 : 1);
+    if (on > 0) withAlpha(on, () => { flow([[SX, 520], [SX, TOPY], [DX, TOPY], [DX, 480]], t, p2 ? 160 : 110); flow([[DX, 660], [DX, BOTY], [SX, BOTY], [SX, 620]], t, p2 ? 160 : 110); });
+    const iTxt = p2 ? 'I = 15 A' : 'I = 10 A';
+    badge(iTxt, 530, 470, 40, C.amp, C.white, on);
+    withAlpha(p2 ? win(t, T('pause'), Q.a1Ans, .3, .3) : win(t, Q.ask15, Q.s2Ans - .2, .3, .3), () => badge('I = ?', 530, 470, 40, C.amp, C.white));
+    // verdicts
+    badge('10 A < 15 A  ✓ fine', 530, 620, 36, C.good, C.soft, !p2 ? win(t, Q.s3Ans - .2, T('s3b') - .1, .3, .2) : 0);
+    badge('10 A > 5 A  ✗ blows', 530, 620, 36, C.bad, C.badSoft, !p2 ? win(t, Q.s3bBlow - .2, T('pause') - .4, .3, .3) : 0);
+    badge('right at the limit!', 530, 620, 36, C.bad, C.badSoft, p2 ? prog(t, Q.a2Lim - .2, .4) : 0);
+    badge('fuse blows before the wires overheat', 530, 880, 32, C.volt, C.voltSoft, !p2 ? win(t, Q.whyHot - .4, T('pause') - .4, .3, .3) : 0);
+  });
+}
+const PLAN = [['1', 'Power formula'], ['2', 'Find current'], ['3', 'Compare fuses']];
+function planStrip(t) {
+  const p2 = t >= T('pause') - .3;
+  const a = p2 ? win(t, T('pause'), T('mistakes') - .2, .4, .4) : win(t, T('plan'), T('pause') - .3, .4, .4); if (a <= 0) return;
+  const cues = [Q.plan1, Q.plan2, Q.plan3];
+  const stage = t < T('s2') ? 0 : t < T('s3') ? 1 : t < T('why') ? 2 : -1;
+  const stage2 = t < Q.a1Ans - .3 ? 1 : 2;
+  withAlpha(a, () => {
+    let x = 80;
+    PLAN.forEach(([n, s], i) => {
+      const k = p2 ? 1 : pop(t, cues[i] - .2); if (k <= 0) return;
+      const cur = p2 ? (t >= T('ans1') && i === stage2) : (t >= T('s1') && i === stage);
+      const w = tw(s, 30) + 110;
+      at(x + w / 2, 140, k, () => {
+        rr(-w / 2, -30, w, 60, 30); ctx.fillStyle = cur ? C.accent : C.white; ctx.fill();
+        ctx.lineWidth = 3; ctx.strokeStyle = cur ? C.accent : C.line; ctx.stroke();
+        ctx.beginPath(); ctx.arc(-w / 2 + 34, 0, 20, 0, 7); ctx.fillStyle = cur ? C.white : C.soft; ctx.fill();
+        text(n, -w / 2 + 34, 1, 24, C.accent, 900); text(s, -w / 2 + 64, 1, 30, cur ? C.white : C.ink, 800, 'left');
+      });
+      x += w + 22; if (i < PLAN.length - 1) text('→', x - 11, 140, 30, C.muted, 900);
+    });
+  });
+}
+const ROWS1 = [
+  [() => Q.s1P, 'Power formula', 'P = V × I', C.ink],
+  [() => Q.s1I, 'Solve for current', 'I = P ÷ V', C.amp],
+  [() => Q.s2Ans, 'Hair dryer', 'I = 1200 W ÷ 120 V = 10 A', C.amp],
+  [() => Q.s3Ans, '15 A fuse', '10 A < 15 A  →  fine  ✓', C.good],
+  [() => Q.s3bBlow, '5 A fuse', '10 A > 5 A  →  blows  ✗', C.bad],
+  [() => Q.whyHot, 'Why?', 'fuse blows before wires overheat', C.volt]
+];
+const ROWS2 = [
+  [() => T('ans1') + .3, 'Current from power', 'I = P ÷ V', C.amp],
+  [() => Q.a1Ans, 'Space heater', 'I = 1800 W ÷ 120 V = 15 A', C.amp],
+  [() => Q.a2Lim, '15 A fuse', '15 A = 15 A: right at the limit', C.bad],
+  [() => Q.a2Room, 'So', 'no room for anything else', C.ink]
+];
+function mathPanel(t) {
+  const X = 1090, Y = 205, Wp = 760;
+  const p2 = t >= T('pause') - .3;
+  const a = p2 ? win(t, T('pause'), T('mistakes') - .2, .4, .4) : win(t, T('q1') + .4, T('pause') - .3, .4, .3);
+  if (a <= 0) return;
+  const rows = p2 ? ROWS2 : ROWS1, rh = p2 ? 150 : 100;
+  withAlpha(a, () => {
+    card(X, Y, Wp, 735, 30);
+    const title = p2 ? 'Your turn: 1800 W heater on 120 V' : '1200 W hair dryer on 120 V';
+    text(title, X + Wp / 2, Y + 44, 30, C.accent, 900);
+    ctx.fillStyle = C.line; ctx.fillRect(X + 30, Y + 78, Wp - 60, 3);
+    if (p2 && t < T('ans1')) { text('Pause and try it!', X + Wp / 2, Y + 330, 52, C.bad, 900); text('Find the current.', X + Wp / 2, Y + 400, 36, C.muted, 800); return; }
+    if (!p2 && t < Q.s1P - .15) {
+      withAlpha(prog(t, Q.ask15 - .2, .4), () => { text('15 A fuse?', X + Wp / 2, Y + 260, 64, C.good, 900); });
+      withAlpha(prog(t, Q.ask5 - .2, .4), () => { text('5 A fuse?', X + Wp / 2, Y + 380, 64, C.bad, 900); });
+      return;
+    }
+    const shown = rows.filter(r => t >= r[0]() - .15);
+    const last = shown.length - 1;
+    shown.forEach((r, i) => {
+      const y = Y + 118 + i * rh + (p2 ? 30 : 0), k = pop(t, r[0]() - .15, .4);
+      withAlpha(clamp(k * 1.5), () => {
+        if (i === last) { rr(X + 18, y - rh / 2 + 4, Wp - 36, rh - 8, 16); ctx.fillStyle = C.soft; ctx.fill(); }
+        if (r[1]) text(r[1], X + 40, y - (p2 ? 26 : 0), p2 ? 28 : 23, C.muted, 800, 'left');
+        text(r[2], p2 ? X + 40 : X + Wp - 40, y + (p2 ? 22 : 0), p2 ? 42 : 32, r[3], 900, p2 ? 'left' : 'right');
+      });
+    });
+    sparkles(X + Wp - 120, Y + 118 + 2 * rh, 70, t, Q.s2Ans);
+    if (p2) sparkles(X + Wp - 140, Y + 148 + rh, 70, t, Q.a1Ans);
+  });
+}
+
+/* ---------- title, mistakes, recap and end cards ---------- */
+function hookCard(t) {
+  const a = win(t, 0, T('spst') - .1, .3, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    const k = pop(t, T('hook') - .3, .7);
+    at(W / 2, 400, k, () => {
+      text('Switches, Relays,', 0, -70, 100, C.ink, 900);
+      text('Fuses & GFCIs', 0, 50, 84, C.accent, 900);
+    });
+    const items = ['switches', 'relays', 'fuses', 'safety outlets'];
+    items.forEach((s, i) => {
+      const c = wt('hook', new RegExp(s.split(' ')[0], 'i'), 0, .6 + i * .1);
+      withAlpha(prog(t, c - .1, .4), () => pill(s, W / 2 + (i - 1.5) * 330, 650, 36, C.soft, C.accent, 26, 70));
+    });
+  });
+}
+function mistakesCard(t) {
+  const a = win(t, T('mistakes') - .1, T('recap') - .1, .4, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    card(200, 170, 1520, 740, 36);
+    text('2 common mistakes', W / 2, 250, 58, C.bad, 900);
+    const rows = [
+      [T('m1'), Q.m1Wrong, Q.m1Right, 'Multiplying watts by volts', '1200 × 120 = 144,000 A', '1200 W ÷ 120 V = 10 A'],
+      [T('m2'), Q.m2Wrong, Q.m2Right, 'Thinking a fuse stops shocks', 'fuse protects people', 'fuse: wires · GFCI: people']
+    ];
+    rows.forEach(([t0, tw0, tr0, title, wrong, right], i) => {
+      const y = 380 + i * 270, k = pop(t, t0 - .1, .45);
+      withAlpha(clamp(k * 1.4), () => {
+        text(`${i + 1}. ${title}`, 280, y, 40, C.ink, 900, 'left');
+        const kw = pop(t, tw0 - .2, .4), kr = pop(t, tr0 - .2, .4);
+        at(580, y + 105, kw, () => {
+          rr(-300, -48, 600, 96, 22); ctx.fillStyle = C.badSoft; ctx.fill();
+          text(wrong, 25, 2, 38, C.bad, 900);
+          const ww = tw(wrong, 38) / 2 + 16;
+          ctx.strokeStyle = C.bad; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(25 - ww, 2); ctx.lineTo(25 + ww, 2); ctx.stroke();
+          text('✗', -265, 2, 46, C.bad, 900);
+        });
+        at(1320, y + 105, kr, () => {
+          rr(-320, -48, 640, 96, 22); ctx.fillStyle = C.soft; ctx.fill();
+          text(right, 25, 2, 40, C.good, 900); text('✓', -285, 2, 46, C.good, 900);
+        });
+        sparkles(1320, y + 105, 120, t, tr0);
+      });
+    });
+  });
+}
+function recapCard(t) {
+  const a = win(t, T('recap') - .1, T('cta') - .1, .4, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    card(260, 170, 1400, 740, 36);
+    text('Recap: control it, protect it', W / 2, 245, 54, C.ink, 900);
+    const cues = [wt('recap', /switches/i, 0, .15), wt('recap', /relays/i, 0, .35), wt('recap', /fuses/i, 0, .55), wt('recap', /ground/i, 0, .8)];
+    const items = [['Switches route current', 'SPST: on/off  ·  SPDT: this path or that'], ['Relays use magnets', 'a small current switches a separate, bigger circuit'],
+      ['Fuses and breakers stop overloads', 'I = P ÷ V, then pick a rating above it'], ['GFCIs catch leaks', 'out ≠ back → off in a split second']];
+    items.forEach(([s, sub], i) => {
+      const k = pop(t, cues[i] - .2, .45), y = 350 + i * 135;
+      at(420, y, k, () => { ctx.beginPath(); ctx.arc(0, 0, 40, 0, 7); ctx.fillStyle = C.accent; ctx.fill(); text(String(i + 1), 0, 2, 40, C.white, 900); });
+      withAlpha(k, () => { text(s, 490, y - 18, 46, C.ink, 900, 'left'); text(sub, 490, y + 30, 30, C.muted, 800, 'left'); });
+    });
+  });
+}
+function ctaCard(t) {
+  const a = prog(t, T('cta') - .1, .5); if (a <= 0) return;
+  withAlpha(a, () => {
+    card(360, 260, 1200, 520, 36);
+    text('Practice more, free', W / 2, 360, 60, C.ink, 900);
+    text('interactive games · no sign-up', W / 2, 440, 36, C.muted, 800);
+    pill('pinkdragon09.github.io/kids_learning_games', W / 2, 560, 40, C.soft, C.accent, 34, 84);
+    text('Circuit Lab · Episode 7', W / 2, 690, 34, C.accent, 900);
+  });
+}
+
+/* ---------- background and header ---------- */
+function background(t) {
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, C.bg); g.addColorStop(1, C.bg2);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 12; i++) {
+    const x = (i * 337 + 80) % W, y = (i * 211 + 120 + t * 9 * (1 + i % 3)) % H;
+    ctx.beginPath(); ctx.arc(x, y, 9 + (i % 4) * 6, 0, 7); ctx.fillStyle = 'rgba(23,104,81,.05)'; ctx.fill();
+  }
+}
+function header(t) {
+  ctx.fillStyle = C.accent; ctx.fillRect(0, 0, W * clamp(t / TL.duration), 8);
+  pill('CIRCUIT LAB  ·  EPISODE 7', 60, 62, 22, C.soft, C.accent, 18, 44, 'left');
+  text('Switches, Relays, Fuses & GFCIs', 420, 63, 34, C.ink, 900, 'left');
+  const part = t < T('fuse') ? 'Part 1 · Switches and relays' : t < T('stairs') ? 'Part 2 · Safety devices' : t < T('q1') ? 'Part 3 · The stair-light puzzle'
+    : t < T('pause') - .3 ? 'Part 4 · Worked example' : t < T('mistakes') ? 'Part 5 · Your turn' : t < T('recap') ? 'Common mistakes' : 'Recap';
+  text(part, W - 60, 63, 28, C.muted, 800, 'right');
+}
+
+/* ---------- captions ---------- */
+const CAPS = TL.lines.map(l => {
+  const words = l.text.split(/\s+/), nW = l.words.length;
+  const times = words.map((_, k) => nW ? l.words[Math.min(nW - 1, Math.floor(k * nW / words.length))].t : l.start);
+  const chunks = []; let cur = [];
+  words.forEach((w, k) => {
+    cur.push(k);
+    if (cur.length >= 11 || (/[.!?]$/.test(w) && cur.length >= 3) || k === words.length - 1) { chunks.push(cur); cur = []; }
+  });
+  return { l, words, times, chunks };
+});
+const CY = 1000;
+function captionCard() {
+  ctx.save(); ctx.shadowColor = 'rgba(10,50,40,.12)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 6;
+  rr(120, CY - 52, W - 240, 104, 34); ctx.fillStyle = 'rgba(255,255,255,.97)'; ctx.fill(); ctx.restore();
+}
+function captions(t) {
+  if (t >= Q.countStart - .2 && t < T('ans1')) {
+    const a = win(t, Q.countStart - .2, T('ans1') + .05, .2, .2);
+    const per = (Q.countEnd - Q.countStart) / 3, k = Math.floor((t - Q.countStart) / per);
+    withAlpha(a, () => {
+      captionCard();
+      if (t < Q.countStart) { text('Think…', W / 2, CY, 48, C.muted, 800); return; }
+      const n = 3 - clamp(k, 0, 2), f = ((t - Q.countStart) % per) / per;
+      text('Pause and solve!', W / 2 - 120, CY, 44, C.bad, 900, 'right');
+      ctx.lineWidth = 10; ctx.strokeStyle = C.soft; ctx.beginPath(); ctx.arc(W / 2 + 40, CY, 38, 0, 7); ctx.stroke();
+      ctx.strokeStyle = C.accent; ctx.beginPath(); ctx.arc(W / 2 + 40, CY, 38, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - f)); ctx.stroke();
+      at(W / 2 + 40, CY + 2, backOut(clamp(f * 3)), () => text(String(n), 0, 0, 50, C.ink, 900));
+    });
+    return;
+  }
+  const cap = CAPS.find((c, i) => t >= c.l.start - .15 && t < (CAPS[i + 1] ? CAPS[i + 1].l.start - .15 : TL.duration));
+  if (!cap || t > cap.l.end + .6) return;
+  let ci = 0; cap.chunks.forEach((ch, i) => { if (t >= cap.times[ch[0]] - .05) ci = i; });
+  const ch = cap.chunks[ci];
+  const a = Math.min(prog(t, cap.l.start - .15, .2), 1 - prog(t, cap.l.end + .3, .3));
+  withAlpha(a, () => {
+    captionCard();
+    let size = 44; while (tw(ch.map(k => cap.words[k]).join(' '), size) > W - 320 && size > 28) size -= 2;
+    const full = ch.map(k => cap.words[k]).join(' '); let x = W / 2 - tw(full, size) / 2;
+    ch.forEach(k => {
+      const said = t >= cap.times[k] - .02;
+      text(cap.words[k], x, CY + 2, size, said ? C.accent : C.ink, 800, 'left');
+      x += tw(cap.words[k] + ' ', size);
+    });
+  });
+}
+
+/* ---------- frame ---------- */
+function renderAt(t) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+  background(t); header(t);
+  hookCard(t); switchPanels(t); relayPanel(t); safetyPanels(t); gfciPanel(t);
+  stairs(t); truthPanel(t);
+  planStrip(t); fuseCircuit(t); mathPanel(t);
+  mistakesCard(t); recapCard(t); ctaCard(t);
+  captions(t);
+}
+window.renderAt = renderAt;
+window.frameJPEG = q => cv.toDataURL('image/jpeg', q || .92);
+
+/* ---------- browser preview ---------- */
+const params = new URLSearchParams(location.search);
+if (params.has('render')) {
+  document.body.classList.add('render');
+} else {
+  const voice = document.getElementById('voice'); let start = null;
+  renderAt(params.has('t') ? +params.get('t') : T('s3b') + 1);
+  document.getElementById('play').onclick = () => {
+    document.body.classList.add('playing'); voice.currentTime = 0; voice.play().catch(() => {});
+    start = performance.now();
+    (function loop() {
+      const t = voice.paused || !isFinite(voice.duration) ? (performance.now() - start) / 1000 : voice.currentTime;
+      renderAt(Math.min(t, TL.duration));
+      if (t < TL.duration) requestAnimationFrame(loop); else document.body.classList.remove('playing');
+    })();
+  };
+}
+</script>
+</body>
+</html>

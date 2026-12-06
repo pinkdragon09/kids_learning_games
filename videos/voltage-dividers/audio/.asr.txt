@@ -1,0 +1,28 @@
+ans1.wav | The known resistor gets the rest. 12 minus 9 is 3 volts. 3 volts divided by 300 ohms is 10 milliamps.
+ans2.wav | 9 volts divided by 10 milliamps is 900 ohms. Three times the voltage means three times the resistance.
+ask.wav | What is the mystery resistance? We'll use only these voltage readings.
+cta.wav | Practice more circuits for free with the link below. See you next time.
+ex1.wav | for example, take 12 volts with 1000 ohms on top and 2000 ohms on the bottom.
+ex1b.wav | The bottom resistor is two-thirds of the total, two-thirds of 12 volts is 8 volts.
+formula.wav | This gives the divider formula. The voltage across one resistor equals the battery voltage times that resistor divided by the total resistance.
+hook.wav | In CircuitLab, you might get a resistor with no label. Today, you'll find its value using only a battery and a voltmeter.
+m1.wav | is treating milliamps like amps. 3 divided by 6 gives half an ohm, which is way off.
+m2.wav | The second mistake is using the battery voltage for the mystery resistor. Use only the 3 volts across it.
+meter.wav | The meter reads 6 volts across the known resistor and 3 volts across the mystery resistor.
+mistakes.wav | Before we finish, watch out for two common mistakes.
+ohm.wav | By Ohm's law, each resistor uses up a voltage equal to the current times its resistance.
+pause.wav | Your turn. 12 volts, a 300 ohm resistor, and a mystery resistor with 9 volts across it. Pause and find it.
+plan.wav | the plan, check the readings, find the current, solve for the mystery resistor, then check with a ratio.
+q1.wav | Now the mystery. A 9V battery, a 1000 ohm resistor, and a mystery resistor all in series.
+recap.wav | To recap, voltage splits in proportion to resistance. Find the current from the known resistor, then divide the mystery voltage by it.
+s1.wav | Step one, check the readings. Six volts plus three volts is nine volts. That matches the battery.
+s2.wav | Step two, find the current. In series, the same current flows through both resistors.
+s2b.wav | Six volts divided by a thousand ohms is six milliamps. That's six thousands of an amp.
+s3.wav | Depth 3, the same 6 milliamps flows through the mystery resistor with 3 volts across it.
+s3b.wav | 3 volts divided by 6 thousandths of an amp is 500 ohms. Mystery solved!
+s4.wav | Step four, check with the ratio. The mystery resistor gets half the voltage, so it has half the resistance.
+s4b.wav | Half of 1000 ohms is 500 ohms. Both methods agree.
+series.wav | First, a quick review. In series, there is only one path, so the same current flows do every resistor.
+split.wav | So the battery voltage splits up. A bigger resistor gets a bigger share in proportion to its resistance.
+why.wav | Why does this work? The current is the same, so the voltage ratio always equals the resistance ratio.
+why2.wav | Voltage follows resistance. Double the resistance, and that resistor takes double the voltage.

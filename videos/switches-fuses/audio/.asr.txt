@@ -1,0 +1,31 @@
+ans1.wav | 1800 watts divided by 120 volts is 15 amps.
+ans2.wav | That's right at the limit of a 15 amp fuse, with no room for anything else on that circuit.
+ask.wav | Is a 15 amp fuse safe to use? What about a 5 amp fuse?
+breaker.wav | A circuit breaker does the same job, but it trips the switch instead. You can reset it and use it again.
+cta.wav | Practice more circuits for free with the link below. See you next time.
+flipa.wav | Flip the downstairs switch. Now both touch the same wire, the path is complete and the light turns on.
+flipb.wav | If we flip the upstairs switch instead, the light also turns on. Flip both, and it's off again.
+fuse.wav | Now, safety. A fuse has a thin wire that melts if too much current flows. That breaks the circuit for good.
+gfci.wav | A ground fault outlet compares the current going out with the current coming back.
+gfci2.wav | If they don't match, some current is leaking, maybe through a person, the outlet shuts off in a split second.
+hook.wav | Every time you flip the light switch, you control a circuit. Today, let's explore switches, relays, fuses, and safety outlets.
+m1.wav | The first mistake is multiplying watts by volts. To find the current, divide the power by the voltage.
+m2.wav | The second mistake is thinking a fuse stops shocks. A fuse protects the wires. A ground fault outlet protects people.
+mistakes.wav | Before we finish, watch out for two common mistakes.
+pause.wav | A space heater uses 1800 watts on 120 volts. Pause and find its current.
+plan.wav | the plan, use the power formula, find the current, then compare it to each fuse.
+q1.wav | Now a safety problem. A hair dryer uses 1200 watts on a 120 volt outlet.
+recap.wav | To recap, switch is root current, relays use magnets, fuses and breakers stop overloads, and groundfall outlets catch leaks.
+relay.wav | A relay is a switch flipped by a magnet. A small current flows through a coil of wire and makes an electromagnet.
+relay2.wav | The magnet pulls a metal arm which closes a separate circuit, so a tiny signal can control a big lamp or motor.
+s1.wav | Step one, power equals voltage times current. So current equals power divided by voltage.
+s2.wav | Step 2, 1200 watts divided by 120 volts is 10 amps.
+s3.wav | Step 3, compare. 10 amps is less than 15, so the 15 amp fuse is fine.
+s3b.wav | But 10 amps is more than five, so a five amp fuse would melt right away.
+spdt.wav | A single pole double throw switch has one input and two outputs. It sends the current down one path or the other.
+spst.wav | The simplest switch is single pull, single throw. It just opens or closes one path like an on and off button.
+stairs.wav | Now a puzzle. How can one switch downstairs and one switch upstairs both control the same light?
+start.wav | Let's start with the light off. The two switches touch different wires so there is no complete path.
+threeway.wav | years, the answer uses two double-throw switches joined by two wires. Electricians call this three-way wiring.
+why.wav | Why not just use a huge fuse? The fuse must blow before the wires get dangerously hot.
+xor.wav | This is the exclusive or pattern. The light is on when exactly one switch has been flipped.

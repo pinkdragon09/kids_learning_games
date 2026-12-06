@@ -1,0 +1,148 @@
+{
+ "title": "Switches, Relays, Fuses and GFCIs",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.9,
+ "tail": 3.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Every time you flip a light switch, you control a circuit. Today, let's explore switches, relays, fuses, and safety outlets."
+  },
+  {
+   "id": "spst",
+   "text": "The simplest switch is single pole, single throw. It just opens or closes one path, like an on and off button."
+  },
+  {
+   "id": "spdt",
+   "text": "A single pole, double throw switch has one input and two outputs. It sends the current down one path or the other."
+  },
+  {
+   "id": "relay",
+   "text": "A relay is a switch flipped by a magnet. A small current flows through a coil of wire and makes an electromagnet."
+  },
+  {
+   "id": "relay2",
+   "text": "The magnet pulls a metal arm, which closes a separate circuit. So a tiny signal can control a big lamp or motor."
+  },
+  {
+   "id": "fuse",
+   "text": "Now, safety. A fuse has a thin wire that melts if too much current flows. That breaks the circuit for good."
+  },
+  {
+   "id": "breaker",
+   "text": "A circuit breaker does the same job, but it trips a switch instead. You can reset it and use it again."
+  },
+  {
+   "id": "gfci",
+   "text": "A ground fault outlet compares the current going out with the current coming back."
+  },
+  {
+   "id": "gfci2",
+   "text": "If they don't match, some current is leaking, maybe through a person. The outlet shuts off in a split second.",
+   "after": 1.0
+  },
+  {
+   "id": "stairs",
+   "text": "Now a puzzle. How can one switch downstairs and one switch upstairs both control the same light?"
+  },
+  {
+   "id": "threeway",
+   "text": "The answer uses two double throw switches, joined by two wires. Electricians call this three way wiring."
+  },
+  {
+   "id": "start",
+   "text": "Let's start with the light off. The two switches touch different wires, so there is no complete path."
+  },
+  {
+   "id": "flipa",
+   "text": "Flip the downstairs switch. Now both touch the same wire, the path is complete, and the light turns on."
+  },
+  {
+   "id": "flipb",
+   "text": "If we flip the upstairs switch instead, the light also turns on. Flip both, and it's off again."
+  },
+  {
+   "id": "xor",
+   "text": "This is the exclusive or pattern. The light is on when exactly one switch has been flipped.",
+   "after": 1.0
+  },
+  {
+   "id": "q1",
+   "text": "Now a safety problem. A hair dryer uses twelve hundred watts on a one hundred twenty volt outlet."
+  },
+  {
+   "id": "ask",
+   "text": "Is a fifteen amp fuse safe to use? What about a five amp fuse?",
+   "after": 1.2
+  },
+  {
+   "id": "plan",
+   "text": "The plan: use the power formula, find the current, then compare it to each fuse.",
+   "after": 1.0
+  },
+  {
+   "id": "s1",
+   "text": "Step one: power equals voltage times current. So current equals power divided by voltage."
+  },
+  {
+   "id": "s2",
+   "text": "Step two: twelve hundred watts divided by one hundred twenty volts is ten amps.",
+   "after": 1.0
+  },
+  {
+   "id": "s3",
+   "text": "Step three: compare. Ten amps is less than fifteen, so the fifteen amp fuse is fine.",
+   "after": 1.0
+  },
+  {
+   "id": "s3b",
+   "text": "But ten amps is more than five, so a five amp fuse would melt right away.",
+   "after": 1.0
+  },
+  {
+   "id": "why",
+   "text": "Why not just use a huge fuse? The fuse must blow before the wires get dangerously hot."
+  },
+  {
+   "id": "pause",
+   "text": "Now it's your turn! A space heater uses eighteen hundred watts on one hundred twenty volts. Pause and find its current.",
+   "after": 7.0
+  },
+  {
+   "id": "ans1",
+   "text": "Eighteen hundred watts divided by one hundred twenty volts is fifteen amps.",
+   "after": 1.0
+  },
+  {
+   "id": "ans2",
+   "text": "That's right at the limit of a fifteen amp fuse, with no room for anything else on that circuit.",
+   "after": 1.2
+  },
+  {
+   "id": "mistakes",
+   "text": "Before we finish, watch out for two common mistakes."
+  },
+  {
+   "id": "m1",
+   "text": "The first mistake is multiplying watts by volts. To find the current, divide the power by the voltage.",
+   "after": 1.0
+  },
+  {
+   "id": "m2",
+   "text": "The second mistake is thinking a fuse stops shocks. A fuse protects the wires. A ground fault outlet protects people.",
+   "after": 1.2
+  },
+  {
+   "id": "recap",
+   "text": "To recap: switches pick the path, relays use magnets, fuses and breakers stop overloads, and ground fault outlets catch leaks."
+  },
+  {
+   "id": "cta",
+   "text": "Practice more circuits for free with the link below. See you next time!"
+  }
+ ]
+}

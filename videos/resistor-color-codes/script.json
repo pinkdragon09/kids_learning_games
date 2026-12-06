@@ -1,0 +1,145 @@
+{
+ "title": "Resistor Color Codes and Building Any Resistance",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.9,
+ "tail": 3.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Look closely. Most resistors are too tiny to print numbers on, so they wear colored stripes instead. Today, you'll learn to read them and build any value."
+  },
+  {
+   "id": "bands",
+   "text": "Most resistors have four bands. The first two bands are digits, the third is the multiplier, and the fourth is the tolerance."
+  },
+  {
+   "id": "colors1",
+   "text": "Every color stands for a digit. Black is zero, brown is one, red is two, orange is three, and yellow is four."
+  },
+  {
+   "id": "colors2",
+   "text": "Green is five, blue is six, violet is seven, gray is eight, and white is nine."
+  },
+  {
+   "id": "rainbow",
+   "text": "Notice the middle colors follow the rainbow, from red all the way to violet. That makes them easier to remember."
+  },
+  {
+   "id": "mult",
+   "text": "The multiplier band tells you how many zeros to write after the two digits."
+  },
+  {
+   "id": "tol",
+   "text": "The tolerance band tells you how close the real value must be. Gold means five percent, and silver means ten percent.",
+   "after": 1.0
+  },
+  {
+   "id": "q1",
+   "text": "Now let's read one. This resistor is red, violet, brown, and gold."
+  },
+  {
+   "id": "ask",
+   "text": "What is its resistance, and what range of values is allowed?",
+   "after": 1.2
+  },
+  {
+   "id": "plan",
+   "text": "The plan: read the digits, apply the multiplier, find the tolerance, then work out the range.",
+   "after": 1.0
+  },
+  {
+   "id": "s1",
+   "text": "Step one: the digits. Red is two and violet is seven, so we start with twenty seven.",
+   "after": 1.0
+  },
+  {
+   "id": "s2",
+   "text": "Step two: the multiplier. Brown means one zero, so the value is two hundred seventy ohms.",
+   "after": 1.0
+  },
+  {
+   "id": "s3",
+   "text": "Step three: gold means five percent. Five percent of two hundred seventy is thirteen and a half ohms.",
+   "after": 1.0
+  },
+  {
+   "id": "s4",
+   "text": "Step four: subtract and add. The lowest allowed value is two hundred fifty six and a half ohms."
+  },
+  {
+   "id": "s4b",
+   "text": "The highest is two hundred eighty three and a half ohms. Any reading in between passes!",
+   "after": 1.2
+  },
+  {
+   "id": "build",
+   "text": "Sometimes you need a value you don't have. You can build it by combining standard resistors."
+  },
+  {
+   "id": "buildq",
+   "text": "Suppose you only have one hundred ohm resistors, but you need one hundred fifty ohms."
+  },
+  {
+   "id": "b1",
+   "text": "First, put two of them in parallel. Two equal resistors in parallel give half, which is fifty ohms."
+  },
+  {
+   "id": "b2",
+   "text": "Now add the third one in series. One hundred plus fifty makes one hundred fifty ohms. Done!",
+   "after": 1.0
+  },
+  {
+   "id": "why",
+   "text": "Why does this work? Series always adds resistance, and parallel always lowers it. Mixing them gives you new values."
+  },
+  {
+   "id": "more",
+   "text": "Using three of them, you can also make three hundred ohms in series, or about thirty three ohms in parallel.",
+   "after": 1.0
+  },
+  {
+   "id": "pause",
+   "text": "Your turn! A resistor is yellow, violet, red, and silver. Pause and find its value and its allowed range.",
+   "after": 7.0
+  },
+  {
+   "id": "ans1",
+   "text": "Yellow is four and violet is seven, so forty seven. Red means two zeros, so it's four thousand seven hundred ohms."
+  },
+  {
+   "id": "ans2",
+   "text": "Silver means ten percent. Ten percent of four thousand seven hundred is four hundred seventy ohms."
+  },
+  {
+   "id": "ans3",
+   "text": "So the range goes from four thousand two hundred thirty ohms up to five thousand one hundred seventy ohms.",
+   "after": 1.2
+  },
+  {
+   "id": "mistakes",
+   "text": "Before we finish, watch out for two common mistakes."
+  },
+  {
+   "id": "m1",
+   "text": "The first mistake is reading the third band as a digit. Red, violet, brown is two hundred seventy, not two seven one.",
+   "after": 1.0
+  },
+  {
+   "id": "m2",
+   "text": "The second mistake is reading it backwards. Put the gold or silver band on the right, then read from the left.",
+   "after": 1.2
+  },
+  {
+   "id": "recap",
+   "text": "To recap: two digits, then the multiplier, then the tolerance. And combine series and parallel to build new values."
+  },
+  {
+   "id": "cta",
+   "text": "Practice more circuits for free with the link below. See you next time!"
+  }
+ ]
+}
