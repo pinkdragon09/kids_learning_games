@@ -1,0 +1,7 @@
+{
+  "title": "How to Read a Pedigree: X-Linked Dominant, Step by Step 🧬",
+  "description": "Learn to read a pedigree (a genetic family tree), then solve two Science Olympiad–style heredity questions step by step.\n\n0:00 Pedigree symbols: square = male, circle = female, filled = affected, mating and children lines, generation and person numbers\nQuestion 3: Which inheritance pattern? Test each answer and cross out the ones that break a rule (mitochondrial, X-linked recessive, autosomal recessive), then use the affected fathers: all daughters affected, no sons affected → X-linked dominant\nQuestion 4: Chance that IV-3 × IV-5 have an affected child? Find the genotypes (XᴬXᵃ × XᴬY), make a Punnett square, count the boxes → 3 of 4 = 75%\n\n🧬 More practice in Gene Lab, a free animated heredity tutorial (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/science-olympiad/heredity/\n\n💻 Gene Lab on GitHub:\nhttps://github.com/pinkdragon09/kids_learning_games/tree/main/science-olympiad/heredity\n\nNarration is an AI voice clone of Helen's own voice.\n\n#Genetics #Pedigree #ScienceOlympiad #Heredity #Biology",
+  "tags": ["pedigree", "pedigree analysis", "X-linked dominant", "sex-linked inheritance", "Punnett square", "genetics", "heredity", "Science Olympiad", "biology", "Gene Lab"],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

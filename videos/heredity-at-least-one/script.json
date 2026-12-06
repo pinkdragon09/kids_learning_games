@@ -1,0 +1,54 @@
+{
+ "title": "At Least One? Flip It!",
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Two carrier parents have three kids. What's the chance that at least one child has the recessive trait?"
+  },
+  {
+   "id": "setup",
+   "text": "Each parent is big A, little a. So each child has a one in four chance of being little a, little a."
+  },
+  {
+   "id": "wrong",
+   "text": "It's tempting to add one fourth three times and get three fourths. But that's wrong!"
+  },
+  {
+   "id": "why",
+   "text": "If adding worked, four kids would give a hundred percent. And that can't be right."
+  },
+  {
+   "id": "plan",
+   "text": "Here's the strategy. Flip the question. Find the chance that none of them have it, then subtract from one."
+  },
+  {
+   "id": "none",
+   "text": "Each child has a three in four chance of being unaffected."
+  },
+  {
+   "id": "multiply",
+   "text": "For all three to be unaffected, multiply. Three fourths, times three fourths, times three fourths, is twenty seven over sixty four."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! What is one minus twenty seven over sixty four?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "Thirty seven over sixty four! That's about fifty eight percent.",
+   "after": 0.6
+  },
+  {
+   "id": "rule",
+   "text": "Remember! The word and means multiply. At least one means one minus none."
+  },
+  {
+   "id": "cta",
+   "text": "Want more genetics practice? Play Gene Lab. The link is in the description!"
+  }
+ ]
+}

@@ -1,0 +1,511 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Series-Parallel Circuits, Step by Step · animation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #10241f; }
+  body { display: grid; place-items: center; font-family: system-ui, sans-serif; }
+  canvas { width: 100vw; max-height: 100vh; aspect-ratio: 16 / 9; display: block; object-fit: contain; }
+  #play { position: fixed; inset: 0; margin: auto; width: 200px; height: 200px; border-radius: 50%;
+          border: 0; background: #176851; color: #fff; font-size: 32px; font-weight: 800; cursor: pointer;
+          box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+  body.render #play, body.playing #play { display: none; }
+  body.render { display: block; background: #fff; }
+  body.render canvas { width: 1920px; max-height: none; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<button id="play" type="button">▶ Play</button>
+<audio id="voice" src="audio/narration.wav" preload="auto"></audio>
+<script src="timeline.js"></script>
+<script>
+/* Series-Parallel Circuits, Step by Step (Circuit Lab, landscape 1920x1080).
+   renderAt(t) redraws the frame from the time alone. Cue times come from the
+   Whisper word timings in timeline.js, so re-recording a line re-syncs it.
+   Layout: circuit on the left, a step-by-step math panel on the right,
+   the 4-step plan under the header, captions at the bottom. */
+const TL = window.TIMELINE;
+const W = 1920, H = 1080;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+
+const C = {
+  bg: '#f4f8f6', bg2: '#e3f1eb', ink: '#14302a', muted: '#58706a', line: '#d3e3dc',
+  accent: '#176851', soft: '#dcefe7', white: '#ffffff', wire: '#2b3b37',
+  res: '#d0476b', resSoft: '#fbe3ea', amp: '#e69b00', ampSoft: 'rgba(230,155,0,.18)',
+  volt: '#2f74d0', voltSoft: '#e1ecfb', good: '#1a7f4b', bad: '#b3402e', badSoft: '#fbe5e1', gold: '#f2b705'
+};
+const FONT = 'ui-rounded, "SF Pro Rounded", "Avenir Next", system-ui, sans-serif';
+
+/* ---------- timing helpers ---------- */
+const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+const T = id => L[id].start, E = id => L[id].end;
+function wt(id, re, n = 0, frac = 0) {
+  const hits = L[id].words.filter(w => re.test(w.w));
+  return hits.length ? hits[Math.min(n, hits.length - 1)].t : L[id].start + frac * (L[id].end - L[id].start);
+}
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const prog = (t, t0, d) => d <= 0 ? (t >= t0 ? 1 : 0) : clamp((t - t0) / d);
+const lerp = (a, b, k) => a + (b - a) * k;
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const easeInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const backOut = x => { const c1 = 1.9, c3 = c1 + 1; return x <= 0 ? 0 : 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const pop = (t, t0, d = .45) => backOut(prog(t, t0, d));
+const win = (t, a, b, fi = .35, fo = .35) => Math.min(prog(t, a, fi), 1 - prog(t, b - fo, fo));
+
+/* ---------- cue sheet ---------- */
+const Q = {
+  serOne: wt('series', /one/i, 0, .45), serAdd: wt('series', /add/i, 0, .7), serSame: wt('series', /same/i, 0, .85),
+  parTwo: wt('parallel', /two/i, 0, .3), parVolt: wt('parallel', /voltage/i, 0, .6), parAdd: wt('parallel', /add/i, 0, .9),
+  ruleMul: wt('rule', /multiply/i, 0, .3), ruleSum: wt('rule', /sum/i, 0, .55), rulePOS: wt('rule', /product/i, 0, .8),
+  small: wt('smaller', /smallest/i, 0, .7),
+  q1Bat: wt('q1', /battery/i, 0, .35), q1R1: wt('q1', /four|^4/i, 0, .5), q1R2: wt('q1', /six|^6/i, 0, .7), q1R3: wt('q1', /three|^3/i, 0, .82),
+  askCur: wt('ask', /current/i, 0, .3), askBr: wt('ask', /branch/i, 0, .85),
+  plan1: wt('plan', /simplify/i, 0, .3), plan2: wt('plan', /total/i, 0, .6), plan3: wt('plan', /backwards/i, 0, .85),
+  s1Par: wt('s1', /parallel/i, 1, .9), s1Junc: wt('s1', /junctions/i, 0, .65),
+  s2Mul: wt('s2', /eighteen|^18/i, 0, .2), s2Sum: wt('s2', /nine|^9/i, 0, .5), s2Ans: wt('s2', /two|^2\b/i, 0, .85),
+  redraw: wt('redraw', /redraw/i, 0, .2), redrawOne: wt('redraw', /single/i, 0, .7),
+  s3Ans: wt('s3', /total/i, 0, .85), s4Ans: wt('s4', /amps/i, 0, .9),
+  s5V: wt('s5', /eight|^8/i, 0, .85), s5b: wt('s5b', /four|^4/i, 0, .3),
+  s6Ans: wt('s6', /zero|^0\.|^\.6/i, 0, .7), s6bAns: wt('s6b', /one|^1\./i, 0, .7),
+  chk: wt('check', /works/i, 0, .9), easy: wt('insight', /easier/i, 0, .45), share: wt('insight', /share/i, 0, .9),
+  a1Par: wt('ans1', /makes/i, 0, .35), a1Tot: wt('ans1', /total/i, 0, .85),
+  a2I: wt('ans2', /amp/i, 0, .45), a2Half: wt('ans2', /half/i, 0, .9),
+  whyTwice: wt('why', /twice/i, 0, .8),
+  m1Wrong: wt('m1', /nine|^9/i, 0, .55), m1Right: wt('m1', /answer/i, 0, .8),
+  m2Wrong: wt('m2', /battery/i, 0, .4), m2Right: wt('m2', /four|^4/i, 0, .8)
+};
+Q.countStart = E('pause') + .25; Q.countEnd = T('ans1') - .2;
+Q.unmorph = T('s5') - .1;           // go back to the full circuit to work backwards
+
+const SFX = [
+  [T('hook') + .1, 'whoosh'], [T('series'), 'whoosh'], [Q.serAdd, 'pop'], [T('parallel'), 'whoosh'], [Q.parAdd, 'pop'],
+  [Q.rulePOS, 'ding'], [Q.small, 'pop'],
+  [T('q1'), 'chime'], [Q.q1Bat, 'pop'], [Q.q1R1, 'pop'], [Q.q1R2, 'pop'], [Q.q1R3, 'pop'], [Q.askBr, 'boing'],
+  [Q.plan1, 'tick'], [Q.plan2, 'tick'], [Q.plan3, 'tick'],
+  [Q.s1Junc, 'pop'], [Q.s2Ans, 'ding'], [Q.redraw, 'whoosh'], [Q.s3Ans, 'ding'], [Q.s4Ans, 'ding'],
+  [Q.unmorph, 'whoosh'], [Q.s5V, 'pop'], [Q.s5b, 'pop'], [Q.s6Ans, 'pop'], [Q.s6bAns, 'pop'], [Q.chk, 'sparkle'],
+  [T('pause'), 'boing'],
+  ...[0, 1, 2].map(k => [Q.countStart + k * (Q.countEnd - Q.countStart) / 3, 'tick']),
+  [T('ans1'), 'chime'], [Q.a1Tot, 'pop'], [Q.a2I, 'ding'], [Q.a2Half, 'sparkle'], [Q.whyTwice, 'ding'],
+  [T('mistakes'), 'whoosh'], [Q.m1Wrong, 'buzz'], [Q.m1Right, 'ding'], [Q.m2Wrong, 'buzz'], [Q.m2Right, 'ding'], [T('recap'), 'whoosh'], [T('cta') + .1, 'chime']
+].map(([t, kind]) => ({ t: +t.toFixed(3), kind }));
+window.SFX = SFX;
+
+/* ---------- drawing primitives ---------- */
+function rr(x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+function text(s, x, y, size, color = C.ink, weight = 800, align = 'center') {
+  ctx.font = `${weight} ${size}px ${FONT}`; ctx.fillStyle = color;
+  ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y);
+}
+function tw(s, size, weight = 800) { ctx.font = `${weight} ${size}px ${FONT}`; return ctx.measureText(s).width; }
+function withAlpha(a, fn) { if (a <= 0.001) return; ctx.save(); ctx.globalAlpha *= clamp(a); fn(); ctx.restore(); }
+function at(x, y, s, fn) { if (s <= 0.001) return; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); fn(); ctx.restore(); }
+function pill(s, x, y, size, bg, fg, padX = size * .7, h = size * 1.8, align = 'center') {
+  const w = tw(s, size) + padX * 2, x0 = align === 'left' ? x : x - w / 2;
+  rr(x0, y - h / 2, w, h, h / 2); ctx.fillStyle = bg; ctx.fill(); text(s, x0 + w / 2, y + size * .04, size, fg);
+  return w;
+}
+function card(x, y, w, h, r = 28, fill = C.white) {
+  ctx.save(); ctx.shadowColor = 'rgba(10,50,40,.12)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 8;
+  rr(x, y, w, h, r); ctx.fillStyle = fill; ctx.fill(); ctx.restore();
+}
+function star(r, color) {
+  ctx.beginPath();
+  for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, rad = i % 2 ? r * .42 : r; ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad); }
+  ctx.closePath(); ctx.fillStyle = color; ctx.fill();
+}
+function sparkles(x, y, r, t, t0, n = 8) {
+  const k = prog(t, t0, .9); if (k <= 0 || k >= 1) return;
+  for (let i = 0; i < n; i++) {
+    const a = i / n * Math.PI * 2 + .3, d = r * (.6 + .7 * easeOut(k));
+    withAlpha(1 - k, () => at(x + Math.cos(a) * d, y + Math.sin(a) * d, 1 - k * .5, () => star(14, C.gold)));
+  }
+}
+
+/* ---------- circuit parts ---------- */
+function wire(pts, color = C.wire, lw = 8) {
+  ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
+}
+// zigzag resistor between (x1,y1) and (x2,y2); covers its own stretch of wire
+function resistor(x1, y1, x2, y2, label, opt = {}) {
+  const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, nx = -uy, ny = ux, n = 6, amp = 26;
+  ctx.strokeStyle = C.bg; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  if (opt.glow) { ctx.save(); ctx.globalAlpha *= opt.glow; ctx.strokeStyle = opt.glowColor || C.gold; ctx.lineWidth = 44; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.restore(); }
+  ctx.strokeStyle = opt.color || C.res; ctx.lineWidth = 8; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x1, y1);
+  for (let i = 0; i < n; i++) { const k = (i + .5) / n, s = i % 2 ? -1 : 1; ctx.lineTo(x1 + dx * k + nx * amp * s, y1 + dy * k + ny * amp * s); }
+  ctx.lineTo(x2, y2); ctx.stroke();
+  if (label) {
+    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, off = opt.labelOff || 58;
+    const lx = mx + (opt.labelSide === 'left' ? -1 : 1) * Math.abs(nx) * off + (Math.abs(nx) < .5 ? 0 : 0),
+          ly = my + (Math.abs(ny) > .5 ? -off : 0);
+    text(label, Math.abs(ny) > .5 ? mx : lx, Math.abs(ny) > .5 ? ly : my, opt.size || 44, opt.color || C.res, 900, Math.abs(ny) > .5 ? 'center' : (opt.labelSide === 'left' ? 'right' : 'left'));
+  }
+}
+function battery(x, y, label) {   // vertical, + on top
+  ctx.fillStyle = C.bg; ctx.fillRect(x - 60, y - 40, 120, 80);
+  ctx.strokeStyle = C.ink; ctx.lineCap = 'round';
+  ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(x - 52, y - 16); ctx.lineTo(x + 52, y - 16); ctx.stroke();
+  ctx.lineWidth = 13; ctx.beginPath(); ctx.moveTo(x - 26, y + 16); ctx.lineTo(x + 26, y + 16); ctx.stroke();
+  text('+', x + 70, y - 22, 40, C.amp, 900);
+  if (label) text(label, x - 78, y, 46, C.volt, 900, 'right');
+}
+// charge dots moving along a polyline, speed in px/s
+function flow(pts, t, speed, r = 9, spacing = 56, color = C.amp) {
+  if (speed <= 0) return;
+  const seg = []; let tot = 0;
+  for (let i = 0; i < pts.length - 1; i++) { const l = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); seg.push(l); tot += l; }
+  const off = ((t * speed) % spacing + spacing) % spacing;
+  ctx.fillStyle = color;
+  for (let d = off; d < tot; d += spacing) {
+    let k = 0, acc = 0; while (k < seg.length - 1 && acc + seg[k] < d) { acc += seg[k]; k++; }
+    const f = (d - acc) / seg[k];
+    ctx.beginPath(); ctx.arc(pts[k][0] + (pts[k + 1][0] - pts[k][0]) * f, pts[k][1] + (pts[k + 1][1] - pts[k][1]) * f, r, 0, 7); ctx.fill();
+  }
+}
+function badge(s, x, y, size, color, bg, a = 1) { withAlpha(a, () => pill(s, x, y, size, bg, color, size * .55, size * 1.7)); }
+
+/* ---------- the problem circuit ---------- */
+// battery on the left; R1 on the top wire; two branches on the right.
+const BX = 200, TOP = 330, BOT = 820, JA = 690, JB = 900, RY1 = 480, RY2 = 670;
+function circuitValues(t) {
+  return t >= T('pause') - .3
+    ? { V: '20 V', R1: '10 Ω', Ra: '20 Ω', Rb: '20 Ω', I: 1, Ia: .5, Ib: .5, mid: '10 Ω' }
+    : { V: '12 V', R1: '4 Ω', Ra: '6 Ω', Rb: '3 Ω', I: 2, Ia: 2 / 3, Ib: 4 / 3, mid: '2 Ω' };
+}
+function circuit(t) {
+  const show = win(t, T('q1') - .2, T('mistakes') - .2, .5, .5);
+  if (show <= 0) return;
+  const v = circuitValues(t), p2 = t >= T('pause') - .3;
+  // morph: branches slide together into one equivalent resistor, then back again
+  const m = p2 ? 0 : Math.min(easeInOut(prog(t, Q.redraw, 1.1)), 1 - easeInOut(prog(t, Q.unmorph, 1.0)));
+  const xa = lerp(JA, 795, m), xb = lerp(JB, 795, m);
+  const pin = k => pop(t, k);
+  withAlpha(show, () => {
+    // highlight the parallel block during step one / two
+    const blk = win(t, Q.s1Junc - .1, Q.redraw + .2, .3, .3) + (p2 ? win(t, Q.a1Par - .2, Q.a1Tot, .3, .3) : 0);
+    withAlpha(blk, () => { ctx.setLineDash([16, 14]); ctx.strokeStyle = C.accent; ctx.lineWidth = 5; rr(JA - 90, TOP - 50, JB - JA + 200, BOT - TOP + 100, 30); ctx.stroke(); ctx.setLineDash([]);
+      text('parallel part', (JA + JB) / 2, TOP - 80, 34, C.accent, 900); });
+    // series highlight during step two
+    const ser = win(t, T('s3'), T('s4'), .3, .3);
+    withAlpha(ser, () => { ctx.strokeStyle = C.gold; ctx.lineWidth = 46; ctx.globalAlpha *= .35; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(330, TOP); ctx.lineTo(560, TOP); ctx.stroke(); ctx.beginPath(); ctx.moveTo(795, RY1); ctx.lineTo(795, RY2); ctx.stroke(); });
+    // wires
+    const wa = pin(Q.q1Bat);
+    withAlpha(wa, () => {
+      wire([[BX, 520], [BX, TOP], [xb, TOP], [xb, BOT], [BX, BOT], [BX, 620]]);
+      wire([[xa, TOP], [xa, BOT]]);
+      ctx.fillStyle = C.wire; [[xa, TOP], [xa, BOT]].forEach(([x, y]) => { if (m < .95) { ctx.beginPath(); ctx.arc(x, y, 13, 0, 7); ctx.fill(); } });
+      battery(BX, 570, v.V);
+    });
+    withAlpha(pin(Q.q1R1), () => resistor(345, TOP, 545, TOP, v.R1, { glow: win(t, T('s5') - .2, Q.s5b, .3, .3) + win(t, Q.serAdd, Q.parTwo, .2, .2) * 0 }));
+    // branches (labels cross-fade to the single equivalent label)
+    const lab = 1 - clamp(m * 2);
+    withAlpha(pin(Q.q1R2), () => resistor(xa, RY1, xa, RY2, '', { glow: win(t, T('s6') - .1, T('s6b'), .3, .3) }));
+    withAlpha(pin(Q.q1R3), () => resistor(xb, RY1, xb, RY2, '', { glow: win(t, Q.s6bAns - .3, T('check'), .3, .3) + win(t, Q.easy, E('insight') + .3, .3, .3) }));
+    withAlpha(pin(Q.q1R2) * lab, () => text(v.Ra, xa - 50, (RY1 + RY2) / 2, 44, C.res, 900, 'right'));
+    withAlpha(pin(Q.q1R3) * lab, () => text(v.Rb, xb + 50, (RY1 + RY2) / 2, 44, C.res, 900, 'left'));
+    withAlpha(clamp(m * 2 - 1), () => text(v.mid, 795 + 50, (RY1 + RY2) / 2, 48, C.res, 900, 'left'));
+    // current: total through the top wire, split in the branches
+    const on = p2 ? prog(t, Q.a2I, .4) : Math.max(prog(t, Q.s4Ans - .4, .4) * (1 - prog(t, T('pause') - .6, .3)), 0);
+    if (on > 0) withAlpha(on, () => {
+      const k = 70; // px per second per amp
+      flow([[BX, 520], [BX, TOP], [xa, TOP]], t, v.I * k);
+      flow([[xa, BOT], [BX, BOT], [BX, 620]], t, v.I * k);
+      if (m > .5) flow([[795, TOP], [795, BOT]], t, v.I * k);
+      else { flow([[xa, TOP], [xa, BOT]], t, v.Ia * k); flow([[xa, TOP], [xb, TOP], [xb, BOT], [xa, BOT]], t, v.Ib * k); }
+    });
+    // labels for current and voltage
+    badge(`I = ${p2 ? '1 A' : '2 A'}`, 445, 207, 40, C.amp, C.white, p2 ? prog(t, Q.a2I, .4) : win(t, Q.s4Ans, T('pause') - .5, .4, .4));
+    badge('8 V', 445, TOP + 85, 36, C.volt, C.voltSoft, win(t, Q.s5V, T('pause') - .5, .4, .4));
+    badge('4 V across the pair', (JA + JB) / 2 + 10, BOT + 70, 34, C.volt, C.voltSoft, win(t, Q.s5b, T('why') - .1, .4, .3));
+    badge('1.33 A = 2 × 0.67 A', (JA + JB) / 2 + 10, BOT + 70, 34, C.good, C.soft, win(t, Q.whyTwice, T('pause') - .5, .4, .4));
+    badge('0.67 A', xa - 120, RY2 + 60, 34, C.amp, C.white, win(t, Q.s6Ans, T('pause') - .5, .4, .4));
+    badge('1.33 A', xb + 120, RY2 + 60, 34, C.amp, C.white, win(t, Q.s6bAns, T('pause') - .5, .4, .4));
+    badge('0.5 A', xa - 110, RY2 + 60, 34, C.amp, C.white, p2 ? prog(t, Q.a2Half, .4) : 0);
+    badge('0.5 A', xb + 110, RY2 + 60, 34, C.amp, C.white, p2 ? prog(t, Q.a2Half, .4) : 0);
+    badge('easier path', xb, RY1 - 70, 32, C.good, C.soft, win(t, Q.easy, E('insight') + .3, .3, .3));
+    // question mark before solving
+    withAlpha(win(t, Q.askCur, Q.s4Ans, .3, .3), () => badge('I = ?', 445, 207, 40, C.amp, C.white));
+    withAlpha(p2 ? win(t, T('pause'), Q.a2I, .3, .3) : 0, () => badge('I = ?', 445, 207, 40, C.amp, C.white));
+  });
+}
+
+/* ---------- plan strip and math panel ---------- */
+const PLAN = [['1', 'Combine parallel'], ['2', 'Add series'], ['3', 'Total current'], ['4', 'Work backwards']];
+function planStrip(t) {
+  const a = win(t, T('plan'), T('mistakes') - .2, .4, .4); if (a <= 0) return;
+  const cues = [Q.plan1 - .3, Q.plan1, Q.plan2, Q.plan3];
+  const stage = t < T('s3') ? 0 : t < T('s4') ? 1 : t < T('s5') ? 2 : t < T('pause') ? 3 : -1;
+  const p2 = t >= T('pause') - .3, stage2 = t < Q.a1Tot ? 0 : t < Q.a2I ? 1 : 2;
+  withAlpha(a, () => {
+    let x = 80;
+    PLAN.forEach(([n, s], i) => {
+      const k = pop(t, cues[i]); if (k <= 0) return;
+      const cur = p2 ? (t >= T('ans1') && i === stage2) : (t >= T('s1') && i === stage);
+      const w = tw(s, 30) + 110;
+      at(x + w / 2, 140, k, () => {
+        rr(-w / 2, -30, w, 60, 30); ctx.fillStyle = cur ? C.accent : C.white; ctx.fill();
+        ctx.lineWidth = 3; ctx.strokeStyle = cur ? C.accent : C.line; ctx.stroke();
+        ctx.beginPath(); ctx.arc(-w / 2 + 34, 0, 20, 0, 7); ctx.fillStyle = cur ? C.white : C.soft; ctx.fill();
+        text(n, -w / 2 + 34, 1, 24, C.accent, 900); text(s, -w / 2 + 64, 1, 30, cur ? C.white : C.ink, 800, 'left');
+      });
+      x += w + 22; if (i < 3) text('→', x - 11, 140, 30, C.muted, 900);
+    });
+  });
+}
+const ROWS1 = [
+  [() => Q.s1Junc, 'Parallel part', '6 Ω  ∥  3 Ω', C.res],
+  [() => Q.s2Mul, 'Product over sum', '(6 × 3) ÷ (6 + 3)', C.ink],
+  [() => Q.s2Ans, '', '= 18 ÷ 9 = 2 Ω', C.res],
+  [() => Q.s3Ans, 'Add the series parts', '4 Ω + 2 Ω = 6 Ω', C.res],
+  [() => Q.s4Ans, 'Total current', 'I = 12 V ÷ 6 Ω = 2 A', C.amp],
+  [() => Q.s5V, 'Volts used by 4 Ω', '2 A × 4 Ω = 8 V', C.volt],
+  [() => Q.s5b, 'Volts across the pair', '12 V − 8 V = 4 V', C.volt],
+  [() => Q.s6Ans, 'Branch with 6 Ω', '4 V ÷ 6 Ω ≈ 0.67 A', C.amp],
+  [() => Q.s6bAns, 'Branch with 3 Ω', '4 V ÷ 3 Ω ≈ 1.33 A', C.amp],
+  [() => Q.chk, 'Check', '0.67 A + 1.33 A = 2 A  ✓', C.good]
+];
+const ROWS2 = [
+  [() => Q.a1Par, '20 Ω ∥ 20 Ω', '400 ÷ 40 = 10 Ω', C.res],
+  [() => Q.a1Tot, 'Add the series part', '10 Ω + 10 Ω = 20 Ω', C.res],
+  [() => Q.a2I, 'Total current', 'I = 20 V ÷ 20 Ω = 1 A', C.amp],
+  [() => Q.a2Half, 'Equal branches split it', '1 A ÷ 2 = 0.5 A each', C.good]
+];
+function mathPanel(t) {
+  const X = 1090, Y = 205, Wp = 760;
+  const p2 = t >= T('pause') - .3;
+  const a = p2 ? win(t, T('pause'), T('mistakes') - .2, .4, .4) : win(t, T('q1') + .4, T('pause') - .3, .4, .3);
+  if (a <= 0) return;
+  const rows = p2 ? ROWS2 : ROWS1, rh = p2 ? 150 : 62;
+  withAlpha(a, () => {
+    card(X, Y, Wp, 735, 30);
+    const title = p2 ? 'Your turn: 20 V, 10 Ω, then 20 Ω ∥ 20 Ω' : '12 V battery · 4 Ω · then 6 Ω ∥ 3 Ω';
+    text(title, X + Wp / 2, Y + 44, 30, C.accent, 900);
+    ctx.fillStyle = C.line; ctx.fillRect(X + 30, Y + 78, Wp - 60, 3);
+    if (p2 && t < T('ans1')) { text('Pause and try it!', X + Wp / 2, Y + 330, 52, C.bad, 900); text('Find the total current.', X + Wp / 2, Y + 400, 36, C.muted, 800); return; }
+    const shown = rows.filter(r => t >= r[0]() - .15);
+    const last = shown.length - 1;
+    shown.forEach((r, i) => {
+      const y = Y + 118 + i * rh + (p2 ? 30 : 0), k = pop(t, r[0]() - .15, .4);
+      withAlpha(clamp(k * 1.5), () => {
+        if (i === last) { rr(X + 18, y - rh / 2 + 4, Wp - 36, rh - 8, 16); ctx.fillStyle = C.soft; ctx.fill(); }
+        if (r[1]) text(r[1], X + 40, y - (p2 ? 26 : 0), p2 ? 28 : 23, C.muted, 800, 'left');
+        text(r[2], p2 ? X + 40 : X + Wp - 40, y + (p2 ? 22 : 0), p2 ? 44 : 32, r[3], 900, p2 ? 'left' : 'right');
+      });
+    });
+    const ck = Q.chk; sparkles(X + Wp - 120, Y + 118 + 9 * rh, 70, t, ck);
+    if (p2) sparkles(X + Wp - 140, Y + 150 + 3 * rh, 70, t, Q.a2Half);
+  });
+}
+
+/* ---------- review section (series / parallel) ---------- */
+function reviewPanels(t) {
+  const a = win(t, T('series') - .2, T('q1') - .1, .4, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    // series card
+    const k1 = pop(t, T('series'), .5);
+    at(500, 520, k1, () => {
+      card(-400, -330, 800, 640, 30);
+      text('SERIES', 0, -280, 40, C.accent, 900);
+      const pts = [[-280, 100], [-280, -120], [280, -120], [280, 100], [-280, 100]];
+      wire(pts);
+      battery(-280, -10, ''); resistor(-150, -120, -10, -120, '', {}); resistor(40, -120, 180, -120, '', {});
+      flow([[-280, -60], [-280, -120], [280, -120], [280, 100], [-280, 100], [-280, 40]], t, 90);
+      withAlpha(prog(t, Q.serOne, .4), () => text('one path', 0, 20, 36, C.muted, 800));
+      withAlpha(prog(t, Q.serAdd, .4), () => text('R = R₁ + R₂', 0, 170, 52, C.res, 900));
+      withAlpha(prog(t, Q.serSame, .4), () => text('same current everywhere', 0, 240, 34, C.amp, 800));
+    });
+    // parallel card
+    const k2 = pop(t, T('parallel'), .5);
+    at(1420, 520, k2, () => {
+      card(-400, -330, 800, 640, 30);
+      text('PARALLEL', 0, -280, 40, C.accent, 900);
+      wire([[-280, -10], [-280, -150], [250, -150], [250, 60], [-280, 60], [-280, 40]]);
+      wire([[0, -150], [0, 60]]);
+      battery(-280, 20, '');
+      resistor(0, -110, 0, 20, '', {}); resistor(250, -110, 250, 20, '', {});
+      flow([[-280, -40], [-280, -150], [0, -150]], t, 120); flow([[0, -150], [0, 60]], t, 60); flow([[0, -150], [250, -150], [250, 60], [0, 60]], t, 60); flow([[0, 60], [-280, 60], [-280, 50]], t, 120);
+      withAlpha(prog(t, Q.parTwo, .4), () => text('two paths', -140, -55, 32, C.muted, 800));
+      withAlpha(prog(t, Q.parVolt, .4), () => text('same voltage on each branch', 0, 140, 34, C.volt, 800));
+      withAlpha(prog(t, Q.parAdd, .4), () => text('I = I₁ + I₂', 0, 210, 48, C.amp, 900));
+      withAlpha(prog(t, Q.ruleMul - .2, .4), () => text('R = (R₁ × R₂) ÷ (R₁ + R₂)', 0, 275, 40, C.res, 900));
+    });
+    // smaller-than-smallest example
+    withAlpha(win(t, Q.small - .3, T('q1') - .1, .4, .3), () => {
+      card(430, 830, 1060, 110, 26, C.white);
+      text('6 Ω ∥ 3 Ω = 2 Ω', 935, 885, 46, C.res, 900, 'right'); text('less than 3 Ω, the smallest', 965, 885, 36, C.good, 900, 'left');
+    });
+  });
+}
+
+/* ---------- title, recap and end cards ---------- */
+function hookCard(t) {
+  const a = win(t, 0, T('series') - .1, .3, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    const k = pop(t, T('hook') - .3, .7);
+    at(W / 2, 470, k, () => {
+      text('Series-Parallel Circuits', 0, -70, 104, C.ink, 900);
+      text('Step by Step', 0, 50, 72, C.accent, 900);
+    });
+    withAlpha(prog(t, wt('hook', /plan/i, 0, .6), .5), () => pill('a simple 4-step plan', W / 2, 690, 40, C.soft, C.accent, 30, 76));
+  });
+}
+function mistakesCard(t) {
+  const a = win(t, T('mistakes') - .1, T('recap') - .1, .4, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    card(200, 170, 1520, 740, 36);
+    text('2 common mistakes', W / 2, 250, 58, C.bad, 900);
+    const rows = [
+      [T('m1'), Q.m1Wrong, Q.m1Right, 'Adding parallel resistors', '6 Ω + 3 Ω = 9 Ω', '6 Ω ∥ 3 Ω = 2 Ω'],
+      [T('m2'), Q.m2Wrong, Q.m2Right, 'Using the battery voltage for a branch', '12 V ÷ 6 Ω = 2 A', '4 V ÷ 6 Ω ≈ 0.67 A']
+    ];
+    rows.forEach(([t0, tw0, tr0, title, wrong, right], i) => {
+      const y = 380 + i * 270, k = pop(t, t0 - .1, .45);
+      withAlpha(clamp(k * 1.4), () => {
+        text(`${i + 1}. ${title}`, 280, y, 40, C.ink, 900, 'left');
+        const kw = pop(t, tw0 - .2, .4), kr = pop(t, tr0 - .2, .4);
+        at(560, y + 105, kw, () => {
+          rr(-280, -48, 560, 96, 22); ctx.fillStyle = C.badSoft; ctx.fill();
+          text(wrong, 20, 2, 42, C.bad, 900);
+          ctx.strokeStyle = C.bad; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(-200, 2); ctx.lineTo(240, 2); ctx.stroke();
+          text('✗', -240, 2, 46, C.bad, 900);
+        });
+        at(1300, y + 105, kr, () => {
+          rr(-300, -48, 600, 96, 22); ctx.fillStyle = C.soft; ctx.fill();
+          text(right, 20, 2, 42, C.good, 900); text('✓', -255, 2, 46, C.good, 900);
+        });
+        sparkles(1300, y + 105, 120, t, tr0);
+      });
+    });
+  });
+}
+function recapCard(t) {
+  const a = win(t, T('recap') - .1, T('cta') - .1, .4, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    card(260, 190, 1400, 700, 36);
+    text('Recap: solve any combination circuit', W / 2, 270, 54, C.ink, 900);
+    const cues = [wt('recap', /combine/i, 0, .25), wt('recap', /add/i, 0, .45), wt('recap', /total/i, 0, .7), wt('recap', /backwards/i, 0, .9)];
+    const sub = ['product over sum for each pair', 'R = R₁ + R₂ + …', 'I = V ÷ R_total', 'find each voltage, then each branch current'];
+    PLAN.forEach(([n, s], i) => {
+      const k = pop(t, cues[i] - .2, .45), y = 380 + i * 125;
+      at(420, y, k, () => { ctx.beginPath(); ctx.arc(0, 0, 40, 0, 7); ctx.fillStyle = C.accent; ctx.fill(); text(n, 0, 2, 40, C.white, 900); });
+      withAlpha(k, () => { text(s, 490, y - 18, 46, C.ink, 900, 'left'); text(sub[i], 490, y + 30, 30, C.muted, 800, 'left'); });
+    });
+  });
+}
+function ctaCard(t) {
+  const a = prog(t, T('cta') - .1, .5); if (a <= 0) return;
+  withAlpha(a, () => {
+    card(360, 260, 1200, 520, 36);
+    text('Practice more, free', W / 2, 360, 60, C.ink, 900);
+    text('interactive games · no sign-up', W / 2, 440, 36, C.muted, 800);
+    pill('pinkdragon09.github.io/kids_learning_games', W / 2, 560, 40, C.soft, C.accent, 34, 84);
+    text('Circuit Lab · Episode 4', W / 2, 690, 34, C.accent, 900);
+  });
+}
+
+/* ---------- background and header ---------- */
+function background(t) {
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, C.bg); g.addColorStop(1, C.bg2);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 12; i++) {
+    const x = (i * 337 + 80) % W, y = (i * 211 + 120 + t * 9 * (1 + i % 3)) % H;
+    ctx.beginPath(); ctx.arc(x, y, 9 + (i % 4) * 6, 0, 7); ctx.fillStyle = 'rgba(23,104,81,.05)'; ctx.fill();
+  }
+}
+function header(t) {
+  ctx.fillStyle = C.accent; ctx.fillRect(0, 0, W * clamp(t / TL.duration), 8);
+  pill('CIRCUIT LAB  ·  EPISODE 4', 60, 62, 22, C.soft, C.accent, 18, 44, 'left');
+  text('Series-Parallel Circuits', 420, 63, 34, C.ink, 900, 'left');
+  const part = t < T('q1') ? 'Part 1 · Review' : t < T('pause') - .3 ? 'Part 2 · Worked example' : t < T('mistakes') ? 'Part 3 · Your turn' : t < T('recap') ? 'Common mistakes' : 'Recap';
+  text(part, W - 60, 63, 28, C.muted, 800, 'right');
+}
+
+/* ---------- captions ---------- */
+const CAPS = TL.lines.map(l => {
+  const words = l.text.split(/\s+/), nW = l.words.length;
+  const times = words.map((_, k) => nW ? l.words[Math.min(nW - 1, Math.floor(k * nW / words.length))].t : l.start);
+  const chunks = []; let cur = [];
+  words.forEach((w, k) => {
+    cur.push(k);
+    if (cur.length >= 11 || (/[.!?]$/.test(w) && cur.length >= 3) || k === words.length - 1) { chunks.push(cur); cur = []; }
+  });
+  return { l, words, times, chunks };
+});
+const CY = 1000;
+function captionCard() {
+  ctx.save(); ctx.shadowColor = 'rgba(10,50,40,.12)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 6;
+  rr(120, CY - 52, W - 240, 104, 34); ctx.fillStyle = 'rgba(255,255,255,.97)'; ctx.fill(); ctx.restore();
+}
+function captions(t) {
+  if (t >= Q.countStart - .2 && t < T('ans1')) {
+    const a = win(t, Q.countStart - .2, T('ans1') + .05, .2, .2);
+    const per = (Q.countEnd - Q.countStart) / 3, k = Math.floor((t - Q.countStart) / per);
+    withAlpha(a, () => {
+      captionCard();
+      if (t < Q.countStart) { text('Think…', W / 2, CY, 48, C.muted, 800); return; }
+      const n = 3 - clamp(k, 0, 2), f = ((t - Q.countStart) % per) / per;
+      text('Pause and solve!', W / 2 - 120, CY, 44, C.bad, 900, 'right');
+      ctx.lineWidth = 10; ctx.strokeStyle = C.soft; ctx.beginPath(); ctx.arc(W / 2 + 40, CY, 38, 0, 7); ctx.stroke();
+      ctx.strokeStyle = C.accent; ctx.beginPath(); ctx.arc(W / 2 + 40, CY, 38, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - f)); ctx.stroke();
+      at(W / 2 + 40, CY + 2, backOut(clamp(f * 3)), () => text(String(n), 0, 0, 50, C.ink, 900));
+    });
+    return;
+  }
+  const cap = CAPS.find((c, i) => t >= c.l.start - .15 && t < (CAPS[i + 1] ? CAPS[i + 1].l.start - .15 : TL.duration));
+  if (!cap || t > cap.l.end + .6) return;
+  let ci = 0; cap.chunks.forEach((ch, i) => { if (t >= cap.times[ch[0]] - .05) ci = i; });
+  const ch = cap.chunks[ci];
+  const a = Math.min(prog(t, cap.l.start - .15, .2), 1 - prog(t, cap.l.end + .3, .3));
+  withAlpha(a, () => {
+    captionCard();
+    let size = 44; while (tw(ch.map(k => cap.words[k]).join(' '), size) > W - 320 && size > 28) size -= 2;
+    const full = ch.map(k => cap.words[k]).join(' '); let x = W / 2 - tw(full, size) / 2;
+    ch.forEach(k => {
+      const said = t >= cap.times[k] - .02;
+      text(cap.words[k], x, CY + 2, size, said ? C.accent : C.ink, 800, 'left');
+      x += tw(cap.words[k] + ' ', size);
+    });
+  });
+}
+
+/* ---------- frame ---------- */
+function renderAt(t) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+  background(t); header(t);
+  hookCard(t); reviewPanels(t);
+  planStrip(t); circuit(t); mathPanel(t);
+  mistakesCard(t); recapCard(t); ctaCard(t);
+  captions(t);
+}
+window.renderAt = renderAt;
+window.frameJPEG = q => cv.toDataURL('image/jpeg', q || .92);
+
+/* ---------- browser preview ---------- */
+const params = new URLSearchParams(location.search);
+if (params.has('render')) {
+  document.body.classList.add('render');
+} else {
+  const voice = document.getElementById('voice'); let start = null;
+  renderAt(params.has('t') ? +params.get('t') : T('s6b') + 1);
+  document.getElementById('play').onclick = () => {
+    document.body.classList.add('playing'); voice.currentTime = 0; voice.play().catch(() => {});
+    start = performance.now();
+    (function loop() {
+      const t = voice.paused || !isFinite(voice.duration) ? (performance.now() - start) / 1000 : voice.currentTime;
+      renderAt(Math.min(t, TL.duration));
+      if (t < TL.duration) requestAnimationFrame(loop); else document.body.classList.remove('playing');
+    })();
+  };
+}
+</script>
+</body>
+</html>

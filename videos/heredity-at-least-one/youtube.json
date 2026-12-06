@@ -1,0 +1,15 @@
+{
+  "title": "At Least One? Flip It! Genetics Probability 🎲 #Shorts",
+  "description": "Science Olympiad, Division B, Heredity · Heredity Challenge\n\nTwo carrier parents have three kids. What's the chance at least one has the recessive trait? Don't add! Flip it: 1 − (3/4)³ = 37/64, about 58%. And means multiply; at least one means one minus none.\n\nStep by step:\n1. Each child: 1/4 chance aa, 3/4 chance not.\n2. P(none affected) = 3/4 × 3/4 × 3/4 = 27/64.\n3. P(at least one) = 1 − 27/64 = 37/64 ≈ 58%.\n\n🧬 Try it yourself in Gene Lab, a free interactive heredity tutorial (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/science-olympiad/heredity/\n\n💻 Gene Lab on GitHub:\nhttps://github.com/pinkdragon09/kids_learning_games/tree/main/science-olympiad/heredity\n\nNarration is an AI voice clone of Helen's own voice.\n\n#Genetics #Probability #ScienceOlympiad #Math #Shorts",
+  "tags": [
+    "at least one probability",
+    "complement rule",
+    "genetics probability",
+    "Punnett square",
+    "carrier",
+    "Science Olympiad",
+    "Gene Lab"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

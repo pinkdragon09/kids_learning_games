@@ -1,0 +1,145 @@
+{
+  "title": "Series-Parallel Circuits, Step by Step",
+  "size": [
+    1920,
+    1080
+  ],
+  "lead": 0.6,
+  "gap": 0.9,
+  "tail": 3.0,
+  "lines": [
+    {
+      "id": "hook",
+      "text": "Real circuits mix series and parallel parts. Today, you'll learn a simple plan to solve any combination circuit, step by step."
+    },
+    {
+      "id": "series",
+      "text": "First, a quick review. In series, there is only one path. Resistances add, and the current is the same everywhere."
+    },
+    {
+      "id": "parallel",
+      "text": "In parallel, there are two or more paths. Each branch gets the same voltage, and the branch currents add up."
+    },
+    {
+      "id": "rule",
+      "text": "When two resistors are in parallel, multiply them, then divide by their sum. We call this product over sum."
+    },
+    {
+      "id": "smaller",
+      "text": "The total is always smaller than the smallest branch."
+    },
+    {
+      "id": "example",
+      "text": "For example, six ohms in parallel with three ohms gives only two ohms. That's less than three.",
+      "after": 1.0
+    },
+    {
+      "id": "q1",
+      "text": "Here's our circuit. A twelve volt battery, a four ohm resistor, and then a six ohm and a three ohm resistor side by side."
+    },
+    {
+      "id": "ask",
+      "text": "What is the current from the battery, and how much current goes through each branch?",
+      "after": 1.2
+    },
+    {
+      "id": "plan",
+      "text": "Here's the plan. Simplify from the inside out, find the total current, then work backwards.",
+      "after": 1.0
+    },
+    {
+      "id": "s1",
+      "text": "Step one: find the parallel part. The six and the three share the same two junctions, so they are in parallel."
+    },
+    {
+      "id": "s2",
+      "text": "Six times three is eighteen. Six plus three is nine. Eighteen divided by nine is two ohms.",
+      "after": 1.2
+    },
+    {
+      "id": "redraw",
+      "text": "Now redraw the circuit. The pair acts just like a single resistor of two ohms."
+    },
+    {
+      "id": "s3",
+      "text": "Step two: add the series parts. Four ohms plus two ohms is six ohms in total.",
+      "after": 1.0
+    },
+    {
+      "id": "s4",
+      "text": "Step three: find the total current. Twelve volts divided by six ohms is two amps.",
+      "after": 1.2
+    },
+    {
+      "id": "s5",
+      "text": "Step four: work backwards. Two amps through the four ohm resistor uses up eight volts.",
+      "after": 1.0
+    },
+    {
+      "id": "s5b",
+      "text": "That leaves four volts across the parallel pair, because twelve minus eight is four.",
+      "after": 1.0
+    },
+    {
+      "id": "s6",
+      "text": "Now each branch. Four volts divided by six ohms is about zero point six seven amps.",
+      "after": 0.8
+    },
+    {
+      "id": "s6b",
+      "text": "And four volts divided by three ohms is about one point three three amps.",
+      "after": 1.0
+    },
+    {
+      "id": "check",
+      "text": "Let's check. The two branch currents add up to two amps, the same as the total. It works!",
+      "after": 1.0
+    },
+    {
+      "id": "insight",
+      "text": "Notice that more current takes the easier path. The smaller resistor gets the bigger share."
+    },
+    {
+      "id": "why",
+      "text": "Why? The three ohm branch has half the resistance, so it carries twice the current.",
+      "after": 1.0
+    },
+    {
+      "id": "pause",
+      "text": "Your turn! A twenty volt battery, a ten ohm resistor, then two twenty ohm resistors in parallel. Pause and find the total current.",
+      "after": 7.0
+    },
+    {
+      "id": "ans1",
+      "text": "Twenty ohms in parallel with twenty ohms makes ten ohms. Add the ten ohm resistor, and the total is twenty ohms.",
+      "after": 1.0
+    },
+    {
+      "id": "ans2",
+      "text": "Twenty volts divided by twenty ohms is one amp. The two equal branches split it, so each gets half an amp.",
+      "after": 1.2
+    },
+    {
+      "id": "mistakes",
+      "text": "Before we finish, watch out for two common mistakes."
+    },
+    {
+      "id": "m1",
+      "text": "The first mistake is adding parallel resistors. Six plus three is nine, but the real answer is two ohms.",
+      "after": 1.0
+    },
+    {
+      "id": "m2",
+      "text": "The second mistake is using the battery voltage for a branch. Use the four volts across the pair instead.",
+      "after": 1.2
+    },
+    {
+      "id": "recap",
+      "text": "To recap: combine the parallel parts, add the series parts, find the total current, then work backwards."
+    },
+    {
+      "id": "cta",
+      "text": "Practice more circuits for free with the link below. See you next time!"
+    }
+  ]
+}

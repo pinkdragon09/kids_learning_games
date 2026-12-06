@@ -1,0 +1,148 @@
+{
+ "title": "How to Read a Pedigree: X-Linked Dominant",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Can you read a family tree like a geneticist? Let's solve two pedigree questions, step by step."
+  },
+  {
+   "id": "square",
+   "text": "First, the symbols. A square is a male. A circle is a female."
+  },
+  {
+   "id": "fill",
+   "text": "A filled in shape means the person has the trait. An empty shape means they don't."
+  },
+  {
+   "id": "mate",
+   "text": "A line joining a square and a circle shows two parents."
+  },
+  {
+   "id": "kids",
+   "text": "A line dropping down from them leads to their children."
+  },
+  {
+   "id": "gen",
+   "text": "Roman numerals number the generations, one to four. Each person is numbered from left to right."
+  },
+  {
+   "id": "label",
+   "text": "So this girl is four three. Generation four, person three.",
+   "after": 0.8
+  },
+  {
+   "id": "q3",
+   "text": "Question three. Which kind of inheritance best explains this trait?"
+  },
+  {
+   "id": "plan",
+   "text": "Here's our strategy. Step one, test each answer against the family tree, and cross out any that break a rule."
+  },
+  {
+   "id": "plan2",
+   "text": "Step two, use the fathers and their children to choose between the answers that are left."
+  },
+  {
+   "id": "mito",
+   "text": "Mitochondrial? Only mothers pass on mitochondria. But this affected father has affected daughters. Cross it out."
+  },
+  {
+   "id": "xr",
+   "text": "X linked recessive? Then an affected mother would have only affected sons. But this son is not affected. Cross it out."
+  },
+  {
+   "id": "ar",
+   "text": "What about autosomal recessive? Then all four of these unaffected parents would have to be hidden carriers. That's very unlikely."
+  },
+  {
+   "id": "every",
+   "text": "Also, the trait shows up in every generation. That's a big clue that it's dominant."
+  },
+  {
+   "id": "key",
+   "text": "So, autosomal dominant or X linked dominant? Here's the key. Watch the affected fathers."
+  },
+  {
+   "id": "xy",
+   "text": "A father gives his X to every daughter, and his Y to every son."
+  },
+  {
+   "id": "dad1",
+   "text": "The affected father at the top has three daughters. All three are affected!"
+  },
+  {
+   "id": "dad2",
+   "text": "Affected father three two has one daughter, who is affected, and two sons, who are not."
+  },
+  {
+   "id": "answer3",
+   "text": "Every daughter affected, and no son affected. That's the pattern of X linked dominant. The answer is D!",
+   "after": 0.8
+  },
+  {
+   "id": "q4",
+   "text": "Question four. If four three and four five have a child, what is the chance it is affected?"
+  },
+  {
+   "id": "plan4",
+   "text": "Our strategy has three steps. Find each parent's genes, make a Punnett square, then count the affected boxes."
+  },
+  {
+   "id": "letters",
+   "text": "Let's use letters. Big A on the X means the trait. Small a means normal."
+  },
+  {
+   "id": "iv5",
+   "text": "Four five is an affected boy. Boys have only one X, so he is big A, Y."
+  },
+  {
+   "id": "iv3",
+   "text": "Four three is an affected girl. Her dad gave her a big A. Her mom is unaffected, so she gave a small a."
+  },
+  {
+   "id": "het",
+   "text": "So four three is big A, small a. She has one of each."
+  },
+  {
+   "id": "grid",
+   "text": "Now make a Punnett square. Mom's two X's go across the top. Dad's X and Y go down the side."
+  },
+  {
+   "id": "girls",
+   "text": "The top row is daughters. Big A, big A, and big A, small a. Both are affected."
+  },
+  {
+   "id": "boys",
+   "text": "The bottom row is sons. Big A, Y is affected. Small a, Y is not."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! How many of the four boxes are affected?",
+   "after": 4.0
+  },
+  {
+   "id": "answer4",
+   "text": "Three out of four! That's seventy five percent. The answer is B!",
+   "after": 0.6
+  },
+  {
+   "id": "trap",
+   "text": "Watch out for the trap. Both parents are affected, but mom can still pass on a normal X. So it's not one hundred percent."
+  },
+  {
+   "id": "recap",
+   "text": "Remember. If affected dads have only affected daughters and no affected sons, think X linked dominant!"
+  },
+  {
+   "id": "cta",
+   "text": "Want more genetics practice? Play Gene Lab. The link is in the description!"
+  }
+ ]
+}

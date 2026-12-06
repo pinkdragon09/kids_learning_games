@@ -1,0 +1,144 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Two-Thirds Trap · animation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #15131c; }
+  body { display: grid; place-items: center; font-family: system-ui, sans-serif; }
+  canvas { height: 100vh; max-width: 100vw; aspect-ratio: 9 / 16; display: block; }
+  #play { position: fixed; inset: 0; margin: auto; width: 220px; height: 220px; border-radius: 50%;
+          border: 0; background: #6b3fc4; color: #fff; font-size: 34px; font-weight: 800; cursor: pointer;
+          box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+  body.render #play, body.playing #play { display: none; }
+  body.render { display: block; background: #fff; }
+  body.render canvas { height: auto; width: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<button id="play" type="button">▶ Play</button>
+<audio id="voice" src="audio/narration.wav" preload="auto"></audio>
+<script src="timeline.js"></script>
+<script src="../tools/short-kit.js"></script>
+<script>
+/* The Two-Thirds Trap: P(carrier | unaffected sibling of an affected child) = 2/3. */
+const K = KIT, { C, T, E, wt, prog, win, pop, lerp, easeOut, easeInOut, at, withAlpha, text, pill, card, geno, person, fraction, sparkles, cross, check } = K;
+const ctx = K.ctx;
+K.title = 'The Two-Thirds Trap';
+
+const Q = {
+  daughter: wt('hook', /daughter/i, 0, .55), carrierQ: wt('hook', /carrier/i, 0, .75), wrong: wt('hook', /wrong/i, 0, .95),
+  setC: wt('setup', /little/i, 0, .6),
+  s1: wt('plan', /find/i, 0, .3), s2: wt('plan', /list/i, 0, .55), s3: wt('plan', /cross/i, 0, .8),
+  sick: wt('parents', /sick/i, 0, .1), both: wt('parents', /both/i, 0, .5), carriers: wt('parents', /carriers/i, 0, .9),
+  sqTop: T('square') + .1, crossX: wt('cross', /cross/i, 0, .45), herNot: wt('cross', /box/i, 0, .8),
+  two: T('answer'), half: wt('answer', /half/i, 0, .9),
+  b23: wt('bonus', /two/i, 0, .45), b14: wt('bonus', /fourth/i, 0, .65), b16: wt('bonus', /sixth/i, 0, .95)
+};
+(() => { // the four boxes as they're read out
+  const ws = K.L.square.words, bigs = ws.filter(w => /^big$/i.test(w.w)), and = ws.find(w => /^and$/i.test(w.w));
+  const f = k => K.L.square.start + k * (K.L.square.end - K.L.square.start);
+  Q.cell = [bigs[0] ? bigs[0].t : f(.35), bigs[2] ? bigs[2].t : f(.5), bigs[3] ? bigs[3].t : f(.68), and ? and.t : f(.82)];
+})();
+K.sfx = [[Q.daughter, 'pop'], [Q.carrierQ, 'boing'], [Q.setC, 'pop'], [Q.s1, 'pop'], [Q.s2, 'pop'], [Q.s3, 'pop'],
+  [Q.both, 'pop'], [Q.carriers, 'ding'], [T('square'), 'whoosh'], ...Q.cell.map(c => [c + .1, 'pop']),
+  [Q.crossX, 'stamp'], [Q.two, 'chime'], [Q.half, 'buzz'], [Q.b23, 'pop'], [Q.b14, 'pop'], [Q.b16, 'sparkle']];
+
+// family tree: big and centred at first, then shrinks under the strategy card
+function family(t) {
+  const a = 1 - prog(t, T('bonus') - .3, .5); if (a <= 0) return;
+  const k = easeInOut(prog(t, T('plan') - .3, .8));
+  const cx = 540, cy = lerp(820, 700, k), s = lerp(1.25, .78, k);
+  withAlpha(a * prog(t, 0, .4), () => at(cx, cy, s, () => {
+    const carrier = prog(t, Q.both, .3) > .5;
+    ctx.strokeStyle = C.ink; ctx.lineWidth = 6;
+    ctx.beginPath(); ctx.moveTo(-105, -130); ctx.lineTo(105, -130); ctx.moveTo(0, -130); ctx.lineTo(0, -30);
+    ctx.moveTo(-150, -30); ctx.lineTo(150, -30); ctx.moveTo(-150, -30); ctx.lineTo(-150, 25); ctx.moveTo(150, -30); ctx.lineTo(150, 25); ctx.stroke();
+    at(-150, -130, pop(t, 0, .5), () => person(true, carrier ? 'car' : 'un'));
+    at(150, -130, pop(t, .15, .5), () => person(false, carrier ? 'car' : 'un'));
+    at(-150, 70, pop(t, .5, .5), () => person(true, 'aff'));
+    const herState = t > Q.two + .3 ? 'car' : 'unk';
+    at(150, 70, pop(t, Q.daughter - .1, .5), () => person(false, herState));
+    withAlpha(prog(t, .5, .4) * (1 - k), () => { text('has CF', -150, 155, 34, C.bad, 900); });
+    withAlpha(prog(t, Q.daughter, .4) * (1 - k), () => text('healthy', 150, 155, 34, C.good, 900));
+    // "am I a carrier?" bubble
+    withAlpha(win(t, Q.carrierQ - .1, T('plan'), .3, .3), () => at(150, 235, pop(t, Q.carrierQ - .1, .5), () => {
+      K.rr(-130, -40, 260, 80, 30); ctx.fillStyle = C.accent; ctx.fill(); text('carrier?', 0, 0, 40, C.white, 900);
+    }));
+    // genotypes
+    at(-150, 160, pop(t, Q.setC, .45) * (1 - k * .999), () => geno('cc', 62));
+    withAlpha(prog(t, Q.both, .3), () => {
+      at(-150 - 140, -130, pop(t, Q.both, .45), () => geno('Cc', 52));
+      at(150 + 140, -130, pop(t, Q.both + .15, .45), () => geno('Cc', 52));
+    });
+    withAlpha(prog(t, Q.carriers, .3), () => text('both carriers', 0, -215, 40, C.accent, 900));
+    // the sick child got one c from each parent
+    const arr = win(t, Q.sick, T('square'), .3, .3);
+    if (arr > 0) withAlpha(arr, () => {
+      ctx.strokeStyle = C.rec; ctx.lineWidth = 8; ctx.setLineDash([16, 12]);
+      ctx.beginPath(); ctx.moveTo(-160, -90); ctx.lineTo(-155, 20); ctx.moveTo(120, -100); ctx.lineTo(-110, 30); ctx.stroke(); ctx.setLineDash([]);
+    });
+    withAlpha(prog(t, Q.two + .3, .4), () => text('⅔ carrier', 150, 160, 40, C.accent, 900));
+  }));
+}
+
+function square(t) {
+  const a = win(t, T('square') - .2, T('bonus'), .3, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    text("Mom's eggs", 560, 925, 30, C.muted, 800);
+    ctx.save(); ctx.translate(225, 1235); ctx.rotate(-Math.PI / 2); text("Dad's sperm", 0, 0, 32, C.muted, 800); ctx.restore();
+    const cells = [['CC', 'Cc'], ['Cc', 'cc']], lab = [['healthy', 'carrier'], ['carrier', 'CF']];
+    K.punnett(560, 1235, 170, ['C', 'c'], ['C', 'c'], cells, t, {
+      drawAt: T('square'), topAt: T('square') + .2, sideAt: T('square') + .4,
+      cellAt: (i, j) => Q.cell[i * 2 + j],
+      style: (i, j) => {
+        const isCC = i === 1 && j === 1, isCar = i !== j;
+        return {
+          label: lab[i][j], labelColor: isCC ? C.bad : isCar ? C.accent : C.good,
+          x: isCC ? prog(t, Q.crossX, .5) : 0,
+          alpha: isCC ? 1 - .6 * prog(t, Q.crossX, .5) : 1,
+          ring: isCar ? prog(t, Q.two, .4) : 0,
+          fill: isCar ? C.soft : null, fillA: prog(t, Q.two, .4)
+        };
+      }
+    });
+    withAlpha(win(t, Q.herNot, T('pause'), .4, .3), () => pill("can't be her", 560 + 85, 1450, 30, C.bad, C.white));
+    // result
+    const r = pop(t, Q.two - .1, .5);
+    at(930, 1235, r, () => { fraction(2, 3, 0, -10, 110, C.accent); text('carrier', 0, 130, 34, C.accent, 900); });
+    sparkles(930, 1235, 140, t, Q.two);
+    withAlpha(prog(t, Q.half, .3), () => at(930, 1010, pop(t, Q.half, .4), () => {
+      text('not ½', 0, 0, 46, C.bad, 900);
+    }));
+  });
+}
+
+function bonus(t) {
+  const a = win(t, T('bonus') - .1, T('cta') + .1, .4, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    at(540, 680, pop(t, T('bonus'), .5), () => pill('BONUS: she marries a carrier', 0, 0, 40, C.gold, C.ink, 36, 86));
+    const y = 1050;
+    at(250, y, pop(t, Q.b23 - .1, .45), () => { fraction(2, 3, 0, 0, 120, C.accent); text('she is a carrier', 0, 170, 30, C.muted, 800); });
+    withAlpha(prog(t, Q.b14 - .3, .3), () => text('×', 420, y, 100, C.ink, 900));
+    at(580, y, pop(t, Q.b14 - .1, .45), () => { fraction(1, 4, 0, 0, 120, C.rec); text('baby is cc', 0, 170, 30, C.muted, 800); });
+    withAlpha(prog(t, Q.b16 - .3, .3), () => text('=', 735, y, 100, C.ink, 900));
+    at(890, y, pop(t, Q.b16 - .1, .5), () => { fraction(1, 6, 0, 0, 140, C.good); });
+    sparkles(890, y, 150, t, Q.b16);
+  });
+}
+
+K.scenes = t => {
+  K.strategy([
+    ["Find the parents' genes", Q.s1, T('parents'), T('square')],
+    ["List her possible genes", Q.s2, T('square'), T('cross')],
+    ['Cross out the impossible', Q.s3, T('cross'), T('answer') + .2]
+  ], t, 270, T('bonus'));
+  family(t); square(t); bonus(t);
+};
+K.pauseY = 1468;
+K.start(Q.crossX + 1);
+</script>
+</body>
+</html>

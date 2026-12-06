@@ -1,0 +1,50 @@
+{
+ "title": "The Two-Thirds Trap",
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Two healthy parents have a child with cystic fibrosis. Their healthy daughter asks, am I a carrier? Most people get this wrong!"
+  },
+  {
+   "id": "setup",
+   "text": "Cystic fibrosis is autosomal recessive. Only little c, little c has the disease."
+  },
+  {
+   "id": "plan",
+   "text": "Here's the strategy. Find the parents' genes, list the daughter's possible genes, then cross out what's impossible."
+  },
+  {
+   "id": "parents",
+   "text": "The sick child got a little c from each parent. So both healthy parents must be big C, little c. They are carriers."
+  },
+  {
+   "id": "square",
+   "text": "Make a Punnett square. Big C big C. Big C little c. Big C little c. And little c little c."
+  },
+  {
+   "id": "cross",
+   "text": "But the daughter is healthy. So cross out little c, little c. That box can't be her."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! Of the three boxes left, how many are carriers?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "Two out of three! Her chance of being a carrier is two thirds, not one half.",
+   "after": 0.6
+  },
+  {
+   "id": "bonus",
+   "text": "She marries a carrier. Their baby's chance of cystic fibrosis is two thirds times one fourth. That's one sixth."
+  },
+  {
+   "id": "cta",
+   "text": "Want more genetics practice? Play Gene Lab. The link is in the description!"
+  }
+ ]
+}

@@ -1,0 +1,143 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>When 3:1 Becomes 2:1 · animation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #15131c; }
+  body { display: grid; place-items: center; font-family: system-ui, sans-serif; }
+  canvas { height: 100vh; max-width: 100vw; aspect-ratio: 9 / 16; display: block; }
+  #play { position: fixed; inset: 0; margin: auto; width: 220px; height: 220px; border-radius: 50%;
+          border: 0; background: #6b3fc4; color: #fff; font-size: 34px; font-weight: 800; cursor: pointer;
+          box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+  body.render #play, body.playing #play { display: none; }
+  body.render { display: block; background: #fff; }
+  body.render canvas { height: auto; width: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<button id="play" type="button">▶ Play</button>
+<audio id="voice" src="audio/narration.wav" preload="auto"></audio>
+<script src="timeline.js"></script>
+<script src="../tools/short-kit.js"></script>
+<script>
+/* When Three to One Becomes Two to One: Cc x Cc where CC is lethal -> 75 of 100 hatch, 1/3 straight. */
+const K = KIT, { C, T, E, wt, prog, win, pop, lerp, easeOut, easeInOut, at, withAlpha, text, pill, card, geno, fraction, sparkles, cross, check } = K;
+const ctx = K.ctx;
+K.title = 'When 3:1 Becomes 2:1';
+
+const Q = {
+  eggs: wt('hook', /hundred/i, 0, .3), hatch: wt('hook', /hatch/i, 0, .5), straight: wt('hook', /straight/i, 0, .85),
+  sBig: wt('setup', /big/i, 0, .55), sLittle: wt('setup', /little/i, 0, .9),
+  deadly: wt('lethal', /deadly/i, 0, .35), never: wt('lethal', /never/i, 0, .8),
+  s1: wt('plan', /make/i, 0, .3), s2: wt('plan', /remove/i, 0, .6), s3: wt('plan', /count/i, 0, .9),
+  alive: wt('parents', /alive/i, 0, .35), pBig: wt('parents', /big/i, 0, .7),
+  c1: wt('square', /one/i, 0, .3), c2: wt('square', /two/i, 0, .55), c3: wt('square', /one/i, 1, .8),
+  crossX: wt('remove', /cross/i, 0, .1), quarter: wt('remove', /fourth/i, 0, .45), twentyfive: wt('remove', /twenty|25/i, 0, .75),
+  third: T('answer'), ratio: wt('answer', /curly/i, 0, .85),
+  r21: wt('rule', /two/i, 0, .4), rLethal: wt('rule', /lethal/i, 0, .9)
+};
+K.sfx = [[Q.eggs, 'pop'], [Q.hatch, 'boing'], [Q.sBig, 'pop'], [Q.sLittle, 'pop'], [Q.deadly, 'buzz'], [Q.never, 'stamp'],
+  [Q.s1, 'pop'], [Q.s2, 'pop'], [Q.s3, 'pop'], [Q.pBig, 'pop'], [T('square'), 'whoosh'], [Q.c1, 'pop'], [Q.c2, 'pop'], [Q.c3, 'pop'],
+  [Q.crossX, 'stamp'], [Q.twentyfive, 'whoosh'], [Q.third, 'chime'], [Q.ratio, 'sparkle'], [Q.r21, 'pop'], [Q.rLethal, 'ding']];
+
+// a fruit fly with curly (wings curve up) or straight wings
+function fly(curly, s = 1, t = 0) {
+  ctx.save(); ctx.scale(s, s);
+  const flap = Math.sin(t * 14) * .06;
+  [-1, 1].forEach(side => {
+    ctx.save(); ctx.scale(side, 1); ctx.rotate(flap);
+    ctx.beginPath();
+    if (curly) { ctx.moveTo(8, -6); ctx.bezierCurveTo(70, -10, 95, -70, 60, -95); ctx.bezierCurveTo(50, -60, 30, -30, 8, 6); }
+    else { ctx.moveTo(8, -6); ctx.bezierCurveTo(60, -10, 100, 40, 70, 80); ctx.bezierCurveTo(40, 70, 20, 30, 8, 6); }
+    ctx.fillStyle = 'rgba(160,200,235,.55)'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#5b86b8'; ctx.stroke();
+    ctx.restore();
+  });
+  ctx.beginPath(); ctx.ellipse(0, 20, 22, 46, 0, 0, 7); ctx.fillStyle = '#c98a3c'; ctx.fill();
+  ctx.fillStyle = '#7a4b1c'; [6, 22, 38].forEach(y => ctx.fillRect(-20, y, 40, 5));
+  ctx.beginPath(); ctx.arc(0, -36, 22, 0, 7); ctx.fillStyle = '#8a5a2a'; ctx.fill();
+  ctx.beginPath(); ctx.arc(-12, -40, 10, 0, 7); ctx.arc(12, -40, 10, 0, 7); ctx.fillStyle = '#d23b2f'; ctx.fill();
+  ctx.restore();
+}
+function egg(x, y, s, col = '#fff6dc', edge = '#d9c68f') {
+  ctx.beginPath(); ctx.ellipse(x, y, 9 * s, 13 * s, 0, 0, 7); ctx.fillStyle = col; ctx.fill(); ctx.lineWidth = 2; ctx.strokeStyle = edge; ctx.stroke();
+}
+
+function hook(t) {
+  const a = 1 - prog(t, T('setup') - .2, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    at(330, 520, pop(t, .1), () => fly(true, 1.3, t)); at(750, 520, pop(t, .25), () => fly(true, 1.3, t + 1));
+    text('curly', 330, 660, 38, C.accent, 900); text('curly', 750, 660, 38, C.accent, 900);
+    for (let n = 0; n < 100; n++) {
+      const k = prog(t, Q.eggs + n * .012, .2); if (k <= 0) continue;
+      egg(315 + (n % 10) * 50, 790 + Math.floor(n / 10) * 52, k);
+    }
+    withAlpha(prog(t, Q.eggs + .2, .3), () => text('100 eggs', 540, 1360, 48, C.ink, 900));
+    withAlpha(prog(t, Q.hatch, .3), () => text('how many hatch?', 540, 1430, 44, C.accent, 900));
+  });
+}
+
+function alleles(t) {
+  const a = win(t, T('setup') - .1, T('plan'), .35, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    at(240, 560, pop(t, Q.sBig, .45), () => K.chip('C', 130)); at(460, 560, pop(t, Q.sBig + .2, .45), () => fly(true, 1, t));
+    withAlpha(prog(t, Q.sBig + .3, .3), () => text('curly (dominant)', 600, 560, 44, C.accent, 900, 'left'));
+    at(240, 800, pop(t, Q.sLittle, .45), () => K.chip('c', 130)); at(460, 800, pop(t, Q.sLittle + .2, .45), () => fly(false, 1, t));
+    withAlpha(prog(t, Q.sLittle + .3, .3), () => text('straight', 600, 800, 44, C.rec, 900, 'left'));
+    const d = pop(t, Q.deadly - .1, .5);
+    at(540, 1120, d, () => {
+      K.card(-400, -150, 800, 300, 40, C.badSoft);
+      at(-60, 0, 1, () => geno('CC', 100)); at(-300, 0, 1, () => egg(0, 0, 4.2, '#fff6dc', C.bad));
+      cross(-300, 0, 110, C.bad, prog(t, Q.never, .4));
+      text('deadly', 245, -40, 52, C.bad, 900); text('never hatches', 245, 30, 32, C.bad, 800);
+    });
+  });
+}
+
+function solve(t) {
+  const a = win(t, T('parents') - .2, T('cta') + .1, .35, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    const y = 610;
+    at(300, y, pop(t, T('parents')), () => fly(true, .72, t)); at(780, y, pop(t, T('parents') + .15), () => fly(true, .72, t + 1));
+    withAlpha(prog(t, Q.alive, .3), () => text('curly + alive', 540, y, 36, C.muted, 800));
+    at(300, y + 115, pop(t, Q.pBig, .45), () => geno('Cc', 58)); at(780, y + 115, pop(t, Q.pBig + .15, .45), () => geno('Cc', 58));
+    const cells = [['CC', 'Cc'], ['Cc', 'cc']], lab = [['dies', 'curly'], ['curly', 'straight']];
+    const cellT = [[Q.c1, Q.c2], [Q.c2 + .15, Q.c3]];
+    K.punnett(540, 1110, 165, ['C', 'c'], ['C', 'c'], cells, t, {
+      drawAt: T('square') - .2, topAt: T('square'), sideAt: T('square') + .2, cellAt: (i, j) => cellT[i][j],
+      style: (i, j) => {
+        const dead = i === 0 && j === 0, str = i === 1 && j === 1;
+        return { label: lab[i][j], labelColor: dead ? C.bad : str ? C.rec : C.accent,
+          x: dead ? prog(t, Q.crossX, .5) : 0, alpha: dead ? 1 - .6 * prog(t, Q.crossX, .5) : 1,
+          ring: str ? prog(t, Q.third, .4) : 0, ringColor: C.gold };
+      }
+    });
+    // egg tally
+    const e = win(t, Q.quarter - .1, T('pause'), .3, .3);
+    withAlpha(e, () => {
+      pill('100 eggs − 25 = 75 hatch', 540, 1395, 40, C.ink, C.white, 30, 80);
+    });
+    // answer
+    at(930, 1110, pop(t, Q.third - .1, .5), () => { fraction(1, 3, 0, -10, 110, C.rec); text('straight', 0, 120, 32, C.rec, 900); });
+    sparkles(930, 1110, 140, t, Q.third);
+    withAlpha(win(t, Q.ratio - .1, T('rule'), .3, .3), () => pill('2 curly : 1 straight', 540, 1395, 42, C.accent, C.white, 30, 84));
+    withAlpha(win(t, Q.r21 - .1, T('cta') + .1, .3, .3), () => at(540, 1395, pop(t, Q.r21 - .1, .5), () =>
+      pill(prog(t, Q.rLethal, .2) > .5 ? '2 : 1 ratio  →  think LETHAL' : '2 : 1 ratio  →  ?', 0, 0, 42, C.bad, C.white, 30, 88)));
+  });
+}
+
+K.scenes = t => {
+  K.strategy([
+    ['Make the Punnett square', Q.s1, T('parents'), T('remove')],
+    ['Remove the boxes that die', Q.s2, T('remove'), T('pause')],
+    ['Then count', Q.s3, T('pause'), T('answer') + .3]
+  ], t, 270, T('cta'));
+  hook(t); alleles(t); solve(t);
+};
+K.pauseY = 1395;
+K.start(Q.crossX + 1);
+</script>
+</body>
+</html>

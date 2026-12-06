@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Why Some Labs Are Yellow · animation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #15131c; }
+  body { display: grid; place-items: center; font-family: system-ui, sans-serif; }
+  canvas { height: 100vh; max-width: 100vw; aspect-ratio: 9 / 16; display: block; }
+  #play { position: fixed; inset: 0; margin: auto; width: 220px; height: 220px; border-radius: 50%;
+          border: 0; background: #6b3fc4; color: #fff; font-size: 34px; font-weight: 800; cursor: pointer;
+          box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+  body.render #play, body.playing #play { display: none; }
+  body.render { display: block; background: #fff; }
+  body.render canvas { height: auto; width: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<button id="play" type="button">▶ Play</button>
+<audio id="voice" src="audio/narration.wav" preload="auto"></audio>
+<script src="timeline.js"></script>
+<script src="../tools/short-kit.js"></script>
+<script>
+/* Why Some Labs Are Yellow: recessive epistasis, BbEe x BbEe -> 9 black : 3 brown : 4 yellow. */
+const K = KIT, { C, T, E, wt, prog, win, pop, lerp, easeOut, easeInOut, at, withAlpha, text, pill, card, geno, fraction, sparkles, cross, check } = K;
+const ctx = K.ctx;
+K.title = 'Why Some Labs Are Yellow';
+const COAT = { black: '#2b2526', brown: '#7a4a2a', yellow: '#e8c27a', grey: '#cfcad8' };
+
+const Q = {
+  black2: wt('hook', /black/i, 0, .2), pups: wt('hook', /puppies/i, 0, .5), three: wt('hook', /three/i, 0, .85),
+  bBig: wt('bgene', /big/i, 0, .45), bLittle: wt('bgene', /little/i, 0, .75),
+  eFur: wt('egene', /fur/i, 0, .3), eBlock: wt('egene', /blocks/i, 0, .6), eNo: wt('egene', /matter/i, 0, .85),
+  word: wt('term', /epistasis/i, 0, .85),
+  s1: wt('plan', /start/i, 0, .35), s2: wt('plan', /regroup/i, 0, .85),
+  pB: wt('parents', /big/i, 0, .55),
+  nine: T('black'), nineBlack: wt('black', /black/i, 0, .9),
+  three2: T('brown'), threeBrown: wt('brown', /brown/i, 0, .9),
+  yellow: T('answer'), four: wt('answer', /four/i, 0, .3), ratio: wt('answer', /ratio/i, 0, .6)
+};
+K.sfx = [[Q.black2, 'pop'], [Q.pups, 'pop'], [Q.three, 'boing'], [Q.bBig, 'pop'], [Q.bLittle, 'pop'], [Q.eFur, 'pop'], [Q.eBlock, 'stamp'],
+  [Q.word, 'ding'], [Q.s1, 'pop'], [Q.s2, 'pop'], [Q.pB, 'pop'], [Q.nine, 'whoosh'], [Q.nineBlack, 'pop'], [Q.three2, 'whoosh'],
+  [Q.threeBrown, 'pop'], [Q.yellow, 'chime'], [Q.four, 'pop'], [Q.ratio, 'sparkle']];
+
+// a friendly Labrador head
+function dog(color, s = 1) {
+  ctx.save(); ctx.scale(s, s);
+  const dark = color === COAT.yellow ? '#c79a4a' : color === COAT.brown ? '#5a3418' : '#141011';
+  [-1, 1].forEach(side => { ctx.save(); ctx.scale(side, 1); ctx.beginPath(); ctx.ellipse(-62, 5, 26, 52, .35, 0, 7); ctx.fillStyle = dark; ctx.fill(); ctx.restore(); });
+  ctx.beginPath(); ctx.ellipse(0, 0, 62, 66, 0, 0, 7); ctx.fillStyle = color; ctx.fill();
+  ctx.beginPath(); ctx.ellipse(0, 30, 36, 28, 0, 0, 7); ctx.fillStyle = color === COAT.black ? '#3a3334' : color === COAT.brown ? '#8d5a37' : '#f3d79c'; ctx.fill();
+  ctx.beginPath(); ctx.ellipse(0, 16, 14, 10, 0, 0, 7); ctx.fillStyle = '#111'; ctx.fill();
+  ctx.fillStyle = color === COAT.black ? '#fff' : '#111';
+  ctx.beginPath(); ctx.arc(-22, -14, 7, 0, 7); ctx.arc(22, -14, 7, 0, 7); ctx.fill();
+  ctx.strokeStyle = '#111'; ctx.lineWidth = 3; ctx.beginPath(); ctx.moveTo(0, 26); ctx.lineTo(0, 40); ctx.arc(-8, 40, 8, 0, Math.PI * .9); ctx.moveTo(0, 40); ctx.arc(8, 40, 8, Math.PI, Math.PI * .1, true); ctx.stroke();
+  ctx.restore();
+}
+
+function hook(t) {
+  const a = 1 - prog(t, T('bgene') - .2, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    at(360, 560, pop(t, Q.black2 - .1), () => dog(COAT.black, 1.3)); at(720, 560, pop(t, Q.black2 + .1), () => dog(COAT.black, 1.3));
+    text('×', 540, 560, 80, C.muted, 900);
+    withAlpha(prog(t, Q.pups - .3, .4), () => { ctx.strokeStyle = C.muted; ctx.lineWidth = 10; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(540, 700); ctx.lineTo(540, 820); ctx.moveTo(505, 785); ctx.lineTo(540, 820); ctx.lineTo(575, 785); ctx.stroke(); });
+    [COAT.black, COAT.brown, COAT.yellow].forEach((c, i) => at(240 + i * 300, 1010, pop(t, Q.pups + i * .25, .5), () => dog(c, 1.1)));
+    withAlpha(prog(t, Q.three, .3), () => text('3 colors?!', 540, 1220, 72, C.bad, 900));
+  });
+}
+
+function genes(t) {
+  const a = win(t, T('bgene') - .1, T('plan'), .35, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    text('Gene 1: which pigment', 540, 380, 40, C.muted, 800);
+    at(170, 500, pop(t, Q.bBig, .45), () => K.chip('B', 110)); at(330, 500, pop(t, Q.bBig + .2, .45), () => dog(COAT.black, .75));
+    withAlpha(prog(t, Q.bBig + .3, .3), () => text('black', 330, 590, 36, C.ink, 900));
+    at(650, 500, pop(t, Q.bLittle, .45), () => K.chip('b', 110)); at(810, 500, pop(t, Q.bLittle + .2, .45), () => dog(COAT.brown, .75));
+    withAlpha(prog(t, Q.bLittle + .3, .3), () => text('brown', 810, 590, 36, COAT.brown, 900));
+    withAlpha(prog(t, T('egene') - .1, .4), () => {
+      text('Gene 2: pigment into fur?', 540, 720, 40, C.muted, 800);
+      at(200, 840, pop(t, Q.eFur - .3, .45), () => K.chip('E', 110)); withAlpha(prog(t, Q.eFur, .3), () => text('color shows', 290, 840, 44, C.good, 900, 'left'));
+      at(260, 1010, pop(t, Q.eBlock - .2, .45), () => geno('ee', 100));
+      withAlpha(prog(t, Q.eBlock, .3), () => text('blocks color', 420, 1010, 44, C.bad, 900, 'left'));
+      at(860, 1010, pop(t, Q.eNo - .2, .5), () => dog(COAT.yellow, .85));
+      withAlpha(prog(t, Q.eNo, .3), () => text('BB or Bb or bb → yellow', 540, 1130, 36, C.muted, 800));
+    });
+    at(540, 1300, pop(t, Q.word - .2, .5), () => {
+      pill('EPISTASIS', 0, 0, 64, C.accent, C.white, 50, 120);
+      text('one gene hides another', 0, 100, 38, C.ink, 800);
+    });
+  });
+}
+
+// the 16 pups of a dihybrid cross, regrouped by color
+const ROWS = [
+  { g: 'B_ E_', n: 9, col: COAT.black, name: 'black', at: () => Q.nine, colorAt: () => Q.nineBlack },
+  { g: 'bb E_', n: 3, col: COAT.brown, name: 'brown', at: () => Q.three2, colorAt: () => Q.threeBrown },
+  { g: 'B_ ee', n: 3, col: COAT.yellow, name: 'yellow', at: () => T('pause'), colorAt: () => Q.yellow },
+  { g: 'bb ee', n: 1, col: COAT.yellow, name: 'yellow', at: () => T('pause') + .3, colorAt: () => Q.yellow + .2 }
+];
+function solve(t) {
+  const a = win(t, T('parents') - .2, T('cta') + .1, .35, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    at(290, 590, pop(t, T('parents')), () => dog(COAT.black, .62)); at(790, 590, pop(t, T('parents') + .15), () => dog(COAT.black, .62));
+    text('×', 540, 590, 60, C.muted, 900);
+    at(290, 690, pop(t, Q.pB, .45), () => geno('BbEe', 46)); at(790, 690, pop(t, Q.pB + .15, .45), () => geno('BbEe', 46));
+    withAlpha(prog(t, T('black') - .3, .3), () => text('16 equally likely pups', 540, 790, 34, C.muted, 800));
+    ROWS.forEach((r, i) => {
+      const y = 880 + i * 130, k = prog(t, r.at() - .1, .35); if (k <= 0) return;
+      withAlpha(k, () => {
+        K.rr(70, y - 52, 940, 104, 24); ctx.fillStyle = C.white; ctx.fill();
+        text(r.g, 100, y, 40, C.ink, 900, 'left');
+        text(String(r.n), 330, y, 56, C.ink, 900);
+        const colored = prog(t, r.colorAt(), .3);
+        for (let d = 0; d < r.n; d++) {
+          const x = 400 + d * 62, kk = pop(t, r.at() + d * .05, .35);
+          at(x + 26, y, kk * .36, () => dog(colored > .5 ? r.col : COAT.grey, 1));
+          if (colored <= .5 && i >= 2) at(x + 26, y, kk, () => text('?', 0, 2, 34, C.accent, 900));
+        }
+      });
+    });
+    const four = prog(t, Q.four - .1, .35);
+    if (four > 0) withAlpha(four, () => {
+      ctx.strokeStyle = C.gold; ctx.lineWidth = 8; ctx.beginPath(); ctx.moveTo(1015, 1140 - 50); ctx.lineTo(1040, 1140 - 50); ctx.lineTo(1040, 1270 + 50); ctx.lineTo(1015, 1270 + 50); ctx.stroke();
+      at(1040, 1205, pop(t, Q.four - .1, .45), () => { ctx.beginPath(); ctx.arc(0, 0, 34, 0, 7); ctx.fillStyle = C.gold; ctx.fill(); text('4', 0, 2, 44, C.ink, 900); });
+    });
+    at(540, 1420, pop(t, Q.ratio - .2, .5), () => {
+      K.rr(-430, -52, 860, 104, 52); ctx.fillStyle = C.ink; ctx.fill();
+      text('9 black : 3 brown : 4 yellow', 0, 2, 50, C.white, 900);
+    });
+    sparkles(540, 1420, 300, t, Q.ratio, 12);
+  });
+}
+
+K.scenes = t => {
+  K.strategy([
+    ['Start with 9 : 3 : 3 : 1', Q.s1, T('parents'), T('pause')],
+    ['Regroup by color', Q.s2, T('pause'), T('answer') + .8]
+  ], t, 270, T('cta'));
+  hook(t); genes(t); solve(t);
+};
+K.pauseY = 1420;
+K.start(Q.threeBrown + 1);
+</script>
+</body>
+</html>

@@ -1,0 +1,17 @@
+{
+  "title": "The Two-Thirds Trap: Is She a Carrier? 🧬 #Shorts",
+  "description": "Science Olympiad, Division B, Heredity · Heredity Challenge\n\nTwo healthy parents have a child with cystic fibrosis. Is their healthy daughter a carrier? It's not 1/2. Cross out the impossible box and the answer is 2/3. Bonus: if she marries a carrier, the chance of an affected baby is 2/3 × 1/4 = 1/6.\n\nStep by step:\n1. The sick child is cc, so both healthy parents must be Cc carriers.\n2. Punnett square: CC, Cc, Cc, cc.\n3. She's healthy, so cross out cc. 2 of the 3 boxes left are carriers → 2/3.\n\n🧬 Try it yourself in Gene Lab, a free interactive heredity tutorial (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/science-olympiad/heredity/\n\n💻 Gene Lab on GitHub:\nhttps://github.com/pinkdragon09/kids_learning_games/tree/main/science-olympiad/heredity\n\nNarration is an AI voice clone of Helen's own voice.\n\n#Genetics #Pedigree #ScienceOlympiad #Probability #Shorts",
+  "tags": [
+    "conditional probability",
+    "carrier probability",
+    "two thirds",
+    "cystic fibrosis",
+    "autosomal recessive",
+    "pedigree",
+    "genetics",
+    "Science Olympiad",
+    "Gene Lab"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

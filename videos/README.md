@@ -1,7 +1,9 @@
 # Short videos
 
 YouTube Shorts (1080×1920, about 60 seconds), one per game, narrated in Helen's
-cloned voice.
+cloned voice. Longer tutorials are landscape (1920×1080): set `"size": [1920, 1080]`
+in `script.json` and `render.py` uses it. The Heredity Challenge Shorts share
+`tools/short-kit.js` (captions, strategy checklist, Punnett squares, countdown).
 
 | Video | Folder | Links to |
 |---|---|---|
@@ -12,6 +14,12 @@ cloned voice.
 | How You Breathe | [`breathing`](breathing) | Body Lab |
 | Spot the Run-On Sentence | [`run-on-sentences`](run-on-sentences) | Grammar Detective |
 | Solve Equations with a Balance Scale | [`balance-equations`](balance-equations) | Algebra Arcade |
+| How to Read a Pedigree: X-Linked Dominant (3 min, landscape) | [`pedigree-x-linked`](pedigree-x-linked) | Gene Lab |
+| Series vs. Parallel Circuits (3 min) | [`series-parallel-circuits`](series-parallel-circuits) | Circuit Lab |
+| Heredity Challenge: The Two-Thirds Trap | [`heredity-two-thirds`](heredity-two-thirds) | Gene Lab |
+| Heredity Challenge: At Least One? Flip It! | [`heredity-at-least-one`](heredity-at-least-one) | Gene Lab |
+| Heredity Challenge: When 3:1 Becomes 2:1 | [`heredity-lethal-allele`](heredity-lethal-allele) | Gene Lab |
+| Heredity Challenge: Why Some Labs Are Yellow | [`heredity-epistasis`](heredity-epistasis) | Gene Lab |
 
 ## What each video folder holds
 

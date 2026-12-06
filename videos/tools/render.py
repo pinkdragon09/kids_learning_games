@@ -12,6 +12,7 @@ ap.add_argument("--stills", default="")
 a = ap.parse_args()
 vd = pathlib.Path(a.video_dir).resolve(); out = vd / "out"; out.mkdir(exist_ok=True)
 tl = json.loads((vd / "timeline.json").read_text()); dur = tl["duration"]
+VW, VH = json.loads((vd / "script.json").read_text()).get("size", [1080, 1920])  # landscape videos set [1920, 1080]
 
 def sfx_track(events, n, sr=24000):
     tr = np.zeros(n)
@@ -56,7 +57,7 @@ def sfx_track(events, n, sr=24000):
 
 with sync_playwright() as p:
     b = p.chromium.launch()
-    pg = b.new_page(viewport={"width": 1080, "height": 1920})
+    pg = b.new_page(viewport={"width": VW, "height": VH})
     pg.goto((vd / "animation.html").as_uri() + "?render")
     pg.evaluate("document.fonts.ready")
     if a.stills:
