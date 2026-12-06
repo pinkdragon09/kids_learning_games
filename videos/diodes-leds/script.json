@@ -1,0 +1,145 @@
+{
+  "title": "Diodes and LEDs, Step by Step",
+  "size": [
+    1920,
+    1080
+  ],
+  "lead": 0.6,
+  "gap": 0.9,
+  "tail": 3.0,
+  "lines": [
+    {
+      "id": "hook",
+      "text": "Why does an LED light up one way, but not the other? Today, you'll learn how diodes work, and how to keep an LED safe."
+    },
+    {
+      "id": "oneway",
+      "text": "A diode is like a one way door for current. It lets current flow in only one direction."
+    },
+    {
+      "id": "symbol",
+      "text": "In the symbol, the triangle points the way current can flow. The bar marks the negative end, called the cathode."
+    },
+    {
+      "id": "forward",
+      "text": "Connect it with the cathode toward the negative side. That's forward bias. Current flows, and the LED lights up."
+    },
+    {
+      "id": "reverse",
+      "text": "Flip it around, and it's reverse bias. The diode blocks the current, so the LED stays dark.",
+      "after": 1.0
+    },
+    {
+      "id": "junction",
+      "text": "Inside is a P N junction. The N side has extra electrons. The P side has holes, where electrons are missing."
+    },
+    {
+      "id": "junction2",
+      "text": "Push the right way, and electrons cross the junction. Push the wrong way, and a barrier grows, so almost no current flows.",
+      "after": 1.0
+    },
+    {
+      "id": "vf",
+      "text": "A diode also uses up a little voltage when it conducts. We call this its forward voltage."
+    },
+    {
+      "id": "vf2",
+      "text": "A silicon diode needs about zero point seven volts. A red LED needs about two volts.",
+      "after": 1.0
+    },
+    {
+      "id": "problem",
+      "text": "But an LED on its own is risky. Once it turns on, the current can shoot up and burn it out."
+    },
+    {
+      "id": "fix",
+      "text": "So we always add a resistor in series. The resistor limits the current and protects the LED.",
+      "after": 1.0
+    },
+    {
+      "id": "q1",
+      "text": "Now let's design one. We have a nine volt battery and a red LED that wants two volts at twenty milliamps."
+    },
+    {
+      "id": "plan",
+      "text": "Which resistor do we need? Find the leftover voltage, divide by the current, then pick a real resistor.",
+      "after": 1.0
+    },
+    {
+      "id": "s1",
+      "text": "Step one: the LED takes two volts. Nine minus two leaves seven volts for the resistor.",
+      "after": 1.0
+    },
+    {
+      "id": "s2",
+      "text": "Step two: change milliamps to amps. Twenty milliamps is zero point zero two amps.",
+      "after": 1.0
+    },
+    {
+      "id": "s3",
+      "text": "Now divide. Seven volts divided by zero point zero two amps is three hundred fifty ohms.",
+      "after": 1.2
+    },
+    {
+      "id": "s4",
+      "text": "Step three: resistors come in standard sizes. We pick the next size up, three hundred sixty ohms.",
+      "after": 1.0
+    },
+    {
+      "id": "check",
+      "text": "Let's check. Seven volts divided by three hundred sixty ohms is about nineteen point four milliamps. That's safe!",
+      "after": 1.0
+    },
+    {
+      "id": "why",
+      "text": "Why round up? A slightly bigger resistor means slightly less current, so the LED never gets too much.",
+      "after": 1.0
+    },
+    {
+      "id": "two",
+      "text": "What about two LEDs? Put them in series, and the same current flows through both, so they glow equally."
+    },
+    {
+      "id": "own",
+      "text": "Or put them side by side, and give each LED its own resistor. Equal current means equal brightness.",
+      "after": 1.0
+    },
+    {
+      "id": "pause",
+      "text": "Your turn! A five volt supply and an LED that needs two volts at fifteen milliamps. Pause and find the resistor.",
+      "after": 7.0
+    },
+    {
+      "id": "ans1",
+      "text": "Five minus two leaves three volts. Fifteen milliamps is zero point zero one five amps.",
+      "after": 1.0
+    },
+    {
+      "id": "ans2",
+      "text": "Three volts divided by zero point zero one five amps is two hundred ohms. That's a standard size!",
+      "after": 1.2
+    },
+    {
+      "id": "mistakes",
+      "text": "Before we finish, watch out for two common mistakes."
+    },
+    {
+      "id": "m1",
+      "text": "The first mistake is forgetting the LED's own voltage. Use seven volts, not nine, to find the resistor.",
+      "after": 1.0
+    },
+    {
+      "id": "m2",
+      "text": "The second mistake is rounding down. Three hundred thirty ohms would let too much current through.",
+      "after": 1.2
+    },
+    {
+      "id": "recap",
+      "text": "Let's recap. A diode is a one way door. Subtract the forward voltage, divide by the current, then round up."
+    },
+    {
+      "id": "cta",
+      "text": "Practice more circuits for free with the link below. See you next time!"
+    }
+  ]
+}

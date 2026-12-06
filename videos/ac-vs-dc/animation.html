@@ -1,0 +1,679 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>AC vs DC: Where Power Comes From · animation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #10241f; }
+  body { display: grid; place-items: center; font-family: system-ui, sans-serif; }
+  canvas { width: 100vw; max-height: 100vh; aspect-ratio: 16 / 9; display: block; object-fit: contain; }
+  #play { position: fixed; inset: 0; margin: auto; width: 200px; height: 200px; border-radius: 50%;
+          border: 0; background: #176851; color: #fff; font-size: 32px; font-weight: 800; cursor: pointer;
+          box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+  body.render #play, body.playing #play { display: none; }
+  body.render { display: block; background: #fff; }
+  body.render canvas { width: 1920px; max-height: none; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<button id="play" type="button">▶ Play</button>
+<audio id="voice" src="audio/narration.wav" preload="auto"></audio>
+<script src="timeline.js"></script>
+<script>
+/* AC vs DC: Where Power Comes From (Circuit Lab, Episode 3, landscape 1920x1080). Concept scenes on the left, a panel on the right that adds one row per narrated step, the 4-step plan under the header during the worked example, captions at the bottom.
+   renderAt(t) redraws the frame from the time alone. Cue times come from the
+   Whisper word timings in timeline.js (wt(id, regex, n, fallbackFrac)), so
+   re-recording a line re-syncs it. */
+const TL = window.TIMELINE;
+const W = 1920, H = 1080;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+
+const C = {
+  bg: '#f4f8f6', bg2: '#e3f1eb', ink: '#14302a', muted: '#58706a', line: '#d3e3dc',
+  accent: '#176851', soft: '#dcefe7', white: '#ffffff', wire: '#2b3b37',
+  res: '#d0476b', resSoft: '#fbe3ea', amp: '#e69b00', ampSoft: 'rgba(230,155,0,.18)',
+  volt: '#2f74d0', voltSoft: '#e1ecfb', good: '#1a7f4b', bad: '#b3402e', badSoft: '#fbe5e1', gold: '#f2b705'
+};
+const FONT = 'ui-rounded, "SF Pro Rounded", "Avenir Next", system-ui, sans-serif';
+
+/* ---------- timing helpers ---------- */
+const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+const T = id => L[id].start, E = id => L[id].end;
+function wt(id, re, n = 0, frac = 0) {
+  const hits = L[id].words.filter(w => re.test(w.w));
+  return hits.length ? hits[Math.min(n, hits.length - 1)].t : L[id].start + frac * (L[id].end - L[id].start);
+}
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const prog = (t, t0, d) => d <= 0 ? (t >= t0 ? 1 : 0) : clamp((t - t0) / d);
+const lerp = (a, b, k) => a + (b - a) * k;
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const easeInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const backOut = x => { const c1 = 1.9, c3 = c1 + 1; return x <= 0 ? 0 : 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const pop = (t, t0, d = .45) => backOut(prog(t, t0, d));
+const win = (t, a, b, fi = .35, fo = .35) => Math.min(prog(t, a, fi), 1 - prog(t, b - fo, fo));
+
+
+/* ---------- cue sheet ---------- */
+const Q = {
+  hookBat: wt('hook', /battery/i, 0, .2), hookOut: wt('hook', /outlet/i, 0, .45), hookDiff: wt('hook', /different/i, 0, .85),
+  dcOne: wt('dc', /one|^1\b/i, 0, .45), dcBat: wt('dc', /battery/i, 0, .65), dcSolar: wt('dc', /solar/i, 0, .8), dcUsb: wt('dc', /USB/i, 0, .95),
+  dcFlat: wt('dcgraph', /flat/i, 0, .45), dcVolt: wt('dcgraph', /five|1\.5/i, 0, .9),
+  acBack: wt('ac', /back/i, 0, .55), acRev: wt('ac', /reversing/i, 0, .75),
+  acWave: wt('acgraph', /wave/i, 0, .25), acBelow: wt('acgraph', /zero|^0/i, 0, .6),
+  us120: wt('us', /hundred|^120/i, 0, .5), us60: wt('us', /sixty|^60/i, 0, .8),
+  hzHz: wt('hz', /hertz/i, 0, .4), hzFlip: wt('hz', /flips/i, 0, .6),
+  soFlash: wt('sort', /flashlight/i, 0, .3), soPhone: wt('sort', /phone/i, 0, .4), soDC: wt('sort', /DC/i, 0, .7), soToast: wt('sort', /toaster/i, 0, .85),
+  adNeed: wt('adapter', /need/i, 0, .2), adConv: wt('adapter', /converts/i, 0, .7),
+  trStep: wt('transformer', /step/i, 0, .5), trChange: wt('transformer', /changing/i, 0, .9),
+  loHeat: wt('loss', /heat/i, 1, .9),
+  poEq: wt('power', /equals/i, 0, .3), poLess: wt('power', /less/i, 0, .9),
+  exW: wt('ex', /watts/i, 0, .8),
+  s1: wt('s1', /ten|^10/i, 0, .9), s2: wt('s2', /zero|^0\.1|^\.1/i, 0, .85), s3: wt('s3', /hundred|^100/i, 0, .45), s4: wt('s4', /thousand|^10,000|^10000/i, 0, .8),
+  grUp: wt('grid', /up/i, 0, .4), grDown: wt('grid', /down/i, 0, .95),
+  saBody: wt('safety', /body/i, 0, .45), saDeadly: wt('safety', /deadly/i, 0, .9),
+  sa2Poke: wt('safety2', /poke/i, 0, .2), sa2Water: wt('safety2', /water/i, 0, .5), sa2Wet: wt('safety2', /wet/i, 0, .7),
+  gfOut: wt('gfci', /outlets/i, 1, .35), gfCut: wt('gfci', /cut/i, 0, .7),
+  a1: wt('ans1', /divide/i, 0, .7), a2: wt('ans2', /amps/i, 0, .35), a2Lim: wt('ans2', /limit/i, 0, .8),
+  m1Wrong: wt('m1', /travel/i, 0, .35), m1Right: wt('m1', /wiggle/i, 0, .85),
+  m2Wrong: wt('m2', /more/i, 0, .4), m2Right: wt('m2', /less/i, 0, .95),
+  r1: wt('recap', /flat/i, 0, .4), r2: wt('recap', /wave/i, 0, .95), r3: wt('recap2', /trips/i, 0, .4), r4: wt('recap2', /devices/i, 0, .95)
+};
+Q.countStart = E('pause') + .25; Q.countEnd = T('ans1') - .2;
+
+const SFX = [
+  [T('hook') + .1, 'whoosh'], [Q.hookBat, 'pop'], [Q.hookOut, 'pop'],
+  [T('dc'), 'whoosh'], [Q.dcBat, 'tick'], [Q.dcSolar, 'tick'], [Q.dcUsb, 'tick'], [Q.dcFlat, 'pop'],
+  [T('ac'), 'whoosh'], [Q.acRev, 'boing'], [Q.acWave, 'pop'], [Q.us120, 'ding'], [Q.hzFlip, 'sparkle'],
+  [T('sort'), 'whoosh'], [Q.soFlash, 'pop'], [Q.soPhone, 'pop'], [Q.soToast, 'pop'], [Q.adConv, 'ding'],
+  [T('transformer'), 'whoosh'], [Q.trStep, 'pop'], [Q.loHeat, 'buzz'], [Q.poEq, 'ding'],
+  [T('ex'), 'chime'], [Q.s1, 'ding'], [Q.s2, 'ding'], [Q.s3, 'pop'], [Q.s4, 'sparkle'], [T('grid'), 'whoosh'], [Q.grDown, 'pop'],
+  [T('safety'), 'whoosh'], [Q.saDeadly, 'buzz'], [Q.sa2Poke, 'pop'], [Q.sa2Water, 'pop'], [Q.gfCut, 'click'],
+  [T('pause'), 'boing'],
+  ...[0, 1, 2].map(k => [Q.countStart + k * (Q.countEnd - Q.countStart) / 3, 'tick']),
+  [T('ans1'), 'chime'], [Q.a1, 'pop'], [Q.a2, 'ding'], [Q.a2Lim, 'sparkle'],
+  [T('mistakes'), 'whoosh'], [Q.m1Wrong, 'buzz'], [Q.m1Right, 'ding'], [Q.m2Wrong, 'buzz'], [Q.m2Right, 'ding'],
+  [T('recap'), 'whoosh'], [Q.r1, 'tick'], [Q.r2, 'tick'], [Q.r3, 'tick'], [Q.r4, 'tick'], [T('cta') + .1, 'chime']
+].map(([t, kind]) => ({ t: +t.toFixed(3), kind }));
+window.SFX = SFX;
+
+function arrow(x1, y1, x2, y2, color, lw = 7, head = 22) {
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.fillStyle = color; ctx.lineWidth = lw; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - Math.cos(a) * head * .6, y2 - Math.sin(a) * head * .6); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - Math.cos(a - .45) * head, y2 - Math.sin(a - .45) * head);
+  ctx.lineTo(x2 - Math.cos(a + .45) * head, y2 - Math.sin(a + .45) * head); ctx.closePath(); ctx.fill();
+}
+function batteryIcon(x, y, s = 1) {
+  at(x, y, s, () => {
+    rr(-90, -45, 170, 90, 14); ctx.fillStyle = C.ink; ctx.fill();
+    rr(80, -18, 16, 36, 5); ctx.fill();
+    rr(-90, -45, 60, 90, 14); ctx.fillStyle = C.amp; ctx.fill();
+    text('+', 55, 2, 40, C.white, 900); text('−', -60, 0, 40, C.white, 900);
+  });
+}
+function outletIcon(x, y, s = 1, warn = 0) {
+  at(x, y, s, () => {
+    rr(-80, -110, 160, 220, 26); ctx.fillStyle = '#f1ece3'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = C.line; ctx.stroke();
+    [-50, 50].forEach(oy => {
+      rr(-50, oy - 42, 100, 84, 30); ctx.fillStyle = C.white; ctx.fill(); ctx.strokeStyle = '#cfc6b8'; ctx.lineWidth = 3; ctx.stroke();
+      ctx.fillStyle = C.ink; ctx.fillRect(-26, oy - 18, 9, 28); ctx.fillRect(17, oy - 18, 9, 28);
+      ctx.beginPath(); ctx.arc(0, oy + 22, 8, Math.PI, 0); ctx.fill();
+    });
+    if (warn > 0) withAlpha(warn, () => { ctx.strokeStyle = C.bad; ctx.lineWidth = 12; ctx.beginPath(); ctx.arc(0, 0, 135, 0, 7); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(-95, -95); ctx.lineTo(95, 95); ctx.stroke(); });
+  });
+}
+// a strip of wire with charges that drift (DC) or wiggle (AC)
+function chargeStrip(x0, x1, y, t, mode, amp = 40) {
+  wire([[x0, y], [x1, y]], C.wire, 10);
+  for (let x = x0 + 20; x < x1; x += 60) {
+    const dx = mode === 'dc' ? ((t * 70) % 60) : Math.sin(t * 2 * Math.PI * .7) * amp * .6;
+    const xx = mode === 'dc' ? x0 + 20 + ((x - x0 - 20 + dx) % (x1 - x0 - 40)) : x + dx;
+    ctx.beginPath(); ctx.arc(xx, y, 11, 0, 7); ctx.fillStyle = C.amp; ctx.fill();
+  }
+}
+// voltage vs time graph; draws progressively up to k (0..1)
+function vtGraph(cx, cy, w, h, t, kind, k, label) {
+  ctx.strokeStyle = C.ink; ctx.lineWidth = 4;
+  ctx.beginPath(); ctx.moveTo(cx - w / 2, cy - h / 2 - 20); ctx.lineTo(cx - w / 2, cy + h / 2 + 10); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(cx - w / 2, cy); ctx.lineTo(cx + w / 2 + 6, cy); ctx.stroke();
+  text('voltage', cx - w / 2 + 12, cy - h / 2 - 22, 24, C.muted, 800, 'left');
+  text('time →', cx + w / 2 + 14, cy, 22, C.muted, 800, 'left');
+  text('0', cx - w / 2 - 14, cy, 24, C.muted, 800, 'right');
+  ctx.strokeStyle = kind === 'dc' ? C.volt : C.res; ctx.lineWidth = 7; ctx.beginPath();
+  const n = 140;
+  for (let i = 0; i <= n * k; i++) {
+    const x = cx - w / 2 + i / n * w, y = kind === 'dc' ? cy - h * .32 : cy - Math.sin(i / n * Math.PI * 2 * 3) * h * .42;
+    i ? ctx.lineTo(x, y) : ctx.moveTo(x, y);
+  }
+  ctx.stroke();
+  if (label) withAlpha(clamp(k * 2 - 1), () => text(label, cx + w / 2, kind === 'dc' ? cy - h * .32 - 34 : cy - h / 2 - 22, 28, kind === 'dc' ? C.volt : C.res, 900, 'right'));
+}
+
+/* ---------- step strip (worked example) ---------- */
+const PLAN = [['1', 'At 120 V'], ['2', 'At 12,000 V'], ['3', 'Compare current'], ['4', 'Compare heat']];
+function planStrip(t) {
+  const a = win(t, T('ex'), T('safety') - .2, .4, .4); if (a <= 0) return;
+  const cues = [T('ex') + .3, T('ex') + .6, T('ex') + .9, T('ex') + 1.2];
+  const stage = t < T('s1') ? -1 : t < T('s2') ? 0 : t < T('s3') ? 1 : t < T('s4') ? 2 : t < T('grid') ? 3 : -1;
+  withAlpha(a, () => {
+    let x = 80;
+    PLAN.forEach(([n, s], i) => {
+      const k = pop(t, cues[i]); if (k <= 0) return;
+      const cur = i === stage, w = tw(s, 30) + 110;
+      at(x + w / 2, 140, k, () => {
+        rr(-w / 2, -30, w, 60, 30); ctx.fillStyle = cur ? C.accent : C.white; ctx.fill();
+        ctx.lineWidth = 3; ctx.strokeStyle = cur ? C.accent : C.line; ctx.stroke();
+        ctx.beginPath(); ctx.arc(-w / 2 + 34, 0, 20, 0, 7); ctx.fillStyle = cur ? C.white : C.soft; ctx.fill();
+        text(n, -w / 2 + 34, 1, 24, C.accent, 900); text(s, -w / 2 + 64, 1, 30, cur ? C.white : C.ink, 800, 'left');
+      });
+      x += w + 22; if (i < 3) text('→', x - 11, 140, 30, C.muted, 900);
+    });
+    withAlpha(prog(t, T('ex') + 1.4, .4), () => text('P = V × I', W - 70, 140, 38, C.accent, 900, 'right'));
+  });
+}
+
+/* ---------- right panel ---------- */
+const IDEAS1 = [
+  [() => Q.dcOne, 'DC · direct current', 'one direction only', C.volt],
+  [() => Q.dcUsb, 'DC sources', 'battery · solar cell · USB', C.volt],
+  [() => Q.dcFlat, 'DC graph', 'a flat line', C.volt],
+  [() => Q.acRev, 'AC · alternating current', 'back and forth', C.res],
+  [() => Q.acWave, 'AC graph', 'a wave', C.res],
+  [() => Q.us60, 'US wall outlet', '≈ 120 V AC, 60 Hz', C.res],
+  [() => Q.hzFlip, '60 Hz means', '120 flips every second', C.amp]
+];
+const IDEAS2 = [
+  [() => Q.soFlash, 'Flashlight (battery)', 'DC', C.volt],
+  [() => Q.soPhone, 'Phone (battery)', 'DC', C.volt],
+  [() => Q.soToast, 'Toaster (wall)', 'AC', C.res],
+  [() => Q.adConv, 'Charger / adapter', 'AC in  →  DC out', C.good]
+];
+const IDEAS3 = [
+  [() => Q.trStep, 'Transformers', 'step voltage up or down', C.accent],
+  [() => Q.trChange, 'They need', 'changing current (AC)', C.res],
+  [() => Q.loHeat, 'Power lines', 'more current → more heat', C.bad],
+  [() => Q.poEq, 'Power', 'P = V × I', C.amp],
+  [() => Q.poLess, 'Same power', 'higher V → less I', C.good]
+];
+const ROWS1 = [
+  [() => Q.s1, 'Step 1 · at 120 V', 'I = 1,200 W ÷ 120 V = 10 A', C.amp],
+  [() => Q.s2, 'Step 2 · at 12,000 V', 'I = 1,200 W ÷ 12,000 V = 0.1 A', C.amp],
+  [() => Q.s3, 'Step 3 · compare current', '10 A ÷ 0.1 A = 100 times', C.volt],
+  [() => Q.s4, 'Step 4 · heat grows with I²', '100 × 100 = 10,000 times less', C.good],
+  [() => Q.grUp, 'The grid', 'step up → long lines → step down', C.accent]
+];
+const SAFE = [
+  [() => Q.saBody, 'What hurts you', 'current through your body', C.bad],
+  [() => Q.sa2Poke, 'Outlets', 'never poke anything in', C.bad],
+  [() => Q.sa2Water, 'Water', 'keep electricity away', C.volt],
+  [() => Q.gfCut, 'Ground fault outlet (GFCI)', 'cuts power in a split second', C.good]
+];
+const ROWS2 = [
+  [() => Q.a1, 'Current = power ÷ voltage', 'I = 1,500 W ÷ 120 V', C.ink],
+  [() => Q.a2, 'Answer', 'I = 12.5 A', C.amp],
+  [() => Q.a2Lim, 'Compare', 'close to a 15 A home circuit', C.good]
+];
+const PX = 1090, PY = 240, PW = 770, PH = 680;
+function rowsPanel(t, title, rows, rh, big, a, hiUntil, inline) {
+  withAlpha(a, () => {
+    card(PX, PY, PW, PH, 30);
+    text(title, PX + PW / 2, PY + 46, 31, C.accent, 900);
+    ctx.fillStyle = C.line; ctx.fillRect(PX + 30, PY + 82, PW - 60, 3);
+    const shown = rows.filter(r => t >= r[0]() - .15);
+    shown.forEach((r, i) => {
+      const y = PY + 92 + rh / 2 + 6 + i * rh, k = pop(t, r[0]() - .15, .4);
+      withAlpha(clamp(k * 1.5), () => {
+        if (i === shown.length - 1 && t < hiUntil) { rr(PX + 18, y - rh / 2 + 5, PW - 36, rh - 10, 16); ctx.fillStyle = C.soft; ctx.fill(); }
+        if (inline) { text(r[1], PX + 40, y, 30, C.ink, 800, 'left'); text(r[2], PX + PW - 40, y, 40, r[3], 900, 'right'); return; }
+        text(r[1], PX + 40, y - rh * .2, big ? 26 : 23, C.muted, 800, 'left');
+        text(r[2], PX + 40, y + rh * .17, big ? 40 : 32, r[3], 900, 'left');
+      });
+    });
+  });
+}
+function sidePanel(t) {
+  const segs = [
+    ['dc', 'sort', 'AC and DC', IDEAS1, 82, false, false],
+    ['sort', 'transformer', 'AC or DC?', IDEAS2, 120, false, true],
+    ['transformer', 'ex', 'Why the wall gives AC', IDEAS3, 112, false, false],
+    ['ex', 'safety', 'Send 1,200 W down a line', ROWS1, 112, false, false],
+    ['safety', 'pause', 'Stay safe', SAFE, 130, true, false]
+  ];
+  segs.forEach(([l0, l1, title, rows, rh, big, inline]) => {
+    const a = win(t, T(l0) - .1, T(l1) - .2, .4, .3);
+    if (a > 0) rowsPanel(t, title, rows, rh, big, a, T(l1), inline);
+  });
+  if (t >= T('ex') && t < T('safety')) sparkles(PX + PW - 140, PY + 92 + 62 + 3 * 112, 80, t, Q.s4);
+  const aD = win(t, T('pause'), T('mistakes') - .2, .4, .4);
+  if (aD > 0) {
+    if (t < T('ans1')) withAlpha(aD, () => {
+      card(PX, PY, PW, PH, 30);
+      text('Your turn', PX + PW / 2, PY + 46, 31, C.accent, 900);
+      ctx.fillStyle = C.line; ctx.fillRect(PX + 30, PY + 82, PW - 60, 3);
+      text('Heater: 1,500 W', PX + PW / 2, PY + 200, 50, C.res, 900);
+      text('Outlet: 120 V', PX + PW / 2, PY + 290, 50, C.volt, 900);
+      text('Current = ?', PX + PW / 2, PY + 380, 52, C.amp, 900);
+      withAlpha(prog(t, E('pause') - .3, .4), () => text('Pause and try it!', PX + PW / 2, PY + 520, 52, C.bad, 900));
+    });
+    else { rowsPanel(t, 'Your turn: 1,500 W at 120 V', ROWS2, 150, true, aD, T('mistakes')); sparkles(PX + PW - 200, PY + 92 + 81 + 150, 80, t, Q.a2); }
+  }
+}
+
+/* ---------- left stage ---------- */
+const SX = 60, SY = 240, SW = 980, SH = 680, CX = SX + SW / 2, CYs = SY + 340;
+const SCENES = [
+  ['dc', 'dc', 'ac', 'DC: direct current'],
+  ['ac', 'ac', 'sort', 'AC: alternating current'],
+  ['sort', 'sort', 'transformer', 'Sort the devices'],
+  ['transformer', 'transformer', 'power', 'The transformer'],
+  ['power', 'power', 'ex', 'Power = voltage × current'],
+  ['lines', 'ex', 'grid', 'Same power, two voltages'],
+  ['grid', 'grid', 'safety', 'From power plant to home'],
+  ['safety', 'safety', 'pause', 'Safety first'],
+  ['yourturn', 'pause', 'mistakes', 'Your turn']
+];
+function stage(t) {
+  const a = win(t, T('dc') - .2, T('mistakes') - .2, .4, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    card(SX, SY, SW, SH, 30);
+    SCENES.forEach(([k, l0, l1, title]) => {
+      const s = win(t, T(l0) - .25, T(l1) - .15, .35, .3); if (s <= 0) return;
+      withAlpha(s, () => {
+        text(title, CX, SY + 50, 36, C.accent, 900);
+        ctx.fillStyle = C.line; ctx.fillRect(SX + 40, SY + 88, SW - 80, 3);
+        ctx.save(); ctx.beginPath(); rr(SX, SY + 92, SW, SH - 100, 0); ctx.clip();
+        ctx.translate(CX, CYs); SCENE_FN[k](t); ctx.restore();
+      });
+    });
+  });
+}
+const SCENE_FN = {
+  dc(t) {
+    batteryIcon(-340, -170, .8);
+    chargeStrip(-240, 420, -170, t, 'dc');
+    arrow(250, -220, 380, -220, C.amp, 6, 20); text('one way', 240, -220, 26, C.amp, 900, 'right');
+    const srcs = [[Q.dcBat, 'battery'], [Q.dcSolar, 'solar cell'], [Q.dcUsb, 'USB port']];
+    srcs.forEach(([c, s], i) => withAlpha(prog(t, c - .2, .4) * (1 - prog(t, T('dcgraph') - .2, .4)), () => pill(s, -260 + i * 260, 0, 32, C.voltSoft, C.volt, 24, 64)));
+    withAlpha(prog(t, T('dcgraph') - .2, .4), () => vtGraph(-30, 90, 760, 220, t, 'dc', prog(t, Q.dcFlat - .5, 1.2), 'about 1.5 V'));
+  },
+  ac(t) {
+    outletIcon(-370, -150, .55);
+    chargeStrip(-280, 420, -170, t, 'ac');
+    withAlpha(prog(t, Q.acBack - .2, .4), () => { arrow(60, -225, 200, -225, C.res, 6, 20); arrow(-20, -225, -160, -225, C.res, 6, 20); text('back and forth', 20, -255, 26, C.res, 900); });
+    withAlpha(prog(t, T('acgraph') - .2, .4), () => vtGraph(-30, 70, 760, 220, t, 'ac', prog(t, Q.acWave - .5, 1.6), ''));
+    withAlpha(prog(t, Q.acBelow - .2, .4), () => text('below zero = reversed', -195, 200, 26, C.res, 900));
+    withAlpha(prog(t, Q.us120 - .3, .4), () => pill('US outlet: about 120 V, 60 Hz', 190, 240, 28, C.resSoft, C.res, 20, 56));
+    withAlpha(prog(t, Q.hzFlip - .2, .4), () => pill('120 flips per second!', 0, -100, 28, C.white, C.amp, 20, 56));
+  },
+  sort(t) {
+    // two bins
+    [[-220, 'DC', C.volt, C.voltSoft], [220, 'AC', C.res, C.resSoft]].forEach(([x, s, col, soft]) => {
+      ctx.beginPath(); ctx.moveTo(x - 170, 20); ctx.lineTo(x - 140, 220); ctx.lineTo(x + 140, 220); ctx.lineTo(x + 170, 20); ctx.closePath();
+      ctx.fillStyle = soft; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = col; ctx.stroke();
+      text(s, x, 180, 60, col, 900);
+    });
+    const items = [[Q.soFlash, 'flashlight', -220, 60], [Q.soPhone, 'phone', -220, 120], [Q.soToast, 'toaster', 220, 60]];
+    items.forEach(([c, s, x, y]) => {
+      const k = easeOut(prog(t, c - .2, .7)); if (k <= 0) return;
+      withAlpha(clamp(k * 3), () => pill(s, x, lerp(-200, y, k), 32, C.white, C.ink, 24, 60));
+    });
+    withAlpha(win(t, T('adapter') - .2, T('transformer'), .4, .3), () => {
+      ctx.fillStyle = 'rgba(255,255,255,.92)'; ctx.fillRect(-490, -260, 980, 250);
+      rr(-90, -200, 180, 120, 20); ctx.fillStyle = C.ink; ctx.fill(); text('charger', 0, -140, 30, C.white, 900);
+      const k = prog(t, Q.adConv - .5, 1);
+      ctx.strokeStyle = C.res; ctx.lineWidth = 6; ctx.beginPath();
+      for (let i = 0; i <= 60; i++) { const x = -420 + i * 5, y = -140 - Math.sin(i / 60 * Math.PI * 6 - t * 6) * 40; i ? ctx.lineTo(x, y) : ctx.moveTo(x, y); } ctx.stroke();
+      text('AC in', -270, -60, 28, C.res, 900);
+      withAlpha(k, () => { ctx.strokeStyle = C.volt; ctx.beginPath(); ctx.moveTo(120, -160); ctx.lineTo(420, -160); ctx.stroke(); text('DC out', 270, -60, 28, C.volt, 900); });
+    });
+  },
+  transformer(t) {
+    // iron core with two coils: few turns in, many turns out
+    ctx.lineWidth = 34; ctx.strokeStyle = '#9aa4a8'; rr(-170, -170, 340, 280, 10); ctx.stroke();
+    const coil = (x, n, col) => { ctx.strokeStyle = col; ctx.lineWidth = 7;
+      for (let i = 0; i < n; i++) { const y = -130 + i * (200 / n); ctx.beginPath(); ctx.ellipse(x, y + 100 / n, 34, 9, 0, 0, 7); ctx.stroke(); } };
+    coil(-170, 4, C.res); coil(170, 12, C.volt);
+    const k = prog(t, Q.trStep - .3, .5);
+    withAlpha(k, () => {
+      text('120 V in', -230, -30, 34, C.res, 900, 'right');
+      text('12,000 V out', 230, -30, 34, C.volt, 900, 'left');
+      pill('step up ↑', 0, 190, 32, C.soft, C.accent, 24, 62);
+    });
+    for (let i = 0; i < 3; i++) withAlpha(.5 + .5 * Math.sin(t * 6 + i), () => arrow(-90 + i * 60, -30, -55 + i * 60, -30, C.amp, 5, 14));
+    withAlpha(prog(t, Q.trChange - .3, .4), () => pill('needs changing current: AC!', 0, -235, 28, C.resSoft, C.res, 20, 56));
+    withAlpha(prog(t, T('loss') - .2, .4), () => {
+      ctx.fillStyle = 'rgba(255,255,255,.94)'; ctx.fillRect(-490, -270, 980, 520);
+      const hot = .5 + .5 * Math.sin(t * 5);
+      ctx.save(); ctx.globalAlpha *= .35 + .3 * hot; ctx.strokeStyle = '#ff7a2f'; ctx.lineWidth = 46; ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(-380, -20); ctx.lineTo(380, -20); ctx.stroke(); ctx.restore();
+      wire([[-400, -20], [400, -20]], C.wire, 12);
+      flow([[-400, -20], [400, -20]], t, 220, 10, 40);
+      for (let i = 0; i < 6; i++) { const ph = (t * .6 + i / 6) % 1; withAlpha((1 - ph) * .8, () => text('〰', -300 + i * 120, -70 - ph * 120, 34, '#ff7a2f', 900)); }
+      text('big current = hot wire = wasted energy', 0, 120, 32, C.bad, 900);
+    });
+  },
+  power(t) {
+    text('P = V × I', 0, -120, 110, C.amp, 900);
+    text('power (W) = voltage (V) × current (A)', 0, -10, 30, C.muted, 800);
+    withAlpha(prog(t, Q.poLess - .5, .5), () => {
+      text('same P:', -300, 120, 40, C.ink, 900, 'right');
+      text('V ↑', -150, 120, 56, C.volt, 900); text('→', 0, 120, 50, C.muted, 900); text('I ↓', 150, 120, 56, C.amp, 900);
+    });
+  },
+  lines(t) {
+    const tower = (x, y) => { ctx.strokeStyle = C.muted; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(x - 24, y + 70); ctx.lineTo(x, y - 20); ctx.lineTo(x + 24, y + 70); ctx.moveTo(x - 30, y - 6); ctx.lineTo(x + 30, y - 6); ctx.stroke(); };
+    const rows = [[-130, '120 V', Q.s1, '10 A', 10], [110, '12,000 V', Q.s2, '0.1 A', .1]];
+    rows.forEach(([y, v, c, cur, I], i) => {
+      withAlpha(prog(t, T('ex') + .3 + i * .4, .4), () => {
+        [-380, 380].forEach(x => tower(x, y));
+        const hot = I > 1 ? prog(t, Q.s4 - .3, .5) : 0;
+        if (hot > 0) withAlpha(hot * (.35 + .25 * Math.sin(t * 5)), () => { ctx.strokeStyle = '#ff7a2f'; ctx.lineWidth = 40; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(-380, y - 6); ctx.lineTo(380, y - 6); ctx.stroke(); });
+        wire([[-380, y - 6], [380, y - 6]], C.wire, I > 1 ? 9 : 5);
+        text(v, -440, y - 60, 32, C.volt, 900, 'left');
+        text('1,200 W', 440, y - 60, 28, C.muted, 800, 'right');
+        const on = prog(t, c - .3, .4);
+        withAlpha(on, () => { flow([[-380, y - 6], [380, y - 6]], t, I > 1 ? 200 : 25, 9, I > 1 ? 34 : 90); badge(cur, 0, y + 50, 34, C.amp, C.white); });
+        if (I > 1) withAlpha(prog(t, Q.s4 - .3, .4), () => text('hot! lots of energy lost', 0, y + 110, 26, C.bad, 900));
+        else withAlpha(prog(t, Q.s4 - .3, .4), () => text('cool: 10,000 times less heat', 0, y + 110, 26, C.good, 900));
+      });
+    });
+    withAlpha(win(t, Q.s3 - .2, T('s4'), .3, .3), () => pill('100 times less current', 0, -5, 30, C.voltSoft, C.volt, 22, 58));
+  },
+  grid(t) {
+    const pts = [[-400, 'power plant'], [-200, 'step up'], [40, 'long lines'], [250, 'step down'], [410, 'home']];
+    const k = prog(t, T('grid'), 3.2);
+    wire([[-400, 0], [lerp(-400, 410, k), 0]], C.wire, 6);
+    if (k > .05) flow([[-400, 0], [lerp(-400, 410, k), 0]], t, 60, 7, 60);
+    pts.forEach(([x, s], i) => withAlpha(prog(t, T('grid') + i * .6, .4), () => {
+      ctx.beginPath(); ctx.arc(x, 0, 46, 0, 7); ctx.fillStyle = i === 1 || i === 3 ? C.soft : C.white; ctx.fill(); ctx.lineWidth = 5; ctx.strokeStyle = C.accent; ctx.stroke();
+      text(['⚡', '↑', '〰', '↓', '⌂'][i], x, 2, 40, C.accent, 900);
+      text(s, x, i % 2 ? -80 : 80, 26, C.ink, 900);
+    }));
+    withAlpha(prog(t, Q.grUp - .2, .4), () => text('up to hundreds of thousands of volts', -80, 170, 26, C.volt, 800));
+    withAlpha(prog(t, Q.grDown - .3, .4), () => text('120 V at the outlet', 300, -170, 26, C.res, 800));
+  },
+  safety(t) {
+    outletIcon(-270, -20, .85, prog(t, Q.sa2Poke - .2, .4));
+    // water drop
+    withAlpha(prog(t, Q.sa2Water - .2, .4), () => {
+      ctx.beginPath(); ctx.moveTo(20, -130); ctx.bezierCurveTo(-30, -60, -40, -20, 20, 30); ctx.bezierCurveTo(80, -20, 70, -60, 20, -130); ctx.fillStyle = C.volt; ctx.fill();
+      text('water + electricity = danger', 20, 90, 26, C.volt, 900);
+    });
+    withAlpha(prog(t, Q.saBody - .3, .4) * (1 - prog(t, Q.sa2Poke - .5, .3)), () => pill('current through the body hurts', 0, -205, 30, C.badSoft, C.bad, 22, 60));
+    withAlpha(prog(t, Q.saDeadly - .2, .4) * (1 - prog(t, Q.sa2Poke - .5, .3)), () => text('⚠', 300, -30, 120, C.bad, 900));
+    withAlpha(prog(t, Q.gfOut - .3, .4), () => at(300, -10, 1, () => {
+      rr(-90, -130, 180, 260, 24); ctx.fillStyle = '#f1ece3'; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = C.line; ctx.stroke();
+      [-75, 75].forEach(oy => { rr(-48, oy - 40, 96, 80, 28); ctx.fillStyle = C.white; ctx.fill(); ctx.fillStyle = C.ink; ctx.fillRect(-24, oy - 16, 8, 26); ctx.fillRect(16, oy - 16, 8, 26); });
+      rr(-60, -22, 56, 40, 8); ctx.fillStyle = C.ink; ctx.fill(); text('TEST', -32, -2, 16, C.white, 900);
+      rr(4, -22, 56, 40, 8); ctx.fillStyle = C.bad; ctx.fill(); text('RESET', 32, -2, 15, C.white, 900);
+      text('GFCI', 0, 170, 32, C.good, 900);
+    }));
+  },
+  yourturn(t) {
+    // a space heater plugged into an outlet
+    outletIcon(-330, -30, .7);
+    wire([[-300, 40], [-300, 160], [60, 160], [60, 100]], C.wire, 7);
+    rr(-60, -170, 260, 270, 24); ctx.fillStyle = C.ink; ctx.fill();
+    for (let i = 0; i < 4; i++) { const glow = .6 + .4 * Math.sin(t * 4 + i); ctx.fillStyle = `rgba(255,122,47,${glow})`; rr(-30 + i * 55, -130, 30, 180, 12); ctx.fill(); }
+    text('1,500 W', 70, 220, 34, C.res, 900);
+    text('120 V', -330, -140, 32, C.volt, 900);
+    pill(t >= Q.a2 ? 'I = 12.5 A' : 'I = ?', 70, -225, 38, C.white, C.amp, 26, 72);
+    sparkles(70, -225, 120, t, Q.a2);
+  }
+};
+
+/* ---------- mistakes, recap and end cards ---------- */
+function hookCard(t) {
+  const a = win(t, 0, T('dc') - .1, .3, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    const k = pop(t, T('hook') - .3, .7);
+    at(W / 2, 300, k, () => {
+      text('AC vs DC', 0, -50, 120, C.ink, 900);
+      text('Where Power Comes From', 0, 60, 60, C.accent, 900);
+    });
+    withAlpha(prog(t, Q.hookBat - .3, .4), () => { batteryIcon(W / 2 - 330, 640, 1.2); text('DC', W / 2 - 330, 760, 52, C.volt, 900); });
+    withAlpha(prog(t, Q.hookOut - .3, .4), () => { outletIcon(W / 2 + 330, 630, .75); text('AC', W / 2 + 330, 760, 52, C.res, 900); });
+    withAlpha(prog(t, Q.hookDiff - .3, .4), () => text('vs', W / 2, 640, 60, C.muted, 900));
+  });
+}
+function mistakesCard(t) {
+  const a = win(t, T('mistakes') - .1, T('recap') - .1, .4, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    card(150, 170, 1620, 740, 36);
+    text('2 common mistakes', W / 2, 250, 58, C.bad, 900);
+    const rows = [
+      [T('m1'), Q.m1Wrong, Q.m1Right, 'Thinking AC charges travel from the plant', 'charges ride from the plant', 'charges wiggle back and forth'],
+      [T('m2'), Q.m2Wrong, Q.m2Right, 'Thinking high voltage means more current', 'higher V → more I', 'same power: higher V → less I']
+    ];
+    rows.forEach(([t0, tw0, tr0, title, wrong, right], i) => {
+      const y = 380 + i * 270, k = pop(t, t0 - .1, .45);
+      withAlpha(clamp(k * 1.4), () => {
+        text(`${i + 1}. ${title}`, 230, y, 40, C.ink, 900, 'left');
+        at(560, y + 105, pop(t, tw0 - .2, .4), () => {
+          rr(-330, -48, 660, 96, 22); ctx.fillStyle = C.badSoft; ctx.fill();
+          text(wrong, 30, 2, 36, C.bad, 900);
+          ctx.strokeStyle = C.bad; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(30 - tw(wrong, 36) / 2, 2); ctx.lineTo(30 + tw(wrong, 36) / 2, 2); ctx.stroke();
+          text('✗', -290, 2, 46, C.bad, 900);
+        });
+        at(1340, y + 105, pop(t, tr0 - .2, .4), () => {
+          rr(-360, -48, 720, 96, 22); ctx.fillStyle = C.soft; ctx.fill();
+          text(right, 30, 2, 36, C.good, 900); text('✓', -320, 2, 46, C.good, 900);
+        });
+        sparkles(1340, y + 105, 120, t, tr0);
+      });
+    });
+  });
+}
+function recapCard(t) {
+  const a = win(t, T('recap') - .1, T('cta') - .1, .4, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    card(260, 170, 1400, 740, 36);
+    text('Recap: AC vs DC', W / 2, 250, 54, C.ink, 900);
+    const rows = [[Q.r1, 'DC flows one way', 'flat line on a voltage–time graph', C.volt], [Q.r2, 'AC flips back and forth', 'a wave · US outlets ≈ 120 V, 60 Hz', C.res],
+      [Q.r3, 'Transformers step voltage up', 'high voltage, low current, less heat lost', C.accent], [Q.r4, 'Chargers turn AC into DC', 'for phones, laptops and more', C.good]];
+    rows.forEach(([cue, s, sub, col], i) => {
+      const k = pop(t, cue - .2, .45), y = 370 + i * 130;
+      at(420, y, k, () => { ctx.beginPath(); ctx.arc(0, 0, 40, 0, 7); ctx.fillStyle = col; ctx.fill(); text(String(i + 1), 0, 2, 40, C.white, 900); });
+      withAlpha(k, () => { text(s, 490, y - 20, 46, C.ink, 900, 'left'); text(sub, 490, y + 30, 30, C.muted, 800, 'left'); });
+    });
+  });
+}
+function ctaCard(t) {
+  const a = prog(t, T('cta') - .1, .5); if (a <= 0) return;
+  withAlpha(a, () => {
+    card(360, 260, 1200, 520, 36);
+    text('Practice more, free', W / 2, 360, 60, C.ink, 900);
+    text('interactive games · no sign-up', W / 2, 440, 36, C.muted, 800);
+    pill('pinkdragon09.github.io/kids_learning_games', W / 2, 560, 40, C.soft, C.accent, 34, 84);
+    text('Circuit Lab · Episode 3', W / 2, 690, 34, C.accent, 900);
+  });
+}
+
+function scenes(t) {
+  hookCard(t); planStrip(t); stage(t); sidePanel(t);
+  mistakesCard(t); recapCard(t); ctaCard(t);
+}
+const EPISODE = 3, SHOW_TITLE = 'AC vs DC: Where Power Comes From';
+function partLabel(t) {
+  return t < T('transformer') - .2 ? 'Part 1 · AC and DC' : t < T('ex') - .2 ? 'Part 2 · Why AC?' : t < T('safety') - .2 ? 'Part 3 · Worked example'
+    : t < T('pause') - .2 ? 'Safety' : t < T('mistakes') ? 'Part 4 · Your turn' : t < T('recap') ? 'Common mistakes' : 'Recap';
+}
+const PREVIEW_T = () => T('s4') + 2;
+
+/* ---------- drawing primitives ---------- */
+function rr(x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+function text(s, x, y, size, color = C.ink, weight = 800, align = 'center') {
+  ctx.font = `${weight} ${size}px ${FONT}`; ctx.fillStyle = color;
+  ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y);
+}
+function tw(s, size, weight = 800) { ctx.font = `${weight} ${size}px ${FONT}`; return ctx.measureText(s).width; }
+function withAlpha(a, fn) { if (a <= 0.001) return; ctx.save(); ctx.globalAlpha *= clamp(a); fn(); ctx.restore(); }
+function at(x, y, s, fn) { if (s <= 0.001) return; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); fn(); ctx.restore(); }
+function pill(s, x, y, size, bg, fg, padX = size * .7, h = size * 1.8, align = 'center') {
+  const w = tw(s, size) + padX * 2, x0 = align === 'left' ? x : x - w / 2;
+  rr(x0, y - h / 2, w, h, h / 2); ctx.fillStyle = bg; ctx.fill(); text(s, x0 + w / 2, y + size * .04, size, fg);
+  return w;
+}
+function card(x, y, w, h, r = 28, fill = C.white) {
+  ctx.save(); ctx.shadowColor = 'rgba(10,50,40,.12)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 8;
+  rr(x, y, w, h, r); ctx.fillStyle = fill; ctx.fill(); ctx.restore();
+}
+function star(r, color) {
+  ctx.beginPath();
+  for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, rad = i % 2 ? r * .42 : r; ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad); }
+  ctx.closePath(); ctx.fillStyle = color; ctx.fill();
+}
+function sparkles(x, y, r, t, t0, n = 8) {
+  const k = prog(t, t0, .9); if (k <= 0 || k >= 1) return;
+  for (let i = 0; i < n; i++) {
+    const a = i / n * Math.PI * 2 + .3, d = r * (.6 + .7 * easeOut(k));
+    withAlpha(1 - k, () => at(x + Math.cos(a) * d, y + Math.sin(a) * d, 1 - k * .5, () => star(14, C.gold)));
+  }
+}
+
+/* ---------- circuit parts ---------- */
+function wire(pts, color = C.wire, lw = 8) {
+  ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
+}
+// zigzag resistor between (x1,y1) and (x2,y2); covers its own stretch of wire
+function resistor(x1, y1, x2, y2, label, opt = {}) {
+  const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, nx = -uy, ny = ux, n = 6, amp = 26;
+  ctx.strokeStyle = C.bg; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  if (opt.glow) { ctx.save(); ctx.globalAlpha *= opt.glow; ctx.strokeStyle = opt.glowColor || C.gold; ctx.lineWidth = 44; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.restore(); }
+  ctx.strokeStyle = opt.color || C.res; ctx.lineWidth = 8; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x1, y1);
+  for (let i = 0; i < n; i++) { const k = (i + .5) / n, s = i % 2 ? -1 : 1; ctx.lineTo(x1 + dx * k + nx * amp * s, y1 + dy * k + ny * amp * s); }
+  ctx.lineTo(x2, y2); ctx.stroke();
+  if (label) {
+    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, off = opt.labelOff || 58;
+    const lx = mx + (opt.labelSide === 'left' ? -1 : 1) * Math.abs(nx) * off + (Math.abs(nx) < .5 ? 0 : 0),
+          ly = my + (Math.abs(ny) > .5 ? -off : 0);
+    text(label, Math.abs(ny) > .5 ? mx : lx, Math.abs(ny) > .5 ? ly : my, opt.size || 44, opt.color || C.res, 900, Math.abs(ny) > .5 ? 'center' : (opt.labelSide === 'left' ? 'right' : 'left'));
+  }
+}
+function battery(x, y, label) {   // vertical, + on top
+  ctx.fillStyle = C.bg; ctx.fillRect(x - 60, y - 40, 120, 80);
+  ctx.strokeStyle = C.ink; ctx.lineCap = 'round';
+  ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(x - 52, y - 16); ctx.lineTo(x + 52, y - 16); ctx.stroke();
+  ctx.lineWidth = 13; ctx.beginPath(); ctx.moveTo(x - 26, y + 16); ctx.lineTo(x + 26, y + 16); ctx.stroke();
+  text('+', x + 70, y - 22, 40, C.amp, 900);
+  if (label) text(label, x - 78, y, 46, C.volt, 900, 'right');
+}
+// charge dots moving along a polyline, speed in px/s
+function flow(pts, t, speed, r = 9, spacing = 56, color = C.amp) {
+  if (speed <= 0) return;
+  const seg = []; let tot = 0;
+  for (let i = 0; i < pts.length - 1; i++) { const l = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); seg.push(l); tot += l; }
+  const off = ((t * speed) % spacing + spacing) % spacing;
+  ctx.fillStyle = color;
+  for (let d = off; d < tot; d += spacing) {
+    let k = 0, acc = 0; while (k < seg.length - 1 && acc + seg[k] < d) { acc += seg[k]; k++; }
+    const f = (d - acc) / seg[k];
+    ctx.beginPath(); ctx.arc(pts[k][0] + (pts[k + 1][0] - pts[k][0]) * f, pts[k][1] + (pts[k + 1][1] - pts[k][1]) * f, r, 0, 7); ctx.fill();
+  }
+}
+function badge(s, x, y, size, color, bg, a = 1) { withAlpha(a, () => pill(s, x, y, size, bg, color, size * .55, size * 1.7)); }
+
+/* ---------- background and header ---------- */
+function background(t) {
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, C.bg); g.addColorStop(1, C.bg2);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 12; i++) {
+    const x = (i * 337 + 80) % W, y = (i * 211 + 120 + t * 9 * (1 + i % 3)) % H;
+    ctx.beginPath(); ctx.arc(x, y, 9 + (i % 4) * 6, 0, 7); ctx.fillStyle = 'rgba(23,104,81,.05)'; ctx.fill();
+  }
+}
+function header(t) {
+  ctx.fillStyle = C.accent; ctx.fillRect(0, 0, W * clamp(t / TL.duration), 8);
+  pill(`CIRCUIT LAB  ·  EPISODE ${EPISODE}`, 60, 62, 22, C.soft, C.accent, 18, 44, 'left');
+  text(SHOW_TITLE, 420, 63, 34, C.ink, 900, 'left');
+  const part = partLabel(t);
+  text(part, W - 60, 63, 28, C.muted, 800, 'right');
+}
+
+/* ---------- captions ---------- */
+const CAPS = TL.lines.map(l => {
+  const words = l.text.split(/\s+/), nW = l.words.length;
+  const times = words.map((_, k) => nW ? l.words[Math.min(nW - 1, Math.floor(k * nW / words.length))].t : l.start);
+  const chunks = []; let cur = [];
+  words.forEach((w, k) => {
+    cur.push(k);
+    if (cur.length >= 11 || (/[.!?]$/.test(w) && cur.length >= 3) || k === words.length - 1) { chunks.push(cur); cur = []; }
+  });
+  return { l, words, times, chunks };
+});
+const CY = 1000;
+function captionCard() {
+  ctx.save(); ctx.shadowColor = 'rgba(10,50,40,.12)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 6;
+  rr(120, CY - 52, W - 240, 104, 34); ctx.fillStyle = 'rgba(255,255,255,.97)'; ctx.fill(); ctx.restore();
+}
+function captions(t) {
+  if (t >= Q.countStart - .2 && t < T('ans1')) {
+    const a = win(t, Q.countStart - .2, T('ans1') + .05, .2, .2);
+    const per = (Q.countEnd - Q.countStart) / 3, k = Math.floor((t - Q.countStart) / per);
+    withAlpha(a, () => {
+      captionCard();
+      if (t < Q.countStart) { text('Think…', W / 2, CY, 48, C.muted, 800); return; }
+      const n = 3 - clamp(k, 0, 2), f = ((t - Q.countStart) % per) / per;
+      text('Pause and solve!', W / 2 - 120, CY, 44, C.bad, 900, 'right');
+      ctx.lineWidth = 10; ctx.strokeStyle = C.soft; ctx.beginPath(); ctx.arc(W / 2 + 40, CY, 38, 0, 7); ctx.stroke();
+      ctx.strokeStyle = C.accent; ctx.beginPath(); ctx.arc(W / 2 + 40, CY, 38, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - f)); ctx.stroke();
+      at(W / 2 + 40, CY + 2, backOut(clamp(f * 3)), () => text(String(n), 0, 0, 50, C.ink, 900));
+    });
+    return;
+  }
+  const cap = CAPS.find((c, i) => t >= c.l.start - .15 && t < (CAPS[i + 1] ? CAPS[i + 1].l.start - .15 : TL.duration));
+  if (!cap || t > cap.l.end + .6) return;
+  let ci = 0; cap.chunks.forEach((ch, i) => { if (t >= cap.times[ch[0]] - .05) ci = i; });
+  const ch = cap.chunks[ci];
+  const a = Math.min(prog(t, cap.l.start - .15, .2), 1 - prog(t, cap.l.end + .3, .3));
+  withAlpha(a, () => {
+    captionCard();
+    let size = 44; while (tw(ch.map(k => cap.words[k]).join(' '), size) > W - 320 && size > 28) size -= 2;
+    const full = ch.map(k => cap.words[k]).join(' '); let x = W / 2 - tw(full, size) / 2;
+    ch.forEach(k => {
+      const said = t >= cap.times[k] - .02;
+      text(cap.words[k], x, CY + 2, size, said ? C.accent : C.ink, 800, 'left');
+      x += tw(cap.words[k] + ' ', size);
+    });
+  });
+}
+
+/* ---------- frame ---------- */
+function renderAt(t) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+  background(t); header(t);
+  scenes(t);
+  captions(t);
+}
+window.renderAt = renderAt;
+window.frameJPEG = q => cv.toDataURL('image/jpeg', q || .92);
+
+/* ---------- browser preview ---------- */
+const params = new URLSearchParams(location.search);
+if (params.has('render')) {
+  document.body.classList.add('render');
+} else {
+  const voice = document.getElementById('voice'); let start = null;
+  renderAt(params.has('t') ? +params.get('t') : PREVIEW_T());
+  document.getElementById('play').onclick = () => {
+    document.body.classList.add('playing'); voice.currentTime = 0; voice.play().catch(() => {});
+    start = performance.now();
+    (function loop() {
+      const t = voice.paused || !isFinite(voice.duration) ? (performance.now() - start) / 1000 : voice.currentTime;
+      renderAt(Math.min(t, TL.duration));
+      if (t < TL.duration) requestAnimationFrame(loop); else document.body.classList.remove('playing');
+    })();
+  };
+}
+</script>
+</body>
+</html>

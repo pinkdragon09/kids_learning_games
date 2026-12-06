@@ -1,0 +1,19 @@
+{
+  "title": "AC vs DC: Where Power Comes From ⚡ Circuit Lab",
+  "description": "What's the difference between the electricity from a battery and from a wall outlet? Learn DC and AC, why power lines use high voltage, and how to stay safe.\n\nCHAPTERS (fill in from timeline.json after narration)\n\n⚡ DC flows one way (batteries, solar cells, USB) and is a flat line on a voltage–time graph. AC flips back and forth and is a wave; US outlets are about 120 V at 60 Hz (120 reversals per second).\nWhy AC: transformers step voltage up and down. Same power, higher voltage → less current → less heat lost.\nWorked example: 1,200 W at 120 V needs 10 A; at 12,000 V only 0.1 A (100 times less current, 10,000 times less wire heating).\nYour turn: a 1,500 W heater on a 120 V outlet → 1,500 ÷ 120 = 12.5 A.\nSafety: current through your body is what hurts; never poke into outlets; keep electricity away from water; ground fault (GFCI) outlets cut the power fast.\n\n🎮 Practice free with interactive games (no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/\n\n🔌 Logic Lab, the Circuit Lab digital logic tutorial:\nhttps://pinkdragon09.github.io/kids_learning_games/science-olympiad/circuit-lab/logic-lab.html\n\nOriginal practice material. Not affiliated with or endorsed by Science Olympiad, Inc.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#CircuitLab #ScienceOlympiad #Physics #Electricity #ACvsDC",
+  "tags": [
+    "AC vs DC",
+    "alternating current",
+    "direct current",
+    "transformer",
+    "power lines",
+    "electrical safety",
+    "GFCI",
+    "Circuit Lab",
+    "Science Olympiad",
+    "physics",
+    "electricity"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

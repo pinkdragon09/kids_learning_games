@@ -1,0 +1,149 @@
+{
+  "title": "AC vs DC: Where Power Comes From",
+  "size": [
+    1920,
+    1080
+  ],
+  "lead": 0.6,
+  "gap": 0.9,
+  "tail": 3.0,
+  "lines": [
+    {
+      "id": "hook",
+      "text": "Your remote's battery and your wall outlet both give electricity. But they work in very different ways."
+    },
+    {
+      "id": "dc",
+      "text": "First, DC, or direct current. Charges flow one way only, like from a battery, a solar cell, or a USB port."
+    },
+    {
+      "id": "dcgraph",
+      "text": "On a graph of voltage over time, DC is a flat line. A battery stays at about one point five volts.",
+      "after": 1.0
+    },
+    {
+      "id": "ac",
+      "text": "Now, AC, or alternating current. The charges move back and forth, reversing direction many times every second."
+    },
+    {
+      "id": "acgraph",
+      "text": "On a graph, AC is a wave. The voltage rises, drops below zero, and comes back, over and over."
+    },
+    {
+      "id": "us",
+      "text": "In the United States, wall outlets give about one hundred twenty volts, at sixty cycles per second."
+    },
+    {
+      "id": "hz",
+      "text": "Sixty cycles per second is called sixty hertz. That means the current flips direction one hundred twenty times every second!",
+      "after": 1.0
+    },
+    {
+      "id": "sort",
+      "text": "Let's sort some devices. A flashlight and a phone run on batteries, so they use DC. A toaster runs on AC."
+    },
+    {
+      "id": "adapter",
+      "text": "But most electronics need DC. That's why a phone or laptop charger converts AC from the wall into DC.",
+      "after": 1.0
+    },
+    {
+      "id": "transformer",
+      "text": "Why does the wall give AC? Because of transformers, which step voltage up or down. They only work with changing current."
+    },
+    {
+      "id": "loss",
+      "text": "Power lines waste energy as heat, and more current means more heat."
+    },
+    {
+      "id": "power",
+      "text": "Remember, power equals voltage times current. For the same power, a higher voltage needs less current.",
+      "after": 1.0
+    },
+    {
+      "id": "ex",
+      "text": "Let's try it. We want to send one thousand two hundred watts down a power line.",
+      "after": 1.2
+    },
+    {
+      "id": "s1",
+      "text": "Step one: current equals power divided by voltage. At one hundred twenty volts, that's ten amps.",
+      "after": 1.0
+    },
+    {
+      "id": "s2",
+      "text": "Step two: now use twelve thousand volts. Divide again, and the current is only zero point one amps.",
+      "after": 1.0
+    },
+    {
+      "id": "s3",
+      "text": "Step three: compare. Ten amps is one hundred times more current than zero point one amps!",
+      "after": 1.0
+    },
+    {
+      "id": "s4",
+      "text": "In the same wire, heating depends on current squared. So the high voltage line wastes ten thousand times less energy.",
+      "after": 1.2
+    },
+    {
+      "id": "grid",
+      "text": "So power plants step the voltage way up for the trip, and transformers near your home step it back down.",
+      "after": 1.0
+    },
+    {
+      "id": "safety",
+      "text": "Now, safety. It's the current through your body that hurts, and a wall outlet can push a deadly current."
+    },
+    {
+      "id": "safety2",
+      "text": "Never poke anything into an outlet, and keep electricity away from water. Wet skin lets much more current flow."
+    },
+    {
+      "id": "gfci",
+      "text": "Outlets near sinks are ground fault outlets. They sense leaking current and cut the power in a split second.",
+      "after": 1.0
+    },
+    {
+      "id": "pause",
+      "text": "Your turn! A heater uses one thousand five hundred watts on a one hundred twenty volt outlet. Pause and find the current.",
+      "after": 7.0
+    },
+    {
+      "id": "ans1",
+      "text": "Current equals power divided by voltage. So divide one thousand five hundred by one hundred twenty.",
+      "after": 1.0
+    },
+    {
+      "id": "ans2",
+      "text": "The answer is twelve point five amps. That's close to the fifteen amp limit of many home circuits.",
+      "after": 1.2
+    },
+    {
+      "id": "mistakes",
+      "text": "Before we finish, watch out for two common mistakes."
+    },
+    {
+      "id": "m1",
+      "text": "The first mistake is thinking AC charges travel from the power plant to you. They really just wiggle back and forth.",
+      "after": 1.0
+    },
+    {
+      "id": "m2",
+      "text": "The second mistake is thinking high voltage lines carry more current. For the same power, they carry less.",
+      "after": 1.2
+    },
+    {
+      "id": "recap",
+      "text": "To recap: DC flows one way and makes a flat graph. AC flips back and forth and makes a wave."
+    },
+    {
+      "id": "recap2",
+      "text": "Transformers make AC great for long trips, and chargers turn it into DC for your devices.",
+      "after": 1.0
+    },
+    {
+      "id": "cta",
+      "text": "Practice more circuits for free with the link below. See you next time!"
+    }
+  ]
+}

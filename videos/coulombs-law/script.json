@@ -1,0 +1,150 @@
+{
+  "title": "Static Electricity & Coulomb's Law",
+  "size": [
+    1920,
+    1080
+  ],
+  "lead": 0.6,
+  "gap": 0.9,
+  "tail": 3.0,
+  "lines": [
+    {
+      "id": "hook",
+      "text": "Rub a balloon on your hair, and it sticks to the wall. Today, let's find out why, and how to calculate the force."
+    },
+    {
+      "id": "atoms",
+      "text": "Everything is made of atoms, with positive protons and negative electrons. Usually, the charges balance out, so objects are neutral."
+    },
+    {
+      "id": "rule",
+      "text": "Charges follow one simple rule. Like charges repel, and opposite charges attract.",
+      "after": 1.0
+    },
+    {
+      "id": "friction",
+      "text": "First, charging by friction. When you rub a balloon on your hair, electrons move from your hair onto the balloon."
+    },
+    {
+      "id": "friction2",
+      "text": "Now the balloon is negative and your hair is positive. That's why your hair reaches toward the balloon.",
+      "after": 1.0
+    },
+    {
+      "id": "conduction",
+      "text": "Next, conduction. Touch a charged object to a neutral metal one. Some charge flows across, so both carry the same charge."
+    },
+    {
+      "id": "induction",
+      "text": "Then, charging by induction. Bring the charged balloon near a wall, without touching it."
+    },
+    {
+      "id": "induction2",
+      "text": "The balloon pushes the wall's electrons back a little, so the nearby surface becomes slightly positive. Opposites attract, and it sticks!",
+      "after": 1.0
+    },
+    {
+      "id": "ground",
+      "text": "Finally, grounding. Connecting a charged object to the Earth lets the extra charge flow away, so it becomes neutral.",
+      "after": 1.0
+    },
+    {
+      "id": "law",
+      "text": "Now, how strong is the force? Coulomb's law says multiply k by both charges, then divide by the distance squared."
+    },
+    {
+      "id": "k",
+      "text": "The constant k is about nine times ten to the ninth. That's nine billion, a huge number!"
+    },
+    {
+      "id": "sci",
+      "text": "Scientific notation is a short way to write zeros. Ten to the ninth is a one followed by nine zeros."
+    },
+    {
+      "id": "micro",
+      "text": "Charges are usually tiny, so we use microcoulombs. One microcoulomb is one millionth of a coulomb.",
+      "after": 1.0
+    },
+    {
+      "id": "q",
+      "text": "Let's try one. Two positive charges of two microcoulombs each sit zero point three meters apart. What is the force?",
+      "after": 1.2
+    },
+    {
+      "id": "s1",
+      "text": "Step one: multiply the charges. Two millionths times two millionths is four times ten to the minus twelve."
+    },
+    {
+      "id": "s2",
+      "text": "Step two: square the distance. Zero point three times zero point three is zero point zero nine.",
+      "after": 1.0
+    },
+    {
+      "id": "s3",
+      "text": "Step three: multiply by k. Nine billion times four times ten to the minus twelve is zero point zero three six.",
+      "after": 1.0
+    },
+    {
+      "id": "s4",
+      "text": "Step four: divide by the distance squared. Zero point zero three six divided by zero point zero nine is zero point four newtons.",
+      "after": 1.2
+    },
+    {
+      "id": "d2",
+      "text": "What if we double the distance? Two squared is four, so the force drops to one quarter, zero point one newtons.",
+      "after": 1.0
+    },
+    {
+      "id": "q2",
+      "text": "But double one charge instead, and the force doubles too, to zero point eight newtons.",
+      "after": 1.0
+    },
+    {
+      "id": "insight",
+      "text": "That's called an inverse square law. Distance matters a lot, because it gets squared.",
+      "after": 1.0
+    },
+    {
+      "id": "pause",
+      "text": "Your turn! Two charges push on each other with nine newtons. If you triple the distance, what's the new force? Pause and solve.",
+      "after": 7.0
+    },
+    {
+      "id": "ans1",
+      "text": "Three times the distance means three squared, which is nine. So the force becomes one ninth as strong.",
+      "after": 1.0
+    },
+    {
+      "id": "ans2",
+      "text": "One ninth of nine newtons is just one newton.",
+      "after": 1.2
+    },
+    {
+      "id": "mistakes",
+      "text": "Before we finish, watch out for two common mistakes."
+    },
+    {
+      "id": "m1",
+      "text": "The first mistake is forgetting to square the distance. Doubling the distance makes the force one quarter, not one half.",
+      "after": 1.0
+    },
+    {
+      "id": "m2",
+      "text": "The second mistake is skipping the micro. Two microcoulombs is two times ten to the minus six coulombs, not just two.",
+      "after": 1.2
+    },
+    {
+      "id": "recap",
+      "text": "To recap: like charges repel, opposites attract, and objects get charged by friction, conduction or induction."
+    },
+    {
+      "id": "recap2",
+      "text": "For Coulomb's law, multiply k by both charges, then divide by the distance squared.",
+      "after": 1.0
+    },
+    {
+      "id": "cta",
+      "text": "Practice more circuits for free with the link below. See you next time!"
+    }
+  ]
+}

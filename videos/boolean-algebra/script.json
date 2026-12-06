@@ -1,0 +1,147 @@
+{
+ "title": "Boolean Algebra and De Morgan's Law",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.9,
+ "tail": 3.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Every logic circuit can be written as a short math sentence. Today, you'll learn Boolean algebra and De Morgan's law."
+  },
+  {
+   "id": "symbols",
+   "text": "In Boolean algebra, a dot means AND, a plus sign means OR, and a bar over a letter means NOT."
+  },
+  {
+   "id": "rows",
+   "text": "When you start from a truth table, look only at the rows where the output is one. Write an AND term for each."
+  },
+  {
+   "id": "terms",
+   "text": "If an input is zero in that row, use its NOT. If it is one, keep the letter. Then join the terms with OR.",
+   "after": 1.0
+  },
+  {
+   "id": "simplify",
+   "text": "Sometimes terms combine. A and B, or A and not B, is just A, because B doesn't matter.",
+   "after": 1.2
+  },
+  {
+   "id": "q1",
+   "text": "Now let's build a gate from its truth table. The output is one only when A and B are different."
+  },
+  {
+   "id": "plan",
+   "text": "The plan: find the rows with output one, write a term for each, then draw the gates.",
+   "after": 1.0
+  },
+  {
+   "id": "s1",
+   "text": "Step one: find the rows with output one. In the first, A is zero and B is one. That gives not A and B.",
+   "after": 1.0
+  },
+  {
+   "id": "s3",
+   "text": "In the other row, A is one and B is zero. That gives A and not B.",
+   "after": 1.0
+  },
+  {
+   "id": "s4",
+   "text": "Step two: join them with OR. Not A and B, or A and not B. This is the exclusive OR gate!",
+   "after": 1.2
+  },
+  {
+   "id": "s5",
+   "text": "Step three: draw the circuit. We need two NOT gates, two AND gates, and one OR gate.",
+   "after": 1.0
+  },
+  {
+   "id": "check",
+   "text": "Let's check a row. When A and B are both one, each AND gate gets a zero, so the output is zero.",
+   "after": 1.0
+  },
+  {
+   "id": "why",
+   "text": "Why does this work? Each AND term is on for exactly one row, and OR turns the output on for either one.",
+   "after": 1.0
+  },
+  {
+   "id": "dm",
+   "text": "Now for a powerful shortcut, De Morgan's law. It shows how to move a NOT across a group."
+  },
+  {
+   "id": "dm1",
+   "text": "The first law: not of A and B equals not A or not B. Break the bar, and change the sign.",
+   "after": 1.0
+  },
+  {
+   "id": "dm1t",
+   "text": "The truth table proves it. Both sides are zero only when A and B are both one.",
+   "after": 1.0
+  },
+  {
+   "id": "dm2",
+   "text": "The second law: not of A or B equals not A and not B. Again, break the bar and change the sign.",
+   "after": 1.0
+  },
+  {
+   "id": "dm2t",
+   "text": "This time, both sides are one only when A and B are both zero.",
+   "after": 1.0
+  },
+  {
+   "id": "nand",
+   "text": "Why does this matter? The NAND gate is universal. You can build every other gate from NAND gates alone."
+  },
+  {
+   "id": "nand2",
+   "text": "Join both inputs of the NAND gate, and you get NOT. Put a NOT after the NAND gate, and you get AND."
+  },
+  {
+   "id": "nand3",
+   "text": "And with a NOT on each input, the NAND gate becomes OR. That's De Morgan's law at work!",
+   "after": 1.0
+  },
+  {
+   "id": "pause",
+   "text": "Your turn! The output is one only when A and B are both zero. Pause, write the expression, and name the gate.",
+   "after": 7.0
+  },
+  {
+   "id": "ans1",
+   "text": "Only one row has output one, where both inputs are zero. So the expression is not A and not B.",
+   "after": 1.0
+  },
+  {
+   "id": "ans2",
+   "text": "By De Morgan's law, that equals not of A or B. That's a NOR gate!",
+   "after": 1.2
+  },
+  {
+   "id": "mistakes",
+   "text": "Before we finish, watch out for two common mistakes."
+  },
+  {
+   "id": "m1",
+   "text": "The first mistake is forgetting to change the sign. Not of A and B does not equal not A and not B.",
+   "after": 1.0
+  },
+  {
+   "id": "m2",
+   "text": "The second mistake is writing terms for the zero rows. Use only the rows where the output is one.",
+   "after": 1.2
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. Write a term for each row with output one, join them with OR, and use De Morgan to break the bar."
+  },
+  {
+   "id": "cta",
+   "text": "Practice more circuits for free with the link below. See you next time!"
+  }
+ ]
+}

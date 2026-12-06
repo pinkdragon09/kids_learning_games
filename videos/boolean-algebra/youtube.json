@@ -1,0 +1,21 @@
+{
+  "title": "Boolean Algebra & De Morgan's Law, Step by Step ⚡ Circuit Lab",
+  "description": "Turn a truth table into a Boolean expression, build the gate circuit, and use De Morgan's laws to break the bar and change the sign.\n\nCHAPTERS (to be added after narration timing)\n\n⚡ Symbols: A · B is AND, A + B is OR, a bar (A̅) is NOT.\nSum of products: write one AND term for each row where the output is 1 (a 0 input becomes its NOT), then join the terms with OR. Terms can combine: A·B + A·B̅ = A.\nWorked example: output 1 for rows 01 and 10 → Y = A̅·B + A·B̅ (exclusive OR, XOR), built from 2 NOT, 2 AND and 1 OR gate.\nDe Morgan's laws: NOT(A·B) = A̅ + B̅ and NOT(A + B) = A̅ · B̅, checked with truth tables. NAND is universal: it can make NOT, AND and OR.\nYour turn: output 1 only when A and B are both 0 → Y = A̅ · B̅ = NOT(A + B), a NOR gate.\n\n🎮 Practice free with interactive games (no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/\n\n🔌 Logic Lab, the Circuit Lab digital logic tutorial:\nhttps://pinkdragon09.github.io/kids_learning_games/science-olympiad/circuit-lab/logic-lab.html\n\nOriginal practice material. Not affiliated with or endorsed by Science Olympiad, Inc.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#CircuitLab #ScienceOlympiad #LogicGates #BooleanAlgebra #DeMorgan",
+  "tags": [
+    "Boolean algebra",
+    "De Morgan's law",
+    "De Morgan's theorem",
+    "logic gates",
+    "truth table",
+    "sum of products",
+    "XOR gate",
+    "NAND gate",
+    "NOR gate",
+    "universal gate",
+    "Circuit Lab",
+    "Science Olympiad",
+    "digital logic"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

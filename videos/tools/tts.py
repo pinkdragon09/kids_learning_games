@@ -26,3 +26,5 @@ for ln in lines:
                          exaggeration=a.exaggeration, cfg_weight=a.cfg)
     ta.save(str(out / f'{ln["id"]}.wav'), wav, model.sr)
     print(ln["id"], round(wav.shape[-1] / model.sr, 2), "s", flush=True)
+    del wav  # free each line's GPU memory: long runs on MPS were filling a 16 GB Mac
+    if dev == "mps": torch.mps.empty_cache()

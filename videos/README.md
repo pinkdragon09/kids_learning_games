@@ -16,10 +16,15 @@ in `script.json` and `render.py` uses it. The Heredity Challenge Shorts share
 | Solve Equations with a Balance Scale | [`balance-equations`](balance-equations) | Algebra Arcade |
 | How to Read a Pedigree: X-Linked Dominant (3 min, landscape) | [`pedigree-x-linked`](pedigree-x-linked) | Gene Lab |
 | The People Behind the Units (3 min, landscape) | [`electricity-history`](electricity-history) | Circuit Lab |
+| Static Electricity and Coulomb's Law (3 min, landscape) | [`coulombs-law`](coulombs-law) | Circuit Lab |
+| AC vs DC: Where Power Comes From (3 min, landscape) | [`ac-vs-dc`](ac-vs-dc) | Circuit Lab |
 | Series-Parallel Circuits, Step by Step (3 min, landscape) | [`series-parallel-circuits`](series-parallel-circuits) | Circuit Lab |
 | Voltage Dividers and the Mystery Resistor (3 min, landscape) | [`voltage-dividers`](voltage-dividers) | Circuit Lab |
 | Resistor Color Codes and Building Any Resistance (3 min, landscape) | [`resistor-color-codes`](resistor-color-codes) | Circuit Lab |
 | Switches, Relays, Fuses and GFCIs (3 min, landscape) | [`switches-fuses`](switches-fuses) | Circuit Lab |
+| Diodes and LEDs, Step by Step (3 min, landscape) | [`diodes-leds`](diodes-leds) | Circuit Lab |
+| Boolean Algebra and De Morgan's Law (3 min, landscape) | [`boolean-algebra`](boolean-algebra) | Circuit Lab |
+| Kirchhoff's Laws, Step by Step (3 min, landscape) | [`kirchhoffs-laws`](kirchhoffs-laws) | Circuit Lab |
 | Heredity Challenge: The Two-Thirds Trap | [`heredity-two-thirds`](heredity-two-thirds) | Gene Lab |
 | Heredity Challenge: At Least One? Flip It! | [`heredity-at-least-one`](heredity-at-least-one) | Gene Lab |
 | Heredity Challenge: When 3:1 Becomes 2:1 | [`heredity-lethal-allele`](heredity-lethal-allele) | Gene Lab |

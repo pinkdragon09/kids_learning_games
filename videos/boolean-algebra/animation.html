@@ -1,0 +1,726 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Boolean Algebra and De Morgan's Law · animation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #10241f; }
+  body { display: grid; place-items: center; font-family: system-ui, sans-serif; }
+  canvas { width: 100vw; max-height: 100vh; aspect-ratio: 16 / 9; display: block; object-fit: contain; }
+  #play { position: fixed; inset: 0; margin: auto; width: 200px; height: 200px; border-radius: 50%;
+          border: 0; background: #176851; color: #fff; font-size: 32px; font-weight: 800; cursor: pointer;
+          box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+  body.render #play, body.playing #play { display: none; }
+  body.render { display: block; background: #fff; }
+  body.render canvas { width: 1920px; max-height: none; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<button id="play" type="button">▶ Play</button>
+<audio id="voice" src="audio/narration.wav" preload="auto"></audio>
+<script src="timeline.js"></script>
+<script>
+/* Boolean Algebra and De Morgan's Law (Circuit Lab, Episode 9, landscape 1920x1080).
+   renderAt(t) redraws the frame from the time alone. Cue times come from the
+   Whisper word timings in timeline.js, so re-recording a line re-syncs it.
+   Part 1 reviews the symbols and the sum-of-products recipe. Part 2 builds XOR
+   from its truth table (table, then gates) with a math panel on the right.
+   Part 3 shows De Morgan's laws with truth tables and NAND as a universal gate. */
+const TL = window.TIMELINE;
+const W = 1920, H = 1080;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+
+const C = {
+  bg: '#f4f8f6', bg2: '#e3f1eb', ink: '#14302a', muted: '#58706a', line: '#d3e3dc',
+  accent: '#176851', soft: '#dcefe7', white: '#ffffff', wire: '#2b3b37',
+  res: '#d0476b', resSoft: '#fbe3ea', amp: '#e69b00', ampSoft: 'rgba(230,155,0,.18)',
+  volt: '#2f74d0', voltSoft: '#e1ecfb', good: '#1a7f4b', bad: '#b3402e', badSoft: '#fbe5e1', gold: '#f2b705',
+  led: '#e5322d', diode: '#3b4a8f'
+};
+const FONT = 'ui-rounded, "SF Pro Rounded", "Avenir Next", system-ui, sans-serif';
+
+/* ---------- timing helpers ---------- */
+const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+const T = id => L[id].start, E = id => L[id].end;
+function wt(id, re, n = 0, frac = 0) {
+  const hits = L[id].words.filter(w => re.test(w.w));
+  return hits.length ? hits[Math.min(n, hits.length - 1)].t : L[id].start + frac * (L[id].end - L[id].start);
+}
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const prog = (t, t0, d) => d <= 0 ? (t >= t0 ? 1 : 0) : clamp((t - t0) / d);
+const lerp = (a, b, k) => a + (b - a) * k;
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const easeInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const backOut = x => { const c1 = 1.9, c3 = c1 + 1; return x <= 0 ? 0 : 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const pop = (t, t0, d = .45) => backOut(prog(t, t0, d));
+const win = (t, a, b, fi = .35, fo = .35) => Math.min(prog(t, a, fi), 1 - prog(t, b - fo, fo));
+
+/* ---------- cue sheet ---------- */
+const Q = {
+  hookDM: wt('hook', /Morgan/i, 0, .9),
+  symAnd: wt('symbols', /dot/i, 0, .35), symOr: wt('symbols', /plus/i, 0, .6), symNot: wt('symbols', /bar/i, 0, .85),
+  rows1: wt('rows', /rows/i, 0, .5), rowsTerm: wt('rows', /term/i, 0, .9),
+  termZero: wt('terms', /zero|^0/i, 0, .2), termOne: wt('terms', /one|^1/i, 0, .5), termJoin: wt('terms', /join/i, 0, .8),
+  simp1: wt('simplify', /combine/i, 0, .2), simp2: wt('simplify', /just/i, 0, .6), simp3: wt('simplify', /matter/i, 0, .95),
+  q1Diff: wt('q1', /different/i, 0, .9),
+  plan1: wt('plan', /rows/i, 0, .35), plan2: wt('plan', /term/i, 0, .6), plan3: wt('plan', /draw/i, 0, .85),
+  s1Row: wt('s1', /first/i, 0, .45), s1Term: wt('s1', /gives/i, 0, .85),
+  s3Row: wt('s3', /other/i, 0, .1), s3Term: wt('s3', /gives/i, 0, .7),
+  s4Join: wt('s4', /join/i, 0, .15), s4Expr: wt('s4', /^Not/i, 0, .35), s4Name: wt('s4', /exclusive/i, 0, .85),
+  s5Draw: wt('s5', /draw/i, 0, .2), s5Not: wt('s5', /^not/i, 0, .55), s5And: wt('s5', /^and$/i, 0, .75), s5Or: wt('s5', /^or$/i, 0, .92),
+  chkBoth: wt('check', /both/i, 0, .45), chkAnd: wt('check', /zero|^0/i, 0, .7), chkOut: wt('check', /zero|^0/i, 1, .95),
+  whyRow: wt('why', /row/i, 0, .6), whyOr: wt('why', /either/i, 0, .9),
+  dmMove: wt('dm', /move/i, 0, .75),
+  dm1Eq: wt('dm1', /equals/i, 0, .4), dm1Rhs: wt('dm1', /^or$/i, 0, .6), dm1Break: wt('dm1', /break/i, 0, .8),
+  dm1tTab: wt('dm1t', /table/i, 0, .25), dm1tRow: wt('dm1t', /both/i, 0, .8),
+  dm2Eq: wt('dm2', /equals/i, 0, .4), dm2Break: wt('dm2', /break/i, 0, .8),
+  dm2tRow: wt('dm2t', /both/i, 0, .8),
+  nandUni: wt('nand', /universal/i, 0, .45), nandAll: wt('nand', /alone/i, 0, .95),
+  n2Not: wt('nand2', /^not/i, 0, .4), n2And: wt('nand2', /^and/i, 2, .95),
+  n3Or: wt('nand3', /^or/i, 0, .6), n3DM: wt('nand3', /Morgan/i, 0, .9),
+  a1Row: wt('ans1', /zero|^0/i, 0, .5), a1Expr: wt('ans1', /expression/i, 0, .8),
+  a2DM: wt('ans2', /equals/i, 0, .5), a2Nor: wt('ans2', /NOR/i, 0, .9),
+  m1Wrong: wt('m1', /does/i, 0, .65), m1Right: wt('m1', /equal/i, 0, .8),
+  m2Wrong: wt('m2', /zero|^0/i, 0, .45), m2Right: wt('m2', /only/i, 0, .75)
+};
+Q.countStart = E('pause') + .25; Q.countEnd = T('ans1') - .2;
+
+const SFX = [
+  [T('hook') + .1, 'whoosh'], [Q.hookDM, 'pop'], [T('symbols'), 'whoosh'], [Q.symAnd, 'pop'], [Q.symOr, 'pop'], [Q.symNot, 'pop'],
+  [T('rows'), 'whoosh'], [Q.rows1, 'tick'], [Q.termZero, 'tick'], [Q.termJoin, 'tick'], [Q.simp2, 'pop'], [Q.simp3, 'ding'],
+  [T('q1'), 'chime'], [Q.q1Diff, 'pop'], [Q.plan1, 'tick'], [Q.plan2, 'tick'], [Q.plan3, 'tick'],
+  [Q.s1Row, 'pop'], [Q.s1Term, 'ding'], [Q.s3Row, 'pop'], [Q.s3Term, 'ding'], [Q.s4Expr, 'ding'], [Q.s4Name, 'sparkle'],
+  [Q.s5Draw, 'whoosh'], [Q.s5Not, 'pop'], [Q.s5And, 'pop'], [Q.s5Or, 'pop'], [Q.chkAnd, 'tick'], [Q.chkOut, 'ding'], [Q.whyOr, 'pop'],
+  [T('dm'), 'whoosh'], [Q.dm1Eq, 'pop'], [Q.dm1Break, 'stamp'], [Q.dm1tRow, 'ding'], [Q.dm2Eq, 'pop'], [Q.dm2Break, 'stamp'], [Q.dm2tRow, 'ding'],
+  [T('nand'), 'whoosh'], [Q.nandUni, 'sparkle'], [Q.n2Not, 'pop'], [Q.n2And, 'pop'], [Q.n3Or, 'pop'], [Q.n3DM, 'ding'],
+  [T('pause'), 'boing'],
+  ...[0, 1, 2].map(k => [Q.countStart + k * (Q.countEnd - Q.countStart) / 3, 'tick']),
+  [T('ans1'), 'chime'], [Q.a1Row, 'pop'], [Q.a1Expr, 'ding'], [Q.a2DM, 'pop'], [Q.a2Nor, 'sparkle'],
+  [T('mistakes'), 'whoosh'], [Q.m1Wrong, 'buzz'], [Q.m1Right, 'ding'], [Q.m2Wrong, 'buzz'], [Q.m2Right, 'ding'], [T('recap'), 'whoosh'], [T('cta') + .1, 'chime']
+].map(([t, kind]) => ({ t: +t.toFixed(3), kind }));
+window.SFX = SFX;
+
+/* ---------- drawing primitives ---------- */
+function rr(x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+function text(s, x, y, size, color = C.ink, weight = 800, align = 'center') {
+  ctx.font = `${weight} ${size}px ${FONT}`; ctx.fillStyle = color;
+  ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y);
+}
+function tw(s, size, weight = 800) { ctx.font = `${weight} ${size}px ${FONT}`; return ctx.measureText(s).width; }
+function withAlpha(a, fn) { if (a <= 0.001) return; ctx.save(); ctx.globalAlpha *= clamp(a); fn(); ctx.restore(); }
+function at(x, y, s, fn) { if (s <= 0.001) return; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); fn(); ctx.restore(); }
+function pill(s, x, y, size, bg, fg, padX = size * .7, h = size * 1.8, align = 'center') {
+  const w = tw(s, size) + padX * 2, x0 = align === 'left' ? x : x - w / 2;
+  rr(x0, y - h / 2, w, h, h / 2); ctx.fillStyle = bg; ctx.fill(); text(s, x0 + w / 2, y + size * .04, size, fg);
+  return w;
+}
+function card(x, y, w, h, r = 28, fill = C.white) {
+  ctx.save(); ctx.shadowColor = 'rgba(10,50,40,.12)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 8;
+  rr(x, y, w, h, r); ctx.fillStyle = fill; ctx.fill(); ctx.restore();
+}
+function star(r, color) {
+  ctx.beginPath();
+  for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, rad = i % 2 ? r * .42 : r; ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad); }
+  ctx.closePath(); ctx.fillStyle = color; ctx.fill();
+}
+function sparkles(x, y, r, t, t0, n = 8) {
+  const k = prog(t, t0, .9); if (k <= 0 || k >= 1) return;
+  for (let i = 0; i < n; i++) {
+    const a = i / n * Math.PI * 2 + .3, d = r * (.6 + .7 * easeOut(k));
+    withAlpha(1 - k, () => at(x + Math.cos(a) * d, y + Math.sin(a) * d, 1 - k * .5, () => star(14, C.gold)));
+  }
+}
+function arrow(x1, y1, x2, y2, color, lw = 7, head = 22) {
+  const a = Math.atan2(y2 - y1, x2 - x1);
+  ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2 - Math.cos(a) * head * .6, y2 - Math.sin(a) * head * .6); ctx.stroke();
+  ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(x2, y2);
+  ctx.lineTo(x2 - Math.cos(a - .45) * head, y2 - Math.sin(a - .45) * head);
+  ctx.lineTo(x2 - Math.cos(a + .45) * head, y2 - Math.sin(a + .45) * head); ctx.closePath(); ctx.fill();
+}
+
+/* ---------- circuit parts ---------- */
+function wire(pts, color = C.wire, lw = 8) {
+  ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
+}
+// zigzag resistor between (x1,y1) and (x2,y2); covers its own stretch of wire
+function resistor(x1, y1, x2, y2, label, opt = {}) {
+  const dx = x2 - x1, dy = y2 - y1, len = Math.hypot(dx, dy), ux = dx / len, uy = dy / len, nx = -uy, ny = ux, n = 6, amp = opt.amp || 26;
+  ctx.strokeStyle = opt.bg || C.bg; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  if (opt.glow) { ctx.save(); ctx.globalAlpha *= opt.glow; ctx.strokeStyle = opt.glowColor || C.gold; ctx.lineWidth = 44; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke(); ctx.restore(); }
+  ctx.strokeStyle = opt.color || C.res; ctx.lineWidth = opt.lw || 8; ctx.lineJoin = 'round'; ctx.lineCap = 'round'; ctx.beginPath(); ctx.moveTo(x1, y1);
+  for (let i = 0; i < n; i++) { const k = (i + .5) / n, s = i % 2 ? -1 : 1; ctx.lineTo(x1 + dx * k + nx * amp * s, y1 + dy * k + ny * amp * s); }
+  ctx.lineTo(x2, y2); ctx.stroke();
+  if (label) {
+    const mx = (x1 + x2) / 2, my = (y1 + y2) / 2, off = opt.labelOff || 58;
+    if (Math.abs(ny) > .5) text(label, mx, my - off, opt.size || 44, opt.color || C.res, 900);
+    else text(label, mx + (opt.labelSide === 'left' ? -off : off), my, opt.size || 44, opt.color || C.res, 900, opt.labelSide === 'left' ? 'right' : 'left');
+  }
+}
+function battery(x, y, label, bg = C.bg) {   // vertical, + on top
+  ctx.fillStyle = bg; ctx.fillRect(x - 60, y - 40, 120, 80);
+  ctx.strokeStyle = C.ink; ctx.lineCap = 'round';
+  ctx.lineWidth = 9; ctx.beginPath(); ctx.moveTo(x - 52, y - 16); ctx.lineTo(x + 52, y - 16); ctx.stroke();
+  ctx.lineWidth = 13; ctx.beginPath(); ctx.moveTo(x - 26, y + 16); ctx.lineTo(x + 26, y + 16); ctx.stroke();
+  text('+', x + 70, y - 22, 40, C.amp, 900);
+  if (label) text(label, x - 78, y, 46, C.volt, 900, 'right');
+}
+// diode / LED from anode (x1,y1) to cathode (x2,y2). opt: led, lit (0..1), s (half size), bg
+function diode(x1, y1, x2, y2, opt = {}) {
+  const s = opt.s || 34, a = Math.atan2(y2 - y1, x2 - x1), len = Math.hypot(x2 - x1, y2 - y1);
+  ctx.save(); ctx.translate((x1 + x2) / 2, (y1 + y2) / 2); ctx.rotate(a);
+  ctx.strokeStyle = opt.bg || C.bg; ctx.lineWidth = 16; ctx.beginPath(); ctx.moveTo(-len / 2, 0); ctx.lineTo(len / 2, 0); ctx.stroke();
+  const lit = opt.lit || 0;
+  if (opt.led && lit > 0) {
+    const g = ctx.createRadialGradient(0, 0, 4, 0, 0, s * 3.2);
+    g.addColorStop(0, `rgba(255,80,60,${.55 * lit})`); g.addColorStop(1, 'rgba(255,80,60,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(0, 0, s * 3.2, 0, 7); ctx.fill();
+  }
+  const col = opt.led ? C.led : (opt.color || C.diode);
+  ctx.strokeStyle = C.wire; ctx.lineWidth = 8; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(-len / 2, 0); ctx.lineTo(-s, 0); ctx.moveTo(s, 0); ctx.lineTo(len / 2, 0); ctx.stroke();
+  ctx.beginPath(); ctx.moveTo(-s, -s); ctx.lineTo(-s, s); ctx.lineTo(s, 0); ctx.closePath();
+  ctx.fillStyle = opt.led ? (lit > .5 ? C.led : C.white) : col; ctx.fill();
+  ctx.lineWidth = 6; ctx.lineJoin = 'round'; ctx.strokeStyle = col; ctx.stroke();
+  ctx.lineWidth = opt.barGlow ? 12 : 8; ctx.strokeStyle = opt.barGlow ? C.gold : col;
+  ctx.beginPath(); ctx.moveTo(s, -s); ctx.lineTo(s, s); ctx.stroke();
+  if (opt.barGlow) { ctx.lineWidth = 7; ctx.strokeStyle = col; ctx.beginPath(); ctx.moveTo(s, -s); ctx.lineTo(s, s); ctx.stroke(); }
+  if (opt.led) {   // two little light arrows, pointing away from the triangle
+    const dir = opt.flipArrows ? 1 : -1;
+    [[-4, 0], [16, 8]].forEach(([ox]) => {
+      const bx = ox, by = dir * (s + 8), ex = ox + 22, ey = dir * (s + 34);
+      ctx.save(); ctx.globalAlpha *= .5 + .5 * lit; arrowLocal(bx, by, ex, ey, lit > .5 ? C.led : C.muted); ctx.restore();
+    });
+  }
+  ctx.restore();
+}
+function arrowLocal(x1, y1, x2, y2, color) {
+  const a = Math.atan2(y2 - y1, x2 - x1), h = 11;
+  ctx.strokeStyle = color; ctx.lineWidth = 4; ctx.beginPath(); ctx.moveTo(x1, y1); ctx.lineTo(x2, y2); ctx.stroke();
+  ctx.fillStyle = color; ctx.beginPath(); ctx.moveTo(x2, y2); ctx.lineTo(x2 - Math.cos(a - .5) * h, y2 - Math.sin(a - .5) * h);
+  ctx.lineTo(x2 - Math.cos(a + .5) * h, y2 - Math.sin(a + .5) * h); ctx.closePath(); ctx.fill();
+}
+// charge dots moving along a polyline, speed in px/s
+function flow(pts, t, speed, r = 9, spacing = 56, color = C.amp) {
+  if (speed <= 0) return;
+  const seg = []; let tot = 0;
+  for (let i = 0; i < pts.length - 1; i++) { const l = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); seg.push(l); tot += l; }
+  const off = ((t * speed) % spacing + spacing) % spacing;
+  ctx.fillStyle = color;
+  for (let d = off; d < tot; d += spacing) {
+    let k = 0, acc = 0; while (k < seg.length - 1 && acc + seg[k] < d) { acc += seg[k]; k++; }
+    const f = (d - acc) / seg[k];
+    ctx.beginPath(); ctx.arc(pts[k][0] + (pts[k + 1][0] - pts[k][0]) * f, pts[k][1] + (pts[k + 1][1] - pts[k][1]) * f, r, 0, 7); ctx.fill();
+  }
+}
+function badge(s, x, y, size, color, bg, a = 1) { withAlpha(a, () => pill(s, x, y, size, bg, color, size * .55, size * 1.7)); }
+
+/* ---------- Boolean expressions with bars ----------
+   Mini syntax: ~X puts a bar over one letter, [ ... ] puts one bar over a group. */
+function parseEx(s) {
+  const segs = []; let i = 0;
+  while (i < s.length) {
+    if (s[i] === '~') { segs.push({ s: s[i + 1], bar: true }); i += 2; }
+    else if (s[i] === '[') { const j = s.indexOf(']', i); segs.push({ kids: parseEx(s.slice(i + 1, j)), bar: true, group: true }); i = j + 1; }
+    else { let j = i; while (j < s.length && s[j] !== '~' && s[j] !== '[') j++; segs.push({ s: s.slice(i, j), bar: false }); i = j; }
+  }
+  return segs;
+}
+const segW = (segs, size, weight) => segs.reduce((w, g) => w + (g.kids ? segW(g.kids, size, weight) : tw(g.s, size, weight)), 0);
+function exWidth(str, size, weight = 900) { return segW(parseEx(str), size, weight); }
+function drawSegs(segs, cx, y, size, color, weight) {
+  segs.forEach(g => {
+    const w = g.kids ? segW(g.kids, size, weight) : tw(g.s, size, weight);
+    if (g.kids) drawSegs(g.kids, cx, y, size, color, weight); else text(g.s, cx, y, size, color, weight, 'left');
+    if (g.bar) {
+      // a group bar sits higher, and higher still when it covers other bars
+      const by = y - size * (g.kids ? (g.kids.some(k => k.bar) ? .8 : .66) : .6);
+      ctx.strokeStyle = color; ctx.lineWidth = Math.max(3, size * .075); ctx.lineCap = 'round';
+      ctx.beginPath(); ctx.moveTo(cx + size * .06, by); ctx.lineTo(cx + w - size * .06, by); ctx.stroke();
+    }
+    cx += w;
+  });
+}
+function ex(str, x, y, size, color = C.ink, align = 'center', weight = 900) {
+  const wTot = exWidth(str, size, weight);
+  drawSegs(parseEx(str), align === 'left' ? x : align === 'right' ? x - wTot : x - wTot / 2, y, size, color, weight);
+  return wTot;
+}
+
+/* ---------- logic gates (body from x to x+w, centred on y) ---------- */
+function gate(type, x, y, w = 110, h = 100, opt = {}) {
+  const base = type.replace(/^N(?=AND|OR)/, ''), bub = /^(NOT|NAND|NOR)$/.test(type), r = Math.max(8, h * .09);
+  ctx.beginPath();
+  if (base === 'AND') { ctx.moveTo(x, y - h / 2); ctx.lineTo(x + w - h / 2, y - h / 2); ctx.arc(x + w - h / 2, y, h / 2, -Math.PI / 2, Math.PI / 2); ctx.lineTo(x, y + h / 2); ctx.closePath(); }
+  else if (base === 'OR') { ctx.moveTo(x, y - h / 2); ctx.quadraticCurveTo(x + w * .62, y - h / 2, x + w, y); ctx.quadraticCurveTo(x + w * .62, y + h / 2, x, y + h / 2); ctx.quadraticCurveTo(x + w * .28, y, x, y - h / 2); ctx.closePath(); }
+  else { ctx.moveTo(x, y - h / 2); ctx.lineTo(x + w, y); ctx.lineTo(x, y + h / 2); ctx.closePath(); }
+  ctx.fillStyle = opt.fill || C.white; ctx.fill(); ctx.lineWidth = opt.lw || 6; ctx.lineJoin = 'round'; ctx.strokeStyle = opt.color || C.ink; ctx.stroke();
+  if (bub) { ctx.beginPath(); ctx.arc(x + w + r, y, r, 0, 7); ctx.fillStyle = C.white; ctx.fill(); ctx.stroke(); }
+  if (opt.label !== false) {
+    const lab = opt.label || type, size = opt.labelSize || Math.min(26, h * .26);
+    if (base === 'NOT') text(lab, x + w * .45, opt.below ? y + h / 2 + size * .9 : y - h / 2 - size * .8, size, C.muted, 900);
+    else text(lab, x + (base === 'OR' ? w * .42 : w * .42), y + 1, size, opt.color || C.ink, 900);
+  }
+  return x + w + (bub ? 2 * r : 0);   // output x
+}
+function lwire(pts, color = C.wire) { wire(pts, color, 6); }
+function dot(x, y, r = 9, color = C.wire) { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = color; ctx.fill(); }
+function chip(s, x, y, on) {   // a 0/1 value bubble on a wire
+  ctx.beginPath(); ctx.arc(x, y, 22, 0, 7); ctx.fillStyle = on ? C.amp : C.white; ctx.fill();
+  ctx.lineWidth = 4; ctx.strokeStyle = on ? C.amp : C.muted; ctx.stroke(); text(s, x, y + 1, 26, on ? C.white : C.ink, 900);
+}
+
+/* ---------- truth tables ---------- */
+// cols: [{h: header (ex syntax), w}], rows: [[cell strings]], hi: {rowIndex: alpha}, fill(colIndex) -> alpha for cell text
+function table(x, y, cols, rows, opt = {}) {
+  const rh = opt.rh || 70, size = opt.size || 36, Wt = cols.reduce((a, c) => a + c.w, 0);
+  ctx.fillStyle = C.soft; rr(x, y, Wt, rh, 14); ctx.fill();
+  let cx = x;
+  cols.forEach(c => { ex(c.h, cx + c.w / 2, y + rh / 2 + 2, size * .9, C.accent); cx += c.w; });
+  rows.forEach((r, i) => {
+    const ry = y + rh * (i + 1);
+    const hi = (opt.hi && opt.hi[i]) || 0;
+    if (hi > 0) withAlpha(hi, () => { rr(x + 4, ry + 4, Wt - 8, rh - 8, 12); ctx.fillStyle = opt.hiColor || 'rgba(242,183,5,.28)'; ctx.fill(); });
+    ctx.fillStyle = C.line; ctx.fillRect(x + 10, ry + rh - 2, Wt - 20, 2);
+    let cx2 = x;
+    r.forEach((cell, j) => {
+      const a = opt.fill ? opt.fill(j, i) : 1;
+      withAlpha(a, () => ex(cell, cx2 + cols[j].w / 2, ry + rh / 2 + 2, size, (opt.colColor && opt.colColor[j]) || C.ink));
+      cx2 += cols[j].w;
+    });
+  });
+  return Wt;
+}
+
+/* ---------- part 1: symbols and the sum-of-products recipe ---------- */
+function symbolsScene(t) {
+  const a = win(t, T('symbols') - .2, T('rows') - .1, .4, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    const items = [[Q.symAnd, 'AND', 'A · B', 'dot'], [Q.symOr, 'OR', 'A + B', 'plus sign'], [Q.symNot, 'NOT', '~A', 'bar over a letter']];
+    items.forEach(([cue, g, e, word], i) => {
+      const k = pop(t, cue - .25, .5), cx = 400 + i * 560;
+      at(cx, 540, k, () => {
+        card(-240, -300, 480, 600, 30);
+        text(g, 0, -235, 48, C.accent, 900);
+        if (g === 'NOT') { lwire([[-170, -70], [-60, -70]]); lwire([[60, -70], [170, -70]]); gate('NOT', -60, -70, 100, 100, { label: false }); }
+        else { lwire([[-170, -95], [-70, -95]]); lwire([[-170, -45], [-70, -45]]); lwire([[60, -70], [170, -70]]); gate(g, -80, -70, 140, 120, { label: false }); }
+        ex(e, 0, 100, 76, C.ink);
+        text(word, 0, 200, 32, C.muted, 800);
+      });
+    });
+  });
+}
+function sopScene(t) {
+  const a = win(t, T('rows') - .2, T('q1') - .1, .4, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    at(560, 545, pop(t, T('rows') - .1, .5), () => {
+      card(-470, -355, 940, 710, 30);
+      text('Truth table → expression', 0, -300, 44, C.accent, 900);
+      const steps = [
+        [Q.rows1, '1', 'Use only the rows where Y = 1', ''],
+        [Q.rowsTerm, '2', 'Write one AND term per row', ''],
+        [Q.termZero, '', 'input 0 → use its NOT', '~A'],
+        [Q.termOne, '', 'input 1 → keep the letter', 'A'],
+        [Q.termJoin, '3', 'Join the terms with OR', '']
+      ];
+      steps.forEach(([cue, n, s, e], i) => {
+        const y = -200 + i * 100, k = prog(t, cue - .2, .4);
+        withAlpha(k, () => {
+          if (n) { ctx.beginPath(); ctx.arc(-390, y, 30, 0, 7); ctx.fillStyle = C.accent; ctx.fill(); text(n, -390, y + 2, 32, C.white, 900); text(s, -340, y, 38, C.ink, 900, 'left'); }
+          else { text(s, -300, y, 34, C.muted, 800, 'left'); ex(e, 330, y, 48, C.res); }
+        });
+      });
+      withAlpha(prog(t, Q.termJoin + .3, .4), () => pill('this is a "sum of products"', 0, 300, 32, C.soft, C.accent, 24, 64));
+    });
+    // simplify card
+    at(1440, 545, pop(t, Q.simp1 - .2, .5), () => {
+      card(-380, -355, 760, 710, 30);
+      text('Terms can combine', 0, -300, 44, C.accent, 900);
+      withAlpha(prog(t, Q.simp1, .4), () => ex('A·B + A·~B', 0, -170, 64, C.ink));
+      withAlpha(prog(t, Q.simp2 - .2, .4), () => { ex('= A·(B + ~B)', 0, -60, 52, C.muted); ex('= A · 1', 0, 30, 52, C.muted); ex('= A', 0, 140, 80, C.good); });
+      withAlpha(prog(t, Q.simp3 - .2, .4), () => pill('B doesn’t matter', 0, 270, 34, C.soft, C.good, 24, 68));
+      sparkles(0, 140, 90, t, Q.simp2 + .3);
+    });
+  });
+}
+
+/* ---------- worked example: table, then gates ---------- */
+const XOR_ROWS = [['0', '0', '0', ''], ['0', '1', '1', '~A·B'], ['1', '0', '1', 'A·~B'], ['1', '1', '0', '']];
+function workedTable(t) {
+  const p2 = t >= T('pause') - .3;
+  const show = p2 ? win(t, T('pause') - .2, T('mistakes') - .2, .4, .4) : win(t, T('q1') - .2, Q.s5Draw, .4, .4);
+  if (show <= 0) return;
+  withAlpha(show, () => {
+    card(90, 210, 940, p2 ? 720 : 700, 30);
+    const cols = [{ h: 'A', w: 160 }, { h: 'B', w: 160 }, { h: 'Y', w: 160 }, { h: 'row term', w: 340 }];
+    if (!p2) {
+      const hi = { 1: win(t, Q.s1Row - .2, Q.s4Join, .3, .3) + win(t, Q.s4Join, Q.s5Draw, .3, .3) * .6, 2: win(t, Q.s3Row - .2, Q.s4Join, .3, .3) + win(t, Q.s4Join, Q.s5Draw, .3, .3) * .6 };
+      table(140, 250, cols, XOR_ROWS, { rh: 92, size: 44, hi, colColor: [C.ink, C.ink, C.accent, C.res],
+        fill: (j, i) => j < 3 ? 1 : i === 1 ? prog(t, Q.s1Term - .2, .4) : i === 2 ? prog(t, Q.s3Term - .2, .4) : 0 });
+      withAlpha(prog(t, Q.q1Diff - .2, .4), () => pill('Y = 1 only when A and B are different', 560, 790, 32, C.soft, C.accent, 26, 66));
+      withAlpha(prog(t, Q.s4Name - .2, .4), () => { rr(170, 840, 780, 60, 30); ctx.fillStyle = C.white; ctx.fill(); });
+      withAlpha(prog(t, Q.s4Name - .2, .4), () => pill('exclusive OR · XOR', 560, 870, 32, C.gold, C.ink, 26, 60));
+    } else {
+      const k = prog(t, Q.a1Row - .2, .4);
+      table(140, 250, cols, [['0', '0', '1', '~A·~B'], ['0', '1', '0', ''], ['1', '0', '0', ''], ['1', '1', '0', '']],
+        { rh: 92, size: 44, hi: { 0: k }, colColor: [C.ink, C.ink, C.accent, C.res], fill: (j, i) => j < 3 ? 1 : prog(t, Q.a1Expr - .2, .4) });
+      withAlpha(t < T('ans1') ? 1 : 1 - prog(t, Q.a2Nor - .5, .3), () => pill('Y = 1 only when A and B are both 0', 560, 790, 32, C.soft, C.accent, 26, 66));
+      // the NOR gate appears at the end
+      withAlpha(prog(t, Q.a2Nor - .3, .4), () => {
+        lwire([[380, 770], [470, 770]]); lwire([[380, 820], [470, 820]]); lwire([[620, 795], [700, 795]]);
+        text('A', 360, 770, 32, C.ink, 900, 'right'); text('B', 360, 820, 32, C.ink, 900, 'right');
+        gate('NOR', 460, 795, 140, 110, { label: 'NOR', color: C.accent }); text('Y', 720, 795, 34, C.ink, 900, 'left');
+        sparkles(540, 795, 110, t, Q.a2Nor);
+      });
+    }
+  });
+}
+// XOR built from NOT, AND, OR
+function xorCircuit(t) {
+  const show = win(t, Q.s5Draw - .2, T('dm') - .1, .4, .4); if (show <= 0) return;
+  const kN = pop(t, Q.s5Not - .2, .45), kA = pop(t, Q.s5And - .2, .45), kO = pop(t, Q.s5Or - .2, .45);
+  const chk = win(t, Q.chkBoth - .3, T('dm'), .3, .3), tags = 1 - chk;
+  withAlpha(show, () => {
+    card(60, 210, 990, 720, 30);
+    // inputs
+    text('A', 110, 395, 44, C.ink, 900, 'right'); text('B', 110, 725, 44, C.ink, 900, 'right');
+    lwire([[130, 395], [300, 395]]); lwire([[200, 395], [200, 675], [570, 675]]);
+    lwire([[130, 725], [300, 725]]); lwire([[250, 725], [250, 445], [570, 445]]);
+    dot(200, 395); dot(250, 725);
+    // NOT gates
+    withAlpha(kN, () => { lwire([[390, 395], [570, 395]]); lwire([[390, 725], [570, 725]]); gate('NOT', 300, 395, 70, 64); gate('NOT', 300, 725, 70, 64, { below: true }); });
+    // AND gates and the OR gate
+    withAlpha(kA, () => { lwire([[690, 420], [745, 420], [745, 535], [800, 535]]); lwire([[690, 700], [745, 700], [745, 585], [800, 585]]); gate('AND', 570, 420, 120, 110); gate('AND', 570, 700, 120, 110); });
+    withAlpha(kO, () => { lwire([[930, 560], [985, 560]]); gate('OR', 800, 560, 130, 120); text('Y', 995, 560, 40, C.ink, 900, 'left'); });
+    // expression tags on the wires
+    withAlpha(tags * kN, () => { ex('~A', 480, 360, 34, C.res); ex('~B', 480, 765, 34, C.res); });
+    withAlpha(tags * kA, () => { ex('~A·B', 690, 352, 32, C.res); ex('A·~B', 690, 768, 32, C.res); });
+    withAlpha(tags * kO, () => ex('~A·B + A·~B', 860, 470, 30, C.accent));
+    // check A = 1, B = 1
+    withAlpha(chk, () => {
+      chip('1', 160, 395 - 40, true); chip('1', 160, 725 + 40, true);
+      chip('0', 480, 395 - 36, false); chip('0', 480, 725 + 36, false);
+      withAlpha(prog(t, Q.chkAnd - .2, .4), () => { chip('0', 715, 380, false); chip('0', 715, 740, false); });
+      withAlpha(prog(t, Q.chkOut - .2, .4), () => { chip('0', 958, 520, false); sparkles(958, 520, 70, t, Q.chkOut); });
+    });
+  });
+}
+
+/* ---------- plan strip and math panel ---------- */
+const PLAN = [['1', 'Find rows with Y = 1'], ['2', 'AND each row, OR them'], ['3', 'Draw the gates']];
+function planStrip(t) {
+  const a = Math.max(win(t, T('plan'), T('dm') - .2, .4, .4), win(t, T('ans1') - .2, T('mistakes') - .2, .4, .4)); if (a <= 0) return;
+  const cues = [Q.plan1, Q.plan2, Q.plan3];
+  const p2 = t >= T('pause') - .3;
+  const stage = p2 ? (t < Q.a2DM ? 0 : 1) : (t < T('s1') ? -1 : t < T('s4') ? 0 : t < T('s5') ? 1 : t < T('why') ? 2 : -1);
+  withAlpha(a, () => {
+    let x = 80;
+    PLAN.forEach(([n, s], i) => {
+      const k = p2 ? 1 : pop(t, cues[i]); if (k <= 0) return;
+      const cur = i === stage, w = tw(s, 30) + 110;
+      at(x + w / 2, 140, k, () => {
+        rr(-w / 2, -30, w, 60, 30); ctx.fillStyle = cur ? C.accent : C.white; ctx.fill();
+        ctx.lineWidth = 3; ctx.strokeStyle = cur ? C.accent : C.line; ctx.stroke();
+        ctx.beginPath(); ctx.arc(-w / 2 + 34, 0, 20, 0, 7); ctx.fillStyle = cur ? C.white : C.soft; ctx.fill();
+        text(n, -w / 2 + 34, 1, 24, C.accent, 900); text(s, -w / 2 + 64, 1, 30, cur ? C.white : C.ink, 800, 'left');
+      });
+      x += w + 22; if (i < 2) text('→', x - 11, 140, 30, C.muted, 900);
+    });
+  });
+}
+const ROWS1 = [
+  [() => Q.s1Term, 'Row A = 0, B = 1', '~A · B', C.res],
+  [() => Q.s3Term, 'Row A = 1, B = 0', 'A · ~B', C.res],
+  [() => Q.s4Expr, 'OR the terms', 'Y = ~A·B + A·~B', C.accent],
+  [() => Q.s4Name, 'Exclusive OR', 'Y = A XOR B', C.accent],
+  [() => Q.s5Not, 'Gates', '2 NOT · 2 AND · 1 OR', C.ink],
+  [() => Q.chkAnd, 'Check A = 1, B = 1', '0·1 + 1·0 = 0  ✓', C.good],
+  [() => Q.whyOr, 'Why it works', 'one term per 1-row', C.good]
+];
+const ROWS2 = [
+  [() => Q.a1Expr, 'Only row: A = 0, B = 0', 'Y = ~A · ~B', C.res],
+  [() => Q.a2DM, 'De Morgan’s law', 'Y = [A + B]', C.accent],
+  [() => Q.a2Nor, 'That’s a NOR gate!', 'Y = A NOR B  ✓', C.good]
+];
+function mathPanel(t) {
+  const X = 1090, Y = 205, Wp = 760;
+  const p2 = t >= T('pause') - .3;
+  const a = p2 ? win(t, T('pause'), T('mistakes') - .2, .4, .4) : win(t, T('q1') + .4, T('dm') - .2, .4, .3);
+  if (a <= 0) return;
+  const rows = p2 ? ROWS2 : ROWS1, rh = p2 ? 160 : 86;
+  withAlpha(a, () => {
+    card(X, Y, Wp, 735, 30);
+    text(p2 ? 'Your turn: name this gate' : 'Build a gate from its truth table', X + Wp / 2, Y + 44, 30, C.accent, 900);
+    ctx.fillStyle = C.line; ctx.fillRect(X + 30, Y + 78, Wp - 60, 3);
+    if (p2 && t < T('ans1')) { text('Pause and try it!', X + Wp / 2, Y + 300, 52, C.bad, 900); text('Write the expression.', X + Wp / 2, Y + 370, 36, C.muted, 800); text('Then name the gate.', X + Wp / 2, Y + 420, 36, C.muted, 800); return; }
+    if (!p2 && t < Q.s1Term - .15) { text('Y = ?', X + Wp / 2, Y + 300, 72, C.ink, 900); return; }
+    const shown = rows.filter(r => t >= r[0]() - .15), last = shown.length - 1;
+    shown.forEach((r, i) => {
+      const y = Y + 130 + i * rh + (p2 ? 30 : 0), k = pop(t, r[0]() - .15, .4);
+      withAlpha(clamp(k * 1.5), () => {
+        if (i === last) { rr(X + 18, y - rh / 2 + 6, Wp - 36, rh - 12, 16); ctx.fillStyle = C.soft; ctx.fill(); }
+        if (p2) { text(r[1], X + 40, y - 30, 28, C.muted, 800, 'left'); ex(r[2], X + 40, y + 26, 52, r[3], 'left'); }
+        else { text(r[1], X + 40, y, 24, C.muted, 800, 'left'); ex(r[2], X + Wp - 40, y + 2, 38, r[3], 'right'); }
+      });
+    });
+    if (p2) sparkles(X + Wp - 140, Y + 160 + 2 * rh, 70, t, Q.a2Nor);
+    else sparkles(X + Wp - 120, Y + 130 + 5 * rh, 70, t, Q.chkAnd + .3);
+  });
+}
+
+/* ---------- De Morgan's laws ---------- */
+function dmScene(t) {
+  const a = win(t, T('dm') - .2, T('nand') - .1, .4, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    at(W / 2, 225, pop(t, T('dm') - .1, .5), () => {
+      text('De Morgan’s laws', 0, -10, 54, C.ink, 900);
+      withAlpha(prog(t, Q.dmMove - .2, .4), () => text('move a NOT across a group: break the bar, change the sign', 0, 46, 30, C.muted, 800));
+    });
+    // before the laws: a NOT over a whole group
+    withAlpha(win(t, T('dm') + .3, T('dm1') - .1, .4, .3), () => {
+      card(W / 2 - 420, 420, 840, 300, 30);
+      ex('[A·B]', W / 2 - 200, 540, 90, C.ink); ex('[A+B]', W / 2 + 200, 540, 90, C.ink);
+      text('a NOT over a whole group', W / 2, 650, 34, C.muted, 800);
+    });
+    const laws = [
+      { t0: T('dm1') - .2, eq: Q.dm1Eq, brk: Q.dm1Break, tab: Q.dm1tTab, row: Q.dm1tRow, x: 510, lhs: '[A·B]', rhs: '~A + ~B', vals: r => [1 - (r[0] & r[1]), (1 - r[0]) | (1 - r[1])], hiRow: 3, sw: 'AND → OR' },
+      { t0: T('dm2') - .2, eq: Q.dm2Eq, brk: Q.dm2Break, tab: T('dm2t') - .1, row: Q.dm2tRow, x: 1410, lhs: '[A+B]', rhs: '~A · ~B', vals: r => [1 - (r[0] | r[1]), (1 - r[0]) & (1 - r[1])], hiRow: 0, sw: 'OR → AND' }
+    ];
+    laws.forEach((L2, n) => {
+      at(L2.x, 610, pop(t, L2.t0, .5), () => {
+        card(-430, -310, 860, 620, 30);
+        text(n ? 'Law 2' : 'Law 1', -390, -265, 28, C.muted, 900, 'left');
+        // left side always; right side after "equals"
+        const k = prog(t, L2.eq, .4);
+        const wl = exWidth(L2.lhs, 66), wr = exWidth(L2.rhs, 66), we = tw(' = ', 66, 900), tot = wl + (wr + we) * k;
+        let x0 = -tot / 2;
+        ex(L2.lhs, x0, -215, 66, C.ink, 'left');
+        withAlpha(k, () => { text(' = ', x0 + wl, -215, 66, C.muted, 900, 'left'); ex(L2.rhs, x0 + wl + we, -215, 66, C.accent, 'left'); });
+        withAlpha(prog(t, L2.brk - .2, .4), () => pill(`break the bar · ${L2.sw}`, 0, -135, 28, C.gold, C.ink, 22, 56));
+        // truth table proof
+        withAlpha(prog(t, L2.tab - .2, .4), () => {
+          const rows = [[0, 0], [0, 1], [1, 0], [1, 1]].map(r => [String(r[0]), String(r[1]), ...L2.vals(r).map(String)]);
+          table(-360, -85, [{ h: 'A', w: 130 }, { h: 'B', w: 130 }, { h: L2.lhs, w: 230 }, { h: L2.rhs, w: 230 }], rows,
+            { rh: 68, size: 38, hi: { [L2.hiRow]: prog(t, L2.row - .2, .4) }, colColor: [C.ink, C.ink, C.ink, C.accent] });
+          withAlpha(prog(t, L2.row, .4), () => text('columns match on every row  ✓', 0, 280, 30, C.good, 900));
+        });
+      });
+    });
+  });
+}
+
+/* ---------- NAND is universal ---------- */
+function nandScene(t) {
+  const a = win(t, T('nand') - .2, T('pause') - .3, .4, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    at(W / 2, 228, pop(t, T('nand') - .1, .5), () => {
+      text('NAND is universal', 0, -10, 54, C.ink, 900);
+      withAlpha(prog(t, Q.nandAll - .3, .4), () => text('build every other gate from NAND gates alone', 0, 46, 30, C.muted, 800));
+    });
+    // the big NAND gate before the three recipes appear
+    withAlpha(win(t, T('nand'), Q.n2Not - .2, .4, .3), () => {
+      lwire([[620, 520], [800, 520]]); lwire([[620, 620], [800, 620]]); lwire([[1080, 570], [1240, 570]]);
+      text('A', 600, 520, 44, C.ink, 900, 'right'); text('B', 600, 620, 44, C.ink, 900, 'right');
+      gate('NAND', 800, 570, 240, 200, { labelSize: 40, color: C.accent });
+      ex('[A·B]', 1260, 570, 56, C.accent, 'left');
+      sparkles(920, 570, 160, t, Q.nandUni);
+    });
+    const cards = [
+      { cue: Q.n2Not, x: 340, title: 'NOT', out: '~A', draw: () => { lwire([[-210, 0], [-150, 0]]); lwire([[-150, -25], [-150, 25]]); lwire([[-150, -25], [-80, -25]]); lwire([[-150, 25], [-80, 25]]); dot(-150, 0, 7); text('A', -225, 0, 34, C.ink, 900, 'right'); const o = gate('NAND', -80, 0, 120, 100, { labelSize: 22 }); lwire([[o, 0], [o + 50, 0]]); return o + 60; }, note: 'tie both inputs together' },
+      { cue: Q.n2And, x: 960, title: 'AND', out: 'A·B', draw: () => { lwire([[-230, -25], [-180, -25]]); lwire([[-230, 25], [-180, 25]]); text('A', -240, -25, 30, C.ink, 900, 'right'); text('B', -240, 25, 30, C.ink, 900, 'right'); const o1 = gate('NAND', -180, 0, 110, 90, { labelSize: 20 }); lwire([[o1, 0], [o1 + 30, 0], [o1 + 30, -22], [o1 + 60, -22]]); lwire([[o1 + 30, 0], [o1 + 30, 22], [o1 + 60, 22]]); dot(o1 + 30, 0, 7); const o2 = gate('NAND', o1 + 60, 0, 110, 90, { labelSize: 20 }); lwire([[o2, 0], [o2 + 30, 0]]); return o2 + 40; }, note: 'NAND, then a NAND used as NOT' },
+      { cue: Q.n3Or, x: 1580, title: 'OR', out: 'A + B', draw: () => {
+          const ins = [['A', -70], ['B', 70]];
+          ins.forEach(([s, y]) => { lwire([[-250, y], [-215, y]]); lwire([[-215, y - 20], [-215, y + 20]]); lwire([[-215, y - 20], [-190, y - 20]]); lwire([[-215, y + 20], [-190, y + 20]]); dot(-215, y, 6); text(s, -260, y, 30, C.ink, 900, 'right'); });
+          const o = gate('NAND', -190, -70, 90, 76, { labelSize: 17 }); gate('NAND', -190, 70, 90, 76, { labelSize: 17 });
+          lwire([[o, -70], [o + 30, -70], [o + 30, -25], [o + 60, -25]]); lwire([[o, 70], [o + 30, 70], [o + 30, 25], [o + 60, 25]]);
+          ex('~A', o + 8, -100, 26, C.res, 'left'); ex('~B', o + 8, 100, 26, C.res, 'left');
+          const o2 = gate('NAND', o + 60, 0, 110, 90, { labelSize: 20 }); lwire([[o2, 0], [o2 + 30, 0]]); return o2 + 40; }, note: 'NOT each input, then NAND' }
+    ];
+    cards.forEach(c => {
+      at(c.x, 600, pop(t, c.cue - .3, .5), () => {
+        card(-290, -250, 580, 500, 30);
+        text(c.title + ' from NAND', 0, -195, 40, C.accent, 900);
+        ctx.save(); ctx.translate(-20, -10); const ox = c.draw(); ex(c.out, ox, 0, 36, C.good, 'left'); ctx.restore();
+        text(c.note, 0, 135, 28, C.muted, 800);
+        if (c.title === 'OR') withAlpha(prog(t, Q.n3DM - .2, .4), () => { ex('[~A·~B] = A + B', 0, 195, 38, C.ink); });
+      });
+    });
+  });
+}
+
+/* ---------- title, mistakes, recap and end cards ---------- */
+function hookCard(t) {
+  const a = win(t, 0, T('symbols') - .1, .3, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    const k = pop(t, T('hook') - .3, .7);
+    at(W / 2, 420, k, () => {
+      text('Boolean Algebra', 0, -70, 110, C.ink, 900);
+      text('& De Morgan’s Law', 0, 50, 68, C.accent, 900);
+    });
+    withAlpha(prog(t, wt('hook', /sentence/i, 0, .45), .5), () => { card(W / 2 - 330, 600, 660, 120, 30); ex('Y = ~A·B + A·~B', W / 2, 662, 60, C.res); });
+    withAlpha(prog(t, Q.hookDM - .2, .5), () => pill('logic circuits as math', W / 2, 800, 36, C.soft, C.accent, 28, 70));
+  });
+}
+function mistakesCard(t) {
+  const a = win(t, T('mistakes') - .1, T('recap') - .1, .4, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    card(200, 170, 1520, 740, 36);
+    text('2 common mistakes', W / 2, 250, 58, C.bad, 900);
+    const rows = [
+      [T('m1'), Q.m1Wrong, Q.m1Right, 'Forgetting to change the sign', '[A·B] = ~A · ~B', '[A·B] = ~A + ~B'],
+      [T('m2'), Q.m2Wrong, Q.m2Right, 'Writing terms for the Y = 0 rows', 'terms for 0-rows', 'terms for 1-rows only']
+    ];
+    rows.forEach(([t0, tw0, tr0, title, wrong, right], i) => {
+      const y = 380 + i * 270, k = pop(t, t0 - .1, .45);
+      withAlpha(clamp(k * 1.4), () => {
+        text(`${i + 1}. ${title}`, 280, y, 40, C.ink, 900, 'left');
+        const kw = pop(t, tw0 - .2, .4), kr = pop(t, tr0 - .2, .4);
+        at(560, y + 105, kw, () => {
+          rr(-280, -48, 560, 96, 22); ctx.fillStyle = C.badSoft; ctx.fill();
+          const w = ex(wrong, 20, 6, 40, C.bad);
+          ctx.strokeStyle = C.bad; ctx.lineWidth = 6; ctx.beginPath(); ctx.moveTo(20 - w / 2 - 10, 6); ctx.lineTo(20 + w / 2 + 10, 6); ctx.stroke();
+          text('✗', -240, 2, 46, C.bad, 900);
+        });
+        at(1300, y + 105, kr, () => {
+          rr(-300, -48, 600, 96, 22); ctx.fillStyle = C.soft; ctx.fill();
+          ex(right, 20, 6, 40, C.good); text('✓', -255, 2, 46, C.good, 900);
+        });
+        sparkles(1300, y + 105, 120, t, tr0);
+      });
+    });
+  });
+}
+function recapCard(t) {
+  const a = win(t, T('recap') - .1, T('cta') - .1, .4, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    card(260, 190, 1400, 700, 36);
+    text('Recap: Boolean algebra', W / 2, 270, 54, C.ink, 900);
+    const cues = [wt('recap', /term/i, 0, .3), wt('recap', /join/i, 0, .6), wt('recap', /Morgan/i, 0, .85)];
+    const items = [['One AND term per row where Y = 1', 'input 0 → its NOT · input 1 → the letter'],
+                   ['Join the terms with OR', 'a sum of products'],
+                   ['De Morgan: break the bar, change the sign', '[A·B] = ~A + ~B      [A+B] = ~A · ~B']];
+    items.forEach(([s, sub], i) => {
+      const k = pop(t, cues[i] - .2, .45), y = 400 + i * 150;
+      at(420, y, k, () => { ctx.beginPath(); ctx.arc(0, 0, 40, 0, 7); ctx.fillStyle = C.accent; ctx.fill(); text(String(i + 1), 0, 2, 40, C.white, 900); });
+      withAlpha(k, () => { text(s, 490, y - 22, 46, C.ink, 900, 'left'); ex(sub, 490, y + 34, 32, C.muted, 'left', 800); });
+    });
+    withAlpha(prog(t, cues[2] + .6, .5), () => pill('and NAND alone can build any gate', W / 2, 830, 30, C.soft, C.accent, 24, 60));
+  });
+}
+function ctaCard(t) {
+  const a = prog(t, T('cta') - .1, .5); if (a <= 0) return;
+  withAlpha(a, () => {
+    card(360, 230, 1200, 600, 36);
+    text('Practice more, free', W / 2, 330, 60, C.ink, 900);
+    text('interactive games · no sign-up', W / 2, 410, 36, C.muted, 800);
+    pill('pinkdragon09.github.io/kids_learning_games', W / 2, 520, 40, C.soft, C.accent, 34, 84);
+    text('Try Logic Lab: truth tables, gates and De Morgan practice', W / 2, 630, 30, C.muted, 800);
+    text('Circuit Lab · Episode 9', W / 2, 740, 34, C.accent, 900);
+  });
+}
+
+/* ---------- background and header ---------- */
+function background(t) {
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, C.bg); g.addColorStop(1, C.bg2);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 12; i++) {
+    const x = (i * 337 + 80) % W, y = (i * 211 + 120 + t * 9 * (1 + i % 3)) % H;
+    ctx.beginPath(); ctx.arc(x, y, 9 + (i % 4) * 6, 0, 7); ctx.fillStyle = 'rgba(23,104,81,.05)'; ctx.fill();
+  }
+}
+function header(t) {
+  ctx.fillStyle = C.accent; ctx.fillRect(0, 0, W * clamp(t / TL.duration), 8);
+  pill('CIRCUIT LAB  ·  EPISODE 9', 60, 62, 22, C.soft, C.accent, 18, 44, 'left');
+  text('Boolean Algebra & De Morgan’s Law', 420, 63, 34, C.ink, 900, 'left');
+  const part = t < T('q1') ? 'Part 1 · Review' : t < T('dm') ? 'Part 2 · Worked example' : t < T('pause') - .3 ? 'Part 3 · De Morgan & NAND' : t < T('mistakes') ? 'Your turn' : t < T('recap') ? 'Common mistakes' : 'Recap';
+  text(part, W - 60, 63, 28, C.muted, 800, 'right');
+}
+
+/* ---------- captions ---------- */
+const CAPS = TL.lines.map(l => {
+  const words = l.text.split(/\s+/), nW = l.words.length;
+  const times = words.map((_, k) => nW ? l.words[Math.min(nW - 1, Math.floor(k * nW / words.length))].t : l.start);
+  const chunks = []; let cur = [];
+  words.forEach((w, k) => {
+    cur.push(k);
+    if (cur.length >= 11 || (/[.!?]$/.test(w) && cur.length >= 3) || k === words.length - 1) { chunks.push(cur); cur = []; }
+  });
+  return { l, words, times, chunks };
+});
+const CY = 1000;
+function captionCard() {
+  ctx.save(); ctx.shadowColor = 'rgba(10,50,40,.12)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 6;
+  rr(120, CY - 52, W - 240, 104, 34); ctx.fillStyle = 'rgba(255,255,255,.97)'; ctx.fill(); ctx.restore();
+}
+function captions(t) {
+  if (t >= Q.countStart - .2 && t < T('ans1')) {
+    const a = win(t, Q.countStart - .2, T('ans1') + .05, .2, .2);
+    const per = (Q.countEnd - Q.countStart) / 3, k = Math.floor((t - Q.countStart) / per);
+    withAlpha(a, () => {
+      captionCard();
+      if (t < Q.countStart) { text('Think…', W / 2, CY, 48, C.muted, 800); return; }
+      const n = 3 - clamp(k, 0, 2), f = ((t - Q.countStart) % per) / per;
+      text('Pause and solve!', W / 2 - 120, CY, 44, C.bad, 900, 'right');
+      ctx.lineWidth = 10; ctx.strokeStyle = C.soft; ctx.beginPath(); ctx.arc(W / 2 + 40, CY, 38, 0, 7); ctx.stroke();
+      ctx.strokeStyle = C.accent; ctx.beginPath(); ctx.arc(W / 2 + 40, CY, 38, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - f)); ctx.stroke();
+      at(W / 2 + 40, CY + 2, backOut(clamp(f * 3)), () => text(String(n), 0, 0, 50, C.ink, 900));
+    });
+    return;
+  }
+  const cap = CAPS.find((c, i) => t >= c.l.start - .15 && t < (CAPS[i + 1] ? CAPS[i + 1].l.start - .15 : TL.duration));
+  if (!cap || t > cap.l.end + .6) return;
+  let ci = 0; cap.chunks.forEach((ch, i) => { if (t >= cap.times[ch[0]] - .05) ci = i; });
+  const ch = cap.chunks[ci];
+  const a = Math.min(prog(t, cap.l.start - .15, .2), 1 - prog(t, cap.l.end + .3, .3));
+  withAlpha(a, () => {
+    captionCard();
+    let size = 44; while (tw(ch.map(k => cap.words[k]).join(' '), size) > W - 320 && size > 28) size -= 2;
+    const full = ch.map(k => cap.words[k]).join(' '); let x = W / 2 - tw(full, size) / 2;
+    ch.forEach(k => {
+      const said = t >= cap.times[k] - .02;
+      text(cap.words[k], x, CY + 2, size, said ? C.accent : C.ink, 800, 'left');
+      x += tw(cap.words[k] + ' ', size);
+    });
+  });
+}
+
+/* ---------- frame ---------- */
+function renderAt(t) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+  background(t); header(t);
+  hookCard(t); symbolsScene(t); sopScene(t);
+  planStrip(t); workedTable(t); xorCircuit(t); mathPanel(t);
+  dmScene(t); nandScene(t);
+  mistakesCard(t); recapCard(t); ctaCard(t);
+  captions(t);
+}
+window.renderAt = renderAt;
+window.frameJPEG = q => cv.toDataURL('image/jpeg', q || .92);
+
+/* ---------- browser preview ---------- */
+const params = new URLSearchParams(location.search);
+if (params.has('render')) {
+  document.body.classList.add('render');
+} else {
+  const voice = document.getElementById('voice'); let start = null;
+  renderAt(params.has('t') ? +params.get('t') : T('s4') + 1);
+  document.getElementById('play').onclick = () => {
+    document.body.classList.add('playing'); voice.currentTime = 0; voice.play().catch(() => {});
+    start = performance.now();
+    (function loop() {
+      const t = voice.paused || !isFinite(voice.duration) ? (performance.now() - start) / 1000 : voice.currentTime;
+      renderAt(Math.min(t, TL.duration));
+      if (t < TL.duration) requestAnimationFrame(loop); else document.body.classList.remove('playing');
+    })();
+  };
+}
+</script>
+</body>
+</html>

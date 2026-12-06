@@ -1,0 +1,163 @@
+{
+ "title": "Kirchhoff's Laws, Step by Step",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.9,
+ "tail": 3.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "When a circuit has two batteries, Ohm's law alone isn't enough. Today, you'll learn Kirchhoff's two laws."
+  },
+  {
+   "id": "kcl",
+   "text": "First, Kirchhoff's current law. At any junction, the current flowing in equals the current flowing out."
+  },
+  {
+   "id": "kcl2",
+   "text": "Like water in pipes. If five amps flow in, and two amps leave one way, three amps leave the other way.",
+   "after": 1.0
+  },
+  {
+   "id": "kvl",
+   "text": "Next, Kirchhoff's voltage law. Around any closed loop, the voltage rises and drops add up to zero."
+  },
+  {
+   "id": "kvl2",
+   "text": "It's like a hike. If you end where you started, your total change in height is zero.",
+   "after": 1.0
+  },
+  {
+   "id": "warm",
+   "text": "Quick warm up. A twelve volt battery powers two resistors in series. The first one drops eight volts.",
+   "after": 1.0
+  },
+  {
+   "id": "warm2",
+   "text": "Twelve up, eight down, leaves four. So the second resistor drops four volts, and the loop adds to zero.",
+   "after": 1.0
+  },
+  {
+   "id": "signs",
+   "text": "Signs matter. Through a battery from minus to plus, the voltage rises. Through a resistor along the current, it drops.",
+   "after": 1.0
+  },
+  {
+   "id": "q1",
+   "text": "Now a real problem. On the left, a ten volt battery feeds point A through a two ohm resistor."
+  },
+  {
+   "id": "q2",
+   "text": "On the right, a three volt battery feeds point A through one ohm. Two ohms connect A to ground. Find every current.",
+   "after": 1.0
+  },
+  {
+   "id": "plan",
+   "text": "The plan: name the voltage at point A, write each current with Ohm's law, then balance the currents at A.",
+   "after": 1.0
+  },
+  {
+   "id": "s1",
+   "text": "Step one: guess that both battery currents flow into A, and one current flows down to ground."
+  },
+  {
+   "id": "s2",
+   "text": "Step two: the left current is ten minus V, over two. The right current is three minus V, over one."
+  },
+  {
+   "id": "s3",
+   "text": "And the current flowing down is V over two.",
+   "after": 0.8
+  },
+  {
+   "id": "s4",
+   "text": "Step three: current in equals current out. The two incoming currents add up to the current going down.",
+   "after": 1.0
+  },
+  {
+   "id": "s5",
+   "text": "Multiply everything by two to clear the fractions. Ten minus V, plus six minus two V, equals V.",
+   "after": 1.0
+  },
+  {
+   "id": "s6",
+   "text": "So sixteen minus three V equals V. That means sixteen equals four V, so V is four volts.",
+   "after": 1.2
+  },
+  {
+   "id": "s7",
+   "text": "Now each current. The left one is ten minus four, over two. That's three amps.",
+   "after": 0.8
+  },
+  {
+   "id": "s8",
+   "text": "The bottom one is four volts over two ohms. That's two amps.",
+   "after": 0.8
+  },
+  {
+   "id": "s9",
+   "text": "The right one is three minus four, over one. That's negative one amp!",
+   "after": 1.0
+  },
+  {
+   "id": "neg",
+   "text": "The minus sign means our guess was backwards. One amp really flows back into the three volt battery.",
+   "after": 1.0
+  },
+  {
+   "id": "check",
+   "text": "Let's check the current law. Three amps in, minus one amp, leaves two amps going down. It works!",
+   "after": 1.0
+  },
+  {
+   "id": "why",
+   "text": "The voltage law agrees. Around the left loop, ten volts up, six volts down, and four volts down. That's zero!",
+   "after": 1.0
+  },
+  {
+   "id": "pause",
+   "text": "Your turn! Twelve volts through two ohms, and nine volts through one ohm, feed point A. One ohm goes to ground. Pause and find V.",
+   "after": 7.0
+  },
+  {
+   "id": "ans1",
+   "text": "Current in equals current out. Twelve minus V over two, plus nine minus V, equals V over one.",
+   "after": 1.0
+  },
+  {
+   "id": "ans2",
+   "text": "Now multiply both sides by two. Thirty minus three V equals two V. So five V is thirty, and V is six volts.",
+   "after": 1.0
+  },
+  {
+   "id": "ans3",
+   "text": "That means three amps from each battery, and six amps down to ground. Three plus three is six!",
+   "after": 1.2
+  },
+  {
+   "id": "mistakes",
+   "text": "Before we finish, watch out for two common mistakes."
+  },
+  {
+   "id": "m1",
+   "text": "The first mistake is mixing up signs. Pick one direction for each current, and stick with it.",
+   "after": 1.0
+  },
+  {
+   "id": "m2",
+   "text": "The second mistake is throwing away a negative answer. Negative one amp is correct. It just flows the other way.",
+   "after": 1.2
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. Current in equals current out. Voltages around a loop add to zero. A minus sign just means reverse."
+  },
+  {
+   "id": "cta",
+   "text": "Practice more circuits for free with the link below. See you next time!"
+  }
+ ]
+}
