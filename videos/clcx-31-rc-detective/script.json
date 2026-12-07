@@ -1,0 +1,97 @@
+{
+ "title": "RC Detective: Read the Decay Curve",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "There's a mystery part hidden in a box. All you can see is a resistor's voltage, fading away over time. Can you figure out what's inside, and how big it is?"
+  },
+  {
+   "id": "idea1",
+   "text": "When a capacitor charges through a resistor, the current starts big and fades away. An empty capacitor acts like a wire at first, then fills up and blocks current."
+  },
+  {
+   "id": "idea2",
+   "text": "The fading follows a special curve, e to the minus t over tau. Tau is the time constant, R times C."
+  },
+  {
+   "id": "idea3",
+   "text": "After one tau, thirty seven percent is left. After two tau, about thirteen and a half percent."
+  },
+  {
+   "id": "q",
+   "text": "A battery, a one kilo ohm resistor, and a mystery part are in series. The resistor's voltage starts at ten volts. After six seconds it reads one point three five volts."
+  },
+  {
+   "id": "plan",
+   "text": "The plan: identify the part from the curve's shape. Then compare the numbers to e."
+  },
+  {
+   "id": "s1",
+   "text": "The current starts big and fades. That's a capacitor charging. An inductor would do the opposite: its current would start small and grow."
+  },
+  {
+   "id": "s2",
+   "text": "At the very start, the empty capacitor acts like a wire. So the resistor gets the whole battery. The battery is ten volts."
+  },
+  {
+   "id": "s3",
+   "text": "Now the ratio. Ten divided by one point three five is about seven point four. And e squared is seven point four. So six seconds is two time constants."
+  },
+  {
+   "id": "s4",
+   "text": "Tau is three seconds."
+  },
+  {
+   "id": "s5",
+   "text": "Tau equals R times C. So C is three seconds over one thousand ohms. Three milli farads."
+  },
+  {
+   "id": "why1",
+   "text": "So why does e show up here? The current is proportional to how much charge is still missing. A rate proportional to the amount left always gives an exponential."
+  },
+  {
+   "id": "why2",
+   "text": "Here's a handy trick. Ratios of seven point four mean two tau. Ratios of two point seven mean one tau."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: confusing the resistor's voltage with the capacitor's. They add up to the battery voltage. The capacitor's voltage rises while the resistor's falls."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: thinking the capacitor is full after one tau. It's only sixty three percent charged. It takes about five tau to be nearly full."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. A two kilo ohm resistor's voltage starts at nine volts, and after ten seconds it reads one point two two volts. Find tau, the capacitance, and the capacitor's voltage at that moment."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Nine over one point two two is about seven point four, e squared again. So ten seconds is two tau, and tau is five seconds."
+  },
+  {
+   "id": "ans2",
+   "text": "C is five over two thousand, two point five milli farads. And the capacitor has nine minus one point two two, about seven point eight volts."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: a fading current means a capacitor charging. Compare the ratio to e, find tau, then C equals tau over R."
+  },
+  {
+   "id": "cta",
+   "text": "Want the one minute version? Watch the matching Circuit Lab Challenge Short, and practice with our free games. The links are in the description!"
+  }
+ ]
+}

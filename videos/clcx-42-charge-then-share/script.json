@@ -1,0 +1,109 @@
+{
+ "title": "Charge Two Capacitors, Then Share: Where Does the Energy Go?",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Charge up two capacitors, then let one share its charge with an empty one. The charge is all still there. But some energy vanishes! Where does it go?"
+  },
+  {
+   "id": "idea1",
+   "text": "First, capacitors in series. The same charge sits on each one, because the plates in the middle are isolated. Whatever leaves one plate must land on the next."
+  },
+  {
+   "id": "idea2",
+   "text": "So series capacitors share charge, and split the voltage. The smaller capacitor gets the bigger voltage."
+  },
+  {
+   "id": "idea3",
+   "text": "And the energy stored in a capacitor is one half C V squared."
+  },
+  {
+   "id": "q",
+   "text": "Our problem. A twelve volt battery charges a two micro farad and a four micro farad capacitor in series. Then the four micro farad one is removed and connected to an empty four micro farad capacitor."
+  },
+  {
+   "id": "plan",
+   "text": "The plan: find the series charge and voltages. Then use charge conservation for the sharing."
+  },
+  {
+   "id": "s1",
+   "text": "Series capacitance is product over sum. Two times four is eight, over six. Four thirds of a micro farad."
+  },
+  {
+   "id": "s2",
+   "text": "The charge: four thirds times twelve volts. Sixteen micro coulombs on each capacitor."
+  },
+  {
+   "id": "s3",
+   "text": "Voltages. C one gets sixteen over two, eight volts. C two gets sixteen over four, four volts. Eight plus four is twelve. Good."
+  },
+  {
+   "id": "s4",
+   "text": "Now the sharing. C two's sixteen micro coulombs spread over both capacitors, eight micro farads in total."
+  },
+  {
+   "id": "s5",
+   "text": "Sixteen over eight is two volts across each one."
+  },
+  {
+   "id": "s6",
+   "text": "Energy before: one half times four micro farads times four volts squared. Thirty two micro joules."
+  },
+  {
+   "id": "s7",
+   "text": "Energy after: one half times eight micro farads times two volts squared. Only sixteen micro joules!"
+  },
+  {
+   "id": "why1",
+   "text": "So where did sixteen micro joules go? When the capacitors connect, a burst of current rushes through the wires."
+  },
+  {
+   "id": "why2",
+   "text": "The wires' resistance turns that energy into heat, and a tiny bit into radio waves. Charge is conserved. Energy in the capacitors is not."
+  },
+  {
+   "id": "why3",
+   "text": "Here's the surprise. Even with nearly zero resistance, exactly half the energy is lost when one capacitor shares with an equal empty one."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: assuming energy is conserved when capacitors share. Use charge conservation instead."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: giving series capacitors equal voltages. They have equal charges, not equal voltages."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. Twelve volts charges three micro farads and six micro farads in series. Then the six micro farad one shares with an empty two micro farad capacitor. Find the shared voltage and the energy lost."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Series capacitance is two micro farads, so the charge is twenty four micro coulombs. The six micro farad one has four volts."
+  },
+  {
+   "id": "ans2",
+   "text": "Twenty four micro coulombs spread over eight micro farads gives three volts. The energy drops from forty eight to thirty six micro joules. So twelve micro joules are lost."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: series capacitors have equal charge. When capacitors share, charge is conserved, but energy is lost as heat."
+  },
+  {
+   "id": "cta",
+   "text": "Want the one minute version? Watch the matching Circuit Lab Challenge Short, and practice with our free games. The links are in the description!"
+  }
+ ]
+}

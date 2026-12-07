@@ -1,0 +1,16 @@
+{
+  "title": "How to Count in Binary 0️⃣1️⃣ | Science Olympiad Div B Circuit Lab #Shorts",
+  "description": "Science Olympiad, Division B, Circuit Lab\n\nCount in binary in under a minute: place values, reading 1101, and adding 5 + 3 with carries.\n\nStep by step:\n1. Each place is worth twice the one to its right: 8, 4, 2, 1.\n2. 1101 = 8 + 4 + 0 + 1 = 13.\n3. 0101 + 0011 (5 + 3): right to left, 1 + 1 = 10 → write 0, carry 1, and so on → 1000 = 8 ✓\n\n🎮 Practice free with interactive games (no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/\n\n🔌 Logic Lab, the Circuit Lab digital logic tutorial:\nhttps://pinkdragon09.github.io/kids_learning_games/science-olympiad/circuit-lab/logic-lab.html\n\n💻 On GitHub:\nhttps://github.com/pinkdragon09/kids_learning_games/tree/main/science-olympiad/circuit-lab\n\nOriginal practice material. Not affiliated with or endorsed by Science Olympiad, Inc.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#CircuitLab #ScienceOlympiad #Physics #Shorts",
+  "tags": [
+    "binary",
+    "binary numbers",
+    "counting in binary",
+    "place value",
+    "binary addition",
+    "computer science",
+    "Science Olympiad",
+    "Circuit Lab"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

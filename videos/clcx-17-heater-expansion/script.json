@@ -1,0 +1,97 @@
+{
+ "title": "Heat Steel Until It Grows: Chaining Three Formulas",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "How long would a small heater take to make a steel cube grow by almost one percent? This problem chains three formulas together. Let's link them one at a time."
+  },
+  {
+   "id": "idea1",
+   "text": "Link one: expansion. A length grows by alpha times delta T. A volume grows in three directions, so by three alpha delta T."
+  },
+  {
+   "id": "idea2",
+   "text": "Link two: heat. Q equals m c delta T. Mass, times specific heat, times the temperature change."
+  },
+  {
+   "id": "idea3",
+   "text": "Link three: electrical power. P equals V squared over R. And efficiency tells us how much of it actually heats the steel."
+  },
+  {
+   "id": "q",
+   "text": "Our cube is ten cubic centimeters of steel. Density seven point eight five grams per cubic centimeter, specific heat point four seven, alpha twelve times ten to the minus six. A twenty volt, four ohm heater, seventy five percent efficient. How long until the volume grows by zero point nine percent?"
+  },
+  {
+   "id": "plan",
+   "text": "The plan: expansion gives the temperature rise. That gives the heat. Power gives the time."
+  },
+  {
+   "id": "s1",
+   "text": "Expansion. Point oh oh nine equals three times twelve millionths times delta T. Delta T is two hundred fifty degrees."
+  },
+  {
+   "id": "s2",
+   "text": "Mass. Ten cubic centimeters times seven point eight five. Seventy eight and a half grams."
+  },
+  {
+   "id": "s3",
+   "text": "Heat. Seventy eight point five times point four seven times two fifty. About nine thousand two hundred twenty four joules."
+  },
+  {
+   "id": "s4",
+   "text": "Power. Twenty squared over four is one hundred watts. Seventy five percent useful makes seventy five watts."
+  },
+  {
+   "id": "s5",
+   "text": "Time. Nine thousand two twenty four joules over seventy five watts. About one hundred twenty three seconds."
+  },
+  {
+   "id": "why1",
+   "text": "Why three alpha? Each side grows by a factor of one plus alpha delta T. The volume is that factor cubed, which is about one plus three alpha delta T."
+  },
+  {
+   "id": "why2",
+   "text": "And efficiency just means some of the heater's energy leaks into the air instead of the steel."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: using alpha instead of three alpha for volume. Your temperature would be three times too big."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: forgetting efficiency, or multiplying by it in the wrong place. Useful power is smaller than total power."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. A twenty cubic centimeter steel cube, a twelve volt, two ohm heater at eighty percent efficiency. How long until its volume grows by zero point three six percent?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "The temperature rise is point oh oh three six, divided by thirty six millionths. That is one hundred degrees. The mass is one hundred fifty seven grams, so the heat is about seven thousand three hundred eighty joules."
+  },
+  {
+   "id": "ans2",
+   "text": "Useful power: seventy two watts times point eight, fifty seven point six watts. Time is about one hundred twenty eight seconds."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: chain the links. Expansion gives temperature, temperature gives heat, and power gives time."
+  },
+  {
+   "id": "cta",
+   "text": "Want the one minute version? Watch the matching Circuit Lab Challenge Short, and practice with our free games. The links are in the description!"
+  }
+ ]
+}

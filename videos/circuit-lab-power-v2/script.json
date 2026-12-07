@@ -1,0 +1,74 @@
+{
+  "title": "Electric Power: P = V × I 🔋",
+  "lead": 0.6,
+  "gap": 0.5,
+  "tail": 2.0,
+  "lines": [
+    {
+      "id": "hook",
+      "text": "Electric power tells you how fast energy is used. P equals I times V, measured in watts."
+    },
+    {
+      "id": "lamp",
+      "text": "Here's a twelve volt lamp with two amps flowing. How much power does it use?",
+      "after": 1.5
+    },
+    {
+      "id": "lampans",
+      "text": "P equals I times V. Two times twelve is twenty four watts."
+    },
+    {
+      "id": "f1",
+      "text": "There are three ways to write it. P equals I times V."
+    },
+    {
+      "id": "f2",
+      "text": "P equals I squared times R."
+    },
+    {
+      "id": "f3",
+      "text": "And P equals V squared over R."
+    },
+    {
+      "id": "f4",
+      "text": "Swap in Ohm's law to pick the easy one."
+    },
+    {
+      "id": "t1",
+      "text": "Try it! Eight volts across a four ohm resistor.",
+      "after": 1.5
+    },
+    {
+      "id": "t2",
+      "text": "Use V squared over R. Sixty four divided by four"
+    },
+    {
+      "id": "t3",
+      "text": "is sixteen watts."
+    },
+    {
+      "id": "t4",
+      "text": "Check it. The current is two amps, and I squared R is four times four. Sixteen again!"
+    },
+    {
+      "id": "t5",
+      "text": "One watt means one joule every second."
+    },
+    {
+      "id": "e1",
+      "text": "Energy equals power times time."
+    },
+    {
+      "id": "e2",
+      "text": "Twenty four watts for sixty seconds is one thousand four hundred forty joules."
+    },
+    {
+      "id": "e3",
+      "text": "Watch the units. Seconds give you joules."
+    },
+    {
+      "id": "cta",
+      "text": "Want more practice? Play the free Circuit Lab and Logic Lab games. The link is in the description!"
+    }
+  ]
+}

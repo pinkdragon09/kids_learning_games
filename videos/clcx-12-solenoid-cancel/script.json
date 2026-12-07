@@ -1,0 +1,97 @@
+{
+ "title": "Cancel a Solenoid's Field With a Tiny Solenoid",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A long coil makes a magnetic field. Can a tiny coil, with the same number of turns, cancel it? Yes, and with a surprisingly small current. Let's see why."
+  },
+  {
+   "id": "idea1",
+   "text": "Inside a long solenoid, the field is mu naught, times N over L, times I. What matters is turns per length, N over L."
+  },
+  {
+   "id": "idea2",
+   "text": "So squeezing the same turns into a shorter coil makes a much stronger field for the same current."
+  },
+  {
+   "id": "idea3",
+   "text": "At the very end of a long solenoid, the field is only half as strong as in the middle."
+  },
+  {
+   "id": "idea4",
+   "text": "Why half? Imagine two long solenoids joined end to end. Together they make one longer solenoid, with the full field at the joint. Each half supplies half of it!"
+  },
+  {
+   "id": "q",
+   "text": "The problem. A big solenoid has N turns, length L, and current I. A tiny solenoid with the same N turns, but only one fiftieth the length, sits right at its end. What current in it makes the net field zero at its center?"
+  },
+  {
+   "id": "plan",
+   "text": "The plan: write both fields, set them equal, and run the tiny one backwards."
+  },
+  {
+   "id": "s1",
+   "text": "The big solenoid's field at its end is half of mu naught N I over L."
+  },
+  {
+   "id": "s2",
+   "text": "The tiny solenoid is fifty times shorter. Its field is mu naught N I s over L over fifty. That's fifty times stronger for each amp."
+  },
+  {
+   "id": "s3",
+   "text": "Set them equal. Fifty times I s equals one half I."
+  },
+  {
+   "id": "s4",
+   "text": "So I s is I over one hundred, flowing in the opposite direction."
+  },
+  {
+   "id": "why1",
+   "text": "Why so little current? The tiny coil packs its turns fifty times more tightly. And it only has to cancel half the field."
+  },
+  {
+   "id": "why2",
+   "text": "Fifty times stronger, and half the job. That's a factor of one hundred."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: using the center field at the end. At the end of a long solenoid, it's only half."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: forgetting the direction. To cancel, the tiny coil's current must circulate the opposite way."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. The tiny solenoid now has twice as many turns, two N, and is one fortieth of the length. What current cancels the field?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Its turns per length are two N over L over forty, eighty N over L. Eighty times stronger per amp."
+  },
+  {
+   "id": "ans2",
+   "text": "Eighty times I s equals one half I. So I s is I over one hundred sixty, in the opposite direction."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: the field depends on turns per length. The end of a long solenoid has half the field. Set the fields equal and opposite."
+  },
+  {
+   "id": "cta",
+   "text": "Want the one minute version? Watch the matching Circuit Lab Challenge Short, and practice with our free games. The links are in the description!"
+  }
+ ]
+}

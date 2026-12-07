@@ -1,0 +1,44 @@
+{
+  "title": "Series vs Parallel Circuits 💡",
+  "lead": 0.6,
+  "gap": 0.5,
+  "tail": 2.0,
+  "lines": [
+    {
+      "id": "hook",
+      "text": "One path, or two? Here's how to find the total resistance fast, in series and in parallel."
+    },
+    {
+      "id": "s1",
+      "text": "In series, there is only one path. Resistances simply add. Six plus three is nine ohms."
+    },
+    {
+      "id": "s2",
+      "text": "The same current flows through every part. Nine volts over nine ohms is one amp."
+    },
+    {
+      "id": "p1",
+      "text": "In parallel, the current splits into two paths. Each branch gets the full nine volts."
+    },
+    {
+      "id": "p2",
+      "text": "One over R equals one sixth plus one third, which is one half. So R is two ohms."
+    },
+    {
+      "id": "p3",
+      "text": "The total current is nine divided by two, four point five amps. That's one point five plus three."
+    },
+    {
+      "id": "sc1",
+      "text": "Here's a shortcut for two resistors: product over sum. Six times three, over six plus three, is two ohms."
+    },
+    {
+      "id": "sc2",
+      "text": "The parallel total is always less than the smallest branch."
+    },
+    {
+      "id": "cta",
+      "text": "Want more practice? Play the free Circuit Lab and Logic Lab games. The link is in the description!"
+    }
+  ]
+}

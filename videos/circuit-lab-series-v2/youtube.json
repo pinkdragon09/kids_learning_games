@@ -1,0 +1,16 @@
+{
+  "title": "Series vs Parallel Circuits 💡 | Science Olympiad Div B Circuit Lab #Shorts",
+  "description": "Science Olympiad, Division B, Circuit Lab\n\nSeries vs parallel, fast: how to find total resistance and branch currents.\n\nStep by step:\n1. Series (one path): resistances add. 6 Ω + 3 Ω = 9 Ω, and the same 1 A flows through each.\n2. Parallel (two paths): each branch gets the full 9 V. 1/R = 1/6 + 1/3 = 1/2, so R = 2 Ω.\n3. Total current 9 ÷ 2 = 4.5 A = 1.5 A + 3 A.\n4. Shortcut for two: R = (R₁ × R₂) ÷ (R₁ + R₂). Parallel total is always less than the smallest branch.\n\n🎮 Practice free with interactive games (no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/\n\n🔌 Logic Lab, the Circuit Lab digital logic tutorial:\nhttps://pinkdragon09.github.io/kids_learning_games/science-olympiad/circuit-lab/logic-lab.html\n\n💻 On GitHub:\nhttps://github.com/pinkdragon09/kids_learning_games/tree/main/science-olympiad/circuit-lab\n\nOriginal practice material. Not affiliated with or endorsed by Science Olympiad, Inc.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#CircuitLab #ScienceOlympiad #Physics #Shorts",
+  "tags": [
+    "series circuit",
+    "parallel circuit",
+    "total resistance",
+    "resistors",
+    "circuits",
+    "physics",
+    "Science Olympiad",
+    "Circuit Lab"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

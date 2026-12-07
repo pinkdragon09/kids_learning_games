@@ -1,0 +1,105 @@
+{
+ "title": "The Electric Field of a Ring of Charge",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A ring of positive charge, and a negative charge sitting on its axis. Let go, and what happens? Let's find the force, using one beautiful symmetry trick."
+  },
+  {
+   "id": "idea1",
+   "text": "Every little piece of the ring pulls on the charge. Each pull points along a different slanted line."
+  },
+  {
+   "id": "idea2",
+   "text": "But for every piece on top, there's a matching piece on the bottom. Their sideways pulls cancel! Only the part along the axis survives."
+  },
+  {
+   "id": "idea3",
+   "text": "That gives the ring formula. E equals k Q z, over z squared plus R squared, to the three halves power."
+  },
+  {
+   "id": "idea4",
+   "text": "Sanity checks. At the center, z is zero, so the field is zero. And far away, it becomes k Q over z squared, just like a point charge."
+  },
+  {
+   "id": "q",
+   "text": "Our ring has radius three centimeters and charge plus forty micro coulombs. A minus five hundred nano coulomb charge, mass half a kilogram, sits four centimeters away on the axis."
+  },
+  {
+   "id": "plan",
+   "text": "The plan: find the field with the ring formula, then F equals q E, then a equals F over m."
+  },
+  {
+   "id": "s1",
+   "text": "First, z squared plus R squared. Four squared plus three squared is twenty five. The square root is five centimeters. A three four five triangle!"
+  },
+  {
+   "id": "s2",
+   "text": "So the bottom is point oh five meters, cubed. That's one point two five times ten to the minus four."
+  },
+  {
+   "id": "s3",
+   "text": "The top: k times forty micro coulombs times point oh four meters. About fourteen thousand four hundred."
+  },
+  {
+   "id": "s4",
+   "text": "Divide. E is about one point one five times ten to the eight newtons per coulomb, pointing away from the ring."
+  },
+  {
+   "id": "s5",
+   "text": "Force: q E. Minus five hundred nano coulombs times that field is about minus fifty seven and a half newtons. Negative means toward the ring."
+  },
+  {
+   "id": "s6",
+   "text": "Acceleration: minus fifty seven and a half over half a kilogram. About minus one hundred fifteen meters per second squared."
+  },
+  {
+   "id": "why1",
+   "text": "Why toward the ring? The ring is positive and our charge is negative, so it's attracted."
+  },
+  {
+   "id": "why2",
+   "text": "It will speed up through the center, slow down on the other side, and swing back. It oscillates, like a pendulum!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: using k Q over z squared. That only works far away. Up close, use the full ring formula."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: forgetting the sign. A negative charge feels a force opposite to the field."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. A ring of radius four centimeters carries plus thirty micro coulombs. A plus two hundred nano coulomb charge with mass point one kilograms sits three centimeters out on the axis. Find its acceleration."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Another three four five triangle! E equals k, times thirty micro coulombs, times point oh three, over point oh five cubed. About six point five times ten to the seven."
+  },
+  {
+   "id": "ans2",
+   "text": "The force is about thirteen newtons, away from the ring. Divide by point one kilograms. About one hundred thirty meters per second squared, pushed away."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: symmetry cancels the sideways pulls. Use the ring formula, then F equals q E, and watch the sign."
+  },
+  {
+   "id": "cta",
+   "text": "Want the one minute version? Watch the matching Circuit Lab Challenge Short, and practice with our free games. The links are in the description!"
+  }
+ ]
+}

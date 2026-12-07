@@ -1,0 +1,105 @@
+{
+ "title": "Every Current, Every Voltage: A Full Circuit Analysis",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Competition problems love asking for everything at once. Total resistance, every current, every voltage. Here's a calm, step by step method that never gets lost."
+  },
+  {
+   "id": "idea1",
+   "text": "Three tools are all you need. Ohm's law, V equals I R. Series resistors add. And parallel branches share the same voltage."
+  },
+  {
+   "id": "idea2",
+   "text": "Plus a fourth tool for checking. Kirchhoff's laws. Current in equals current out, and voltages around a loop add to zero."
+  },
+  {
+   "id": "q",
+   "text": "Here's the circuit. A twelve volt battery, R one, four ohms. Then R two, six ohms, in parallel with R three plus R four, six ohms each. Find the total resistance, every current, and the voltage at points one and two."
+  },
+  {
+   "id": "plan",
+   "text": "The plan: combine to find the total current. Then walk around the circuit, finding each voltage."
+  },
+  {
+   "id": "s1",
+   "text": "R three plus R four is twelve ohms. Twelve in parallel with R two's six. Product over sum, seventy two over eighteen, four ohms."
+  },
+  {
+   "id": "s2",
+   "text": "Add R one in series. Four plus four is eight ohms total."
+  },
+  {
+   "id": "s3",
+   "text": "Total current: twelve volts over eight ohms. One and a half amps, through the battery and R one."
+  },
+  {
+   "id": "s4",
+   "text": "R one drops one and a half times four, six volts. So point one sits at twelve minus six, six volts."
+  },
+  {
+   "id": "s5",
+   "text": "Both parallel branches get those six volts. R two: six volts over six ohms, one amp."
+  },
+  {
+   "id": "s6",
+   "text": "The other branch: six volts over twelve ohms, half an amp through R three and R four."
+  },
+  {
+   "id": "s7",
+   "text": "R four drops half an amp times six ohms, three volts. So point two is at three volts."
+  },
+  {
+   "id": "c1",
+   "text": "Now check with Kirchhoff. At point one, one and a half amps come in, and one plus a half go out. Balanced!"
+  },
+  {
+   "id": "c2",
+   "text": "Around the outer loop: plus twelve, minus six, minus three, minus three. Zero! Every number checks out."
+  },
+  {
+   "id": "why1",
+   "text": "Why work with voltages? Once you know the voltage at each point, every current is just Ohm's law on one resistor."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: using the battery voltage across a parallel branch. The branch only gets what's left after R one."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: splitting current equally between unequal branches. More current takes the easier path."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. Same circuit, but R one is two ohms and the battery is eighteen volts. Find the total current, the current through R three, and the voltage at point one."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Total resistance is two plus four, six ohms. Eighteen over six is three amps."
+  },
+  {
+   "id": "ans2",
+   "text": "R one drops six volts, so point one is at twelve volts. And R three gets twelve over twelve, one amp."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: combine to find the total current, find the voltage at each point, use Ohm's law on each resistor, and check with Kirchhoff."
+  },
+  {
+   "id": "cta",
+   "text": "Want the one minute version? Watch the matching Circuit Lab Challenge Short, and practice with our free games. The links are in the description!"
+  }
+ ]
+}

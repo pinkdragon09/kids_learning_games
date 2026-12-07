@@ -1,0 +1,97 @@
+{
+ "title": "A Current Loop Around the Equator: Earth's Hidden Magnet",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Imagine wrapping a giant wire around Earth's equator. Which way should the current flow to make Earth's magnetic field stronger? To answer, we first need a surprising fact about Earth's magnet."
+  },
+  {
+   "id": "idea1",
+   "text": "A compass needle's north end points north. But opposite poles attract! So near the North Pole, Earth must have a magnetic south pole."
+  },
+  {
+   "id": "idea2",
+   "text": "Outside a magnet, field lines go from its north pole to its south pole. For Earth, that's from geographic south up to geographic north."
+  },
+  {
+   "id": "idea3",
+   "text": "Inside the magnet, the lines come back the other way. So at Earth's center, the field points toward geographic south."
+  },
+  {
+   "id": "rh1",
+   "text": "Now the right hand rule for a loop. Curl your fingers in the direction of the current. Your thumb points along the field in the middle of the loop."
+  },
+  {
+   "id": "q",
+   "text": "Our question: which way should the equator current flow to double Earth's field at the center?"
+  },
+  {
+   "id": "plan",
+   "text": "The plan: find Earth's field direction at the center, then pick the current that adds to it."
+  },
+  {
+   "id": "s1",
+   "text": "Earth's field at the center points south."
+  },
+  {
+   "id": "s2",
+   "text": "So the loop's field must also point south. Point your right thumb toward the South Pole."
+  },
+  {
+   "id": "s3",
+   "text": "Now look down from above the North Pole. Your fingers curl clockwise."
+  },
+  {
+   "id": "s4",
+   "text": "Earth spins counterclockwise seen from above the North Pole, which is eastward. So clockwise means the current flows west!"
+  },
+  {
+   "id": "why1",
+   "text": "Why does the direction matter so much? The loop's field and Earth's field add like arrows. Same direction, they add. Opposite, they cancel."
+  },
+  {
+   "id": "why2",
+   "text": "Fun fact: Earth's field is made by electric currents in its liquid iron core. Real currents, flowing in loops!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking Earth's North Pole is a magnetic north pole. It's actually a magnetic south pole. That's why compass norths point to it."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: using the field direction outside Earth. At the center, inside the magnet, it points the opposite way."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. If the current flows east instead, does the loop strengthen or weaken Earth's field at the center? And which way does its field point?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "East is counterclockwise from above the North Pole. Your thumb points north."
+  },
+  {
+   "id": "ans2",
+   "text": "That's opposite to Earth's field, so it weakens it. With the right current, it could cancel it completely."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: Earth's North Pole is a magnetic south pole. At the center, the field points south. Use the right hand rule, and westward current adds to it."
+  },
+  {
+   "id": "cta",
+   "text": "Want the one minute version? Watch the matching Circuit Lab Challenge Short, and practice with our free games. The links are in the description!"
+  }
+ ]
+}

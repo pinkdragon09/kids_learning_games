@@ -1,0 +1,117 @@
+{
+ "title": "Peel a Nested Network, Layer by Layer",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "This circuit looks scary. Resistors inside resistors inside resistors. But there's a simple way to peel it like an onion. Let's find the total resistance, the voltage across R six, and the energy it uses in two hours."
+  },
+  {
+   "id": "idea1",
+   "text": "First, the two rules. Resistors in series, one after another, simply add."
+  },
+  {
+   "id": "idea2",
+   "text": "Resistors in parallel, side by side, share the same voltage. Two equal resistors in parallel make half of one."
+  },
+  {
+   "id": "idea3",
+   "text": "The trick for nested circuits: always start from the part farthest from the battery, and work your way back."
+  },
+  {
+   "id": "q",
+   "text": "Here's our circuit. A twelve volt battery. R one is two ohms. Then R two, twelve ohms, sits across a branch with R three, six ohms, and R four, twelve ohms, which has three four ohm resistors across it."
+  },
+  {
+   "id": "plan",
+   "text": "The plan: shrink the network from the inside out, find the battery current, then split it back down to R six."
+  },
+  {
+   "id": "s1",
+   "text": "Start at the far right. R five, R six, and R seven are in series. Four plus four plus four is twelve ohms."
+  },
+  {
+   "id": "s2",
+   "text": "That twelve sits in parallel with R four, also twelve. Equal resistors in parallel make half. Six ohms."
+  },
+  {
+   "id": "s3",
+   "text": "Redraw. Now R three, six ohms, is in series with that six ohm block. Six plus six is twelve ohms."
+  },
+  {
+   "id": "s4",
+   "text": "Redraw again. R two, twelve ohms, is in parallel with this twelve ohm branch. Half again. Six ohms."
+  },
+  {
+   "id": "s5",
+   "text": "Finally, R one adds in series. Two plus six. The whole network is just eight ohms!"
+  },
+  {
+   "id": "s6",
+   "text": "Now go back out. The battery current is twelve volts over eight ohms. One and a half amps."
+  },
+  {
+   "id": "s7",
+   "text": "At the first split, two equal twelve ohm paths. Each gets half, point seven five amps."
+  },
+  {
+   "id": "s8",
+   "text": "At the next split, twelve ohms against twelve ohms again. Half again. Point three seven five amps flows through R five, six and seven."
+  },
+  {
+   "id": "s9",
+   "text": "R six drops point three seven five amps times four ohms. One and a half volts."
+  },
+  {
+   "id": "s10",
+   "text": "Energy. The battery delivers twelve volts times one and a half amps, eighteen watts. Two hours is seven thousand two hundred seconds. Eighteen times seven thousand two hundred is one hundred twenty nine thousand six hundred joules."
+  },
+  {
+   "id": "why1",
+   "text": "Why does this work? Every time we combine two resistors, the rest of the circuit can't tell the difference. Same voltage, same current."
+  },
+  {
+   "id": "why2",
+   "text": "So we can swap a whole block for one resistor, solve the easy circuit, then unpack it again."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: energy is power times time. Not voltage times time. Volts times seconds is not joules!"
+  },
+  {
+   "id": "m2",
+   "text": "Another one: forgetting that R four and the three in series are side by side. Always check where each resistor connects."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. Same circuit, but now a twenty four volt battery. What's the voltage across R six, and the total power?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "The resistance doesn't change, so double the voltage doubles every current. Three amps from the battery."
+  },
+  {
+   "id": "ans2",
+   "text": "R six gets three volts. And the power is twenty four times three, seventy two watts. Four times as much!"
+  },
+  {
+   "id": "recap",
+   "text": "To recap: peel from the inside out, solve the easy circuit, then unpack it to find each current."
+  },
+  {
+   "id": "cta",
+   "text": "Want the one minute version? Watch the matching Circuit Lab Challenge Short, and practice with our free games. The links are in the description!"
+  }
+ ]
+}

@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Series vs Parallel Circuits 💡 · animation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #0f1b2d; }
+  body { display: grid; place-items: center; font-family: system-ui, sans-serif; }
+  canvas { height: 100vh; max-width: 100vw; aspect-ratio: 9 / 16; display: block; }
+  #play { position: fixed; inset: 0; margin: auto; width: 220px; height: 220px; border-radius: 50%;
+          border: 0; background: #4fd1c0; color: #0f1b2d; font-size: 34px; font-weight: 800; cursor: pointer; }
+  body.render #play, body.playing #play { display: none; }
+  body.render { display: block; }
+  body.render canvas { height: auto; width: 1080px; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1080" height="1920"></canvas>
+<button id="play" type="button">▶ Play</button>
+<audio id="voice" src="audio/narration.wav" preload="auto"></audio>
+<script src="timeline.js"></script>
+<script src="../tools/circuit-lab-shorts.js"></script>
+<script>
+/* Series vs Parallel Circuits 💡, narrated (v2 of science-olympiad/circuit-lab/shorts/video/circuit-lab-series.mp4).
+   Each plan entry is one scene of SHORTS.series: the narration lines it covers and,
+   for scenes with steps, the progress points (bp) where each later line starts. */
+mountShort('series', [{"lines": ["hook"]}, {"lines": ["s1", "s2"], "bp": [0.46]}, {"lines": ["p1", "p2", "p3"], "bp": [0.3, 0.56]}, {"lines": ["sc1", "sc2"], "bp": [0.5]}, {"lines": ["cta"]}], [["hook", "pop"], ["s1", "ding", /nine/i], ["p2", "ding", /two/i], ["sc2", "pop"], ["cta", "chime"]]);
+</script>
+</body>
+</html>

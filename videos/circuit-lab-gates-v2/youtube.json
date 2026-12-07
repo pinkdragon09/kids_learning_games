@@ -1,0 +1,17 @@
+{
+  "title": "Logic Gates and Truth Tables 🔌 | Science Olympiad Div B Circuit Lab #Shorts",
+  "description": "Science Olympiad, Division B, Circuit Lab\n\nFour logic gates and their truth tables in under a minute: AND, OR, NOT and NAND.\n\n1 = ON, 0 = OFF.\n• AND: on only when A and B are both 1.\n• OR: on when A or B (or both) is 1.\n• NOT: flips the input. 0 → 1, 1 → 0.\n• NAND (NOT-AND): off only for 1, 1. Any circuit can be built from NAND gates alone.\n\n🎮 Practice free with interactive games (no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/\n\n🔌 Logic Lab, the Circuit Lab digital logic tutorial:\nhttps://pinkdragon09.github.io/kids_learning_games/science-olympiad/circuit-lab/logic-lab.html\n\n💻 On GitHub:\nhttps://github.com/pinkdragon09/kids_learning_games/tree/main/science-olympiad/circuit-lab\n\nOriginal practice material. Not affiliated with or endorsed by Science Olympiad, Inc.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#CircuitLab #ScienceOlympiad #Physics #Shorts",
+  "tags": [
+    "logic gates",
+    "truth table",
+    "AND gate",
+    "OR gate",
+    "NOT gate",
+    "NAND",
+    "digital logic",
+    "Science Olympiad",
+    "Circuit Lab"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

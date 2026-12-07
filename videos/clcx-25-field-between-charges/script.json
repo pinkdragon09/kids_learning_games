@@ -1,0 +1,93 @@
+{
+ "title": "Electric Fields as Arrows: Two Charges, Then Flip One",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Two charges, and a point in between. What's the electric field there? Draw each field as an arrow, add the arrows, and the answer appears. Then we'll flip one charge and watch what changes."
+  },
+  {
+   "id": "idea1",
+   "text": "The field from a point charge is k q over r squared. It points away from a positive charge, and toward a negative one."
+  },
+  {
+   "id": "idea2",
+   "text": "With several charges, find each field separately, then add them like arrows. That's called superposition."
+  },
+  {
+   "id": "q",
+   "text": "Plus three coulombs sits at minus three meters, and another plus three coulombs at plus three meters. Find the field at x equals one meter."
+  },
+  {
+   "id": "plan",
+   "text": "The plan: each charge's distance, each field's size and direction, then add."
+  },
+  {
+   "id": "s1",
+   "text": "Start with the left charge. It is four meters away. Its field is k times three over sixteen, pointing away from it, to the right."
+  },
+  {
+   "id": "s2",
+   "text": "The right charge is only two meters away. k times three over four, which is twelve k over sixteen, pointing left."
+  },
+  {
+   "id": "s3",
+   "text": "Add the arrows. Twelve sixteenths left, minus three sixteenths right. Nine k over sixteen, pointing left."
+  },
+  {
+   "id": "f1",
+   "text": "Now flip the left charge to minus three coulombs. Its field now points toward it, to the left. Same size, three k over sixteen."
+  },
+  {
+   "id": "f2",
+   "text": "Now both arrows point left! Three sixteenths plus twelve sixteenths. Fifteen k over sixteen, pointing left. Bigger than before."
+  },
+  {
+   "id": "why1",
+   "text": "Why did it grow? Flipping a charge flips its arrow. Before, the arrows fought each other. Now they team up."
+  },
+  {
+   "id": "why2",
+   "text": "With two equal positive charges, the field is exactly zero at the midpoint, where the arrows perfectly cancel."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: adding sizes without directions. Fields are arrows, so opposite arrows subtract."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: forgetting to square the distance. Twice as far means one quarter of the field."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. Plus four coulombs at minus two meters, and plus one coulomb at plus two meters. Find the field at the origin. Bonus: where between them is the field zero?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "At the origin: four k over four, which is k, to the right. Minus one quarter k to the left. Net, three quarters k, to the right."
+  },
+  {
+   "id": "ans2",
+   "text": "Zero field where four over x plus two squared equals one over two minus x squared. That's x equals two thirds of a meter, closer to the smaller charge."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: each charge gives an arrow, k q over r squared. Point it away from positive, toward negative. Then add the arrows."
+  },
+  {
+   "id": "cta",
+   "text": "Want the one minute version? Watch the matching Circuit Lab Challenge Short, and practice with our free games. The links are in the description!"
+  }
+ ]
+}

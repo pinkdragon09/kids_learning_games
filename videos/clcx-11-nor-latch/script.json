@@ -1,0 +1,109 @@
+{
+ "title": "Two NOR Gates That Remember: The SR Latch",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Can two logic gates remember something? Wire two NOR gates into each other, and they can. This is how a computer stores a single bit!"
+  },
+  {
+   "id": "idea1",
+   "text": "First, the NOR gate. It means not OR. The output is one only when both inputs are zero."
+  },
+  {
+   "id": "idea2",
+   "text": "So here's the key fact. If any input is one, a NOR gate's output is forced to zero, no matter what."
+  },
+  {
+   "id": "idea3",
+   "text": "And when both inputs are zero, the output just depends on the other wire. That's where memory hides."
+  },
+  {
+   "id": "q",
+   "text": "Here's the latch. Each gate's output feeds back into the other gate. The output Q comes from the top gate. We start with both inputs at zero and Q equal to one."
+  },
+  {
+   "id": "plan",
+   "text": "The plan: at each step, find which gate is forced by a one. Then follow the feedback to the other gate."
+  },
+  {
+   "id": "s1",
+   "text": "Step one. Bottom goes to one. The bottom gate is forced to zero. Now the top gate sees zero and zero, so Q is one."
+  },
+  {
+   "id": "s2",
+   "text": "Now for step two. Bottom goes back to zero. Nothing is forced. The top gate still sees zero and zero, so Q stays one. It remembers!"
+  },
+  {
+   "id": "s3",
+   "text": "Step three. Top goes to one. Now the top gate is forced to zero. Q is zero. The bottom gate sees zero and zero, so Q bar becomes one."
+  },
+  {
+   "id": "s4",
+   "text": "Step four. Top goes back to zero. The top gate sees zero and Q bar, which is one. So Q stays zero. It remembers again."
+  },
+  {
+   "id": "s5",
+   "text": "Step five. Bottom goes to one. Q bar is forced to zero, and Q flips back to one."
+  },
+  {
+   "id": "s6",
+   "text": "Step six. Bottom back to zero. Q holds at one."
+  },
+  {
+   "id": "res",
+   "text": "So Q goes one, one, zero, zero, one, one."
+  },
+  {
+   "id": "why1",
+   "text": "Why does it remember? Look at steps two and four. Same inputs, zero and zero, but different outputs!"
+  },
+  {
+   "id": "why2",
+   "text": "The feedback loop keeps whatever value was last set. Bottom acts like set, which makes Q one. Top acts like reset, which makes Q zero."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: treating it like a normal gate and reading only the current inputs. You must know the previous state."
+  },
+  {
+   "id": "m2",
+   "text": "And never set both inputs to one. Then both outputs are forced to zero, and Q and Q bar are no longer opposites."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. Start with Q equal to zero. Then top goes to one, top back to zero, bottom to one, bottom back to zero, and top to one. What is Q after each step?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Top to one forces Q to zero. Then it holds at zero."
+  },
+  {
+   "id": "ans2",
+   "text": "Bottom to one sets Q to one, and it holds at one. Then top to one resets it to zero."
+  },
+  {
+   "id": "ans3",
+   "text": "So the answer is zero, zero, one, one, zero."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: a one into a NOR forces zero. Zero, zero means hold. And two cross coupled NOR gates make a one bit memory."
+  },
+  {
+   "id": "cta",
+   "text": "Want the one minute version? Watch the matching Circuit Lab Challenge Short, and practice with our free games. The links are in the description!"
+  }
+ ]
+}

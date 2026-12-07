@@ -1,0 +1,109 @@
+{
+ "title": "The Infinite Resistor Ladder (and the Golden Ratio)",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "What happens if a resistor ladder goes on forever? You might think the resistance becomes infinite. But it doesn't! It settles on a number, and the golden ratio hides inside."
+  },
+  {
+   "id": "idea1",
+   "text": "Each stage puts the old network in series with two ohms, then another two ohms across the whole thing."
+  },
+  {
+   "id": "idea2",
+   "text": "Adding a resistor in parallel always makes the total smaller. So each new stage pulls the resistance down."
+  },
+  {
+   "id": "s1",
+   "text": "Stage one is a single two ohm resistor. Two ohms."
+  },
+  {
+   "id": "s2",
+   "text": "Stage two: two plus two is four, in parallel with two. Eight over six, one point three three ohms."
+  },
+  {
+   "id": "s3",
+   "text": "Stage three: two plus one point three three, in parallel with two. One point two five ohms."
+  },
+  {
+   "id": "s4",
+   "text": "Stage four: one point two three eight ohms. The changes are getting tiny. It's settling down!"
+  },
+  {
+   "id": "t1",
+   "text": "Now the clever trick. If the ladder is infinite, adding one more stage at the front changes nothing. The rest of the ladder still looks the same."
+  },
+  {
+   "id": "t2",
+   "text": "So call the whole ladder R. One stage in front of it must still equal R. R equals two ohms in parallel with two plus R."
+  },
+  {
+   "id": "t3",
+   "text": "Write that out. R equals two times two plus R, over four plus R."
+  },
+  {
+   "id": "t4",
+   "text": "Multiply both sides by four plus R. R squared plus four R equals four plus two R."
+  },
+  {
+   "id": "t5",
+   "text": "Move everything to one side. R squared plus two R minus four equals zero."
+  },
+  {
+   "id": "t6",
+   "text": "The quadratic formula gives R equals minus one, plus or minus the square root of five."
+  },
+  {
+   "id": "t7",
+   "text": "Resistance can't be negative, so take the plus sign. R equals root five minus one. About one point two three six ohms."
+  },
+  {
+   "id": "why1",
+   "text": "Why the golden ratio? Divide by two. Root five minus one, over two, is point six one eight. That's one over the golden ratio!"
+  },
+  {
+   "id": "why2",
+   "text": "And notice our stages: two, one point three three, one point two five, one point two three eight. They close in on one point two three six."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking infinitely many resistors means infinite resistance. Parallel paths keep the total small."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: keeping the negative root. Always check that your answer makes physical sense."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. Build the same infinite ladder, but every resistor is six ohms. What does it approach?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Every resistance triples, so the answer triples too. Three times root five minus one."
+  },
+  {
+   "id": "ans2",
+   "text": "That's about three point seven one ohms."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: for an infinite pattern, adding one more piece changes nothing. Write that as an equation, and solve it."
+  },
+  {
+   "id": "cta",
+   "text": "Want the one minute version? Watch the matching Circuit Lab Challenge Short, and practice with our free games. The links are in the description!"
+  }
+ ]
+}

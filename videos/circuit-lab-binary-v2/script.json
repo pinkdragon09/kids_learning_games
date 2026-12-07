@@ -1,0 +1,56 @@
+{
+  "title": "How to Count in Binary 0️⃣1️⃣",
+  "lead": 0.6,
+  "gap": 0.5,
+  "tail": 2.0,
+  "lines": [
+    {
+      "id": "hook",
+      "text": "Computers count with only zeros and ones. So what number is one one zero one?"
+    },
+    {
+      "id": "b1",
+      "text": "Each place is worth twice the one to its right. Eight, four, two, and one."
+    },
+    {
+      "id": "b2",
+      "text": "Watch them count up. One, two, three, four, five, six, seven."
+    },
+    {
+      "id": "r1",
+      "text": "Now read one one zero one. Eight, plus four, plus zero, plus one"
+    },
+    {
+      "id": "r2",
+      "text": "equals thirteen!"
+    },
+    {
+      "id": "r3",
+      "text": "Just add up the place values under each one."
+    },
+    {
+      "id": "a0",
+      "text": "Let's add five plus three in binary. Go from right to left, just like normal."
+    },
+    {
+      "id": "a1",
+      "text": "One plus one is one zero. Write zero, and carry the one."
+    },
+    {
+      "id": "a2",
+      "text": "Zero plus one, plus the carry, is one zero again. Write zero, carry one."
+    },
+    {
+      "id": "a3",
+      "text": "One plus zero plus one. Write zero, and carry one more time."
+    },
+    {
+      "id": "a4",
+      "text": "Finally, zero plus zero plus one is one. One zero zero zero is eight!"
+    },
+    {
+      "id": "cta",
+      "text": "Want more practice? Play the free Circuit Lab and Logic Lab games. The link is in the description!"
+    }
+  ]
+}

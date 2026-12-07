@@ -1,0 +1,101 @@
+{
+ "title": "A Pyramid of Resistors: Solve It With Symmetry",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Six resistors on the edges of a pyramid. Every point connects to every other point. No series, no parallel anywhere! So how do we solve it? With symmetry."
+  },
+  {
+   "id": "idea1",
+   "text": "Here's the big idea. If two points look exactly the same from the battery's point of view, they must be at the same voltage."
+  },
+  {
+   "id": "idea2",
+   "text": "And a resistor between two points at the same voltage carries no current. You can delete it!"
+  },
+  {
+   "id": "q",
+   "text": "Our pyramid has four corners, A, B, C, and D, with a twelve ohm resistor on every edge. Twenty four volts goes across A and B. Find the resistance from A to B, and the current in edge B C."
+  },
+  {
+   "id": "plan",
+   "text": "The plan: spot the symmetry, delete the useless resistor, then the circuit becomes simple."
+  },
+  {
+   "id": "s1",
+   "text": "Look at C and D. Each one connects to A with twelve ohms, and to B with twelve ohms. They're mirror images!"
+  },
+  {
+   "id": "s2",
+   "text": "So C and D sit at the same voltage. Exactly halfway, twelve volts. Resistor C D has zero volts across it, so zero current. Delete it."
+  },
+  {
+   "id": "s3",
+   "text": "Now flatten it out. There are three paths from A to B. The direct one, twelve ohms. Through C, twelve plus twelve, twenty four ohms. And through D, also twenty four ohms."
+  },
+  {
+   "id": "s4",
+   "text": "Three paths in parallel. One over twelve, plus one over twenty four, plus one over twenty four. That's four over twenty four, one sixth. So R A B is six ohms."
+  },
+  {
+   "id": "s5",
+   "text": "Currents. Twenty four volts across the direct path gives two amps."
+  },
+  {
+   "id": "s6",
+   "text": "Through C: twenty four volts across twenty four ohms. One amp. That's the current in edge B C."
+  },
+  {
+   "id": "s7",
+   "text": "Check: two plus one plus one is four amps. And twenty four volts over six ohms is four amps. It matches!"
+  },
+  {
+   "id": "why1",
+   "text": "Why can we delete C D? Current only flows when there's a voltage difference. Same voltage at both ends means nothing flows, so removing it changes nothing."
+  },
+  {
+   "id": "why2",
+   "text": "Symmetry turned an impossible looking network into three simple parallel paths."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: trying to find series or parallel pairs in the original shape. There aren't any! Look for symmetry first."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: forgetting that the direct path from A to B is also a path."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. The same pyramid with ten ohm resistors, and thirty volts across A and B. Find R A B, and the current in edge A C."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "The paths are ten, twenty, and twenty ohms. In parallel, that's five ohms."
+  },
+  {
+   "id": "ans2",
+   "text": "The edge from A to C is on a twenty ohm path. Thirty over twenty is one and a half amps."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: look for points that are mirror images. Same voltage means no current, so delete that resistor and simplify."
+  },
+  {
+   "id": "cta",
+   "text": "Want the one minute version? Watch the matching Circuit Lab Challenge Short, and practice with our free games. The links are in the description!"
+  }
+ ]
+}

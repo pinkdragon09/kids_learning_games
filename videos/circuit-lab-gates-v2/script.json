@@ -1,0 +1,48 @@
+{
+  "title": "Logic Gates and Truth Tables 🔌",
+  "lead": 0.6,
+  "gap": 0.5,
+  "tail": 2.0,
+  "lines": [
+    {
+      "id": "hook",
+      "text": "In logic, one means on, and zero means off. Let's learn four gates and their truth tables."
+    },
+    {
+      "id": "and1",
+      "text": "The AND gate. Its light is on only when A and B are both one."
+    },
+    {
+      "id": "and2",
+      "text": "Zero zero, off. Zero one, off. One zero, off. One one, on!"
+    },
+    {
+      "id": "or1",
+      "text": "The OR gate is on when A or B, or both, is one."
+    },
+    {
+      "id": "or2",
+      "text": "Zero zero, off. Zero one, on. One zero, on. One one, on!"
+    },
+    {
+      "id": "not1",
+      "text": "The NOT gate flips the input. When zero goes in, one comes out."
+    },
+    {
+      "id": "not2",
+      "text": "And one in gives zero out."
+    },
+    {
+      "id": "nand1",
+      "text": "The NAND gate means not AND. It is off only when both inputs are one."
+    },
+    {
+      "id": "nand2",
+      "text": "Here's a cool fact. You can build any circuit at all from NAND gates alone."
+    },
+    {
+      "id": "cta",
+      "text": "Want more practice? Play the free Circuit Lab and Logic Lab games. The link is in the description!"
+    }
+  ]
+}
