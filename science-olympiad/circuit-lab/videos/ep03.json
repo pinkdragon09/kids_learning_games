@@ -1,0 +1,114 @@
+{
+  "id": "ep03",
+  "episode": 3,
+  "title": "Current, Voltage, Resistance & Power",
+  "rule": "Rule iv: concepts, calculations and units of current, voltage, resistance, power and energy",
+  "scenes": [
+    {
+      "id": "title",
+      "heading": "Current, Voltage, Resistance & Power",
+      "beats": [
+        "Hi! Welcome to Circuit Lab.",
+        "In this video, we'll learn the four quantities you'll use in almost every Circuit Lab problem: current, voltage, resistance, and power."
+      ]
+    },
+    {
+      "id": "current",
+      "heading": "Current (I)",
+      "beats": [
+        "First, current. Current is how much electric charge flows past a point each second.",
+        "We measure it in amperes, or amps. One amp means one coulomb of charge passes by every second.",
+        "So if six coulombs flow past in three seconds, the current is six divided by three, which is two amps."
+      ]
+    },
+    {
+      "id": "voltage",
+      "heading": "Voltage (V)",
+      "beats": [
+        "Next, voltage. Voltage is the energy each coulomb of charge gets. Think of it as the push from a pump.",
+        "Voltage is measured in volts. One volt means one joule of energy for every coulomb of charge."
+      ]
+    },
+    {
+      "id": "resistance",
+      "heading": "Resistance (R)",
+      "beats": [
+        "Resistance is how much a part slows the current down. We measure it in ohms.",
+        "A longer or thinner wire has more resistance, just like a long, skinny straw is harder to drink through."
+      ]
+    },
+    {
+      "id": "ohm",
+      "heading": "Ohm's law",
+      "beats": [
+        "These three are linked by Ohm's law: voltage equals current times resistance.",
+        "Cover the one you want to find. To find current, divide voltage by resistance.",
+        "To find resistance, divide voltage by current."
+      ]
+    },
+    {
+      "id": "problem1",
+      "heading": "Problem 1: find the current",
+      "beats": [
+        "Let's try one. A nine volt battery is connected to a four hundred fifty ohm resistor. What is the current?",
+        "Step one: write what you know. V equals nine volts, and R equals four hundred fifty ohms.",
+        "Step two: pick the formula. We want current, so I equals V divided by R.",
+        "Step three: plug in. Nine divided by four hundred fifty equals zero point zero two amps.",
+        "Step four: change to a friendlier unit. Zero point zero two amps is twenty milliamps."
+      ]
+    },
+    {
+      "id": "power",
+      "heading": "Power (P)",
+      "beats": [
+        "Now, power. Power is how fast energy is used. It's measured in watts, and one watt is one joule per second.",
+        "Power equals current times voltage. Using Ohm's law, you can also write it as I squared R, or V squared over R."
+      ]
+    },
+    {
+      "id": "problem2",
+      "heading": "Problem 2: find the power",
+      "beats": [
+        "Same circuit: nine volts and twenty milliamps. How much power does the resistor use?",
+        "First, convert. Twenty milliamps is zero point zero two amps.",
+        "P equals I times V, so zero point zero two times nine is zero point one eight watts.",
+        "Let's check with V squared over R. Eighty-one divided by four hundred fifty is also zero point one eight watts. It matches!"
+      ]
+    },
+    {
+      "id": "energy",
+      "heading": "Energy = power × time",
+      "beats": [
+        "Energy is power times time. If the resistor runs for one minute, that's zero point one eight watts times sixty seconds, which is ten point eight joules."
+      ]
+    },
+    {
+      "id": "problem3",
+      "heading": "Problem 3: a flashlight bulb",
+      "beats": [
+        "One more. A flashlight bulb draws half an amp from a six volt battery. What is its resistance, and how much power does it use?",
+        "Step one: write what you know. V equals six volts, and I equals zero point five amps.",
+        "Step two: find the resistance. R equals V divided by I, so six divided by zero point five is twelve ohms.",
+        "Step three: find the power. P equals I times V, so zero point five times six is three watts.",
+        "Step four: check with I squared R. Zero point five squared is zero point two five, and times twelve is three watts. Same answer!"
+      ]
+    },
+    {
+      "id": "quiz",
+      "heading": "Quick check: which unit?",
+      "beats": [
+        "Quick check! Which unit goes with each quantity? Pause the video and try it.",
+        "Current is measured in amps, and voltage in volts.",
+        "Resistance is measured in ohms, and power in watts. How did you do?"
+      ]
+    },
+    {
+      "id": "recap",
+      "heading": "Recap",
+      "beats": [
+        "Let's recap. Current is in amps, voltage in volts, resistance in ohms, and power in watts.",
+        "Always write your units, change milliamps to amps before you calculate, and check your answer a second way. See you in the next video!"
+      ]
+    }
+  ]
+}

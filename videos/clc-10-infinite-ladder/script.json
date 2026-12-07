@@ -1,0 +1,50 @@
+{
+ "title": "The Infinite Resistor Ladder",
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Every resistor is two ohms. Stage one is a single resistor. Each new stage puts the old network in series with two ohms, then puts another two ohms across it. What does the infinite ladder approach?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: build a few stages to see the pattern. Then use the infinite trick."
+  },
+  {
+   "id": "s1",
+   "text": "Stage two: two plus two is four, in parallel with two. That's one point three three ohms."
+  },
+  {
+   "id": "s2",
+   "text": "Stage three: two plus one point three three, in parallel with two. One point two five ohms."
+  },
+  {
+   "id": "s3",
+   "text": "It's settling down. For an infinite ladder, adding a stage changes nothing. So R equals two in parallel with two plus R."
+  },
+  {
+   "id": "s4",
+   "text": "That gives R squared plus two R minus four equals zero. The quadratic formula gives R equals square root of five, minus one."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video and try it yourself!",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "Root five minus one, about one point two four ohms. The golden ratio hides inside!",
+   "after": 0.6
+  },
+  {
+   "id": "check",
+   "text": "Stage four is already one point two three eight. Very close!"
+  },
+  {
+   "id": "cta",
+   "text": "Want more Circuit Lab practice? The link is in the description!"
+  }
+ ]
+}

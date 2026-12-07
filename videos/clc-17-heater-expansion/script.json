@@ -1,0 +1,50 @@
+{
+ "title": "Heat Steel Until It Grows",
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A ten cubic centimeter steel cube is heated by a twenty volt, four ohm heater that is seventy five percent efficient. How long until the cube's volume grows by zero point nine percent?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: find the temperature rise from the expansion. Then the heat, the power, and the time."
+  },
+  {
+   "id": "s1",
+   "text": "Volume grows three alpha delta T. Point oh oh nine over three times twelve millionths gives two hundred fifty degrees."
+  },
+  {
+   "id": "s2",
+   "text": "The mass is ten times seven point eight five, seventy eight and a half grams. Heat is seventy eight point five times point four seven times two fifty. About nine thousand two hundred joules."
+  },
+  {
+   "id": "s3",
+   "text": "Heater power is V squared over R, one hundred watts. Seventy five percent useful makes seventy five watts."
+  },
+  {
+   "id": "s4",
+   "text": "Time is heat over power."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video and try it yourself!",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "About one hundred twenty three seconds, just over two minutes.",
+   "after": 0.6
+  },
+  {
+   "id": "check",
+   "text": "Remember: volume uses three alpha, because it grows in three directions."
+  },
+  {
+   "id": "cta",
+   "text": "Want more Circuit Lab practice? The link is in the description!"
+  }
+ ]
+}

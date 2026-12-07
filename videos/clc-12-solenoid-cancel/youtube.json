@@ -1,0 +1,15 @@
+{
+  "title": "Cancel a Solenoid's Field ⚡ | Science Olympiad Div B Circuit Lab Challenge 12 #Shorts",
+  "description": "Science Olympiad, Division B, Circuit Lab · Challenge 12: Solenoid fields\n\nA long solenoid: N turns, length L, current I. At its end face, the field is half the center field. A tiny solenoid (same N, length L/50) sits at that face. What current gives zero net field at its center?\n\nStep by step:\n1. B_end = ½ · μ₀NI / L\n2. B_small = μ₀N·I_s / (L/50) = 50·μ₀N·I_s / L\n3. 50·I_s = ½·I  →  I_s = I/100\n\nAnswer: I_s = I / 100, opposite way\nShort solenoid, same turns → much stronger per amp\n\n🎮 Practice free with interactive games (no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/\n\n🔌 Logic Lab, the Circuit Lab digital logic tutorial:\nhttps://pinkdragon09.github.io/kids_learning_games/science-olympiad/circuit-lab/logic-lab.html\n\nOriginal practice problem, revised from a 2025–26 invitational question. Not affiliated with or endorsed by Science Olympiad, Inc.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#CircuitLab #ScienceOlympiad #Physics #Shorts",
+  "tags": [
+    "Circuit Lab",
+    "Science Olympiad",
+    "Division B",
+    "Solenoid fields",
+    "physics",
+    "electricity",
+    "practice problem"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

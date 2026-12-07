@@ -1,0 +1,46 @@
+{
+ "title": "Make the Smallest Resistance",
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "You have resistors of two, three, four, six, and twelve ohms. Using exactly three of them, what's the smallest resistance you can make?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: parallel always makes resistance smaller than the smallest one. So put the three smallest in parallel."
+  },
+  {
+   "id": "s1",
+   "text": "Pick two, three, and four ohms."
+  },
+  {
+   "id": "s2",
+   "text": "Add the reciprocals. One half, plus one third, plus one quarter is thirteen twelfths."
+  },
+  {
+   "id": "s3",
+   "text": "Flip it over. Twelve thirteenths of an ohm."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video and try it yourself!",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "Twelve thirteenths, about point nine two ohms.",
+   "after": 0.6
+  },
+  {
+   "id": "check",
+   "text": "And the largest? Put the three biggest in series. Twenty two ohms."
+  },
+  {
+   "id": "cta",
+   "text": "Want more Circuit Lab practice? The link is in the description!"
+  }
+ ]
+}

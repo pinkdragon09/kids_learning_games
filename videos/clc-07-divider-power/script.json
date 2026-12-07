@@ -1,0 +1,46 @@
+{
+ "title": "Power in a Voltage Divider",
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A twelve volt source drives a two kilo ohm and a four kilo ohm resistor in series. How much power does the four kilo ohm resistor use?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: total resistance, then current, then power equals I squared R."
+  },
+  {
+   "id": "s1",
+   "text": "Total resistance is two plus four, six kilo ohms."
+  },
+  {
+   "id": "s2",
+   "text": "Current is twelve volts over six thousand ohms. Two milliamps."
+  },
+  {
+   "id": "s3",
+   "text": "Power is two milliamps squared, times four thousand ohms."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video and try it yourself!",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "Point oh one six watts. That's sixteen milliwatts.",
+   "after": 0.6
+  },
+  {
+   "id": "check",
+   "text": "Check it another way: it gets eight volts, and eight times two milliamps is sixteen milliwatts."
+  },
+  {
+   "id": "cta",
+   "text": "Want more Circuit Lab practice? The link is in the description!"
+  }
+ ]
+}

@@ -1,0 +1,46 @@
+{
+ "title": "Energy Stored in a Pyramid of Charges",
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Four charges, each plus two micro coulombs, sit at the corners of a pyramid with all edges ten centimeters. How much electric potential energy does the system store?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: add k q one q two over r for every pair."
+  },
+  {
+   "id": "s1",
+   "text": "Four charges make six pairs. And every pair is ten centimeters apart."
+  },
+  {
+   "id": "s2",
+   "text": "One pair: k times two micro coulombs squared, over point one. About point three six joules."
+  },
+  {
+   "id": "s3",
+   "text": "Six pairs. Six times point three six."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video and try it yourself!",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "About two point one six joules.",
+   "after": 0.6
+  },
+  {
+   "id": "check",
+   "text": "Positive, because you had to push like charges together."
+  },
+  {
+   "id": "cta",
+   "text": "Want more Circuit Lab practice? The link is in the description!"
+  }
+ ]
+}

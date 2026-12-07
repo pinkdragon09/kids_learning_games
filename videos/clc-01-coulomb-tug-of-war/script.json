@@ -1,0 +1,42 @@
+{
+ "title": "Tug of War on a Charge",
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Three charges sit on a line. Plus three coulombs at zero, minus two coulombs at two meters, and plus four coulombs at six meters. What is the net force on the minus two coulomb charge?"
+  },
+  {
+   "id": "plan",
+   "text": "Here's the plan. Find the force from each charge, then add them with directions."
+  },
+  {
+   "id": "s1",
+   "text": "The plus three pulls it left. k times three times two, over two squared. That's one and a half k."
+  },
+  {
+   "id": "s2",
+   "text": "The plus four pulls it right. k times four times two, over four squared. That's half a k."
+  },
+  {
+   "id": "s3",
+   "text": "Left wins. One and a half k minus half a k leaves one k."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video and try it yourself!",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "About nine times ten to the ninth newtons, pointing left. Huge, because coulombs are giant charges!",
+   "after": 0.6
+  },
+  {
+   "id": "cta",
+   "text": "Want more Circuit Lab practice? The link is in the description!"
+  }
+ ]
+}

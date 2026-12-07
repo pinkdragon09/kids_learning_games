@@ -1,0 +1,46 @@
+{
+ "title": "Balance the Bridge, Find the Mystery Resistor",
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A Wheatstone bridge. The left arm has two hundred twenty ohms on top and an adjustable R two below. The right arm has three hundred thirty ohms on top and a mystery resistor below. The meter reads zero when R two is four hundred ohms. What is the mystery resistor?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: zero volts means the bridge is balanced. Then the two arms have the same ratio."
+  },
+  {
+   "id": "s1",
+   "text": "Both middle points sit at the same voltage. So top over bottom must match on each side."
+  },
+  {
+   "id": "s2",
+   "text": "Two hundred twenty over four hundred equals three hundred thirty over R x."
+  },
+  {
+   "id": "s3",
+   "text": "Cross multiply. R x equals three thirty times four hundred, over two twenty."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video and try it yourself!",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "Six hundred ohms.",
+   "after": 0.6
+  },
+  {
+   "id": "check",
+   "text": "Notice: the battery voltage never mattered!"
+  },
+  {
+   "id": "cta",
+   "text": "Want more Circuit Lab practice? The link is in the description!"
+  }
+ ]
+}

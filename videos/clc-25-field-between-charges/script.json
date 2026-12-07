@@ -1,0 +1,46 @@
+{
+ "title": "The Field Between Two Charges",
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Plus three coulombs sits at minus three meters, and another plus three coulombs at plus three meters. What's the electric field at x equals one? Then flip the left charge to negative. What is it now?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: find each charge's field, k q over r squared, and add them with directions."
+  },
+  {
+   "id": "s1",
+   "text": "The left charge is four meters away. Its field points away from it, to the right. Three k over sixteen."
+  },
+  {
+   "id": "s2",
+   "text": "The right charge is two meters away. Its field points left. Three k over four, which is twelve k over sixteen."
+  },
+  {
+   "id": "s3",
+   "text": "Left wins. Net field is nine k over sixteen, pointing left."
+  },
+  {
+   "id": "s4",
+   "text": "Now flip the left charge. Its field points toward it, to the left. Both point left! Three k over sixteen plus twelve k over sixteen."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video and try it yourself!",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "Nine k over sixteen, then fifteen k over sixteen. Both pointing left. About five and eight times ten to the ninth newtons per coulomb.",
+   "after": 0.6
+  },
+  {
+   "id": "cta",
+   "text": "Want more Circuit Lab practice? The link is in the description!"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "title": "Capacitance of a Single Sphere",
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A metal sphere with a five centimeter radius sits in oil with a dielectric constant of two point five. What is its capacitance?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: an isolated sphere has C equals four pi epsilon naught kappa r."
+  },
+  {
+   "id": "s1",
+   "text": "Epsilon naught is eight point eight five times ten to the minus twelve."
+  },
+  {
+   "id": "s2",
+   "text": "Multiply four pi, times epsilon naught, times two point five, times point oh five meters."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video and try it yourself!",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "About thirteen point nine picofarads.",
+   "after": 0.6
+  },
+  {
+   "id": "check",
+   "text": "In air it would be only five point six. The oil multiplies it by two and a half."
+  },
+  {
+   "id": "cta",
+   "text": "Want more Circuit Lab practice? The link is in the description!"
+  }
+ ]
+}

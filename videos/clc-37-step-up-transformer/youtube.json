@@ -1,0 +1,15 @@
+{
+  "title": "Step Up the Voltage, Step Down the Current ⚡ | SciOly Div B Circuit Lab #37 #Shorts",
+  "description": "Science Olympiad, Division B, Circuit Lab · Challenge 37: Transformers\n\nAn ideal transformer steps 240 V at 10 A up to 6000 V. Find the turns ratio and the output current.\n\nStep by step:\n1. N₂/N₁ = 6000 ÷ 240 = 25\n2. P = 240 V × 10 A = 2400 W\n3. I₂ = 2400 W ÷ 6000 V\n\nAnswer: 1 : 25,  I₂ = 0.4 A\nVoltage ×25 → current ÷25: 10 ÷ 25 = 0.4 ✓\n\n🎮 Practice free with interactive games (no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/\n\n🔌 Logic Lab, the Circuit Lab digital logic tutorial:\nhttps://pinkdragon09.github.io/kids_learning_games/science-olympiad/circuit-lab/logic-lab.html\n\nOriginal practice problem, revised from a 2025–26 invitational question. Not affiliated with or endorsed by Science Olympiad, Inc.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#CircuitLab #ScienceOlympiad #Physics #Shorts",
+  "tags": [
+    "Circuit Lab",
+    "Science Olympiad",
+    "Division B",
+    "Transformers",
+    "physics",
+    "electricity",
+    "practice problem"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

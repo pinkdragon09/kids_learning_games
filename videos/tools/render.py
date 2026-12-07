@@ -42,6 +42,8 @@ def sfx_track(events, n, sr=24000):
             d = 16; x = np.arange(int(d * sr)) / sr; w = rng.standard_normal(len(x))
             w = w - np.convolve(w, np.ones(8) / 8, "same")  # keep the hiss
             put(t, .05 * w * np.minimum(1, x / 1.5) * np.minimum(1, (d - x) / 3))
+        elif k == "beep":  # a multimeter's continuity tone
+            x = np.arange(int(.45 * sr)) / sr; put(t, .1 * np.sin(2 * np.pi * 2400 * x) * np.minimum(1, (.45 - x) / .03))
         elif k == "tick":
             x, v = env(.05, 80); put(t, .35 * np.sin(2 * np.pi * 1600 * x) * v)
         elif k == "boing":

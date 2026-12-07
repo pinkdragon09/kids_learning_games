@@ -1,0 +1,46 @@
+{
+ "title": "Build Exactly 5.5 F",
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "You have capacitors of one, two, three, four, and six farads. Use exactly four of them to make exactly five and a half farads. How?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: capacitors in parallel just add. A pair in series makes a fraction. So we need one series pair."
+  },
+  {
+   "id": "s1",
+   "text": "Try two and six in series. Product over sum: twelve over eight, one and a half farads."
+  },
+  {
+   "id": "s2",
+   "text": "We need four more. One plus three is four, in parallel!"
+  },
+  {
+   "id": "s3",
+   "text": "One and a half, plus one, plus three, is five and a half."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video and try it yourself!",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "Two and six in series, then that pair in parallel with one and three.",
+   "after": 0.6
+  },
+  {
+   "id": "check",
+   "text": "Remember: capacitors combine the opposite way from resistors."
+  },
+  {
+   "id": "cta",
+   "text": "Want more Circuit Lab practice? The link is in the description!"
+  }
+ ]
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Find the Heater's Resistance ⚡ | Science Olympiad Div B Circuit Lab Challenge 16 #Shorts",
+  "description": "Science Olympiad, Division B, Circuit Lab · Challenge 16: Joule heating and efficiency\n\nA 120 V heater is 80% efficient. In 20 minutes it heats 200 g of aluminum (c = 0.90 J/g·°C) from 20 °C to 70 °C. Find its resistance.\n\nStep by step:\n1. Q = 200 × 0.90 × 50 = 9000 J\n2. E = 9000 ÷ 0.80 = 11 250 J\n3. P = 11 250 ÷ 1200 s = 9.375 W\n4. R = 120² ÷ 9.375\n\nAnswer: R = 1536 Ω\nHigh resistance → low power → slow heating\n\n🎮 Practice free with interactive games (no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/\n\n🔌 Logic Lab, the Circuit Lab digital logic tutorial:\nhttps://pinkdragon09.github.io/kids_learning_games/science-olympiad/circuit-lab/logic-lab.html\n\nOriginal practice problem, revised from a 2025–26 invitational question. Not affiliated with or endorsed by Science Olympiad, Inc.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#CircuitLab #ScienceOlympiad #Physics #Shorts",
+  "tags": [
+    "Circuit Lab",
+    "Science Olympiad",
+    "Division B",
+    "Joule heating and efficiency",
+    "physics",
+    "electricity",
+    "practice problem"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

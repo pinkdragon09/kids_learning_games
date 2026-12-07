@@ -1,0 +1,46 @@
+{
+ "title": "Detective: What's in the Box?",
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A battery, a one kilo ohm resistor, and a mystery part are in series. The resistor's voltage starts at ten volts, then decays. After six seconds it reads one point three five volts. What's the part, the battery voltage, and the time constant?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: a decaying current means a capacitor is charging. Then compare to e."
+  },
+  {
+   "id": "s1",
+   "text": "Current that starts big and fades away is a capacitor filling up. At the start it acts like a wire, so the battery is ten volts."
+  },
+  {
+   "id": "s2",
+   "text": "Ten divided by one point three five is seven point four. And e squared is seven point four! So six seconds is two time constants."
+  },
+  {
+   "id": "s3",
+   "text": "Tau is three seconds. And tau equals R C, so C is three seconds over one thousand ohms."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video and try it yourself!",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "A capacitor. Ten volt battery. Time constant three seconds, so three milli farads.",
+   "after": 0.6
+  },
+  {
+   "id": "check",
+   "text": "Remember: after one tau, thirty seven percent is left. After two, thirteen and a half."
+  },
+  {
+   "id": "cta",
+   "text": "Want more Circuit Lab practice? The link is in the description!"
+  }
+ ]
+}

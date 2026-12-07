@@ -1,0 +1,46 @@
+{
+ "title": "A Nested Network and Its Energy Bill",
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A twelve volt battery drives a nested network. R one, two ohms, leads to R two, twelve ohms, in parallel with R three, six ohms, plus R four, twelve ohms, which is in parallel with three four ohm resistors in series. Find the total resistance, the voltage across R six, and the energy used in two hours."
+  },
+  {
+   "id": "plan",
+   "text": "Plan: start from the innermost part and work outward."
+  },
+  {
+   "id": "s1",
+   "text": "R five, six, and seven add to twelve. Twelve in parallel with R four's twelve is six ohms."
+  },
+  {
+   "id": "s2",
+   "text": "Add R three. Six plus six is twelve. That's in parallel with R two's twelve, six ohms. Plus R one makes eight ohms."
+  },
+  {
+   "id": "s3",
+   "text": "Total current: twelve over eight, one and a half amps. Equal twelves split it in half, then in half again. R six gets point three seven five amps."
+  },
+  {
+   "id": "s4",
+   "text": "R six drops point three seven five times four, one and a half volts. Energy: twelve volts times one and a half amps is eighteen watts. Times seven thousand two hundred seconds."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video and try it yourself!",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "Eight ohms, one and a half volts across R six, and one hundred twenty nine point six kilo joules.",
+   "after": 0.6
+  },
+  {
+   "id": "cta",
+   "text": "Want more Circuit Lab practice? The link is in the description!"
+  }
+ ]
+}

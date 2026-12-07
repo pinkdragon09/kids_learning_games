@@ -1,0 +1,15 @@
+{
+  "title": "From Power Plant to Power Line ⚡ | Science Olympiad Div B Circuit Lab Challenge 39 #Shorts",
+  "description": "Science Olympiad, Division B, Circuit Lab · Challenge 39: Transformers and transmission\n\nA 100 MW power plant generates at 20 kV. A transformer raises it to 240 kV for the line. Find the turns ratio and the current before and after.\n\nStep by step:\n1. N₁ : N₂ = 20 : 240 = 1 : 12\n2. I₁ = 100 MW ÷ 20 kV = 5000 A\n3. I₂ = 100 MW ÷ 240 kV ≈ 417 A\n\nAnswer: 1 : 12;  5000 A → 417 A\n12× less current → 144× less I²R heat in the line\n\n🎮 Practice free with interactive games (no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/\n\n🔌 Logic Lab, the Circuit Lab digital logic tutorial:\nhttps://pinkdragon09.github.io/kids_learning_games/science-olympiad/circuit-lab/logic-lab.html\n\nOriginal practice problem, revised from a 2025–26 invitational question. Not affiliated with or endorsed by Science Olympiad, Inc.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#CircuitLab #ScienceOlympiad #Physics #Shorts",
+  "tags": [
+    "Circuit Lab",
+    "Science Olympiad",
+    "Division B",
+    "Transformers and transmission",
+    "physics",
+    "electricity",
+    "practice problem"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

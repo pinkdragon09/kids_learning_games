@@ -1,0 +1,15 @@
+{
+  "title": "Make the Smallest Resistance ⚡ | Science Olympiad Div B Circuit Lab Challenge 21 #Shorts",
+  "description": "Science Olympiad, Division B, Circuit Lab · Challenge 21: Equivalent resistance\n\nYou have resistors of 2, 3, 4, 6 and 12 Ω. Using exactly three of them, what is the smallest equivalent resistance you can make?\n\nStep by step:\n1. Pick 2, 3, 4 Ω, all in parallel\n2. 1/R = ½ + ⅓ + ¼ = 13/12\n3. R = 12/13 Ω\n\nAnswer: R = 12/13 ≈ 0.92 Ω\nLargest? All series: 4 + 6 + 12 = 22 Ω\n\n🎮 Practice free with interactive games (no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/\n\n🔌 Logic Lab, the Circuit Lab digital logic tutorial:\nhttps://pinkdragon09.github.io/kids_learning_games/science-olympiad/circuit-lab/logic-lab.html\n\nOriginal practice problem, revised from a 2025–26 invitational question. Not affiliated with or endorsed by Science Olympiad, Inc.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#CircuitLab #ScienceOlympiad #Physics #Shorts",
+  "tags": [
+    "Circuit Lab",
+    "Science Olympiad",
+    "Division B",
+    "Equivalent resistance",
+    "physics",
+    "electricity",
+    "practice problem"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

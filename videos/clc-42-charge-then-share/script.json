@@ -1,0 +1,50 @@
+{
+ "title": "Charge Two Capacitors, Then Share",
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A twelve volt battery charges a two micro farad and a four micro farad capacitor in series. Then the four micro farad one is removed and connected to an empty four micro farad capacitor. Find the charge, the voltage on the first capacitor, and what happens when they share."
+  },
+  {
+   "id": "plan",
+   "text": "Plan: in series, both get the same charge. When sharing, charge is conserved."
+  },
+  {
+   "id": "s1",
+   "text": "Series capacitance: two times four over six, four thirds of a micro farad. Times twelve volts is sixteen micro coulombs on each."
+  },
+  {
+   "id": "s2",
+   "text": "C one's voltage: sixteen over two, eight volts. C two gets the other four volts."
+  },
+  {
+   "id": "s3",
+   "text": "C two's sixteen micro coulombs spreads over eight micro farads. Sixteen over eight is two volts."
+  },
+  {
+   "id": "s4",
+   "text": "Energy before: half times four micro times four squared, thirty two micro joules. After: half times eight micro times two squared, sixteen."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video and try it yourself!",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "Sixteen micro coulombs and eight volts. Then two volts when shared, and sixteen micro joules lost.",
+   "after": 0.6
+  },
+  {
+   "id": "check",
+   "text": "Charge is conserved, but energy isn't. Half of it turned into heat in the wires!"
+  },
+  {
+   "id": "cta",
+   "text": "Want more Circuit Lab practice? The link is in the description!"
+  }
+ ]
+}

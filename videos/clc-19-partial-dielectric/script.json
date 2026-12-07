@@ -1,0 +1,46 @@
+{
+ "title": "A Capacitor Half Full of Plastic",
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A parallel plate capacitor has a six millimeter gap and twelve micro farads in air. A two millimeter plastic slab with a dielectric constant of four slides in, leaving four millimeters of air. What's the new capacitance?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: the two layers act like capacitors in series. A slab of thickness t acts like air of thickness t over kappa."
+  },
+  {
+   "id": "s1",
+   "text": "The slab acts like two over four, half a millimeter of air."
+  },
+  {
+   "id": "s2",
+   "text": "Effective gap: four plus a half is four and a half millimeters."
+  },
+  {
+   "id": "s3",
+   "text": "Capacitance goes like one over the gap. Twelve times six over four point five."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video and try it yourself!",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "Sixteen micro farads.",
+   "after": 0.6
+  },
+  {
+   "id": "check",
+   "text": "Fill the whole gap and you'd get four times, forty eight micro farads."
+  },
+  {
+   "id": "cta",
+   "text": "Want more Circuit Lab practice? The link is in the description!"
+  }
+ ]
+}

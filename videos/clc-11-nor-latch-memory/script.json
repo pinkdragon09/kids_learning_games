@@ -1,0 +1,50 @@
+{
+ "title": "Two NOR Gates That Remember",
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Two NOR gates are wired so each output feeds the other gate. The output Q comes from the top gate, and it starts at one. Now flip the inputs: bottom to one, back to zero, top to one, back to zero, bottom to one, back to zero. What is Q after each step?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: a one into a NOR gate forces its output to zero. Two zeros means it holds what it had."
+  },
+  {
+   "id": "s1",
+   "text": "Bottom goes to one. The bottom gate outputs zero, so the top gate sees zero, zero. Q is one."
+  },
+  {
+   "id": "s2",
+   "text": "Bottom back to zero. Nothing forces a change. Q holds at one."
+  },
+  {
+   "id": "s3",
+   "text": "Top goes to one. That forces Q to zero. Then top back to zero, and Q holds at zero."
+  },
+  {
+   "id": "s4",
+   "text": "Bottom to one sets Q to one again. Bottom back to zero, and it holds at one."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video and try it yourself!",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "One, one, zero, zero, one, one.",
+   "after": 0.6
+  },
+  {
+   "id": "check",
+   "text": "Notice: inputs zero zero gave both one and zero. That's memory. This is an S R latch!"
+  },
+  {
+   "id": "cta",
+   "text": "Want more Circuit Lab practice? The link is in the description!"
+  }
+ ]
+}

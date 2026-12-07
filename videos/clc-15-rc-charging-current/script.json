@@ -1,0 +1,46 @@
+{
+ "title": "Current in a Charging Capacitor",
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A twelve volt battery charges an empty four farad capacitor through a two ohm resistor. What is the current after four seconds?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: find the time constant. Then the current decays like e to the minus t over tau."
+  },
+  {
+   "id": "s1",
+   "text": "The time constant is R times C. Two times four is eight seconds."
+  },
+  {
+   "id": "s2",
+   "text": "At the start, the empty capacitor acts like a wire. Twelve over two is six amps."
+  },
+  {
+   "id": "s3",
+   "text": "After four seconds, multiply by e to the minus four over eight. That's about point six one."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video and try it yourself!",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "About three point six four amps.",
+   "after": 0.6
+  },
+  {
+   "id": "check",
+   "text": "After one full time constant, it would be thirty seven percent, about two point two amps."
+  },
+  {
+   "id": "cta",
+   "text": "Want more Circuit Lab practice? The link is in the description!"
+  }
+ ]
+}

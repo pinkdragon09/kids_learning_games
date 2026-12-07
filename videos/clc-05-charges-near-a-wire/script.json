@@ -1,0 +1,46 @@
+{
+ "title": "Force on Moving Charges Near a Wire",
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A long wire carries current upward. An electron at distance d, moving down at speed v, feels a force F. Now a proton sits at two d, moving down at three v. What force does it feel?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: the wire's field drops like one over distance. The force is charge times speed times field. Then check the sign."
+  },
+  {
+   "id": "s1",
+   "text": "At twice the distance, the field is half as strong."
+  },
+  {
+   "id": "s2",
+   "text": "The speed is three times bigger. Half times three is one and a half."
+  },
+  {
+   "id": "s3",
+   "text": "The proton moves the same way as the electron, but its charge is opposite. So the force flips direction."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video and try it yourself!",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "One and a half F, pointing the opposite way from the electron's force.",
+   "after": 0.6
+  },
+  {
+   "id": "check",
+   "text": "And a neutron? Zero force. No charge, no magnetic force."
+  },
+  {
+   "id": "cta",
+   "text": "Want more Circuit Lab practice? The link is in the description!"
+  }
+ ]
+}

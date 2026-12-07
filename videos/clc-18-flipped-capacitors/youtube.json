@@ -1,0 +1,15 @@
+{
+  "title": "Joining Capacitors the Wrong Way Round ⚡ | Science Olympiad Div B Circuit Lab Challenge 18 #Shorts",
+  "description": "Science Olympiad, Division B, Circuit Lab · Challenge 18: Capacitor charge sharing\n\nC1 = 6 µF is charged to 10 V; C2 = 4 µF to 5 V. They are disconnected, then joined + to − (opposite polarity). What is the final voltage?\n\nStep by step:\n1. Q₁ = 6 × 10 = 60 µC,  Q₂ = 4 × 5 = 20 µC\n2. Q = 60 − 20 = 40 µC\n3. V = 40 µC ÷ (6 + 4) µF\n\nAnswer: V = 4 V\nJoined the same way: (60 + 20) ÷ 10 = 8 V\n\n🎮 Practice free with interactive games (no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/\n\n🔌 Logic Lab, the Circuit Lab digital logic tutorial:\nhttps://pinkdragon09.github.io/kids_learning_games/science-olympiad/circuit-lab/logic-lab.html\n\nOriginal practice problem, revised from a 2025–26 invitational question. Not affiliated with or endorsed by Science Olympiad, Inc.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#CircuitLab #ScienceOlympiad #Physics #Shorts",
+  "tags": [
+    "Circuit Lab",
+    "Science Olympiad",
+    "Division B",
+    "Capacitor charge sharing",
+    "physics",
+    "electricity",
+    "practice problem"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

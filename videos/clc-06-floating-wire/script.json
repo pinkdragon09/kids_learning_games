@@ -1,0 +1,42 @@
+{
+ "title": "Make a Wire Float in Earth's Field",
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A fifty gram wire, two meters long, runs east to west in Earth's magnetic field of five times ten to the minus five tesla. What current would make it float?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: the magnetic force up must equal the weight down."
+  },
+  {
+   "id": "s1",
+   "text": "Weight is m g. Point oh five kilograms times nine point eight is point four nine newtons."
+  },
+  {
+   "id": "s2",
+   "text": "Magnetic force is I L B. Set I times two times five times ten to the minus five equal to point four nine."
+  },
+  {
+   "id": "s3",
+   "text": "Solve for I. Point four nine divided by ten to the minus four."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video and try it yourself!",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "Four thousand nine hundred amps! Earth's field is so weak that you'd melt the wire first.",
+   "after": 0.6
+  },
+  {
+   "id": "cta",
+   "text": "Want more Circuit Lab practice? The link is in the description!"
+  }
+ ]
+}

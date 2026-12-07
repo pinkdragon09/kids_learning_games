@@ -1,0 +1,42 @@
+{
+ "title": "Cancel the Hall Voltage by Moving",
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A current carrying plate sits in a magnetic field of one times ten to the minus four tesla. Its Hall field is two times ten to the minus eight newtons per coulomb. How fast must the whole circuit move so the Hall voltage reads zero?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: the Hall field balances a magnetic force, E equals v B. Moving the circuit can cancel that motion."
+  },
+  {
+   "id": "s1",
+   "text": "The charges drift with speed E over B. Moving the plate the opposite way at that speed makes them stand still in the field."
+  },
+  {
+   "id": "s2",
+   "text": "Two times ten to the minus eight, over one times ten to the minus four."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video and try it yourself!",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "Two times ten to the minus four meters per second. Just point two millimeters per second!",
+   "after": 0.6
+  },
+  {
+   "id": "check",
+   "text": "Electrons in metals drift incredibly slowly."
+  },
+  {
+   "id": "cta",
+   "text": "Want more Circuit Lab practice? The link is in the description!"
+  }
+ ]
+}

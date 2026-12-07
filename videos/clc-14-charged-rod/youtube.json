@@ -1,0 +1,15 @@
+{
+  "title": "Force From a Charged Rod ⚡ | Science Olympiad Div B Circuit Lab Challenge 14 #Shorts",
+  "description": "Science Olympiad, Division B, Circuit Lab · Challenge 14: Field of a charged rod\n\nA 50 cm rod carries 10 mC spread evenly. A +1.0 nC charge sits on the rod's axis, 5 cm past one end. Find the force on it.\n\nStep by step:\n1. d = 0.05 m,  d + L = 0.55 m\n2. kQq = 8.99×10⁹ × 0.01 × 10⁻⁹ ≈ 0.0899\n3. F = 0.0899 ÷ (0.05 × 0.55)\n\nAnswer: F ≈ 3.27 N, away from rod\nFar away (d ≫ L) it becomes kQq/d², a point charge\n\n🎮 Practice free with interactive games (no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/\n\n🔌 Logic Lab, the Circuit Lab digital logic tutorial:\nhttps://pinkdragon09.github.io/kids_learning_games/science-olympiad/circuit-lab/logic-lab.html\n\nOriginal practice problem, revised from a 2025–26 invitational question. Not affiliated with or endorsed by Science Olympiad, Inc.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#CircuitLab #ScienceOlympiad #Physics #Shorts",
+  "tags": [
+    "Circuit Lab",
+    "Science Olympiad",
+    "Division B",
+    "Field of a charged rod",
+    "physics",
+    "electricity",
+    "practice problem"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

@@ -1,0 +1,15 @@
+{
+  "title": "Two Branches, Two Currents ⚡ | Science Olympiad Div B Circuit Lab Challenge 32 #Shorts",
+  "description": "Science Olympiad, Division B, Circuit Lab · Challenge 32: Parallel circuits\n\nA 6 V battery. R1 = 2 Ω directly across it, in parallel with R2 = 1 Ω + R3 = 2 Ω in series. Find R_eq, every branch current and the total current.\n\nStep by step:\n1. I₁ = 6 V ÷ 2 Ω = 3 A\n2. I₂₃ = 6 V ÷ (1 + 2) Ω = 2 A\n3. I = 3 + 2 = 5 A;  R_eq = 6 ÷ 5 = 1.2 Ω\n\nAnswer: 1.2 Ω;  3 A + 2 A = 5 A\nCheck: 2 ∥ 3 = 6/5 = 1.2 Ω ✓\n\n🎮 Practice free with interactive games (no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/\n\n🔌 Logic Lab, the Circuit Lab digital logic tutorial:\nhttps://pinkdragon09.github.io/kids_learning_games/science-olympiad/circuit-lab/logic-lab.html\n\nOriginal practice problem, revised from a 2025–26 invitational question. Not affiliated with or endorsed by Science Olympiad, Inc.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#CircuitLab #ScienceOlympiad #Physics #Shorts",
+  "tags": [
+    "Circuit Lab",
+    "Science Olympiad",
+    "Division B",
+    "Parallel circuits",
+    "physics",
+    "electricity",
+    "practice problem"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

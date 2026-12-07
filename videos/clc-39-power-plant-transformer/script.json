@@ -1,0 +1,46 @@
+{
+ "title": "From Power Plant to Power Line",
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A one hundred megawatt power plant generates at twenty kilovolts. A transformer raises it to two hundred forty kilovolts for the power line. What's the turns ratio, and the current before and after?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: the turns ratio matches the voltage ratio. Current is power over voltage."
+  },
+  {
+   "id": "s1",
+   "text": "Two hundred forty over twenty is twelve. A one to twelve step up."
+  },
+  {
+   "id": "s2",
+   "text": "Before: one hundred million watts over twenty thousand volts. Five thousand amps."
+  },
+  {
+   "id": "s3",
+   "text": "After: one hundred million over two hundred forty thousand. About four hundred seventeen amps."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video and try it yourself!",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "One to twelve. Five thousand amps becomes about four hundred seventeen amps.",
+   "after": 0.6
+  },
+  {
+   "id": "check",
+   "text": "Twelve times less current means a hundred forty four times less heat lost in the wires!"
+  },
+  {
+   "id": "cta",
+   "text": "Want more Circuit Lab practice? The link is in the description!"
+  }
+ ]
+}

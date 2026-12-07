@@ -1,0 +1,15 @@
+{
+  "title": "The Current Source That Acts Like a Resistor ⚡ | SciOly Div B Circuit Lab #9 #Shorts",
+  "description": "Science Olympiad, Division B, Circuit Lab · Challenge 9: Dependent source\n\n3.0 V feeds node B through 200 Ω. From B to ground: a voltage-controlled current source, I = k·V_B with k = 5 mS (it senses its own voltage). Find V_B.\n\nStep by step:\n1. R = 1/k = 1 ÷ 0.005 = 200 Ω\n2. V_B = 3.0 × 200 ÷ (200 + 200)\n3. Equal halves → 1.5 V\n\nAnswer: V_B = 1.5 V\nCheck: I = 0.005 × 1.5 = 7.5 mA both parts ✓\n\n🎮 Practice free with interactive games (no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/\n\n🔌 Logic Lab, the Circuit Lab digital logic tutorial:\nhttps://pinkdragon09.github.io/kids_learning_games/science-olympiad/circuit-lab/logic-lab.html\n\nOriginal practice problem, revised from a 2025–26 invitational question. Not affiliated with or endorsed by Science Olympiad, Inc.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#CircuitLab #ScienceOlympiad #Physics #Shorts",
+  "tags": [
+    "Circuit Lab",
+    "Science Olympiad",
+    "Division B",
+    "Dependent source",
+    "physics",
+    "electricity",
+    "practice problem"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

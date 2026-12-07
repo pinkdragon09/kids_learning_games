@@ -1,0 +1,46 @@
+{
+ "title": "Step Up the Voltage, Step Down the Current",
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "An ideal transformer takes two hundred forty volts at ten amps and steps it up to six thousand volts. What's the turns ratio, and the output current?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: voltage scales with turns. And an ideal transformer keeps power the same."
+  },
+  {
+   "id": "s1",
+   "text": "Six thousand over two forty is twenty five. So the secondary has twenty five times more turns."
+  },
+  {
+   "id": "s2",
+   "text": "Power in: two hundred forty volts times ten amps is two thousand four hundred watts."
+  },
+  {
+   "id": "s3",
+   "text": "The same power comes out. Two thousand four hundred over six thousand."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video and try it yourself!",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "One to twenty five, and point four amps out.",
+   "after": 0.6
+  },
+  {
+   "id": "check",
+   "text": "Voltage up twenty five times, current down twenty five times. Ten over twenty five is point four."
+  },
+  {
+   "id": "cta",
+   "text": "Want more Circuit Lab practice? The link is in the description!"
+  }
+ ]
+}

@@ -1,0 +1,42 @@
+{
+ "title": "Half the Voltage, How Much Power?",
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A heater is rated fifteen hundred watts at one hundred twenty volts. You plug it into sixty volts instead. If its resistance stays the same, what power does it use?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: the resistance is fixed. Find it from the rating, then use the new voltage."
+  },
+  {
+   "id": "s1",
+   "text": "R equals V squared over P. One hundred twenty squared is fourteen thousand four hundred, over fifteen hundred. Nine point six ohms."
+  },
+  {
+   "id": "s2",
+   "text": "New power: sixty squared over nine point six. Three thousand six hundred over nine point six."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video and try it yourself!",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "Three hundred seventy five watts. Not half, but one quarter!",
+   "after": 0.6
+  },
+  {
+   "id": "check",
+   "text": "Half the voltage gives one quarter of the power, because power goes like V squared."
+  },
+  {
+   "id": "cta",
+   "text": "Want more Circuit Lab practice? The link is in the description!"
+  }
+ ]
+}

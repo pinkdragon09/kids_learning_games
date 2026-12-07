@@ -1,0 +1,42 @@
+{
+ "title": "Two Spheres Share Their Charge",
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A three centimeter sphere holds ten micro coulombs. A nine centimeter sphere holds six. A long wire joins them. How much charge ends up on each?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: charge flows until both are at the same voltage. For spheres, that means charge proportional to radius."
+  },
+  {
+   "id": "s1",
+   "text": "Total charge is conserved. Ten plus six is sixteen micro coulombs."
+  },
+  {
+   "id": "s2",
+   "text": "The radii are three and nine, a one to three ratio. So split sixteen into four parts."
+  },
+  {
+   "id": "s3",
+   "text": "The small sphere gets one part, four. The big one gets three parts, twelve."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video and try it yourself!",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "Four micro coulombs on the small one, twelve on the big one.",
+   "after": 0.6
+  },
+  {
+   "id": "cta",
+   "text": "Want more Circuit Lab practice? The link is in the description!"
+  }
+ ]
+}

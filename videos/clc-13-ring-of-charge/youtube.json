@@ -1,0 +1,15 @@
+{
+  "title": "Released Near a Ring of Charge ⚡ | Science Olympiad Div B Circuit Lab Challenge 13 #Shorts",
+  "description": "Science Olympiad, Division B, Circuit Lab · Challenge 13: Field of a charged ring\n\nA ring of radius 3 cm carries +40 µC. A −500 nC, 0.5 kg charge sits on the axis 4 cm from the center. Find its acceleration when released (away from the ring = +).\n\nStep by step:\n1. √(z² + R²) = √(4² + 3²) cm = 5 cm\n2. E = k·40µC·0.04 / 0.05³ ≈ 1.15 × 10⁸ N/C\n3. F = (−500 nC)·E ≈ −57.5 N\n4. a = −57.5 ÷ 0.5\n\nAnswer: a ≈ −115 m/s² (toward ring)\nNegative charge is attracted to the positive ring ✓\n\n🎮 Practice free with interactive games (no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/\n\n🔌 Logic Lab, the Circuit Lab digital logic tutorial:\nhttps://pinkdragon09.github.io/kids_learning_games/science-olympiad/circuit-lab/logic-lab.html\n\nOriginal practice problem, revised from a 2025–26 invitational question. Not affiliated with or endorsed by Science Olympiad, Inc.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#CircuitLab #ScienceOlympiad #Physics #Shorts",
+  "tags": [
+    "Circuit Lab",
+    "Science Olympiad",
+    "Division B",
+    "Field of a charged ring",
+    "physics",
+    "electricity",
+    "practice problem"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

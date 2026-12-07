@@ -1,0 +1,15 @@
+{
+  "title": "The Infinite Resistor Ladder ⚡ | Science Olympiad Div B Circuit Lab Challenge 10 #Shorts",
+  "description": "Science Olympiad, Division B, Circuit Lab · Challenge 10: Ladder networks\n\nEvery resistor is 2 Ω. Stage 1 is one resistor. Each new stage: put the old network in series with 2 Ω, then put another 2 Ω across the whole thing. What does the infinite ladder approach?\n\nStep by step:\n1. R₂ = 2 || (2 + 2) = 1.333 Ω\n2. R₃ = 2 || (2 + 1.333) = 1.25 Ω\n3. R = 2 || (2 + R)\n4. R² + 2R − 4 = 0  →  R = √5 − 1\n\nAnswer: R = √5 − 1 ≈ 1.24 Ω\nStage 4 is already 1.238 Ω\n\n🎮 Practice free with interactive games (no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/\n\n🔌 Logic Lab, the Circuit Lab digital logic tutorial:\nhttps://pinkdragon09.github.io/kids_learning_games/science-olympiad/circuit-lab/logic-lab.html\n\nOriginal practice problem, revised from a 2025–26 invitational question. Not affiliated with or endorsed by Science Olympiad, Inc.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#CircuitLab #ScienceOlympiad #Physics #Shorts",
+  "tags": [
+    "Circuit Lab",
+    "Science Olympiad",
+    "Division B",
+    "Ladder networks",
+    "physics",
+    "electricity",
+    "practice problem"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

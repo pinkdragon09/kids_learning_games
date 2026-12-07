@@ -1,0 +1,50 @@
+{
+ "title": "Every Current, Every Voltage",
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A twelve volt battery drives R one, four ohms, in series with a parallel section. R two, six ohms, sits in parallel with R three plus R four, six ohms each. Find the total resistance, the current through R three, and the voltage at point one."
+  },
+  {
+   "id": "plan",
+   "text": "Plan: combine from the inside out. Find the total current, then split it."
+  },
+  {
+   "id": "s1",
+   "text": "R three plus R four is twelve ohms. Twelve in parallel with six is four ohms."
+  },
+  {
+   "id": "s2",
+   "text": "Add R one. Four plus four is eight ohms. The total current is twelve over eight, one and a half amps."
+  },
+  {
+   "id": "s3",
+   "text": "Split it. The twelve ohm branch gets six over eighteen of the current. That's half an amp through R three."
+  },
+  {
+   "id": "s4",
+   "text": "R one drops one and a half times four, six volts. So point one sits at twelve minus six, six volts."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video and try it yourself!",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "Eight ohms total, half an amp through R three, and six volts at point one.",
+   "after": 0.6
+  },
+  {
+   "id": "check",
+   "text": "Check: R two carries one amp. One plus a half is one and a half. It adds up!"
+  },
+  {
+   "id": "cta",
+   "text": "Want more Circuit Lab practice? The link is in the description!"
+  }
+ ]
+}

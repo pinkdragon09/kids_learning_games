@@ -1,0 +1,15 @@
+{
+  "title": "A Current Source Pushing Uphill ⚡ | Science Olympiad Div B Circuit Lab Challenge 41 #Shorts",
+  "description": "Science Olympiad, Division B, Circuit Lab · Challenge 41: Dependent source\n\nA voltage-controlled current source has k = 3 S. A 2 V battery sits across its control terminals. Its current flows from ground UP through a 10 Ω resistor into node A. Find V_A.\n\nStep by step:\n1. I = k·V = 3 S × 2 V = 6 A\n2. V_R = 6 A × 10 Ω = 60 V\n3. current flows ground → A, so A is lower\n\nAnswer: V_A = −60 V\nCurrent always flows from higher to lower voltage through a resistor\n\n🎮 Practice free with interactive games (no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/\n\n🔌 Logic Lab, the Circuit Lab digital logic tutorial:\nhttps://pinkdragon09.github.io/kids_learning_games/science-olympiad/circuit-lab/logic-lab.html\n\nOriginal practice problem, revised from a 2025–26 invitational question. Not affiliated with or endorsed by Science Olympiad, Inc.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#CircuitLab #ScienceOlympiad #Physics #Shorts",
+  "tags": [
+    "Circuit Lab",
+    "Science Olympiad",
+    "Division B",
+    "Dependent source",
+    "physics",
+    "electricity",
+    "practice problem"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

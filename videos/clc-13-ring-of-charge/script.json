@@ -1,0 +1,46 @@
+{
+ "title": "Released Near a Ring of Charge",
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A ring of radius three centimeters carries plus forty micro coulombs. A minus five hundred nano coulomb charge, with a mass of half a kilogram, sits on the ring's axis four centimeters from the center. What is its acceleration when released?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: use the ring's field on its axis. Then F equals q E, and a equals F over m."
+  },
+  {
+   "id": "s1",
+   "text": "Z squared plus R squared is point oh five meters, squared. A three, four, five triangle!"
+  },
+  {
+   "id": "s2",
+   "text": "E equals k times forty micro coulombs times point oh four, over point oh five cubed. About one point one five times ten to the eight newtons per coulomb."
+  },
+  {
+   "id": "s3",
+   "text": "The force is minus five hundred nano coulombs times that field. About minus fifty seven newtons, pulling toward the ring."
+  },
+  {
+   "id": "s4",
+   "text": "Divide by half a kilogram."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video and try it yourself!",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "About minus one hundred fifteen meters per second squared, toward the ring.",
+   "after": 0.6
+  },
+  {
+   "id": "cta",
+   "text": "Want more Circuit Lab practice? The link is in the description!"
+  }
+ ]
+}

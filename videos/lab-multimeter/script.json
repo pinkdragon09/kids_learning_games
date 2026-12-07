@@ -1,0 +1,139 @@
+{
+ "title": "Multimeter 101: Measure Volts, Ohms and Amps",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.9,
+ "tail": 3.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "At a Circuit Lab station, you'll often get a multimeter. Today, let's learn to use it, without blowing its fuse!"
+  },
+  {
+   "id": "parts",
+   "text": "A digital multimeter has three main parts. A display on top, a big dial in the middle, and jacks at the bottom."
+  },
+  {
+   "id": "leads",
+   "text": "The black lead always goes in the jack marked com, short for common."
+  },
+  {
+   "id": "leads2",
+   "text": "For volts and ohms, the red lead goes in the jack marked V and ohm."
+  },
+  {
+   "id": "dial",
+   "text": "Turn the dial to choose what you measure. A V with a straight line means DC volts, like from a battery."
+  },
+  {
+   "id": "dial2",
+   "text": "A V with a wavy line means AC volts, like from a wall outlet. We'll stick with batteries, which are safe."
+  },
+  {
+   "id": "plan",
+   "text": "Here's the plan for every measurement. Pick the setting, check the leads, connect the probes, then read the display.",
+   "after": 1.0
+  },
+  {
+   "id": "v1",
+   "text": "Let's measure voltage first. Turn the dial to DC volts, on the twenty volt range."
+  },
+  {
+   "id": "v2",
+   "text": "A voltmeter connects in parallel. Touch the red probe to the plus side, and the black probe to the minus side."
+  },
+  {
+   "id": "v3",
+   "text": "Our nine volt battery reads nine point four volts. A fresh battery often reads a little above its label.",
+   "after": 1.0
+  },
+  {
+   "id": "v4",
+   "text": "What if you swap the probes? The display shows minus nine point four. Nothing breaks, the sign just flips.",
+   "after": 1.0
+  },
+  {
+   "id": "r1",
+   "text": "Next, resistance. Take the resistor out of the circuit first, then turn the dial to ohms."
+  },
+  {
+   "id": "r2",
+   "text": "Now touch one probe to each leg. A resistor has no plus or minus side, so either way works."
+  },
+  {
+   "id": "r3",
+   "text": "The display reads three hundred thirty one ohms. The color code says three hundred thirty, so it's within tolerance.",
+   "after": 1.0
+  },
+  {
+   "id": "r4",
+   "text": "On a range that's too small, the display shows O L, for over limit. Just turn the dial to a bigger range.",
+   "after": 1.0
+  },
+  {
+   "id": "a1",
+   "text": "Now the tricky one, current. An ammeter connects in series, so all the current must flow through the meter."
+  },
+  {
+   "id": "a2",
+   "text": "First, move the red lead to the jack marked milliamps. Then turn the dial to DC milliamps."
+  },
+  {
+   "id": "a3",
+   "text": "Next, open the circuit by unclipping one wire. Connect the probes across the gap, so the meter completes the loop."
+  },
+  {
+   "id": "a4",
+   "text": "The meter reads twenty eight point four milliamps. Check with Ohm's law: nine point four volts divided by three hundred thirty one ohms.",
+   "after": 1.2
+  },
+  {
+   "id": "cont",
+   "text": "One more handy setting is continuity. The meter beeps when two points are connected, which helps you find a broken wire.",
+   "after": 1.0
+  },
+  {
+   "id": "pause",
+   "text": "Your turn! You want the voltage across a bulb that's lit. Should the meter go in series or in parallel? Pause and decide.",
+   "after": 6.0
+  },
+  {
+   "id": "ans1",
+   "text": "In parallel! Leave the circuit alone, and touch the probes on both sides of the bulb."
+  },
+  {
+   "id": "ans2",
+   "text": "And don't forget, for volts the red lead goes back in the V and ohm jack.",
+   "after": 1.2
+  },
+  {
+   "id": "mistakes",
+   "text": "Before we finish, watch out for two common mistakes."
+  },
+  {
+   "id": "m1",
+   "text": "The first mistake is putting an ammeter in parallel. It acts almost like a short circuit, and it can blow the meter's fuse.",
+   "after": 1.0
+  },
+  {
+   "id": "m2",
+   "text": "The second mistake is leaving the red lead in the milliamps jack. Always check the jacks before you measure.",
+   "after": 1.2
+  },
+  {
+   "id": "recap",
+   "text": "To recap: voltmeters go in parallel, ammeters go in series, and ohmmeters need the resistor out of the circuit."
+  },
+  {
+   "id": "recap2",
+   "text": "Pick the setting, check the leads, connect the probes, then read. That's how you measure like a pro!"
+  },
+  {
+   "id": "cta",
+   "text": "Practice more circuits for free with the link below. See you next time!"
+  }
+ ]
+}

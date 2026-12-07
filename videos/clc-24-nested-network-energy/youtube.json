@@ -1,0 +1,15 @@
+{
+  "title": "A Nested Network and Its Energy Bill ⚡ | Science Olympiad Div B Circuit Lab Challenge 24 #Shorts",
+  "description": "Science Olympiad, Division B, Circuit Lab · Challenge 24: Nested series-parallel, energy\n\n12 V battery. R1 = 2 Ω in series with: R2 = 12 Ω in parallel with [R3 = 6 Ω + (R4 = 12 Ω || (R5 + R6 + R7, 4 Ω each))]. Find R_eq, the voltage across R6, and the energy used in 2 hours.\n\nStep by step:\n1. R5+R6+R7 = 12;  12 || 12 = 6 Ω\n2. 6 + 6 = 12;  12 || 12 = 6;  R_eq = 2 + 6 = 8 Ω\n3. I = 1.5 A → 0.75 A → I₆ = 0.375 A\n4. V₆ = 0.375 × 4 = 1.5 V;  E = 18 W × 7200 s\n\nAnswer: 8 Ω,  1.5 V,  129.6 kJ\nEqual parallel branches split current in half\n\n🎮 Practice free with interactive games (no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/\n\n🔌 Logic Lab, the Circuit Lab digital logic tutorial:\nhttps://pinkdragon09.github.io/kids_learning_games/science-olympiad/circuit-lab/logic-lab.html\n\nOriginal practice problem, revised from a 2025–26 invitational question. Not affiliated with or endorsed by Science Olympiad, Inc.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#CircuitLab #ScienceOlympiad #Physics #Shorts",
+  "tags": [
+    "Circuit Lab",
+    "Science Olympiad",
+    "Division B",
+    "Nested series-parallel, energy",
+    "physics",
+    "electricity",
+    "practice problem"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

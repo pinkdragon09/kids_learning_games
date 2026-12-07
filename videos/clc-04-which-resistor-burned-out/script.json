@@ -1,0 +1,46 @@
+{
+ "title": "Which Resistor Burned Out?",
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A twelve volt battery runs R one, six ohms, in series with R two and R three in parallel, six ohms each. One resistor burns out, and the current drops from one point three three amps to exactly one amp. Which one burned out?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: imagine each resistor opening, and find the new current."
+  },
+  {
+   "id": "s1",
+   "text": "Normal: six plus three is nine ohms. Twelve over nine is one point three three amps. Matches."
+  },
+  {
+   "id": "s2",
+   "text": "If R one opens, nothing can flow. Zero amps. Not it."
+  },
+  {
+   "id": "s3",
+   "text": "If R two opens, current goes through R one and R three. Twelve ohms. Twelve volts over twelve ohms is one amp!"
+  },
+  {
+   "id": "s4",
+   "text": "And R three opening looks exactly the same, by symmetry."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video and try it yourself!",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "It was R two or R three, one of the parallel pair. From the battery current alone, you can't tell which!",
+   "after": 0.6
+  },
+  {
+   "id": "cta",
+   "text": "Want more Circuit Lab practice? The link is in the description!"
+  }
+ ]
+}

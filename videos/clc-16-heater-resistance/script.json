@@ -1,0 +1,46 @@
+{
+ "title": "Find the Heater's Resistance",
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A one hundred twenty volt heater is eighty percent efficient. In twenty minutes, it heats two hundred grams of aluminum from twenty to seventy degrees Celsius. What is the heater's resistance?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: heat absorbed, then electrical energy, then power, then resistance."
+  },
+  {
+   "id": "s1",
+   "text": "Heat is m c delta T. Two hundred times point nine times fifty is nine thousand joules."
+  },
+  {
+   "id": "s2",
+   "text": "Only eighty percent becomes heat. So the electrical energy is nine thousand over point eight, eleven thousand two hundred fifty joules."
+  },
+  {
+   "id": "s3",
+   "text": "Twenty minutes is twelve hundred seconds. Power is about nine point three eight watts."
+  },
+  {
+   "id": "s4",
+   "text": "R equals V squared over P. One hundred twenty squared over nine point three seven five."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video and try it yourself!",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "One thousand five hundred thirty six ohms.",
+   "after": 0.6
+  },
+  {
+   "id": "cta",
+   "text": "Want more Circuit Lab practice? The link is in the description!"
+  }
+ ]
+}

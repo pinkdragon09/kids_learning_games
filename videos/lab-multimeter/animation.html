@@ -1,0 +1,763 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Multimeter 101 · animation</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #10241f; }
+  body { display: grid; place-items: center; font-family: system-ui, sans-serif; }
+  canvas { width: 100vw; max-height: 100vh; aspect-ratio: 16 / 9; display: block; object-fit: contain; }
+  #play { position: fixed; inset: 0; margin: auto; width: 200px; height: 200px; border-radius: 50%;
+          border: 0; background: #176851; color: #fff; font-size: 32px; font-weight: 800; cursor: pointer;
+          box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+  body.render #play, body.playing #play { display: none; }
+  body.render { display: block; background: #fff; }
+  body.render canvas { width: 1920px; max-height: none; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<button id="play" type="button">▶ Play</button>
+<audio id="voice" src="audio/narration.wav" preload="auto"></audio>
+<script src="timeline.js"></script>
+<script>
+/* Multimeter 101 (Circuit Lab Hands-On Lab 1, landscape 1920x1080). renderAt(t) redraws the frame from the time alone;
+   cue times come from the Whisper word timings in timeline.js, so re-recording a line re-syncs it.
+   Layout: a digital multimeter on the left (display, dial, jacks), a workbench card on the right, drawn hands that plug
+   the leads, turn the dial and hold the probes, the 4-step plan under the header, captions at the bottom.
+   The meter's reading is computed from the dial position, the red lead's jack and what the probes touch. */
+const TL = window.TIMELINE;
+const W = 1920, H = 1080;
+const cv = document.getElementById('c'), ctx = cv.getContext('2d');
+
+const C = {
+  bg: '#f4f8f6', bg2: '#e3f1eb', ink: '#14302a', muted: '#58706a', line: '#d3e3dc',
+  accent: '#176851', soft: '#dcefe7', white: '#ffffff', wire: '#2b3b37',
+  res: '#d0476b', resSoft: '#fbe3ea', amp: '#e69b00', ampSoft: 'rgba(230,155,0,.18)',
+  volt: '#2f74d0', voltSoft: '#e1ecfb', good: '#1a7f4b', bad: '#b3402e', badSoft: '#fbe5e1', gold: '#f2b705',
+  red: '#d0342c', black: '#262b2a', skin: '#f5c7a1', skinLine: '#c98a5a', sleeve: '#4f7bd9', cuff: '#3d63b8',
+  lcd: '#c5d6b3', lcdInk: '#1d2b22', metal: '#b9c2c6'
+};
+const FONT = 'ui-rounded, "SF Pro Rounded", "Avenir Next", system-ui, sans-serif';
+const MONO = 'ui-monospace, "SF Mono", Menlo, monospace';
+const RAD = Math.PI / 180;
+
+/* ---------- timing helpers ---------- */
+const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+const T = id => L[id].start, E = id => L[id].end;
+function wt(id, re, n = 0, frac = 0) {
+  const hits = L[id].words.filter(w => re.test(w.w));
+  return hits.length ? hits[Math.min(n, hits.length - 1)].t : L[id].start + frac * (L[id].end - L[id].start);
+}
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const prog = (t, t0, d) => d <= 0 ? (t >= t0 ? 1 : 0) : clamp((t - t0) / d);
+const lerp = (a, b, k) => a + (b - a) * k;
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const easeInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const backOut = x => { const c1 = 1.9, c3 = c1 + 1; return x <= 0 ? 0 : 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const pop = (t, t0, d = .45) => backOut(prog(t, t0, d));
+const win = (t, a, b, fi = .35, fo = .35) => Math.min(prog(t, a, fi), 1 - prog(t, b - fo, fo));
+
+/* ---------- cue sheet ---------- */
+const Q = {
+  hookFuse: wt('hook', /fuse/i, 0, .9),
+  pDisplay: wt('parts', /display/i, 0, .45), pDial: wt('parts', /dial/i, 0, .7), pJacks: wt('parts', /jacks/i, 0, .95),
+  blackIn: wt('leads', /^com/i, 0, .7), common: wt('leads', /common/i, 0, .95),
+  redIn: wt('leads2', /marked/i, 0, .7) + .5,
+  dc: wt('dial', /straight/i, 0, .55), batt: wt('dial', /battery/i, 0, .95),
+  ac: wt('dial2', /wavy/i, 0, .3), outlet: wt('dial2', /outlet/i, 0, .5), safe: wt('dial2', /batteries/i, 0, .85),
+  pl1: wt('plan', /setting/i, 0, .45), pl2: wt('plan', /leads/i, 0, .6), pl3: wt('plan', /probes/i, 0, .75), pl4: wt('plan', /display/i, 0, .95),
+  v1Dial: wt('v1', /dial/i, 0, .4), v1Range: wt('v1', /range/i, 0, .95),
+  v2Par: wt('v2', /parallel/i, 0, .25), v2Red: wt('v2', /red/i, 0, .45), v2Black: wt('v2', /black/i, 0, .8),
+  v3Read: wt('v3', /reads/i, 0, .3), v3Label: wt('v3', /label/i, 0, .95),
+  v4Swap: wt('v4', /swap/i, 0, .3), v4Minus: wt('v4', /minus/i, 0, .5), v4Flip: wt('v4', /flips/i, 0, .95),
+  r1Out: wt('r1', /out/i, 0, .5), r1Dial: wt('r1', /dial/i, 0, .8),
+  r2Probe: wt('r2', /probe/i, 0, .3), r2Either: wt('r2', /either/i, 0, .9),
+  r3Read: wt('r3', /reads/i, 0, .2), r3Code: wt('r3', /code/i, 0, .6), r3Tol: wt('r3', /tolerance/i, 0, .95),
+  r4Small: wt('r4', /small/i, 0, .25), r4OL: wt('r4', /limit/i, 0, .55), r4Big: wt('r4', /bigger/i, 0, .85),
+  a1Series: wt('a1', /series/i, 0, .55), a1Through: wt('a1', /through/i, 0, .85),
+  a2Move: wt('a2', /move/i, 0, .15), a2Dial: wt('a2', /dial/i, 0, .75),
+  a3Open: wt('a3', /unclipping/i, 0, .35), a3Probes: wt('a3', /probes/i, 0, .65), a3Loop: wt('a3', /loop/i, 0, .95),
+  a4Read: wt('a4', /reads/i, 0, .15), a4Check: wt('a4', /check/i, 0, .45), a4Ohms: wt('a4', /ohms/i, 0, .95),
+  cSet: wt('cont', /continuity/i, 0, .3), cBeep: wt('cont', /beeps/i, 0, .5), cBroken: wt('cont', /broken/i, 0, .9),
+  qSeries: wt('pause', /series/i, 0, .7), qPar: wt('pause', /parallel/i, 0, .8),
+  ans1Touch: wt('ans1', /touch/i, 0, .6), ans2Back: wt('ans2', /back/i, 0, .5),
+  m1Wrong: wt('m1', /parallel/i, 0, .3), m1Right: wt('m1', /fuse/i, 0, .95),
+  m2Wrong: wt('m2', /milliamps/i, 0, .5), m2Right: wt('m2', /check/i, 0, .8),
+  rcV: wt('recap', /voltmeters/i, 0, .15), rcA: wt('recap', /ammeters/i, 0, .45), rcO: wt('recap', /ohmmeters/i, 0, .75)
+};
+Q.countStart = E('pause') + .25; Q.countEnd = T('ans1') - .2;
+const MOVE = .75;   // seconds for a probe move
+
+/* ---------- meter geometry and state ---------- */
+const MX = 420, DY = 585, KNOB = 88;
+const JACK = { '10A': 270, 'mA': 360, 'COM': 480, 'VΩ': 570 }, JY = 850;
+// dial positions: label, sub-label, display mode, unit
+const POS = [['OFF', '', '', ''], ['V', '20', 'DC V', 'V', 'dc'], ['V', '', 'AC V', 'V', 'ac'], ['Ω', '200', 'Ω', 'Ω'],
+  ['Ω', '2k', 'Ω', 'Ω'], ['mA', '200', 'DC mA', 'mA', 'dc'], ['', '', 'CONT', 'Ω', 'beep']];
+const posAng = i => (-198 + 36 * i) * RAD;
+const DIAL_EV = [[0, 0], [Q.dc - .3, 1], [Q.ac - .3, 2], [E('dial2') + .2, 0], [Q.v1Dial - .1, 1], [Q.r1Dial - .1, 4],
+  [Q.r4Small - .2, 3], [Q.r4Big - .2, 4], [Q.a2Dial - .1, 5], [Q.cSet - .1, 6], [T('pause') - .2, 1]].sort((a, b) => a[0] - b[0]);
+function dialAt(t) {
+  let i = 0; DIAL_EV.forEach((e, k) => { if (t >= e[0]) i = k; });
+  if (i === 0) return DIAL_EV[0][1];
+  return lerp(DIAL_EV[i - 1][1], DIAL_EV[i][1], easeInOut(prog(t, DIAL_EV[i][0], .6)));
+}
+const RED_EV = [[0, 'VΩ'], [Q.a2Move - .1, 'mA'], [T('cont') + .1, 'VΩ']];
+function redPlug(t) {
+  let i = 0; RED_EV.forEach((e, k) => { if (t >= e[0]) i = k; });
+  const x1 = JACK[RED_EV[i][1]];
+  if (i === 0) return { x: x1, y: insertY(t, T('leads2') + .1, Q.redIn) };
+  const k = easeInOut(prog(t, RED_EV[i][0], 1));
+  return { x: lerp(JACK[RED_EV[i - 1][1]], x1, k), y: 872 + 120 * Math.sin(Math.PI * k) };
+}
+const insertY = (t, t0, t1) => lerp(1080, 872, easeInOut(prog(t, t0, Math.max(.4, t1 - t0))));
+const blackPlug = t => ({ x: JACK.COM, y: insertY(t, T('leads') + .1, Q.blackIn) });
+const leadsOn = (t, which) => prog(t, (which === 'red' ? T('leads2') : T('leads')) + .05, .3);
+
+/* ---------- probe tracks: [time, pose, held] ---------- */
+const P = {
+  R: [1610, 888, 180], B: [1610, 846, 180],
+  BAT_P: [1255, 508, 30], BAT_N: [1325, 508, 150], RES_L: [1078, 600, 30], RES_R: [1502, 600, 150],
+  G1: [1500, 778, 150], G2: [1400, 778, 30], CW_L: [1062, 600, 30], CW_R: [1518, 600, 150], BL: [1215, 418, 30], BR: [1385, 418, 150]
+};
+const RED_TRACK = [[0, 'R', 0], [Q.v2Red - .4, 'BAT_P', 1], [Q.v4Swap - .1, 'BAT_N', 1], [E('v4') + .4, 'R', 0],
+  [Q.r2Probe - .4, 'RES_L', 1], [E('r4') + .4, 'R', 0], [Q.a3Probes - .4, 'G1', 1], [E('a4') + .4, 'R', 0],
+  [Q.cBeep - .7, 'CW_L', 1], [E('cont') + .3, 'R', 0], [Q.ans1Touch - .4, 'BL', 1], [E('ans2') + .3, 'R', 0]];
+const BLACK_TRACK = [[0, 'B', 0], [Q.v2Black - .4, 'BAT_N', 1], [Q.v4Swap - .1, 'BAT_P', 1], [E('v4') + .4, 'B', 0],
+  [Q.r2Probe - .2, 'RES_R', 1], [E('r4') + .4, 'B', 0], [Q.a3Probes - .2, 'G2', 1], [E('a4') + .4, 'B', 0],
+  [Q.cBeep - .6, 'CW_R', 1], [E('cont') + .3, 'B', 0], [Q.ans1Touch - .2, 'BR', 1], [E('ans2') + .3, 'B', 0]];
+function probePose(track, t) {
+  let i = 0; track.forEach((e, k) => { if (t >= e[0]) i = k; });
+  const cur = track[i], prev = track[Math.max(0, i - 1)], k = i === 0 ? 1 : easeInOut(prog(t, cur[0], MOVE));
+  const a = P[prev[1]], b = P[cur[1]];
+  let da = b[2] - a[2]; if (da > 180) da -= 360; if (da < -180) da += 360;
+  return { x: lerp(a[0], b[0], k), y: lerp(a[1], b[1], k) - 60 * Math.sin(Math.PI * k) * (i ? 1 : 0),
+           ang: (a[2] + da * k) * RAD, held: lerp(prev[2], cur[2], k) };
+}
+// when both probes are on a part (both arrived), by scene
+const contact = {
+  v: t => t >= Math.max(Q.v2Red, Q.v2Black) - .4 + MOVE && t < E('v4') + .4,
+  swapping: t => t >= Q.v4Swap - .1 && t < Q.v4Swap - .1 + MOVE,
+  swapped: t => t >= Q.v4Swap - .1 + MOVE,
+  r: t => t >= Q.r2Probe - .2 + MOVE && t < E('r4') + .4,
+  a: t => t >= Q.a3Probes - .2 + MOVE && t < E('a4') + .4,
+  c: t => t >= Q.cBeep - .6 + MOVE && t < E('cont') + .3,
+  b: t => t >= Q.ans1Touch - .2 + MOVE && t < E('ans2') + .3
+};
+function readout(t) {
+  const d = dialAt(t), i = Math.round(d);
+  if (Math.abs(d - i) > .02 || i === 0) return { digits: '', mode: '', unit: '' };
+  const [, , mode, unit] = POS[i];
+  let digits = '0.00';
+  if (i === 1) digits = contact.v(t) ? (contact.swapping(t) ? '0.00' : contact.swapped(t) ? '-9.40' : '9.40') : contact.b(t) ? '9.40' : '0.00';
+  if (i === 2) digits = '0.00';
+  if (i === 3) digits = 'OL';
+  if (i === 4) digits = contact.r(t) ? '331' : 'OL';
+  if (i === 5) digits = contact.a(t) ? '28.4' : '0.0';
+  if (i === 6) digits = contact.c(t) ? '0.0' : 'OL';
+  return { digits, mode, unit, beep: i === 6 && contact.c(t) };
+}
+
+/* ---------- sound effects ---------- */
+const SFX = [
+  [T('hook') + .1, 'whoosh'], [Q.hookFuse, 'pop'], [T('parts'), 'whoosh'], [Q.pDisplay, 'pop'], [Q.pDial, 'pop'], [Q.pJacks, 'pop'],
+  [Q.blackIn, 'click'], [Q.redIn, 'click'], [Q.dc, 'pop'], [Q.ac, 'pop'], [Q.safe, 'ding'],
+  [Q.pl1, 'tick'], [Q.pl2, 'tick'], [Q.pl3, 'tick'], [Q.pl4, 'tick'],
+  ...DIAL_EV.slice(1).map(e => [e[0] + .55, 'click']),
+  [T('v1'), 'whoosh'], [Q.v2Red - .4 + MOVE, 'tick'], [Q.v2Black - .4 + MOVE, 'tick'], [Q.v3Read, 'ding'], [Q.v4Minus, 'boing'],
+  [T('r1'), 'whoosh'], [Q.r1Out, 'pop'], [Q.r2Probe - .2 + MOVE, 'tick'], [Q.r3Read, 'ding'], [Q.r3Tol, 'sparkle'], [Q.r4OL, 'buzz'],
+  [T('a1'), 'whoosh'], [Q.a1Through, 'pop'], [Q.a2Move + .9, 'click'], [Q.a3Open, 'pop'], [Q.a3Probes - .2 + MOVE, 'tick'], [Q.a4Read, 'ding'], [Q.a4Ohms, 'sparkle'],
+  [T('cont') + 1.1, 'click'], [Q.cBeep - .6 + MOVE, 'beep'],
+  [T('pause'), 'boing'], ...[0, 1, 2].map(k => [Q.countStart + k * (Q.countEnd - Q.countStart) / 3, 'tick']),
+  [T('ans1'), 'chime'], [Q.ans1Touch - .2 + MOVE, 'ding'], [Q.ans2Back, 'pop'],
+  [T('mistakes'), 'whoosh'], [Q.m1Wrong, 'buzz'], [Q.m1Right, 'ding'], [Q.m2Wrong, 'buzz'], [Q.m2Right, 'ding'],
+  [T('recap'), 'whoosh'], [T('cta') + .1, 'chime']
+].map(([t, kind]) => ({ t: +t.toFixed(3), kind })).sort((a, b) => a.t - b.t);
+window.SFX = SFX;
+
+/* ---------- drawing primitives ---------- */
+function rr(x, y, w, h, r) {
+  ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r);
+  ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath();
+}
+function text(s, x, y, size, color = C.ink, weight = 800, align = 'center', font = FONT) {
+  ctx.font = `${weight} ${size}px ${font}`; ctx.fillStyle = color;
+  ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y);
+}
+function tw(s, size, weight = 800) { ctx.font = `${weight} ${size}px ${FONT}`; return ctx.measureText(s).width; }
+function withAlpha(a, fn) { if (a <= 0.001) return; ctx.save(); ctx.globalAlpha *= clamp(a); fn(); ctx.restore(); }
+function at(x, y, s, fn) { if (s <= 0.001) return; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); fn(); ctx.restore(); }
+function pill(s, x, y, size, bg, fg, padX = size * .7, h = size * 1.8, align = 'center') {
+  const w = tw(s, size) + padX * 2, x0 = align === 'left' ? x : x - w / 2;
+  rr(x0, y - h / 2, w, h, h / 2); ctx.fillStyle = bg; ctx.fill(); text(s, x0 + w / 2, y + size * .04, size, fg);
+  return w;
+}
+function card(x, y, w, h, r = 28, fill = C.white) {
+  ctx.save(); ctx.shadowColor = 'rgba(10,50,40,.12)'; ctx.shadowBlur = 30; ctx.shadowOffsetY = 8;
+  rr(x, y, w, h, r); ctx.fillStyle = fill; ctx.fill(); ctx.restore();
+}
+function star(r, color) {
+  ctx.beginPath();
+  for (let i = 0; i < 10; i++) { const a = i * Math.PI / 5 - Math.PI / 2, rad = i % 2 ? r * .42 : r; ctx.lineTo(Math.cos(a) * rad, Math.sin(a) * rad); }
+  ctx.closePath(); ctx.fillStyle = color; ctx.fill();
+}
+function sparkles(x, y, r, t, t0, n = 8) {
+  const k = prog(t, t0, .9); if (k <= 0 || k >= 1) return;
+  for (let i = 0; i < n; i++) {
+    const a = i / n * Math.PI * 2 + .3, d = r * (.6 + .7 * easeOut(k));
+    withAlpha(1 - k, () => at(x + Math.cos(a) * d, y + Math.sin(a) * d, 1 - k * .5, () => star(14, C.gold)));
+  }
+}
+function wire(pts, color = C.wire, lw = 9) {
+  ctx.strokeStyle = color; ctx.lineWidth = lw; ctx.lineCap = 'round'; ctx.lineJoin = 'round';
+  ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke();
+}
+function flow(pts, t, speed, r = 8, spacing = 54, color = C.amp) {
+  const seg = []; let tot = 0;
+  for (let i = 0; i < pts.length - 1; i++) { const l = Math.hypot(pts[i + 1][0] - pts[i][0], pts[i + 1][1] - pts[i][1]); seg.push(l); tot += l; }
+  const off = ((t * speed) % spacing + spacing) % spacing;
+  ctx.fillStyle = color;
+  for (let d = off; d < tot; d += spacing) {
+    let k = 0, acc = 0; while (k < seg.length - 1 && acc + seg[k] < d) { acc += seg[k]; k++; }
+    const f = (d - acc) / seg[k];
+    ctx.beginPath(); ctx.arc(pts[k][0] + (pts[k + 1][0] - pts[k][0]) * f, pts[k][1] + (pts[k + 1][1] - pts[k][1]) * f, r, 0, 7); ctx.fill();
+  }
+}
+function badge(s, x, y, size, color, bg, a = 1) { withAlpha(a, () => pill(s, x, y, size, bg, color, size * .55, size * 1.7)); }
+function skinShape(fn) { fn(); ctx.fillStyle = C.skin; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = C.skinLine; ctx.stroke(); }
+
+/* ---------- the digital hands ---------- */
+// local frame: fingers point along +x. 'grip' wraps a rod lying on the x axis; 'point' has the index fingertip at (112, 0).
+function hand(pose) {
+  rr(-200, -44, 120, 88, 22); ctx.fillStyle = C.sleeve; ctx.fill();
+  rr(-96, -47, 22, 94, 9); ctx.fillStyle = C.cuff; ctx.fill();
+  if (pose === 'grip') {
+    skinShape(() => rr(-80, -46, 92, 92, 36));
+    for (let i = 0; i < 4; i++) skinShape(() => rr(-54 + i * 23, -40, 22, 78, 11));
+    skinShape(() => { ctx.beginPath(); ctx.ellipse(14, -36, 34, 14, -.15, 0, 7); });
+  } else {
+    skinShape(() => rr(-80, -40, 90, 88, 34));
+    skinShape(() => rr(-4, 16, 46, 22, 11)); skinShape(() => rr(-6, 34, 40, 20, 10));
+    skinShape(() => rr(-2, -14, 116, 28, 14));
+    skinShape(() => { ctx.beginPath(); ctx.ellipse(-16, -42, 30, 13, -.2, 0, 7); });
+  }
+}
+function handAt(x, y, ang, pose, a = 1, s = .95) {
+  withAlpha(a, () => { ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.scale(s, s); if (pose === 'point') ctx.translate(-112, 0); hand(pose); ctx.restore(); });
+}
+
+/* ---------- probes, plugs and leads ---------- */
+const PROBE_LEN = 280;
+function probe(p, color) {   // tip at (p.x, p.y), the handle behind it along -ang
+  ctx.save(); ctx.translate(p.x, p.y); ctx.rotate(p.ang);
+  ctx.fillStyle = C.metal; ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-72, -6); ctx.lineTo(-72, 6); ctx.closePath(); ctx.fill();
+  rr(-86, -24, 14, 48, 6); ctx.fillStyle = color; ctx.fill();
+  rr(-PROBE_LEN, -17, PROBE_LEN - 86, 34, 17); ctx.fillStyle = color; ctx.fill();
+  rr(-PROBE_LEN + 20, -11, 150, 6, 3); ctx.fillStyle = 'rgba(255,255,255,.25)'; ctx.fill();
+  ctx.restore();
+}
+const probeTail = p => [p.x - PROBE_LEN * Math.cos(p.ang), p.y - PROBE_LEN * Math.sin(p.ang)];
+function plug(x, y, color) {
+  rr(x - 18, y - 34, 36, 64, 10); ctx.fillStyle = color; ctx.fill();
+  rr(x - 12, y - 30, 8, 52, 4); ctx.fillStyle = 'rgba(255,255,255,.2)'; ctx.fill();
+}
+function cable(px, py, p, color) {
+  const [tx, ty] = probeTail(p), dx = Math.cos(p.ang), dy = Math.sin(p.ang);
+  ctx.strokeStyle = color; ctx.lineWidth = 10; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.moveTo(px, py + 28); ctx.bezierCurveTo(px, py + 190, tx - dx * 200, ty - dy * 200, tx, ty); ctx.stroke();
+}
+
+/* ---------- the multimeter ---------- */
+function dcSym(x, y, s = 1, color) {
+  ctx.fillStyle = color; ctx.fillRect(x, y - 6 * s, 26 * s, 3.5 * s);
+  for (let k = 0; k < 3; k++) ctx.fillRect(x + k * 10 * s, y + 2 * s, 6 * s, 3.5 * s);
+}
+function acSym(x, y, s = 1, color) {
+  ctx.strokeStyle = color; ctx.lineWidth = 3.5 * s; ctx.beginPath();
+  for (let k = 0; k <= 20; k++) { const xx = x + k * 1.4 * s, yy = y - 2 * s + Math.sin(k / 20 * Math.PI * 2) * 6 * s; k ? ctx.lineTo(xx, yy) : ctx.moveTo(xx, yy); }
+  ctx.stroke();
+}
+function beepSym(x, y, s, color) {
+  ctx.strokeStyle = color; ctx.lineWidth = 3.5 * s; ctx.lineCap = 'round';
+  ctx.beginPath(); ctx.arc(x - 8 * s, y, 4 * s, 0, 7); ctx.fillStyle = color; ctx.fill();
+  for (let k = 1; k <= 3; k++) { ctx.beginPath(); ctx.arc(x - 8 * s, y, 7 * k * s, -.7, .7); ctx.stroke(); }
+}
+function dialLabel(i, x, y, color) {
+  const [main, sub, , , sym] = POS[i];
+  if (i === 6) { beepSym(x, y, 1.3, color); return; }
+  const mw = tw(main, 26, 900), sw = sym ? 30 : 0, x0 = x - (mw + sw) / 2;
+  text(main, x0, y - (sub ? 8 : 0), 26, color, 900, 'left');
+  if (sym === 'dc') dcSym(x0 + mw + 5, y - (sub ? 8 : 0), 1, color);
+  if (sym === 'ac') acSym(x0 + mw + 5, y - (sub ? 8 : 0), 1, color);
+  if (sub) text(sub, x, y + 16, 18, color === C.white ? '#9fb3ad' : color, 800);
+}
+function meter(t) {
+  const a = win(t, T('hook') - .2, T('mistakes') - .2, .5, .5); if (a <= 0) return;
+  const k = pop(t, T('hook') - .2, .7);
+  withAlpha(a, () => at(MX, 560, k, () => {
+    ctx.translate(-MX, -560);
+    ctx.save(); ctx.shadowColor = 'rgba(10,50,40,.22)'; ctx.shadowBlur = 36; ctx.shadowOffsetY = 12;
+    rr(196, 186, 448, 750, 50); ctx.fillStyle = C.gold; ctx.fill(); ctx.restore();
+    rr(222, 212, 396, 698, 34); ctx.fillStyle = '#2c3a37'; ctx.fill();
+    // display
+    rr(250, 240, 340, 150, 16); ctx.fillStyle = C.lcd; ctx.fill();
+    ctx.lineWidth = 6; ctx.strokeStyle = '#94a888'; rr(250, 240, 340, 150, 16); ctx.stroke();
+    const r = readout(t);
+    if (r.mode) text(r.mode, 268, 266, 20, C.lcdInk, 900, 'left');
+    if (r.digits) {
+      const ol = r.digits === 'OL';
+      text(r.digits, 520, 330, 78, ol ? C.bad : C.lcdInk, 900, 'right', MONO);
+      if (r.unit) text(r.unit, 530, 345, 32, C.lcdInk, 900, 'left');
+    }
+    if (r.beep) { beepSym(560, 270, 1.1, C.lcdInk); }
+    // dial
+    ctx.beginPath(); ctx.arc(MX, DY, 122, 0, 7); ctx.fillStyle = '#3d4d4a'; ctx.fill();
+    const d = dialAt(t), sel = Math.round(d);
+    POS.forEach((_, i) => {
+      const ang = posAng(i), x = MX + Math.cos(ang) * 158, y = DY + Math.sin(ang) * 158;
+      dialLabel(i, x, y, i === sel && Math.abs(d - sel) < .02 && i ? C.gold : C.white);
+    });
+    const ang = lerp(posAng(0), posAng(6), d / 6);
+    ctx.beginPath(); ctx.arc(MX, DY, KNOB, 0, 7); ctx.fillStyle = '#1b2321'; ctx.fill();
+    ctx.save(); ctx.translate(MX, DY); ctx.rotate(ang);
+    rr(-26, -24, 110, 48, 24); ctx.fillStyle = '#334340'; ctx.fill();
+    ctx.fillStyle = C.white; ctx.beginPath(); ctx.moveTo(KNOB - 2, 0); ctx.lineTo(KNOB - 30, -12); ctx.lineTo(KNOB - 30, 12); ctx.closePath(); ctx.fill();
+    ctx.restore();
+    // jacks
+    Object.entries(JACK).forEach(([name, x]) => {
+      text(name, x, JY - 50, 22, name === 'COM' ? '#cfd8d5' : '#ff8f87', 900);
+      ctx.beginPath(); ctx.arc(x, JY, 26, 0, 7); ctx.fillStyle = name === 'COM' ? '#111' : C.red; ctx.fill();
+      ctx.beginPath(); ctx.arc(x, JY, 13, 0, 7); ctx.fillStyle = '#0b0f0e'; ctx.fill();
+    });
+    // part highlights while "parts" is spoken
+    const hl = (t0, fn) => withAlpha(win(t, t0 - .2, t0 + 2.2, .3, .4), () => { ctx.lineWidth = 9; ctx.strokeStyle = C.amp; fn(); ctx.stroke(); });
+    hl(Q.pDisplay, () => rr(236, 226, 368, 178, 22));
+    hl(Q.pDial, () => { ctx.beginPath(); ctx.arc(MX, DY, 200, 0, 7); });
+    hl(Q.pJacks, () => rr(236, 780, 368, 106, 22));
+    // the VΩ jack gets a check in "your turn"
+    withAlpha(win(t, Q.ans2Back, E('ans2') + .4, .3, .3), () => { ctx.lineWidth = 8; ctx.strokeStyle = C.good; ctx.beginPath(); ctx.arc(JACK['VΩ'], JY, 40, 0, 7); ctx.stroke(); });
+  }));
+}
+// the test-lead cables run behind the bench parts and come out from under the meter
+function cables(t) {
+  const a = win(t, T('leads') - .1, T('mistakes') - .2, .3, .5); if (a <= 0) return;
+  withAlpha(a, () => {
+    const rp = probePose(RED_TRACK, t), bp = probePose(BLACK_TRACK, t), bk = blackPlug(t), rd = redPlug(t);
+    withAlpha(leadsOn(t, 'black'), () => cable(bk.x, bk.y, bp, '#1c1f1e'));
+    withAlpha(leadsOn(t, 'red'), () => cable(rd.x, rd.y, rp, C.red));
+  });
+}
+// plugs, probes and hands: drawn over the meter and the bench
+function leads(t) {
+  const a = win(t, T('leads') - .1, T('mistakes') - .2, .3, .5); if (a <= 0) return;
+  withAlpha(a, () => {
+    const rp = probePose(RED_TRACK, t), bp = probePose(BLACK_TRACK, t);
+    const bk = blackPlug(t), rd = redPlug(t);
+    const bOn = leadsOn(t, 'black'), rOn = leadsOn(t, 'red');
+    withAlpha(bOn, () => { plug(bk.x, bk.y, C.black); probe(bp, C.black); });
+    withAlpha(rOn, () => { plug(rd.x, rd.y, C.red); probe(rp, C.red); });
+    // hands holding the probes
+    [[bp, bOn], [rp, rOn]].forEach(([p, on]) => {
+      if (p.held < .02) return;
+      const hx = p.x - 170 * Math.cos(p.ang), hy = p.y - 170 * Math.sin(p.ang);
+      handAt(hx, hy, p.ang, 'grip', on * clamp(p.held * 1.4));
+    });
+    // hands plugging the leads in
+    const plugHand = (pl, t0, t1) => handAt(pl.x, pl.y + 6, -Math.PI / 2, 'grip', win(t, t0 - .2, t1 + .6, .3, .3), .8);
+    plugHand(bk, T('leads') + .1, Q.blackIn);
+    plugHand(rd, T('leads2') + .1, Q.redIn);
+    RED_EV.slice(1).forEach(e => plugHand(rd, e[0], e[0] + 1));
+  });
+}
+// a pointing hand turns the knob whenever the dial changes
+function dialHand(t) {
+  let a = 0; DIAL_EV.slice(1).forEach(e => { a = Math.max(a, win(t, e[0] - .5, e[0] + 1, .3, .3)); });
+  if (a <= 0 || t > T('mistakes') - .2) return;
+  const ang = lerp(posAng(0), posAng(6), dialAt(t) / 6);
+  const tipR = KNOB - 22, x = MX + Math.cos(ang) * tipR, y = DY + Math.sin(ang) * tipR;
+  const handAng = ang + Math.PI * .5;   // comes in from the side of the pointer
+  handAt(x, y, handAng, 'point', a, .9);
+}
+
+/* ---------- bench parts ---------- */
+const BX0 = 720, BX1 = 1860, BCX = (BX0 + BX1) / 2;
+function benchCard(t) {
+  const a = win(t, T('hook') - .1, T('mistakes') - .2, .4, .5); if (a <= 0) return;
+  withAlpha(a, () => {
+    card(BX0, 190, BX1 - BX0, 740, 34);
+    ctx.save(); rr(BX0, 190, BX1 - BX0, 740, 34); ctx.clip();
+    ctx.strokeStyle = 'rgba(23,104,81,.06)'; ctx.lineWidth = 2;
+    for (let x = BX0 + 40; x < BX1; x += 60) { ctx.beginPath(); ctx.moveTo(x, 190); ctx.lineTo(x, 930); ctx.stroke(); }
+    for (let y = 230; y < 930; y += 60) { ctx.beginPath(); ctx.moveTo(BX0, y); ctx.lineTo(BX1, y); ctx.stroke(); }
+    ctx.restore();
+  });
+}
+function benchTitle(s, a, color = C.accent) { withAlpha(a, () => text(s, BCX, 240, 38, color, 900)); }
+function battery9(x, y, s = 1) {
+  at(x, y, s, () => {
+    rr(-80, -130, 160, 260, 16); ctx.fillStyle = '#2c3331'; ctx.fill();
+    ctx.save(); rr(-80, -130, 160, 260, 16); ctx.clip(); ctx.fillStyle = C.gold; ctx.fillRect(-80, 30, 160, 100); ctx.restore();
+    text('9V', 0, -50, 64, C.white, 900);
+    rr(-56, -142, 42, 14, 4); ctx.fillStyle = '#7d8a87'; ctx.fill();
+    ctx.beginPath(); ctx.arc(-35, -146, 14, 0, 7); ctx.fillStyle = C.metal; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#7d8a87'; ctx.stroke();
+    ctx.beginPath(); for (let k = 0; k < 6; k++) { const a = k * Math.PI / 3; ctx.lineTo(35 + Math.cos(a) * 21, -144 + Math.sin(a) * 21); }
+    ctx.closePath(); ctx.fillStyle = C.metal; ctx.fill(); ctx.stroke();
+    text('+', -96, -150, 40, C.red, 900); text('−', 96, -150, 40, C.ink, 900);
+  });
+}
+function resistorReal(x1, x2, y, drop = 0) {
+  const cx = (x1 + x2) / 2;
+  wire([[x1, y + drop], [x1, y], [x2, y], [x2, y + drop]], '#9aa5a3', 6);
+  rr(cx - 78, y - 24, 156, 48, 24); ctx.fillStyle = '#e9cf9b'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = '#c4a46a'; ctx.stroke();
+  [['#e8731a', -46], ['#e8731a', -22], ['#7a4a22', 2], ['#d6a72c', 46]].forEach(([c, dx]) => { ctx.fillStyle = c; ctx.fillRect(cx + dx - 7, y - 24, 14, 48); });
+}
+function bulb(x, y, lit) {
+  if (lit > 0) withAlpha(lit, () => {
+    const g = ctx.createRadialGradient(x, y - 58, 10, x, y - 58, 130); g.addColorStop(0, 'rgba(255,214,80,.75)'); g.addColorStop(1, 'rgba(255,214,80,0)');
+    ctx.fillStyle = g; ctx.beginPath(); ctx.arc(x, y - 58, 130, 0, 7); ctx.fill();
+  });
+  ctx.beginPath(); ctx.arc(x, y - 62, 46, 0, 7); ctx.fillStyle = lit > .5 ? '#fff3b8' : '#eef4f2'; ctx.fill();
+  ctx.lineWidth = 4; ctx.strokeStyle = '#9aa5a3'; ctx.stroke();
+  wire([[x - 14, y - 20], [x - 10, y - 66], [x - 4, y - 58], [x + 2, y - 70], [x + 8, y - 60], [x + 14, y - 20]], lit > .5 ? C.amp : '#7d8a87', 4);
+  rr(x - 22, y - 22, 44, 24, 6); ctx.fillStyle = '#8f9a98'; ctx.fill();
+}
+function clip(x, y, ang, color) {
+  ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
+  rr(-6, -11, 40, 22, 6); ctx.fillStyle = color; ctx.fill();
+  ctx.fillStyle = C.metal; for (let k = 0; k < 4; k++) ctx.fillRect(30 + k * 0, -8 + k * 5, 10, 3);
+  ctx.restore();
+}
+
+/* ---------- bench scenes ---------- */
+function sceneHook(t) {
+  const a = win(t, T('hook') - .1, T('parts') - .1, .3, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    at(BCX, 470, pop(t, T('hook') - .1, .7), () => {
+      text('Multimeter 101', 0, -60, 100, C.ink, 900);
+      text('Measure volts, ohms and amps', 0, 50, 50, C.accent, 900);
+    });
+    at(BCX, 680, pop(t, Q.hookFuse - .3), () => pill('⚡ without blowing the fuse!', 0, 0, 40, C.badSoft, C.bad, 30, 80));
+  });
+}
+function rowsScene(t, t0, t1, title, rows) {
+  const a = win(t, t0, t1, .3, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    benchTitle(title, 1);
+    rows.forEach(([cue, icon, head, sub, color], i) => {
+      const k = pop(t, cue - .25), y = 380 + i * 170;
+      at(BX0 + 140, y, k, () => { ctx.beginPath(); ctx.arc(0, 0, 50, 0, 7); ctx.fillStyle = color; ctx.fill(); text(icon, 0, 2, 44, C.white, 900); });
+      withAlpha(clamp(k * 1.4), () => { text(head, BX0 + 220, y - 24, 50, C.ink, 900, 'left'); text(sub, BX0 + 220, y + 32, 34, C.muted, 800, 'left'); });
+    });
+  });
+}
+function sceneParts(t) {
+  rowsScene(t, T('parts') - .1, T('leads') - .1, 'Meet the multimeter', [
+    [Q.pDisplay, '1', 'Display', 'shows the reading and the unit', C.amp],
+    [Q.pDial, '2', 'Dial', 'picks what you measure, and the range', C.amp],
+    [Q.pJacks, '3', 'Jacks', 'where the test leads plug in', C.amp]]);
+}
+function sceneLeads(t) {
+  rowsScene(t, T('leads') - .1, T('dial') - .1, 'Where the leads go', [
+    [Q.blackIn - .3, '−', 'Black lead → COM', 'common, for every measurement', C.black],
+    [Q.redIn - .6, '+', 'Red lead → VΩ', 'for volts and ohms', C.red],
+    [Q.redIn + .6, '!', 'mA jack: for current', 'we will use it later', C.amp]]);
+}
+function sceneDial(t) {
+  const a = win(t, T('dial') - .1, T('plan') - .1, .3, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    benchTitle('Two kinds of volts', 1);
+    const tile = (x, k, sym, head, sub, icon) => at(x, 520, k, () => {
+      rr(-240, -190, 480, 380, 30); ctx.fillStyle = C.soft; ctx.fill();
+      text('V', -30, -80, 120, C.ink, 900);
+      if (sym === 'dc') dcSym(25, -80, 2.6, C.ink); else acSym(25, -80, 2.6, C.ink);
+      text(head, 0, 40, 46, C.accent, 900); text(sub, 0, 100, 34, C.muted, 800);
+      icon();
+    });
+    tile(BCX - 270, pop(t, Q.dc - .3), 'dc', 'DC volts', 'batteries', () => {});
+    tile(BCX + 270, pop(t, Q.ac - .3), 'ac', 'AC volts', 'wall outlets', () => {
+      withAlpha(prog(t, Q.safe, .4), () => { ctx.strokeStyle = C.bad; ctx.lineWidth = 10; ctx.beginPath(); ctx.moveTo(-200, -160); ctx.lineTo(200, 160); ctx.stroke(); });
+    });
+    at(BCX, 800, pop(t, Q.safe - .2), () => pill('✓ We practice with batteries only', 0, 0, 38, C.soft, C.good, 30, 76));
+  });
+}
+const STEPS = ['Pick the setting', 'Check the leads', 'Connect the probes', 'Read the display'];
+function scenePlan(t) {
+  const a = win(t, T('plan') - .1, T('v1') - .1, .3, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    benchTitle('The plan for every measurement', 1);
+    [Q.pl1, Q.pl2, Q.pl3, Q.pl4].forEach((c, i) => {
+      const k = pop(t, c - .25), y = 360 + i * 130;
+      at(BX0 + 200, y, k, () => { ctx.beginPath(); ctx.arc(0, 0, 44, 0, 7); ctx.fillStyle = C.accent; ctx.fill(); text(String(i + 1), 0, 2, 44, C.white, 900); });
+      withAlpha(clamp(k * 1.4), () => text(STEPS[i], BX0 + 280, y, 54, C.ink, 900, 'left'));
+    });
+  });
+}
+function sceneVolts(t) {
+  const a = win(t, T('v1') - .1, T('r1') - .1, .3, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    benchTitle('VOLTAGE · the meter goes in parallel', 1, C.volt);
+    battery9(1290, 660, pop(t, T('v1')));
+    badge('probes across the part', BCX, 880, 34, C.volt, C.voltSoft, win(t, Q.v2Par - .2, T('v3'), .3, .3));
+    badge('labeled 9 V · a fresh one reads 9.40 V', BCX, 880, 34, C.good, C.soft, win(t, Q.v3Read, T('v4'), .3, .3));
+    badge('probes swapped → minus sign, no harm done', BCX, 880, 34, C.amp, '#fff3dc', win(t, Q.v4Minus - .2, T('r1'), .3, .3));
+    sparkles(1600, 500, 80, t, Q.v3Read);
+  });
+}
+function sceneRes(t) {
+  const a = win(t, T('r1') - .1, T('a1') - .1, .3, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    benchTitle('RESISTANCE · take the part out first', 1, C.res);
+    const lift = easeInOut(prog(t, Q.r1Out - .3, .9));
+    withAlpha(1 - lift, () => {   // the breadboard it came out of
+      rr(1000, 690, 580, 110, 14); ctx.fillStyle = '#eef1ef'; ctx.fill(); ctx.lineWidth = 3; ctx.strokeStyle = C.line; ctx.stroke();
+      ctx.fillStyle = '#c4ccc9'; for (let x = 1020; x < 1570; x += 28) for (let y = 712; y < 790; y += 26) ctx.fillRect(x, y, 10, 10);
+    });
+    resistorReal(1070, 1510, lerp(650, 600, lift), 60 * (1 - lift));
+    badge('no + or − side: either way works', BCX, 880, 34, C.res, C.resSoft, win(t, Q.r2Either - .4, T('r3'), .3, .3));
+    badge('color code 330 Ω · reads 331 Ω ✓', BCX, 880, 34, C.good, C.soft, win(t, Q.r3Code - .2, T('r4'), .3, .3));
+    badge('OL = over limit → turn to a bigger range', BCX, 880, 34, C.bad, C.badSoft, win(t, Q.r4OL - .3, T('a1') - .2, .3, .3));
+    sparkles(1290, 520, 90, t, Q.r3Tol);
+  });
+}
+// battery, top wire, right side, bottom wire with a gap at G2..G1 for the current scene
+const CB = { x: 930, y: 660, s: .75 }, TOPY = 420, BOTY = 780, RX = 1650, G1 = 1500, G2 = 1400;
+const LOOP = [[904, 545], [904, TOPY], [RX, TOPY], [RX, BOTY], [1010, BOTY], [1010, 505], [956, 505], [956, 545]];
+function sceneCurrent(t) {
+  const a = win(t, T('a1') - .1, T('cont') - .1, .3, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    benchTitle('CURRENT · the meter goes in series', 1, C.amp);
+    const open = easeInOut(prog(t, Q.a3Open - .2, .7));
+    wire([[904, 545], [904, TOPY], [RX, TOPY], [RX, BOTY], [G1, BOTY]]);
+    wire([[G2, BOTY], [1010, BOTY], [1010, 505], [956, 505], [956, 545]]);
+    battery9(CB.x, CB.y, CB.s);
+    resistorReal(1180, 1420, TOPY);
+    // the clip lead across the gap, lifted off when we open the circuit
+    const ex = lerp(G1, G1 - 40, open), ey = lerp(BOTY, 690, open);
+    wire([[G2, BOTY], [ex, ey]], '#2e9d5b', 9);
+    clip(ex, ey, Math.atan2(ey - BOTY, ex - G2), '#2e9d5b');
+    const on = Math.max(win(t, T('a1') - .1, Q.a3Open - .2, .3, .2), contact.a(t) ? 1 : 0);
+    if (on > 0) withAlpha(on, () => flow(LOOP, t, 110));
+    badge('all the current flows THROUGH the meter', BCX, 880, 34, C.amp, '#fff3dc', win(t, Q.a1Series - .2, T('a2'), .3, .3));
+    badge('red lead → mA jack · dial → DC mA', BCX, 880, 34, C.red, C.badSoft, win(t, Q.a2Move, T('a3'), .3, .3));
+    badge('open the loop, then bridge the gap', BCX, 880, 34, C.accent, C.soft, win(t, Q.a3Open, T('a4'), .3, .3));
+    badge('9.40 V ÷ 331 Ω = 28.4 mA ✓', BCX, 880, 38, C.good, C.soft, win(t, Q.a4Check - .2, T('cont') - .2, .3, .3));
+    sparkles(1500, 860, 80, t, Q.a4Ohms);
+  });
+}
+function sceneCont(t) {
+  const a = win(t, T('cont') - .1, T('pause') - .1, .3, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    benchTitle('BONUS · continuity mode', 1, C.good);
+    ctx.strokeStyle = '#2e9d5b'; ctx.lineWidth = 12; ctx.lineCap = 'round';
+    ctx.beginPath(); ctx.moveTo(1062, 600); ctx.bezierCurveTo(1200, 470, 1380, 730, 1518, 600); ctx.stroke();
+    badge('red lead back in VΩ for continuity', BCX, 880, 34, C.red, C.badSoft, win(t, T('cont') - .1, Q.cSet + .4, .3, .3));
+    const beep = contact.c(t) ? 1 : 0;
+    withAlpha(beep, () => {
+      at(1290, 420, pop(t, Q.cBeep - .6 + MOVE), () => { pill('BEEP!  connected', 0, 0, 42, C.soft, C.good, 30, 84); });
+    });
+    badge('no beep? the wire is broken somewhere', BCX, 880, 34, C.good, C.soft, win(t, Q.cBroken - .5, T('pause') - .2, .3, .3));
+  });
+}
+function sceneBulb(t) {
+  const a = win(t, T('pause') - .1, T('mistakes') - .1, .3, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    benchTitle('Your turn: voltage across a lit bulb', 1 - prog(t, Q.ans1Touch - .7, .3), C.accent);
+    wire(LOOP.slice(0, 3).concat([[RX, BOTY], [1010, BOTY], [1010, 505], [956, 505], [956, 545]]));
+    ctx.fillStyle = C.white; ctx.fillRect(1268, TOPY - 8, 64, 16);
+    battery9(CB.x, CB.y, CB.s);
+    bulb(1300, TOPY + 2, 1);
+    withAlpha(.8, () => flow(LOOP, t, 90, 7));
+    const ans = prog(t, T('ans1'), .4);
+    const choice = (s, x, good) => {
+      const k = pop(t, good ? Q.qPar - .2 : Q.qSeries - .2);
+      const fade = good ? 1 : 1 - .6 * ans;
+      withAlpha(fade, () => at(x, 868, k * (good ? 1 + .12 * Math.sin(Math.PI * ans) : 1), () => {
+        const bg = good && ans > .5 ? C.good : C.white, fg = good && ans > .5 ? C.white : C.ink;
+        rr(-130, -40, 260, 80, 40); ctx.fillStyle = bg; ctx.fill(); ctx.lineWidth = 4; ctx.strokeStyle = good && ans > .5 ? C.good : C.line; ctx.stroke();
+        text(s + (ans > .5 ? (good ? '  ✓' : '  ✗') : ''), 0, 2, 36, fg, 900);
+      }));
+    };
+    choice('SERIES', 1060, false); choice('PARALLEL', 1340, true);
+    sparkles(1340, 868, 110, t, T('ans1'));
+  });
+}
+
+/* ---------- plan strip ---------- */
+const STEP_EV = [[E('plan'), -1], [T('v1'), 0], [T('v2'), 2], [Q.v3Read, 3], [T('v4'), 2], [T('r1'), 0], [T('r2'), 2], [T('r3'), 3], [Q.r4Big - .3, 0],
+  [T('a1'), -1], [T('a2'), 1], [Q.a2Dial, 0], [T('a3'), 2], [T('a4'), 3], [T('cont'), 1], [Q.cSet, 0], [Q.cBeep, 2], [T('pause'), -1], [T('ans1'), 2], [T('ans2'), 1], [E('ans2') + .4, -1]];
+function planStrip(t) {
+  const a = win(t, E('plan'), T('mistakes') - .2, .4, .4); if (a <= 0) return;
+  let cur = -1; STEP_EV.forEach(e => { if (t >= e[0]) cur = e[1]; });
+  withAlpha(a, () => {
+    let x = 80;
+    STEPS.forEach((s, i) => {
+      const on = i === cur, w = tw(s, 28) + 100;
+      rr(x, 112, w, 56, 28); ctx.fillStyle = on ? C.accent : C.white; ctx.fill();
+      ctx.lineWidth = 3; ctx.strokeStyle = on ? C.accent : C.line; ctx.stroke();
+      ctx.beginPath(); ctx.arc(x + 32, 140, 19, 0, 7); ctx.fillStyle = on ? C.white : C.soft; ctx.fill();
+      text(String(i + 1), x + 32, 141, 22, C.accent, 900); text(s, x + 60, 141, 28, on ? C.white : C.ink, 800, 'left');
+      x += w + 20; if (i < 3) text('→', x - 10, 140, 26, C.muted, 900);
+    });
+  });
+}
+
+/* ---------- mistakes, recap and end cards ---------- */
+function mistakesCard(t) {
+  const a = win(t, T('mistakes') - .1, T('recap') - .1, .4, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    card(200, 170, 1520, 740, 36);
+    text('2 common mistakes', W / 2, 250, 58, C.bad, 900);
+    const rows = [
+      [T('m1'), Q.m1Wrong, Q.m1Right, 'Putting an ammeter in parallel', 'mA meter across a battery', 'open the loop: meter in series'],
+      [T('m2'), Q.m2Wrong, Q.m2Right, 'Leaving the red lead in the mA jack', 'measuring volts from mA', 'check the jacks every time']
+    ];
+    rows.forEach(([t0, tw0, tr0, title, wrong, right], i) => {
+      const y = 380 + i * 270, k = pop(t, t0 - .1, .45);
+      withAlpha(clamp(k * 1.4), () => {
+        text(`${i + 1}. ${title}`, 280, y, 40, C.ink, 900, 'left');
+        const kw = pop(t, tw0 - .2, .4), kr = pop(t, tr0 - .2, .4);
+        at(600, y + 105, kw, () => {
+          rr(-320, -48, 640, 96, 22); ctx.fillStyle = C.badSoft; ctx.fill();
+          text(wrong, 20, 2, 36, C.bad, 900);
+          const ww = tw(wrong, 36) / 2 + 16;
+          ctx.strokeStyle = C.bad; ctx.lineWidth = 5; ctx.beginPath(); ctx.moveTo(20 - ww, 2); ctx.lineTo(20 + ww, 2); ctx.stroke();
+          text('✗', -280, 2, 44, C.bad, 900);
+        });
+        at(1320, y + 105, kr, () => {
+          rr(-340, -48, 680, 96, 22); ctx.fillStyle = C.soft; ctx.fill();
+          text(right, 25, 2, 36, C.good, 900); text('✓', -295, 2, 44, C.good, 900);
+        });
+        sparkles(1320, y + 105, 120, t, tr0);
+      });
+    });
+  });
+}
+function recapCard(t) {
+  const a = win(t, T('recap') - .1, T('cta') - .1, .4, .4); if (a <= 0) return;
+  withAlpha(a, () => {
+    card(260, 160, 1400, 760, 36);
+    text('Recap: measure like a pro', W / 2, 235, 54, C.ink, 900);
+    const items = [[Q.rcV, 'Voltmeter: in parallel', 'probes across the part, circuit stays on', C.volt],
+      [Q.rcA, 'Ammeter: in series', 'open the loop, red lead in mA', C.amp],
+      [Q.rcO, 'Ohmmeter: part out of the circuit', 'power off, either direction works', C.res],
+      [T('recap2'), 'Setting → leads → probes → read', 'the same 4 steps every time', C.accent]];
+    items.forEach(([c, s, sub, color], i) => {
+      const k = pop(t, c - .2, .45), y = 345 + i * 140;
+      at(400, y, k, () => { ctx.beginPath(); ctx.arc(0, 0, 40, 0, 7); ctx.fillStyle = color; ctx.fill(); text(String(i + 1), 0, 2, 40, C.white, 900); });
+      withAlpha(k, () => { text(s, 470, y - 20, 46, C.ink, 900, 'left'); text(sub, 470, y + 30, 32, C.muted, 800, 'left'); });
+    });
+  });
+}
+function ctaCard(t) {
+  const a = prog(t, T('cta') - .1, .5); if (a <= 0) return;
+  withAlpha(a, () => {
+    card(360, 260, 1200, 520, 36);
+    text('Practice more, free', W / 2, 360, 60, C.ink, 900);
+    text('interactive games · no sign-up', W / 2, 440, 36, C.muted, 800);
+    pill('pinkdragon09.github.io/kids_learning_games', W / 2, 560, 40, C.soft, C.accent, 34, 84);
+    text('Circuit Lab · Hands-On Lab 1', W / 2, 690, 34, C.accent, 900);
+  });
+}
+
+/* ---------- background and header ---------- */
+function background(t) {
+  const g = ctx.createLinearGradient(0, 0, 0, H); g.addColorStop(0, C.bg); g.addColorStop(1, C.bg2);
+  ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+  for (let i = 0; i < 12; i++) {
+    const x = (i * 337 + 80) % W, y = (i * 211 + 120 + t * 9 * (1 + i % 3)) % H;
+    ctx.beginPath(); ctx.arc(x, y, 9 + (i % 4) * 6, 0, 7); ctx.fillStyle = 'rgba(23,104,81,.05)'; ctx.fill();
+  }
+}
+function header(t) {
+  ctx.fillStyle = C.accent; ctx.fillRect(0, 0, W * clamp(t / TL.duration), 8);
+  pill('CIRCUIT LAB  ·  HANDS-ON 1', 60, 62, 22, C.soft, C.accent, 18, 44, 'left');
+  text('Multimeter 101', 450, 63, 34, C.ink, 900, 'left');
+  const part = t < T('v1') ? 'Meet the meter' : t < T('r1') ? 'Part 1 · Voltage' : t < T('a1') ? 'Part 2 · Resistance' : t < T('cont') ? 'Part 3 · Current'
+    : t < T('pause') - .1 ? 'Bonus · Continuity' : t < T('mistakes') ? 'Your turn' : t < T('recap') ? 'Common mistakes' : 'Recap';
+  text(part, W - 60, 63, 28, C.muted, 800, 'right');
+}
+
+/* ---------- captions ---------- */
+const CAPS = TL.lines.map(l => {
+  const words = l.text.split(/\s+/), nW = l.words.length;
+  const times = words.map((_, k) => nW ? l.words[Math.min(nW - 1, Math.floor(k * nW / words.length))].t : l.start);
+  const chunks = []; let cur = [];
+  words.forEach((w, k) => {
+    cur.push(k);
+    if (cur.length >= 11 || (/[.!?]$/.test(w) && cur.length >= 3) || k === words.length - 1) { chunks.push(cur); cur = []; }
+  });
+  return { l, words, times, chunks };
+});
+const CY = 1000;
+function captionCard() {
+  ctx.save(); ctx.shadowColor = 'rgba(10,50,40,.12)'; ctx.shadowBlur = 24; ctx.shadowOffsetY = 6;
+  rr(120, CY - 52, W - 240, 104, 34); ctx.fillStyle = 'rgba(255,255,255,.97)'; ctx.fill(); ctx.restore();
+}
+function captions(t) {
+  if (t >= Q.countStart - .2 && t < T('ans1')) {
+    const a = win(t, Q.countStart - .2, T('ans1') + .05, .2, .2);
+    const per = (Q.countEnd - Q.countStart) / 3, k = Math.floor((t - Q.countStart) / per);
+    withAlpha(a, () => {
+      captionCard();
+      if (t < Q.countStart) { text('Think…', W / 2, CY, 48, C.muted, 800); return; }
+      const n = 3 - clamp(k, 0, 2), f = ((t - Q.countStart) % per) / per;
+      text('Pause and decide!', W / 2 - 120, CY, 44, C.bad, 900, 'right');
+      ctx.lineWidth = 10; ctx.strokeStyle = C.soft; ctx.beginPath(); ctx.arc(W / 2 + 40, CY, 38, 0, 7); ctx.stroke();
+      ctx.strokeStyle = C.accent; ctx.beginPath(); ctx.arc(W / 2 + 40, CY, 38, -Math.PI / 2, -Math.PI / 2 + Math.PI * 2 * (1 - f)); ctx.stroke();
+      at(W / 2 + 40, CY + 2, backOut(clamp(f * 3)), () => text(String(n), 0, 0, 50, C.ink, 900));
+    });
+    return;
+  }
+  const cap = CAPS.find((c, i) => t >= c.l.start - .15 && t < (CAPS[i + 1] ? CAPS[i + 1].l.start - .15 : TL.duration));
+  if (!cap || t > cap.l.end + .6) return;
+  let ci = 0; cap.chunks.forEach((ch, i) => { if (t >= cap.times[ch[0]] - .05) ci = i; });
+  const ch = cap.chunks[ci];
+  const a = Math.min(prog(t, cap.l.start - .15, .2), 1 - prog(t, cap.l.end + .3, .3));
+  withAlpha(a, () => {
+    captionCard();
+    let size = 44; while (tw(ch.map(k => cap.words[k]).join(' '), size) > W - 320 && size > 28) size -= 2;
+    const full = ch.map(k => cap.words[k]).join(' '); let x = W / 2 - tw(full, size) / 2;
+    ch.forEach(k => {
+      const said = t >= cap.times[k] - .02;
+      text(cap.words[k], x, CY + 2, size, said ? C.accent : C.ink, 800, 'left');
+      x += tw(cap.words[k] + ' ', size);
+    });
+  });
+}
+
+/* ---------- frame ---------- */
+function renderAt(t) {
+  ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1;
+  background(t); header(t); planStrip(t);
+  benchCard(t); cables(t);
+  sceneHook(t); sceneParts(t); sceneLeads(t); sceneDial(t); scenePlan(t);
+  sceneVolts(t); sceneRes(t); sceneCurrent(t); sceneCont(t); sceneBulb(t);
+  meter(t); leads(t); dialHand(t);
+  mistakesCard(t); recapCard(t); ctaCard(t);
+  captions(t);
+}
+window.renderAt = renderAt;
+window.frameJPEG = q => cv.toDataURL('image/jpeg', q || .92);
+
+/* ---------- browser preview ---------- */
+const params = new URLSearchParams(location.search);
+if (params.has('render')) {
+  document.body.classList.add('render');
+} else {
+  const voice = document.getElementById('voice'); let start = null;
+  renderAt(params.has('t') ? +params.get('t') : T('v3') + 1);
+  document.getElementById('play').onclick = () => {
+    document.body.classList.add('playing'); voice.currentTime = 0; voice.play().catch(() => {});
+    start = performance.now();
+    (function loop() {
+      const t = voice.paused || !isFinite(voice.duration) ? (performance.now() - start) / 1000 : voice.currentTime;
+      renderAt(Math.min(t, TL.duration));
+      if (t < TL.duration) requestAnimationFrame(loop); else document.body.classList.remove('playing');
+    })();
+  };
+}
+</script>
+</body>
+</html>

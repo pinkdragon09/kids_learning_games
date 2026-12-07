@@ -1,0 +1,15 @@
+{
+  "title": "Balance the Bridge, Find the Mystery Resistor ⚡ | SciOly Div B Circuit Lab #30 #Shorts",
+  "description": "Science Olympiad, Division B, Circuit Lab · Challenge 30: Wheatstone bridge\n\nLeft arm: 220 Ω on top, adjustable R2 below. Right arm: 330 Ω on top, unknown Rx below. The meter between the middles reads 0 V when R2 = 400 Ω. Find Rx.\n\nStep by step:\n1. 0 V → balanced\n2. 220 / 400 = 330 / Rx\n3. Rx = 330 × 400 ÷ 220\n\nAnswer: Rx = 600 Ω\nThe battery voltage doesn't matter when balanced!\n\n🎮 Practice free with interactive games (no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/\n\n🔌 Logic Lab, the Circuit Lab digital logic tutorial:\nhttps://pinkdragon09.github.io/kids_learning_games/science-olympiad/circuit-lab/logic-lab.html\n\nOriginal practice problem, revised from a 2025–26 invitational question. Not affiliated with or endorsed by Science Olympiad, Inc.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#CircuitLab #ScienceOlympiad #Physics #Shorts",
+  "tags": [
+    "Circuit Lab",
+    "Science Olympiad",
+    "Division B",
+    "Wheatstone bridge",
+    "physics",
+    "electricity",
+    "practice problem"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

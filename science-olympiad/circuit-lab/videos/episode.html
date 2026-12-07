@@ -1,0 +1,83 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Circuit Lab episode · source</title>
+<style>html,body{margin:0;background:#0f1b2d}#stage{display:block;width:100vw;height:auto;max-width:1920px}</style>
+</head>
+<body>
+<!--
+  Landscape (1920x1080) teaching videos. Each episode has a narration script
+  (epNN.json: scenes -> beats) and visuals (epNN.js: one draw() per scene).
+  The narration step decides what is on screen, so each sentence lines up
+  with its visual. render_episode.mjs injects the real voice timeline; when
+  opened directly in a browser, a rough timeline from word counts is used.
+  Preview: episode.html?ep=ep03   Freeze a frame: episode.html?ep=ep03&t=42
+-->
+<svg id="stage" viewBox="0 0 1920 1080" xmlns="http://www.w3.org/2000/svg"></svg>
+<script>
+'use strict';
+const C={bg:'#0f1b2d',panel:'#16263f',panel2:'#1d3150',ink:'#f4f7fb',muted:'#9fb0c8',wire:'#c9d6e8',amber:'#ffc145',teal:'#4fd1c0',pink:'#ff7aa2',blue:'#6aa6f2',green:'#5cd68a',red:'#ff6b6b',purple:'#b58cff',off:'#33445e'};
+const FONT='-apple-system,BlinkMacSystemFont,"Segoe UI",Helvetica,Arial,sans-serif';
+const clamp=(x,a=0,b=1)=>Math.max(a,Math.min(b,x));
+const ease=x=>{x=clamp(x);return x<.5?4*x*x*x:1-Math.pow(-2*x+2,3)/2;};
+const esc=s=>String(s).replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]));
+function T(x,y,s,o={}){return `<text x="${x}" y="${y}" font-family='${o.mono?'ui-monospace,Menlo,monospace':FONT}' font-size="${o.size||48}" font-weight="${o.w||700}" fill="${o.fill||C.ink}" text-anchor="${o.a||'middle'}" opacity="${(o.op??1).toFixed?.(3)??o.op}">${esc(s)}</text>`;}
+function R(x,y,w,h,o={}){return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="${o.r??22}" fill="${o.fill||C.panel}" stroke="${o.stroke||'none'}" stroke-width="${o.sw||0}" opacity="${o.op??1}"/>`;}
+function L(x1,y1,x2,y2,col=C.wire,w=8,op=1){return `<line x1="${x1}" y1="${y1}" x2="${x2}" y2="${y2}" stroke="${col}" stroke-width="${w}" stroke-linecap="round" opacity="${op}"/>`;}
+function poly(pts,col=C.wire,w=8){return `<polyline points="${pts.map(p=>p.join(',')).join(' ')}" fill="none" stroke="${col}" stroke-width="${w}" stroke-linejoin="round" stroke-linecap="round"/>`;}
+function arrow(x1,y1,x2,y2,col=C.ink,w=6){const a=Math.atan2(y2-y1,x2-x1),s=22;return L(x1,y1,x2,y2,col,w)+`<path d="M ${x2} ${y2} L ${x2-s*Math.cos(a-.45)} ${y2-s*Math.sin(a-.45)} L ${x2-s*Math.cos(a+.45)} ${y2-s*Math.sin(a+.45)} Z" fill="${col}"/>`;}
+function flow(pts,t,speed,col=C.amber,spacing=60,r=10){
+  const seg=[];let tot=0;for(let i=0;i<pts.length-1;i++){const l=Math.hypot(pts[i+1][0]-pts[i][0],pts[i+1][1]-pts[i][1]);seg.push(l);tot+=l;}
+  let out='';const off=((t*speed)%spacing+spacing)%spacing;
+  for(let d=off;d<tot;d+=spacing){let k=0,acc=0;while(k<seg.length-1&&acc+seg[k]<d){acc+=seg[k];k++;}const f=(d-acc)/seg[k];
+    out+=`<circle cx="${(pts[k][0]+(pts[k+1][0]-pts[k][0])*f).toFixed(1)}" cy="${(pts[k][1]+(pts[k+1][1]-pts[k][1])*f).toFixed(1)}" r="${r}" fill="${col}"/>`;}
+  return out;}
+function resistorV(x,y,h,label,col=C.pink){const n=6,w=30;let d=`M ${x} ${y}`;for(let i=0;i<n;i++)d+=` L ${x+(i%2?-w:w)} ${y+h*(i+.5)/n}`;d+=` L ${x} ${y+h}`;
+  return R(x-45,y-4,90,h+8,{fill:C.bg,r:0})+`<path d="${d}" fill="none" stroke="${col}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>`+(label?T(x+60,y+h/2+16,label,{size:46,a:'start',fill:col}):'');}
+function resistorH(x,y,w,label,col=C.pink){const n=6,h=30;let d=`M ${x} ${y}`;for(let i=0;i<n;i++)d+=` L ${x+w*(i+.5)/n} ${y+(i%2?-h:h)}`;d+=` L ${x+w} ${y}`;
+  return R(x-4,y-45,w+8,90,{fill:C.bg,r:0})+`<path d="${d}" fill="none" stroke="${col}" stroke-width="9" stroke-linejoin="round" stroke-linecap="round"/>`+(label?T(x+w/2,y-55,label,{size:46,fill:col}):'');}
+function batteryV(x,y,label){return R(x-62,y-36,124,72,{fill:C.bg,r:0})+L(x-54,y-16,x+54,y-16,C.ink,9)+L(x-28,y+16,x+28,y+16,C.ink,13)+T(x+78,y-4,'+',{size:48,a:'start',fill:C.amber})+(label?T(x-80,y+16,label,{size:46,a:'end',fill:C.amber}):'');}
+/* fade/slide-in helper for elements that appear on a given step */
+const show=(step,at,p)=>step>at?1:step===at?ease(p*2.2):0;
+function chip(x,y,w,h,label,sub,col,op){return `<g opacity="${op}">${R(x,y,w,h,{fill:C.panel})}${R(x,y,12,h,{fill:col,r:6})}${T(x+40,y+h/2-6,label,{size:56,a:'start',fill:col})}${sub?T(x+40,y+h/2+44,sub,{size:32,a:'start',fill:C.muted,w:500}):''}</g>`;}
+/* numbered step list: shows steps 0..cur, highlights cur */
+function steps(x,y,items,cur,p,o={}){let s='';const gap=o.gap||118;
+  items.forEach((it,i)=>{if(i>cur)return;const op=i===cur?ease(p*2.4):1,on=i===cur;
+    s+=`<g opacity="${op.toFixed(3)}">${R(x,y+i*gap,o.w||820,gap-18,{fill:on?C.panel2:C.panel,stroke:on?C.teal:'none',sw:on?3:0})}<circle cx="${x+50}" cy="${y+i*gap+(gap-18)/2}" r="28" fill="${on?C.teal:C.off}"/>${T(x+50,y+i*gap+(gap-18)/2+12,i+1,{size:34,fill:on?C.bg:C.ink})}${T(x+100,y+i*gap+(gap-18)/2-6,it[0],{size:30,a:'start',fill:C.muted,w:600})}${T(x+100,y+i*gap+(gap-18)/2+38,it[1],{size:42,a:'start',fill:it[2]||C.ink})}</g>`;});
+  return s;}
+const VISUALS={};
+</script>
+<script src="ep03.js"></script>
+<script>
+'use strict';
+const params=new URLSearchParams(location.search);
+let EP=null,TL=null,VIS=null;
+function roughTimeline(ep){let t=.6,beats=[];ep.scenes.forEach((sc,si)=>{if(si)t+=.8;sc.beats.forEach((txt,bi)=>{if(bi)t+=.35;const d=txt.split(/\s+/).length/2.25;beats.push({scene:sc.id,step:bi,start:t,end:t+d,text:txt});t+=d;});});return {duration:t+1.6,beats};}
+function load(ep,timeline){EP=ep;TL=timeline||roughTimeline(ep);VIS=VISUALS[ep.id];return TL.duration;}
+function renderAt(t){
+  const B=TL.beats;let i=0;while(i<B.length-1&&B[i+1].start<=t)i++;
+  const b=B[i],sc=EP.scenes.find(s=>s.id===b.scene),sStart=B.find(x=>x.scene===b.scene).start;
+  const p=clamp((t-b.start)/Math.max(.01,b.end-b.start));
+  const st=t-sStart,fade=clamp((st+0.45)/0.45);
+  const draw=VIS[b.scene];
+  const body=draw?draw(b.step,p,st,t):'';
+  const head=b.scene==='title'?'':T(110,150,sc.heading,{size:68,a:'start',w:800});
+  const bar=`<rect x="0" y="1068" width="${(1920*clamp(t/TL.duration)).toFixed(1)}" height="12" fill="${C.teal}"/>`;
+  const tag=T(110,82,`CIRCUIT LAB · EPISODE ${EP.episode}`,{size:30,a:'start',fill:C.teal});
+  document.getElementById('stage').innerHTML=`<rect width="1920" height="1080" fill="${C.bg}"/><g opacity="${fade.toFixed(3)}">${tag}${head}${body}</g>${bar}`;
+}
+window.load=load;window.renderAt=renderAt;
+if(!params.has('render')){
+  const id=params.get('ep')||'ep03';
+  fetch(id+'.json').then(r=>r.json()).catch(()=>null).then(ep=>{
+    if(!ep){document.body.insertAdjacentHTML('beforeend','<p style="color:#fff;font:16px system-ui;padding:12px">Open through a local server (python3 -m http.server) to preview, or use render_episode.mjs.</p>');return;}
+    const D=load(ep);
+    if(params.has('t')){renderAt(+params.get('t'));return;}
+    let t0=performance.now();const loop=now=>{renderAt(((now-t0)/1000)%D);requestAnimationFrame(loop);};requestAnimationFrame(loop);
+  });
+}
+</script>
+</body>
+</html>

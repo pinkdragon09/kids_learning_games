@@ -1,0 +1,46 @@
+{
+ "title": "Two Branches, Two Currents",
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A six volt battery has R one, two ohms, directly across it. In parallel is a branch with R two, one ohm, and R three, two ohms, in series. Find the total resistance and every current."
+  },
+  {
+   "id": "plan",
+   "text": "Plan: each parallel branch gets the full six volts."
+  },
+  {
+   "id": "s1",
+   "text": "Branch one: six volts over two ohms, three amps."
+  },
+  {
+   "id": "s2",
+   "text": "Branch two: one plus two is three ohms. Six over three, two amps through both R two and R three."
+  },
+  {
+   "id": "s3",
+   "text": "Total current: three plus two is five amps. So the total resistance is six over five, one point two ohms."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video and try it yourself!",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "One point two ohms. Three amps plus two amps, five amps total.",
+   "after": 0.6
+  },
+  {
+   "id": "check",
+   "text": "Check with product over sum: two times three over five, one point two. It matches!"
+  },
+  {
+   "id": "cta",
+   "text": "Want more Circuit Lab practice? The link is in the description!"
+  }
+ ]
+}

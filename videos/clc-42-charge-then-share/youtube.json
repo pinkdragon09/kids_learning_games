@@ -1,0 +1,15 @@
+{
+  "title": "Charge Two Capacitors, Then Share ⚡ | Science Olympiad Div B Circuit Lab Challenge 42 #Shorts",
+  "description": "Science Olympiad, Division B, Circuit Lab · Challenge 42: Capacitors in series, charge sharing\n\nA 12 V battery charges C1 = 2 µF and C2 = 4 µF in series. Then C2 alone is connected to an empty C3 = 4 µF. Find the charge and V1 first, then the shared voltage and the energy lost.\n\nStep by step:\n1. C_s = (2 × 4) ÷ 6 = 4/3 µF;  Q = 4/3 × 12 = 16 µC\n2. V₁ = 16 ÷ 2 = 8 V;  V₂ = 16 ÷ 4 = 4 V\n3. share: V = 16 µC ÷ (4 + 4) µF = 2 V\n4. U: 32 µJ → 16 µJ\n\nAnswer: 16 µC, 8 V;  then 2 V, 16 µJ lost\nSharing between capacitors always loses energy as heat\n\n🎮 Practice free with interactive games (no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/\n\n🔌 Logic Lab, the Circuit Lab digital logic tutorial:\nhttps://pinkdragon09.github.io/kids_learning_games/science-olympiad/circuit-lab/logic-lab.html\n\nOriginal practice problem, revised from a 2025–26 invitational question. Not affiliated with or endorsed by Science Olympiad, Inc.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#CircuitLab #ScienceOlympiad #Physics #Shorts",
+  "tags": [
+    "Circuit Lab",
+    "Science Olympiad",
+    "Division B",
+    "Capacitors in series, charge sharing",
+    "physics",
+    "electricity",
+    "practice problem"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

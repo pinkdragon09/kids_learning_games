@@ -1,0 +1,46 @@
+{
+ "title": "The Current Source That Acts Like a Resistor",
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A three volt source feeds node B through two hundred ohms. From B to ground sits a strange current source. It pushes a current equal to k times its own voltage, with k equal to five milli siemens. What is the voltage at B?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: current proportional to voltage is just Ohm's law. So treat it as a resistor."
+  },
+  {
+   "id": "s1",
+   "text": "If I equals k times V, then V over I equals one over k. One over five milli siemens is two hundred ohms."
+  },
+  {
+   "id": "s2",
+   "text": "Now it's a voltage divider. Two hundred ohms on top, two hundred ohms on the bottom."
+  },
+  {
+   "id": "s3",
+   "text": "Equal resistors split the voltage in half."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video and try it yourself!",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "One point five volts!",
+   "after": 0.6
+  },
+  {
+   "id": "check",
+   "text": "Check: five milli siemens times one point five volts is seven point five milliamps, the same as the top resistor carries."
+  },
+  {
+   "id": "cta",
+   "text": "Want more Circuit Lab practice? The link is in the description!"
+  }
+ ]
+}

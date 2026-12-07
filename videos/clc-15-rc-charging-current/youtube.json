@@ -1,0 +1,15 @@
+{
+  "title": "Current in a Charging Capacitor ⚡ | Science Olympiad Div B Circuit Lab Challenge 15 #Shorts",
+  "description": "Science Olympiad, Division B, Circuit Lab · Challenge 15: RC circuits\n\nA 12 V battery charges an empty 4 F capacitor through a 2 Ω resistor. What is the current at t = 4 s?\n\nStep by step:\n1. τ = RC = 2 × 4 = 8 s\n2. I₀ = 12 V ÷ 2 Ω = 6 A\n3. I = 6 · e^(−4/8) = 6 × 0.607\n\nAnswer: I ≈ 3.64 A\nAfter one τ (8 s) it would be 37% of 6 A\n\n🎮 Practice free with interactive games (no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/\n\n🔌 Logic Lab, the Circuit Lab digital logic tutorial:\nhttps://pinkdragon09.github.io/kids_learning_games/science-olympiad/circuit-lab/logic-lab.html\n\nOriginal practice problem, revised from a 2025–26 invitational question. Not affiliated with or endorsed by Science Olympiad, Inc.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#CircuitLab #ScienceOlympiad #Physics #Shorts",
+  "tags": [
+    "Circuit Lab",
+    "Science Olympiad",
+    "Division B",
+    "RC circuits",
+    "physics",
+    "electricity",
+    "practice problem"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

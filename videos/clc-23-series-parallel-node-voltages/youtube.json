@@ -1,0 +1,15 @@
+{
+  "title": "Every Current, Every Voltage ⚡ | Science Olympiad Div B Circuit Lab Challenge 23 #Shorts",
+  "description": "Science Olympiad, Division B, Circuit Lab · Challenge 23: Series-parallel analysis\n\n12 V battery. R1 = 4 Ω in series with R2 = 6 Ω, and R2 is in parallel with R3 + R4 (6 Ω each, in series). Find R_eq, the current through R3, and the voltage at point 1 (after R1).\n\nStep by step:\n1. R3 + R4 = 12 Ω;  6 || 12 = 4 Ω\n2. R_eq = 4 + 4 = 8 Ω,  I = 12 ÷ 8 = 1.5 A\n3. I₃ = 1.5 × 6 ÷ (6 + 12) = 0.5 A\n4. V₁ = 12 − 1.5 × 4 = 6 V\n\nAnswer: 8 Ω,  0.5 A,  6 V\nR2 gets 1.0 A: 1.0 + 0.5 = 1.5 A ✓\n\n🎮 Practice free with interactive games (no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/\n\n🔌 Logic Lab, the Circuit Lab digital logic tutorial:\nhttps://pinkdragon09.github.io/kids_learning_games/science-olympiad/circuit-lab/logic-lab.html\n\nOriginal practice problem, revised from a 2025–26 invitational question. Not affiliated with or endorsed by Science Olympiad, Inc.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#CircuitLab #ScienceOlympiad #Physics #Shorts",
+  "tags": [
+    "Circuit Lab",
+    "Science Olympiad",
+    "Division B",
+    "Series-parallel analysis",
+    "physics",
+    "electricity",
+    "practice problem"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}
