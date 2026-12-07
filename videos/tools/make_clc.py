@@ -453,7 +453,7 @@ prob(slug="capacitor-puzzle", title="Build Exactly 5.5 F", topic="Capacitor comb
   diagram=None,
   lines=[("hook", "You have capacitors of one, two, three, four, and six farads. Use exactly four of them to make exactly five and a half farads. How?"),
          ("plan", "Plan: capacitors in parallel just add. A pair in series makes a fraction. So we need one series pair."),
-         ("s1", "Try two and six in series. Product over sum: twelve over eight, one and a half farads."),
+         ("s1", "First, put two and six in series. Product over sum gives twelve over eight. That is one and a half farads."),
          ("s2", "We need four more. One plus three is four, in parallel!"),
          ("s3", "One and a half, plus one, plus three, is five and a half.")],
   steps=[dict(at="s1", eq="2 F series 6 F = 12 ÷ 8 = 1.5 F"),
@@ -542,7 +542,7 @@ prob(slug="battery-work", title="How Much Work Does the Battery Do?", topic="Ele
          ("s2", "Work is power times time. Two point seven times twenty.")],
   steps=[dict(at="s1", eq="P = 9² ÷ 30 = 2.7 W", hi=["Rw"]),
          dict(at="s2", eq="W = 2.7 W × 20 s")],
-  answer="W = 54 J", answer_say="Fifty four joules.",
+  answer="W = 54 J", answer_say="The battery does fifty four joules of work.",
   check="Or: I = 0.3 A, W = V·I·t = 9 × 0.3 × 20 ✓", check_say="Check: the current is point three amps. Nine times point three times twenty, fifty four again.")
 
 # ============ 27. Tetrahedron potential energy (MV 2) ============
