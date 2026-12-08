@@ -1,0 +1,137 @@
+{
+ "title": "Punnett Squares, Step by Step: Why Two Purple Flowers Can Have a White Baby",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A purple flower and a purple flower have a baby, and it's white! How can that happen?"
+  },
+  {
+   "id": "hook_2",
+   "text": "In this video, we'll learn to use a Punnett square to predict what the babies of two parents could look like."
+  },
+  {
+   "id": "goal",
+   "text": "By the end, you'll know what dominant and recessive mean, how to set up the square, how to fill it in."
+  },
+  {
+   "id": "goal_2",
+   "text": "and how to turn it into a ratio."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key idea one. Every pea plant has two copies of the flower color gene, one from each parent."
+  },
+  {
+   "id": "k1_2",
+   "text": "The different versions of a gene are called alleles."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key idea two. Big P is the purple allele. It's dominant, so just one copy is enough to make the flower purple."
+  },
+  {
+   "id": "k3",
+   "text": "Here's key idea three. Little p is the white allele. It's recessive. A flower is white only when both of its copies are little p."
+  },
+  {
+   "id": "k4",
+   "text": "And key idea four. The two letters are called the genotype. What the flower looks like is called the phenotype."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one, the parents. Both are purple, but they had a white baby. That baby needed a little p from each parent."
+  },
+  {
+   "id": "s1_2",
+   "text": "So both parents must be big P, little p."
+  },
+  {
+   "id": "s2",
+   "text": "Now for step two. Each parent passes on just one allele, big P or little p, each half of the time."
+  },
+  {
+   "id": "s3",
+   "text": "Now for step three. Draw a two by two grid. Put one parent's alleles across the top, and the other parent's down the side."
+  },
+  {
+   "id": "s4",
+   "text": "Now for step four. Fill each box with one letter from the top and one from the side."
+  },
+  {
+   "id": "s5",
+   "text": "The top left box is big P, big P. The next two boxes are big P, little p."
+  },
+  {
+   "id": "s5_2",
+   "text": "And the last box, at the bottom right, is little p, little p."
+  },
+  {
+   "id": "s6",
+   "text": "Now for step five, read the colors. Any box with a big P is purple. That's three boxes. Only little p, little p is white."
+  },
+  {
+   "id": "s7",
+   "text": "So the ratio is three purple to one white. Each baby has a one in four chance, or twenty five percent, of being white."
+  },
+  {
+   "id": "why",
+   "text": "Why does this work? Each box is one equally likely way the alleles can combine. So counting boxes is the same as finding probabilities."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking three to one means exactly three purple out of every four babies. It's a chance."
+  },
+  {
+   "id": "m1_2",
+   "text": "With only four babies, you could get two white ones, or none."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: mixing up genotypes and phenotypes. There are three genotypes here, but only two colors."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. Cross a big P, little p plant with a white plant, little p, little p."
+  },
+  {
+   "id": "try_2",
+   "text": "What fraction of the babies are white?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Across the top, big P and little p. Down the side, little p and little p."
+  },
+  {
+   "id": "ans1_2",
+   "text": "That gives two boxes of big P little p, and two boxes of little p little p."
+  },
+  {
+   "id": "ans2",
+   "text": "Two white boxes out of four. So one half of the babies are white, a one to one ratio."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: find the parents' alleles, put them on the sides of the square, fill in the boxes, then count."
+  },
+  {
+   "id": "recap_2",
+   "text": "Dominant hides recessive, so white can skip a generation."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Gene Lab, our free interactive heredity tutorial. The link is in the description!"
+  }
+ ]
+}

@@ -1,0 +1,145 @@
+{
+ "title": "How to Read a Station Model, Step by Step: Temperature, Clouds, Pressure and Wind",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "This little circle on a weather map holds a whole weather report: temperature, humidity, clouds, pressure, and wind. Can you read it?"
+  },
+  {
+   "id": "hook_2",
+   "text": "In this video, we'll learn how, one piece at a time."
+  },
+  {
+   "id": "goal",
+   "text": "By the end, you'll be able to read the temperature, the dew point, the cloud cover, the air pressure, and the wind speed and direction."
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Read it in the same order every time."
+  },
+  {
+   "id": "strat1_2",
+   "text": "Start at the top left, go down, then the center, then the right, and finish with the wind."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one. The number at the top left is the temperature, in degrees Fahrenheit on United States maps."
+  },
+  {
+   "id": "s1_2",
+   "text": "Here it's seventy eight degrees."
+  },
+  {
+   "id": "s2",
+   "text": "Now for step two. The number at the bottom left is the dew point."
+  },
+  {
+   "id": "s2_2",
+   "text": "That's the temperature where the air would become saturated, and dew would form. Here it's sixty five."
+  },
+  {
+   "id": "s3",
+   "text": "When the temperature and the dew point are close together, the air is humid. A big gap means the air is dry."
+  },
+  {
+   "id": "s4",
+   "text": "Now for step three. The circle shows the cloud cover. An empty circle means clear skies, and a full circle means overcast."
+  },
+  {
+   "id": "s4_2",
+   "text": "This one is half filled, so about half the sky is covered."
+  },
+  {
+   "id": "s5",
+   "text": "Now for step four. The top right shows the air pressure, in a short code. Zero eight four."
+  },
+  {
+   "id": "s5_2",
+   "text": "First, put a decimal point before the last digit: zero eight point four."
+  },
+  {
+   "id": "s6",
+   "text": "Then put a ten or a nine in front. If the code is less than five hundred, use ten. If it's more, use nine."
+  },
+  {
+   "id": "s6_2",
+   "text": "So zero eight four means ten oh eight point four millibars."
+  },
+  {
+   "id": "s7",
+   "text": "Now for step five, the wind. The line points toward the direction the wind is coming from."
+  },
+  {
+   "id": "s7_2",
+   "text": "This one points to the northwest, so it's a northwest wind."
+  },
+  {
+   "id": "s8",
+   "text": "The barbs show the speed. A long barb is ten knots, a short barb is five, and a triangle flag is fifty."
+  },
+  {
+   "id": "s8_2",
+   "text": "Two long barbs and one short barb make twenty five knots."
+  },
+  {
+   "id": "why",
+   "text": "Why use a code? A weather map shows hundreds of stations."
+  },
+  {
+   "id": "why_2",
+   "text": "Packing each report into one small symbol lets forecasters spot patterns, like a cold front, at a glance."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking the wind line points where the wind is going. It points where the wind comes from."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: putting the wrong number in front of the pressure."
+  },
+  {
+   "id": "m2_2",
+   "text": "Remember, sea level pressure is almost always between about nine hundred fifty and ten fifty millibars. So pick the one that lands in that range."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. The pressure code is nine eight seven, and the wind has one long barb and one short barb."
+  },
+  {
+   "id": "try_2",
+   "text": "What are the pressure and the wind speed?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Nine eight seven is more than five hundred, so put a nine in front. That's nine ninety eight point seven millibars."
+  },
+  {
+   "id": "ans2",
+   "text": "One long barb and one short barb is ten plus five. Fifteen knots."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: temperature at the top left, dew point at the bottom left, cloud cover in the circle, pressure at the top right."
+  },
+  {
+   "id": "recap_2",
+   "text": "and the wind line points to where the wind comes from."
+  },
+  {
+   "id": "cta",
+   "text": "Ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

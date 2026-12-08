@@ -1,0 +1,105 @@
+{
+ "title": "How to Solve Two-Step Equations, Step by Step: Keep the Scale Balanced",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "An equation is like a balance scale. Both sides weigh the same."
+  },
+  {
+   "id": "hook_2",
+   "text": "To find the mystery number, we keep the scale balanced while we unwrap it."
+  },
+  {
+   "id": "q",
+   "text": "Solve three x plus five equals twenty."
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Undo the steps in reverse order. First undo the adding. Then undo the multiplying."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one. Whatever you do to one side, do the same thing to the other side. Then the scale stays balanced."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key concept two. Each operation has an opposite. Subtracting undoes adding, and dividing undoes multiplying."
+  },
+  {
+   "id": "k3",
+   "text": "And key concept three. Three x means three times x. To build the left side, x was multiplied by three, then five was added."
+  },
+  {
+   "id": "k3_2",
+   "text": "So undo the adding first."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one. Take five away from both sides. Twenty minus five is fifteen. Now three x equals fifteen."
+  },
+  {
+   "id": "s2",
+   "text": "Now for step two. Three x means three groups of x. Divide both sides by three. Fifteen divided by three is five."
+  },
+  {
+   "id": "s3",
+   "text": "So x equals five."
+  },
+  {
+   "id": "s4",
+   "text": "Now check it. Three times five is fifteen, plus five is twenty. It works!"
+  },
+  {
+   "id": "why",
+   "text": "Why reverse order? It's like getting dressed. You put on socks, then shoes. To undress, you take off the shoes first."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: changing only one side."
+  },
+  {
+   "id": "m1_2",
+   "text": "If you take five off the left, you must take five off the right too, or the scale tips."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: subtracting when the equation has a minus sign. To undo minus seven, you add seven."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. Solve four x minus seven equals twenty one."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "First, undo the minus seven. Add seven to both sides. Twenty one plus seven is twenty eight, so four x equals twenty eight."
+  },
+  {
+   "id": "ans2",
+   "text": "Then divide both sides by four. Twenty eight divided by four is seven. So x equals seven."
+  },
+  {
+   "id": "ans2_2",
+   "text": "Check: four times seven is twenty eight, minus seven is twenty one."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: do the same thing to both sides. Undo adding or subtracting first. Then undo multiplying. And always check your answer."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Play Algebra Arcade, our free equation game. The link is in the description!"
+  }
+ ]
+}

@@ -1,0 +1,137 @@
+{
+ "title": "When 3:1 Becomes 2:1: Solving a Lethal Allele Cross",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Here's a puzzle. Two curly winged fruit flies lay one hundred eggs. But some of the eggs never hatch! How many will hatch?"
+  },
+  {
+   "id": "hook_2",
+   "text": "And what fraction of the babies have straight wings?"
+  },
+  {
+   "id": "q",
+   "text": "Curly wings come from a dominant allele, big C. Straight wings come from little c. But two copies of big C are deadly."
+  },
+  {
+   "id": "q_2",
+   "text": "A big C, big C egg never hatches."
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Find the parents' genes. Make the Punnett square as usual. Then remove the boxes that die, before we count."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one. A dominant allele shows up with just one copy."
+  },
+  {
+   "id": "k1_2",
+   "text": "So a curly fly could be big C big C, or big C little c."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key concept two. A lethal allele kills the individual, here when there are two copies. Those eggs never hatch, so they're never counted."
+  },
+  {
+   "id": "k3",
+   "text": "And key concept three. A Punnett square gives the chances among all the eggs. If some die, we count only the survivors."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one. The parents are curly, and alive."
+  },
+  {
+   "id": "s1_2",
+   "text": "Big C big C would be deadly, so each parent must be big C, little c."
+  },
+  {
+   "id": "s2",
+   "text": "Now for step two, make the square. One big C big C, two big C little c, and one little c little c."
+  },
+  {
+   "id": "s3",
+   "text": "Now for step three. Cross out big C big C. That's one fourth of the eggs."
+  },
+  {
+   "id": "s3_2",
+   "text": "One fourth of a hundred is twenty five eggs that never hatch."
+  },
+  {
+   "id": "s4",
+   "text": "So seventy five eggs hatch."
+  },
+  {
+   "id": "s5",
+   "text": "Now for step four. Among the survivors, two parts are curly, and one part is straight. Straight wings are one third of the babies."
+  },
+  {
+   "id": "s6",
+   "text": "One third of seventy five is twenty five straight winged flies, and fifty curly ones. That's a two to one ratio."
+  },
+  {
+   "id": "why",
+   "text": "Why does this matter? A normal cross gives three to one."
+  },
+  {
+   "id": "why_2",
+   "text": "Whenever you see two to one instead, it's a big clue that one genotype is missing, often because it's lethal."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: saying one fourth of the babies have straight wings. One fourth is out of all the eggs."
+  },
+  {
+   "id": "m1_2",
+   "text": "Out of the flies that hatch, it's one third."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: thinking a curly parent could be big C big C. In this species, that fly would never have hatched."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. A curly fly mates with a straight winged fly, and they lay sixty eggs."
+  },
+  {
+   "id": "try_2",
+   "text": "How many hatch, and what fraction are curly?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Big C little c, crossed with little c little c, gives half big C little c, and half little c little c."
+  },
+  {
+   "id": "ans1_2",
+   "text": "No big C big C at all."
+  },
+  {
+   "id": "ans2",
+   "text": "So all sixty eggs hatch. Half are curly, that's thirty flies, and half are straight."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: make the square, remove the lethal boxes, then count only the survivors."
+  },
+  {
+   "id": "recap_2",
+   "text": "A two to one ratio is the clue for a lethal allele."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Gene Lab, our free interactive heredity tutorial. The link is in the description!"
+  }
+ ]
+}

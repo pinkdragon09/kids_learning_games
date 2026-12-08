@@ -1,0 +1,125 @@
+{
+ "title": "How to Count in Binary, Step by Step: Read, Write and Add",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Here's a fun fact. Computers store every number using only two digits, zero and one. So what number is one one zero one?"
+  },
+  {
+   "id": "hook_2",
+   "text": "And how does a computer add? In this video, we'll learn to count in binary."
+  },
+  {
+   "id": "goal",
+   "text": "We'll learn place values, how to read a binary number, how to write one, and how to add two binary numbers with carries."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key idea one. In our normal numbers, each place is worth ten times the place to its right. Ones, tens, hundreds, thousands."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key idea two. In binary, each place is worth two times the place to its right. Ones, twos, fours, eights, and so on."
+  },
+  {
+   "id": "k3",
+   "text": "And key idea three. Each binary digit is called a bit. It's either zero or one, like a switch that's off or on."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one, reading binary. Take one one zero one. Write the place values above it: eight, four, two, one."
+  },
+  {
+   "id": "s2",
+   "text": "Now add up the place values that have a one under them. Eight, plus four, plus zero, plus one, equals thirteen."
+  },
+  {
+   "id": "s3",
+   "text": "Now for step two, writing a number in binary. Let's try eleven. The biggest place value that fits is eight. Eleven minus eight leaves three."
+  },
+  {
+   "id": "s4",
+   "text": "Four doesn't fit into three, so that place gets a zero. Two fits, leaving one. And one fits. So eleven is one zero one one."
+  },
+  {
+   "id": "s5",
+   "text": "Now for step three, adding. Let's add five plus three. Five is zero one zero one, and three is zero zero one one."
+  },
+  {
+   "id": "s5_2",
+   "text": "Start from the right, just like normal addition."
+  },
+  {
+   "id": "s6",
+   "text": "One plus one is two, which is one zero in binary. Write zero, and carry the one."
+  },
+  {
+   "id": "s7",
+   "text": "In the next column, zero plus one, plus the carry, is one zero again. Write zero, and carry one."
+  },
+  {
+   "id": "s8",
+   "text": "Next, one plus zero, plus the carry, is one zero again. Write zero, carry one. Finally, the carry drops down."
+  },
+  {
+   "id": "s8_2",
+   "text": "The answer is one zero zero zero, which is eight!"
+  },
+  {
+   "id": "why",
+   "text": "Why do computers use binary?"
+  },
+  {
+   "id": "why_2",
+   "text": "Each bit can be stored by anything with just two states, like a switch, a tiny transistor, or a magnet pointing up or down."
+  },
+  {
+   "id": "why_3",
+   "text": "Two states are easy to tell apart."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: reading the place values from the left. The ones place is always on the right."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: writing two when one plus one. In binary, one plus one is one zero. Write the zero, and carry the one."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. What is one zero one one zero, in our normal numbers?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "The place values are sixteen, eight, four, two, and one. Add the places with a one: sixteen, plus four, plus two."
+  },
+  {
+   "id": "ans2",
+   "text": "That's twenty two!"
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. Each binary place is worth twice the one to its right. To read a number, add the place values under the ones."
+  },
+  {
+   "id": "recap_2",
+   "text": "To add, go right to left, and carry when you get two."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Play the free Circuit Lab and Logic Lab games. The link is in the description!"
+  }
+ ]
+}

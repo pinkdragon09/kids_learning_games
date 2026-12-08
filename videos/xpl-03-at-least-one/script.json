@@ -1,0 +1,109 @@
+{
+ "title": "At Least One? Flip It! The Complement Rule in Genetics",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Two parents are both carriers of a recessive trait. They have three children. What's the chance that at least one child shows the trait?"
+  },
+  {
+   "id": "hook_2",
+   "text": "It's tempting to add. But adding gives the wrong answer!"
+  },
+  {
+   "id": "q",
+   "text": "Each parent is big A, little a. A child shows the trait only if it is little a, little a."
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Flip the question. Instead of at least one, find the chance of none, and then subtract it from one."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one."
+  },
+  {
+   "id": "k1_2",
+   "text": "Two carriers give each child a one in four chance of being little a little a, and a three in four chance of being unaffected."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key concept two. Each child is independent, like a separate coin flip. To find the chance that several things all happen, multiply."
+  },
+  {
+   "id": "k3",
+   "text": "And key concept three, the complement rule. The chance of at least one equals one, minus the chance of none."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one. Why not add? One fourth plus one fourth plus one fourth is three fourths."
+  },
+  {
+   "id": "s1_2",
+   "text": "But with four children, adding would give one hundred percent. That can't be right."
+  },
+  {
+   "id": "s2",
+   "text": "Now for step two. The chance that one child is unaffected is three fourths."
+  },
+  {
+   "id": "s3",
+   "text": "Now for step three. For all three to be unaffected, multiply. Three fourths, times three fourths, times three fourths, is twenty seven over sixty four."
+  },
+  {
+   "id": "s4",
+   "text": "Now for step four, subtract from one. Sixty four over sixty four, minus twenty seven over sixty four, is thirty seven over sixty four."
+  },
+  {
+   "id": "s5",
+   "text": "That's about fifty eight percent. Better than a coin flip, but far from certain."
+  },
+  {
+   "id": "why",
+   "text": "Why does flipping work? At least one covers many cases: one child, two children, or all three. None is just one case."
+  },
+  {
+   "id": "why_2",
+   "text": "It's much easier to find, and the two chances always add up to one."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: adding the chances. Adding only works when the events can't happen together, and here two children can both have the trait."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: using one fourth, cubed. That's the chance that all three children have the trait, not at least one."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. The same parents have two children. What's the chance that at least one shows the trait?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "The chance that neither shows it is three fourths times three fourths, which is nine sixteenths."
+  },
+  {
+   "id": "ans2",
+   "text": "One minus nine sixteenths is seven sixteenths. That's about forty four percent."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: the word and means multiply. At least one means one, minus none."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Gene Lab, our free interactive heredity tutorial. The link is in the description!"
+  }
+ ]
+}

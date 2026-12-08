@@ -1,0 +1,93 @@
+{
+ "title": "Capacitors in Series and Parallel, Step by Step: The Reverse of Resistors",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "For resistors, series adds, and parallel gets smaller. Capacitors do the exact opposite. Let's see why, and use it to solve a circuit."
+  },
+  {
+   "id": "q",
+   "text": "A six microfarad and a three microfarad capacitor are in series. That pair is in parallel with a four microfarad capacitor. Find the total capacitance."
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Simplify from the inside out. Combine the series pair first. Then add the parallel branch."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one. Capacitors in parallel simply add. It's like making the plates bigger, so together they store more charge."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key concept two. Capacitors in series combine like resistors in parallel. For two of them, it's product over sum."
+  },
+  {
+   "id": "k3",
+   "text": "And key concept three. A series combination is always smaller than its smallest capacitor."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one, the series pair. Six times three is eighteen. Six plus three is nine. Eighteen over nine is two microfarads."
+  },
+  {
+   "id": "s2",
+   "text": "Check: two is smaller than three, the smallest one. Good."
+  },
+  {
+   "id": "s3",
+   "text": "Now for step two. The two microfarad pair is in parallel with four microfarads. Parallel adds, so two plus four is six microfarads."
+  },
+  {
+   "id": "why",
+   "text": "Why the reverse? In parallel, the plates act like one bigger plate, so capacitance adds."
+  },
+  {
+   "id": "why_2",
+   "text": "In series, it's like the plates are farther apart, so capacitance drops."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: using the resistor rules. For capacitors, parallel adds, and series uses product over sum."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: skipping the check. A series pair must be smaller than its smallest capacitor. A parallel group must be bigger than its largest."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. A four microfarad and a twelve microfarad capacitor are in series. That pair is in parallel with a five microfarad capacitor."
+  },
+  {
+   "id": "try_2",
+   "text": "Find the total."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "The series pair is four times twelve, over four plus twelve. That's forty eight over sixteen, which is three microfarads."
+  },
+  {
+   "id": "ans2",
+   "text": "Then add the parallel five. Three plus five is eight microfarads."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: capacitors in parallel add. Capacitors in series use product over sum, and come out smaller than the smallest. Simplify from the inside out."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Play the free Circuit Lab and Logic Lab games. The link is in the description!"
+  }
+ ]
+}

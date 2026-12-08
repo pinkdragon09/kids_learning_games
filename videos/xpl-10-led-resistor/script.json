@@ -1,0 +1,101 @@
+{
+ "title": "How to Choose an LED Resistor, Step by Step: Ohm's Law and the Color Code",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Connect an LED straight to a nine volt battery, and it can burn out in a flash. A single resistor saves it. But which resistor?"
+  },
+  {
+   "id": "q",
+   "text": "A nine volt battery powers a red LED. The LED needs about two volts, and twenty milliamps. Which resistor should we use?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Find the voltage the resistor must take. Divide by the current, using Ohm's law."
+  },
+  {
+   "id": "strat1_2",
+   "text": "Then pick a real resistor, and read its color code."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one. When an LED is on, the voltage across it stays nearly fixed. For a red LED, that's about two volts."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key concept two. In a series loop, the voltages add up to the battery voltage. So the resistor takes whatever the LED doesn't."
+  },
+  {
+   "id": "k3",
+   "text": "And key concept three. Resistors come in standard values, like three thirty and three ninety ohms. Round up, so the current stays safe."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one. Nine volts minus two volts leaves seven volts across the resistor."
+  },
+  {
+   "id": "s2",
+   "text": "Now for step two. Twenty milliamps is zero point zero two amps. Seven divided by zero point zero two is three hundred fifty ohms."
+  },
+  {
+   "id": "s3",
+   "text": "Now for step three. Three fifty isn't a standard value, so round up to three ninety ohms."
+  },
+  {
+   "id": "s3_2",
+   "text": "The current is about eighteen milliamps, just under the limit."
+  },
+  {
+   "id": "s4",
+   "text": "The color code for three ninety is orange, white, brown. Orange is three, white is nine, and brown means add one zero."
+  },
+  {
+   "id": "why",
+   "text": "Why does an LED need help? A tiny bit more voltage makes its current shoot up. The resistor sets the current, and keeps it steady."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: dividing the full battery voltage by the current. Subtract the LED voltage first."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: forgetting to change milliamps to amps. Twenty milliamps is zero point zero two amps, not twenty."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. A five volt supply powers an LED that needs two volts and fifteen milliamps."
+  },
+  {
+   "id": "try_2",
+   "text": "Find the resistor, round up to a standard value, and name its colors."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Five minus two is three volts. Three divided by zero point zero one five is two hundred ohms."
+  },
+  {
+   "id": "ans2",
+   "text": "Round up to two twenty ohms. That's red, red, brown."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: the resistor takes the supply voltage minus the LED voltage. Divide by the current in amps. Then round up to a standard value."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Play the free Circuit Lab and Logic Lab games. The link is in the description!"
+  }
+ ]
+}

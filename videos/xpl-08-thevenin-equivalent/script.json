@@ -1,0 +1,117 @@
+{
+ "title": "Thevenin Equivalent, Step by Step: Shrink a Circuit to One Battery and One Resistor",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A battery and two resistors feed a load. Change the load, and you'd have to solve the whole circuit again, every time."
+  },
+  {
+   "id": "hook_2",
+   "text": "Unless you shrink it first."
+  },
+  {
+   "id": "q",
+   "text": "A twelve volt battery feeds a four ohm resistor, then a twelve ohm resistor back to the battery."
+  },
+  {
+   "id": "q_2",
+   "text": "A six ohm load connects across the twelve ohm resistor. Find the load current."
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Remove the load. Replace everything else with one battery and one resistor. Then put the load back, and use Ohm's law."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one. Any circuit of batteries and resistors, seen from two terminals, acts like one battery in series with one resistor."
+  },
+  {
+   "id": "k1_2",
+   "text": "That's called a Thevenin equivalent."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key concept two. The Thevenin voltage is the voltage across the terminals, with no load attached."
+  },
+  {
+   "id": "k3",
+   "text": "And key concept three. The Thevenin resistance is what you'd measure between the terminals, with the battery replaced by a plain wire."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one. Remove the load. Now it's a voltage divider. Twelve volts, times twelve over sixteen, is nine volts."
+  },
+  {
+   "id": "s1_2",
+   "text": "That's the Thevenin voltage."
+  },
+  {
+   "id": "s2",
+   "text": "Now for step two. Replace the battery with a wire. Seen from the terminals, the four ohm and twelve ohm resistors are now in parallel."
+  },
+  {
+   "id": "s3",
+   "text": "Four times twelve, over four plus twelve, is forty eight over sixteen. That's three ohms, the Thevenin resistance."
+  },
+  {
+   "id": "s4",
+   "text": "Now for step three. Put the six ohm load back. Nine volts, over three plus six ohms, is one amp."
+  },
+  {
+   "id": "why",
+   "text": "Why bother? Now you can try any load in one step."
+  },
+  {
+   "id": "why_2",
+   "text": "A three ohm load gets nine over six, which is one and a half amps. No need to redo the whole circuit."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: leaving the battery in when you find the resistance. Replace the battery with a wire first."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: including the load in the Thevenin resistance. Take the load out first, and put it back at the very end."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. A twenty volt battery feeds a ten ohm resistor, then another ten ohm resistor."
+  },
+  {
+   "id": "try_2",
+   "text": "A five ohm load connects across the second resistor. Find the load current."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "With no load, the divider splits twenty volts in half, so the Thevenin voltage is ten volts. Ten in parallel with ten is five ohms."
+  },
+  {
+   "id": "ans2",
+   "text": "So the load current is ten volts, over five plus five ohms. That's one amp."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: remove the load, and find the voltage across the terminals. Then replace the battery with a wire, and find the resistance."
+  },
+  {
+   "id": "recap_2",
+   "text": "Then put the load back."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Play the free Circuit Lab and Logic Lab games. The link is in the description!"
+  }
+ ]
+}

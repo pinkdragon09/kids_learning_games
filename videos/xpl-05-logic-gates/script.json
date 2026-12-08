@@ -1,0 +1,117 @@
+{
+ "title": "Logic Gates, Step by Step: AND, OR, NOT, NAND and Truth Tables",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Every computer, phone, and game console is built from tiny switches called logic gates."
+  },
+  {
+   "id": "hook_2",
+   "text": "In this video, we'll learn the four most important gates, read their truth tables, and then combine gates to solve a circuit."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key idea one. In logic, one means on, or true, and zero means off, or false."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key idea two. A truth table lists every possible input, and the output for each one. With two inputs, there are four rows."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with the AND gate. Its output is one only when A and B are both one."
+  },
+  {
+   "id": "s2",
+   "text": "Zero zero gives zero. Zero one gives zero. One zero gives zero. Only one one gives one."
+  },
+  {
+   "id": "s3",
+   "text": "Now for the OR gate. Its output is one when A, or B, or both, is one."
+  },
+  {
+   "id": "s4",
+   "text": "Zero zero gives zero. All the other rows give one."
+  },
+  {
+   "id": "s5",
+   "text": "Next comes the NOT gate. It has just one input, and it flips it. Zero becomes one, and one becomes zero."
+  },
+  {
+   "id": "s6",
+   "text": "And finally, the NAND gate, which means not AND. It's an AND gate followed by a NOT."
+  },
+  {
+   "id": "s6_2",
+   "text": "Its output is zero only when both inputs are one."
+  },
+  {
+   "id": "s7",
+   "text": "Here's a cool fact. You can build any logic circuit at all, using only NAND gates!"
+  },
+  {
+   "id": "ex1",
+   "text": "Now let's combine gates. A and B go into an AND gate. C goes into a NOT gate. Both outputs go into an OR gate."
+  },
+  {
+   "id": "ex2",
+   "text": "Suppose A is one, B is zero, and C is zero. The AND gate sees one and zero, so it outputs zero."
+  },
+  {
+   "id": "ex3",
+   "text": "The NOT gate flips zero into one. Then the OR gate sees zero and one, so the final output is one."
+  },
+  {
+   "id": "why",
+   "text": "Why does NAND matter? A NOT gate is just a NAND with both inputs tied together."
+  },
+  {
+   "id": "why_2",
+   "text": "And with NOTs and NANDs, you can make AND and OR. That's why chip makers love NAND."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking OR means only one or the other. In logic, OR also gives one when both inputs are one."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: mixing up AND and NAND. NAND gives the opposite of AND in every row."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. Same circuit. What's the output when A is zero, B is one, and C is one?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "The AND gate sees zero and one, so it outputs zero. The NOT gate flips one into zero."
+  },
+  {
+   "id": "ans2",
+   "text": "The OR gate sees zero and zero, so the output is zero."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: AND needs both, OR needs at least one, NOT flips, and NAND is the opposite of AND."
+  },
+  {
+   "id": "recap_2",
+   "text": "To solve a circuit, work from the inputs to the output, one gate at a time."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Play the free Circuit Lab and Logic Lab games. The link is in the description!"
+  }
+ ]
+}
