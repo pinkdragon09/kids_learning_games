@@ -1,0 +1,141 @@
+{
+ "title": "Make the Hall Voltage Vanish: How Fast Must It Move?",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "When current flows through a metal plate in a magnetic field, a tiny voltage appears across it. That's the Hall effect."
+  },
+  {
+   "id": "hook_2",
+   "text": "Could we make that voltage vanish, just by moving the whole circuit? Let's find out how fast."
+  },
+  {
+   "id": "q",
+   "text": "The plate sits in a magnetic field of one times ten to the minus four tesla."
+  },
+  {
+   "id": "q_2",
+   "text": "Its Hall field is two times ten to the minus eight newtons per coulomb."
+  },
+  {
+   "id": "q_3",
+   "text": "How fast must the circuit move so the Hall voltage reads zero?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. First, understand where the Hall field comes from."
+  },
+  {
+   "id": "strat1_2",
+   "text": "Then find how fast the charges move, and figure out how to make that speed zero."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one. A charge moving through a magnetic field feels a sideways force, q v B."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key concept two. That force pushes the electrons to one edge of the plate."
+  },
+  {
+   "id": "k2_2",
+   "text": "They pile up, and create an electric field across the plate. That's the Hall field."
+  },
+  {
+   "id": "k3",
+   "text": "And key concept three. The pile up stops growing when the electric force balances the magnetic force."
+  },
+  {
+   "id": "k3_2",
+   "text": "q E equals q v B, so E equals v B."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one. Solve for the drift speed. v equals E over B."
+  },
+  {
+   "id": "s2",
+   "text": "Now for step two, plug in. Two times ten to the minus eight, divided by one times ten to the minus four."
+  },
+  {
+   "id": "s2_2",
+   "text": "is two times ten to the minus four meters per second."
+  },
+  {
+   "id": "s3",
+   "text": "Now for step three. The magnetic force depends on how the charges move through the field."
+  },
+  {
+   "id": "s3_2",
+   "text": "If we slide the whole plate the other way at that same speed, the electrons stand still in the field."
+  },
+  {
+   "id": "s4",
+   "text": "No motion, no magnetic force, and no Hall voltage."
+  },
+  {
+   "id": "s4_2",
+   "text": "So the circuit must move at two times ten to the minus four meters per second, opposite to the electrons' drift."
+  },
+  {
+   "id": "s5",
+   "text": "That's just point two millimeters per second. Slower than a snail!"
+  },
+  {
+   "id": "why",
+   "text": "Why so slow? A metal has an enormous number of free electrons. So even a big current only needs each electron to drift very slowly."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: dividing B by E, instead of E by B. Check the units. Newtons per coulomb, divided by tesla, gives meters per second."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: moving the plate the same way the electrons drift. That doubles their speed, and doubles the Hall voltage."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn."
+  },
+  {
+   "id": "try_2",
+   "text": "A different plate sits in a two tesla field, with a Hall field of six times ten to the minus four newtons per coulomb."
+  },
+  {
+   "id": "try_3",
+   "text": "How fast should it move?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "v equals E over B. Six times ten to the minus four, divided by two."
+  },
+  {
+   "id": "ans2",
+   "text": "That's three times ten to the minus four meters per second, or point three millimeters per second, opposite to the drift."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: in the Hall effect, E equals v B."
+  },
+  {
+   "id": "recap_2",
+   "text": "The electrons drift at E over B, and moving the plate the other way at that speed cancels the Hall voltage."
+  },
+  {
+   "id": "cta",
+   "text": "Want the one minute version? Watch the matching Circuit Lab Challenge Short, and practice with our free games. The links are in the description!"
+  }
+ ]
+}

@@ -1,0 +1,133 @@
+{
+ "title": "The Current Source That Is Secretly a Resistor",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "This circuit has a strange part: a current source that watches its own voltage. Can we find the voltage at node B?"
+  },
+  {
+   "id": "hook_2",
+   "text": "There's a neat trick that turns it into something familiar."
+  },
+  {
+   "id": "q",
+   "text": "A three volt source feeds node B through two hundred ohms."
+  },
+  {
+   "id": "q_2",
+   "text": "From B to ground, a current source pushes a current of k times its own voltage, with k equal to five milli siemens."
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Notice that current proportional to voltage is exactly what a resistor does."
+  },
+  {
+   "id": "strat1_2",
+   "text": "So we replace the strange source with an equal resistor, and solve a simple voltage divider."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one. Ohm's law says V equals I R. So for a resistor, the current is proportional to the voltage."
+  },
+  {
+   "id": "k1_2",
+   "text": "I equals V over R."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key concept two. The siemens is the unit of conductance, one over ohms."
+  },
+  {
+   "id": "k2_2",
+   "text": "Five milli siemens means five thousandths of an amp for every volt."
+  },
+  {
+   "id": "k3",
+   "text": "And key concept three, the voltage divider. Two resistors in series share the voltage in proportion to their resistance."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one. The source pushes I equals k V. Compare that with I equals V over R."
+  },
+  {
+   "id": "s1_2",
+   "text": "So R equals one over k."
+  },
+  {
+   "id": "s2",
+   "text": "One over point oh oh five siemens is two hundred ohms. The strange source acts just like a two hundred ohm resistor."
+  },
+  {
+   "id": "s3",
+   "text": "Now for step two. Redraw it. Two hundred ohms on top, and two hundred ohms on the bottom, across three volts."
+  },
+  {
+   "id": "s4",
+   "text": "Equal resistors split the voltage equally. So node B sits at one point five volts."
+  },
+  {
+   "id": "s5",
+   "text": "Now for step three, the check. The source pushes five milli siemens times one point five volts, which is seven point five milliamps."
+  },
+  {
+   "id": "s6",
+   "text": "And the top resistor carries one point five volts over two hundred ohms, also seven point five milliamps. So the two currents match!"
+  },
+  {
+   "id": "why",
+   "text": "Why does the trick work? The rest of the circuit only cares how current relates to voltage."
+  },
+  {
+   "id": "why_2",
+   "text": "Any part where I is proportional to V behaves exactly like a resistor."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: treating it as a fixed current source. Its current isn't fixed. It changes with the voltage at B."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: using k directly as a resistance. Five milli siemens is not five ohms. Take one over k."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. Same circuit, but k is ten milli siemens. What is the voltage at node B?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "One over point oh one is one hundred ohms. Now it's two hundred ohms on top and one hundred on the bottom."
+  },
+  {
+   "id": "ans2",
+   "text": "The bottom gets one third of three volts, so node B is at one volt."
+  },
+  {
+   "id": "ans2_2",
+   "text": "Check: ten milli siemens times one volt is ten milliamps, and two volts over two hundred ohms is ten milliamps too."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: when a current is proportional to a voltage, it's a resistor in disguise. R equals one over k."
+  },
+  {
+   "id": "recap_2",
+   "text": "Then solve the easy circuit, and check the currents."
+  },
+  {
+   "id": "cta",
+   "text": "Want the one minute version? Watch the matching Circuit Lab Challenge Short, and practice with our free games. The links are in the description!"
+  }
+ ]
+}

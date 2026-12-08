@@ -1,0 +1,137 @@
+{
+ "title": "Which Resistor Burned Out? Test Every Suspect",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "One resistor in this circuit just burned out. The battery current dropped from one point three three amps to exactly one amp."
+  },
+  {
+   "id": "hook_2",
+   "text": "Can you figure out which resistor it was, without opening the box?"
+  },
+  {
+   "id": "q",
+   "text": "Here's the circuit. A twelve volt battery runs R one, six ohms, in series with R two and R three."
+  },
+  {
+   "id": "q_2",
+   "text": "Those two sit in parallel, and each is six ohms."
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. We test every suspect. Imagine each resistor burning out, one at a time, and find the new battery current."
+  },
+  {
+   "id": "strat2",
+   "text": "Then we compare each result with the clue, one amp. Whichever one matches is our answer."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one. A burned out resistor becomes an open circuit. It acts like a broken wire, and no current can pass through it."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key concept two. Series resistors add. And two equal resistors in parallel make half of one."
+  },
+  {
+   "id": "k3",
+   "text": "And key concept three. Ohm's law. The current equals the voltage divided by the total resistance."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one, the normal circuit. R two and R three in parallel make three ohms."
+  },
+  {
+   "id": "s1_2",
+   "text": "Add R one, and the total is nine ohms."
+  },
+  {
+   "id": "s2",
+   "text": "Twelve volts over nine ohms is one point three three amps. That matches the starting current, so we understand the circuit."
+  },
+  {
+   "id": "s3",
+   "text": "Now for step two. Suppose R one burns out. It is in series with everything, so the whole loop breaks. Zero amps."
+  },
+  {
+   "id": "s3_2",
+   "text": "That's not our clue."
+  },
+  {
+   "id": "s4",
+   "text": "Now for step three. Suppose R two burns out. The current can still flow through R one and R three."
+  },
+  {
+   "id": "s4_2",
+   "text": "Six plus six is twelve ohms."
+  },
+  {
+   "id": "s5",
+   "text": "Twelve volts over twelve ohms is exactly one amp. That matches!"
+  },
+  {
+   "id": "s6",
+   "text": "Now for step four. If R three burns out instead, the circuit looks exactly the same, by symmetry. Also one amp."
+  },
+  {
+   "id": "s7",
+   "text": "So the burned out resistor was R two or R three. With only the battery current, we can't tell which one."
+  },
+  {
+   "id": "why",
+   "text": "Why can't we tell? R two and R three are identical, and they connect to the same two points."
+  },
+  {
+   "id": "why_2",
+   "text": "To the battery, losing either one looks exactly the same."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking an open resistor has zero resistance. It's the opposite. An open circuit has infinite resistance, so its branch carries no current."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: thinking that losing a branch lets more current flow. Losing a parallel branch makes the total resistance bigger, so the current goes down."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. Same circuit."
+  },
+  {
+   "id": "try_2",
+   "text": "This time a resistor short circuits, so it acts like a plain wire, and the current jumps to two amps. Which resistor shorted?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "If R one shorts, only the three ohm pair is left. Twelve over three is four amps. Not it."
+  },
+  {
+   "id": "ans2",
+   "text": "If R two or R three shorts, it shorts out the whole parallel pair. Only R one is left, six ohms."
+  },
+  {
+   "id": "ans2_2",
+   "text": "Twelve over six is two amps. So it was R two or R three."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: when a part fails, test each suspect. Open means infinite resistance, and short means zero. Then compare the new current with the clue."
+  },
+  {
+   "id": "cta",
+   "text": "Want the one minute version? Watch the matching Circuit Lab Challenge Short, and practice with our free games. The links are in the description!"
+  }
+ ]
+}

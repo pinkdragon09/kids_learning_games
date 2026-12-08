@@ -1,0 +1,125 @@
+{
+ "title": "Make a Wire Float in Earth's Magnetic Field",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Here's a fun question. Could you make a wire float in the air, using nothing but Earth's own magnetic field?"
+  },
+  {
+   "id": "hook_2",
+   "text": "Let's find out how much current that would take."
+  },
+  {
+   "id": "q",
+   "text": "A fifty gram wire, two meters long, runs east to west."
+  },
+  {
+   "id": "q_2",
+   "text": "Earth's magnetic field here is five times ten to the minus five tesla, pointing north. What current makes the wire float?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Draw the forces on the wire. For it to float, the magnetic force up must exactly balance the weight down."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one. Weight is mass times g, where g is nine point eight meters per second squared. The mass must be in kilograms."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key concept two. A current in a magnetic field feels a force."
+  },
+  {
+   "id": "k2_2",
+   "text": "F equals I L B, when the wire crosses the field at a right angle."
+  },
+  {
+   "id": "k3",
+   "text": "And key concept three, the right hand rule. Point your fingers along the current, curl them toward the field, and your thumb shows the force."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one, the weight. Fifty grams is point oh five kilograms. Times nine point eight is point four nine newtons, pulling down."
+  },
+  {
+   "id": "s2",
+   "text": "Now for step two. Set the magnetic force equal to the weight. I times L times B equals point four nine newtons."
+  },
+  {
+   "id": "s3",
+   "text": "Now for step three. Solve for I."
+  },
+  {
+   "id": "s3_2",
+   "text": "L times B is two times five times ten to the minus five, which is ten to the minus four."
+  },
+  {
+   "id": "s4",
+   "text": "Point four nine divided by ten to the minus four is four thousand nine hundred amps!"
+  },
+  {
+   "id": "s5",
+   "text": "Now for step four, the direction. The field points north. For the force to point up, the current must flow east."
+  },
+  {
+   "id": "why1",
+   "text": "Why is the current so huge? Earth's field is about a hundred times weaker than a fridge magnet. A weak field needs an enormous current."
+  },
+  {
+   "id": "why2",
+   "text": "In real life, a wire carrying four thousand nine hundred amps would melt long before it floated."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: using fifty grams instead of point oh five kilograms. That makes the answer a thousand times too big."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: thinking a wire running north to south could float too. A wire parallel to the field feels no magnetic force at all."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. A twenty gram wire, half a meter long, sits in a lab magnet's field of point two tesla."
+  },
+  {
+   "id": "try_2",
+   "text": "What current makes it float?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "The weight is point oh two times nine point eight, which is point one nine six newtons."
+  },
+  {
+   "id": "ans1_2",
+   "text": "L times B is point five times point two, which is point one."
+  },
+  {
+   "id": "ans2",
+   "text": "So the current is point one nine six over point one. About two amps. A strong magnet makes it easy!"
+  },
+  {
+   "id": "recap",
+   "text": "To recap: to make a wire float, set I L B equal to m g."
+  },
+  {
+   "id": "recap_2",
+   "text": "Convert grams to kilograms, and use the right hand rule for the direction."
+  },
+  {
+   "id": "cta",
+   "text": "Want the one minute version? Watch the matching Circuit Lab Challenge Short, and practice with our free games. The links are in the description!"
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "title": "Build Exactly 5.5 Farads: A Capacitor Puzzle",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Here's a puzzle. You have five capacitors: one, two, three, four, and six farads."
+  },
+  {
+   "id": "hook_2",
+   "text": "Using exactly four of them, can you build exactly five and a half farads?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Parallel capacitors only make whole numbers here. So the half must come from a pair in series."
+  },
+  {
+   "id": "strat1_2",
+   "text": "We'll find the right pair, then fill in the rest with parallel capacitors."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one. Capacitors in parallel simply add. One farad and three farads side by side make four farads."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key concept two. Capacitors in series combine like resistors in parallel. For two of them, it's the product over the sum."
+  },
+  {
+   "id": "k3",
+   "text": "And key concept three. A series pair is always smaller than the smaller capacitor. So series makes small fractions."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one. With only whole numbers, we need a series pair to make the half."
+  },
+  {
+   "id": "s1_2",
+   "text": "Then the other two go in parallel with it."
+  },
+  {
+   "id": "s2",
+   "text": "Now for step two, try the pairs. Two and six in series: two times six is twelve, over two plus six, which is eight."
+  },
+  {
+   "id": "s2_2",
+   "text": "That's one and a half farads!"
+  },
+  {
+   "id": "s3",
+   "text": "Now for step three. We need five and a half, minus one and a half."
+  },
+  {
+   "id": "s3_2",
+   "text": "That's four more farads, from two of the leftovers: one, three, and four."
+  },
+  {
+   "id": "s4",
+   "text": "One plus three is exactly four. Put them in parallel with the pair."
+  },
+  {
+   "id": "s5",
+   "text": "Check. One and a half, plus one, plus three, equals five and a half farads. And we used exactly four capacitors!"
+  },
+  {
+   "id": "why",
+   "text": "Why not another pair? Three and six in series make two farads, and four and six make two point four."
+  },
+  {
+   "id": "why_2",
+   "text": "With the leftover capacitors, no other pair lands on exactly five and a half."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: combining capacitors like resistors. For capacitors, parallel adds, and series makes them smaller. It's the opposite of resistors."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: adding in series. Two and six in series is not eight farads. It's one and a half."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn to try one. Using exactly three of the same capacitors, can you build exactly four and a half farads?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "We need a half again, so we need a series pair. Two and six in series give one and a half farads."
+  },
+  {
+   "id": "ans2",
+   "text": "One and a half plus three is four and a half. So, two and six in series, in parallel with three."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: for capacitors, parallel adds. And two capacitors in series give product over sum."
+  },
+  {
+   "id": "recap_2",
+   "text": "Look at the fraction to find which pair must be in series."
+  },
+  {
+   "id": "cta",
+   "text": "Want the one minute version? Watch the matching Circuit Lab Challenge Short, and practice with our free games. The links are in the description!"
+  }
+ ]
+}
