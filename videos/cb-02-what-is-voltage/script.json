@@ -1,0 +1,89 @@
+{
+ "title": "What Is Voltage? Energy per Charge, Explained With a Lift and a Slide",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A nine volt battery, a one point five volt cell. Everyone knows the numbers. But what is a volt, actually measuring?"
+  },
+  {
+   "id": "q",
+   "text": "Here's what we'll learn. What voltage means, how much energy a battery gives charges, and how to measure voltage."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key idea one. Think of the battery as a lift. It raises each charge up to a higher energy level."
+  },
+  {
+   "id": "k2",
+   "text": "Then the charges slide back down through the resistors, giving up that energy as heat and light."
+  },
+  {
+   "id": "k3",
+   "text": "Voltage is the energy each coulomb gains or loses. One volt means one joule per coulomb."
+  },
+  {
+   "id": "k3_2",
+   "text": "So a nine volt battery gives each coulomb nine joules."
+  },
+  {
+   "id": "s1",
+   "text": "Let's try an example. A nine volt battery moves two coulombs of charge around a circuit. How much energy does it deliver?"
+  },
+  {
+   "id": "s2",
+   "text": "Nine joules per coulomb, times two coulombs, is eighteen joules. Energy equals voltage times charge."
+  },
+  {
+   "id": "d1",
+   "text": "Here's key idea two. With two resistors, the charges slide down in two steps. Say three volts across the first, and six across the second."
+  },
+  {
+   "id": "d2",
+   "text": "The drops always add up to the battery's rise. Every charge that rides up nine volts must come all the way back down."
+  },
+  {
+   "id": "v1",
+   "text": "Here's key idea three. A voltmeter measures the difference between two points. So it connects across a part, in parallel, one lead on each side."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: putting a voltmeter in series. It has a huge resistance, so it blocks the current, and the circuit stops working."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. In a working circuit, you touch the voltmeter leads to two ends of a plain connecting wire. What does it read?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "It reads zero volts. Both ends of the wire are at the same level, so there's no difference to measure."
+  },
+  {
+   "id": "ans2",
+   "text": "The energy is used up in the resistors and the bulb, not in the wires."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: voltage is energy per coulomb. The battery lifts charges, and the resistors let them slide down. Drops add up to the rise."
+  },
+  {
+   "id": "recap_2",
+   "text": "Voltmeters go across."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Play the free Circuit Lab and Logic Lab games. The link is in the description!"
+  }
+ ]
+}

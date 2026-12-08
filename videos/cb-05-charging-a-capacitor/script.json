@@ -1,0 +1,93 @@
+{
+ "title": "Charging a Capacitor: Why the Current Fades, and the RC Time Constant",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Connect a capacitor to a battery through a resistor. At first the current rushes in. Then it slows, and slows, and fades away. Why?"
+  },
+  {
+   "id": "q",
+   "text": "Here's what we'll learn. Why the current fades, what the time constant means, and how long a capacitor takes to charge."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key idea one. At the start, the capacitor is empty. It doesn't push back at all, so it acts like a plain wire."
+  },
+  {
+   "id": "k2",
+   "text": "So the first current is just the battery voltage over the resistor. As charge builds up, the capacitor pushes back, and the current shrinks."
+  },
+  {
+   "id": "k3",
+   "text": "Watch the meters. The capacitor's voltage climbs fast, then levels off. The current starts big, then fades toward zero."
+  },
+  {
+   "id": "k4",
+   "text": "Here's key idea two. The time constant, tau, equals R times C. After one tau, the capacitor is about sixty three percent full."
+  },
+  {
+   "id": "k5",
+   "text": "After five tau, it's about ninety nine percent full. That's practically done."
+  },
+  {
+   "id": "s1",
+   "text": "Let's try an example. Ten kilohms and one hundred microfarads give a time constant of one second."
+  },
+  {
+   "id": "s2",
+   "text": "With a nine volt supply, the starting current is nine volts over ten kilohms, which is zero point nine milliamps."
+  },
+  {
+   "id": "s3",
+   "text": "After one second, the capacitor reaches about sixty three percent of nine volts. That's about five point seven volts."
+  },
+  {
+   "id": "s4",
+   "text": "And after five seconds, it's practically full."
+  },
+  {
+   "id": "d1",
+   "text": "Now for discharging, the mirror image. Connect the full capacitor across the resistor. The voltage falls fast, then slowly, with the same time constant."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking the capacitor fills at a steady rate. It fills fastest at the start, then slower and slower."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. You double the resistance, keeping the same capacitor. What happens to the charging time?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "The time constant is R times C, so doubling R doubles tau, to two seconds."
+  },
+  {
+   "id": "ans2",
+   "text": "So the charging time doubles too. More resistance means a slower trickle of charge."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: an empty capacitor acts like a wire, so the current starts big and fades. Tau equals R C."
+  },
+  {
+   "id": "recap_2",
+   "text": "One tau is sixty three percent, five tau is full."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Play the free Circuit Lab and Logic Lab games. The link is in the description!"
+  }
+ ]
+}

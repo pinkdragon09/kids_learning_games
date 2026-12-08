@@ -1,0 +1,105 @@
+{
+ "title": "What Is Electric Current, Really? Charge per Second, Explained",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Flip a switch, and the light comes on instantly. But the electrons in the wire barely move. So what is current, really?"
+  },
+  {
+   "id": "q",
+   "text": "Here's what we'll learn. What current measures, how big an amp is, why lights turn on instantly, and how to measure current."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key idea one. Current is how much electric charge flows past a point each second. Picture a checkpoint on the wire, counting charges."
+  },
+  {
+   "id": "k2",
+   "text": "Charge is measured in coulombs. One amp means one coulomb passes the checkpoint every second."
+  },
+  {
+   "id": "k3",
+   "text": "And a coulomb is a lot of electrons, about six point two four billion billion of them."
+  },
+  {
+   "id": "s1",
+   "text": "Let's try an example. A current of two amps flows for thirty seconds. How much charge passes?"
+  },
+  {
+   "id": "s2",
+   "text": "Two coulombs every second, for thirty seconds, is sixty coulombs. Charge equals current times time."
+  },
+  {
+   "id": "why1",
+   "text": "So why does a light come on instantly? The wire is already packed with electrons, like a tube full of marbles."
+  },
+  {
+   "id": "why2",
+   "text": "Push one marble in, and one pops out the far end right away."
+  },
+  {
+   "id": "why2_2",
+   "text": "Each electron drifts less than a millimeter per second, but the push travels fast."
+  },
+  {
+   "id": "c1",
+   "text": "Here's key idea two. Electrons are negative, so they flow from the minus side of the battery, around to the plus side."
+  },
+  {
+   "id": "c2",
+   "text": "But by an old tradition, we draw conventional current going the other way, from plus to minus. Circuit diagrams use conventional current."
+  },
+  {
+   "id": "am1",
+   "text": "Here's key idea three. To measure current, put an ammeter in series, right in the path."
+  },
+  {
+   "id": "am1_2",
+   "text": "Every charge has to pass through it to be counted."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: connecting an ammeter across a part, in parallel. It has almost no resistance, so it acts like a short circuit."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. Two resistors are in series with a battery. One ammeter reads zero point three amps."
+  },
+  {
+   "id": "try_2",
+   "text": "What does a second ammeter in the same loop read?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "It also reads zero point three amps. In a series loop, there's only one path, so the same current flows everywhere."
+  },
+  {
+   "id": "ans2",
+   "text": "Charge can't pile up or vanish along the way. Whatever goes in one end comes out the other."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: current is charge per second. One amp is one coulomb per second. Electrons drift slowly, but the push is instant."
+  },
+  {
+   "id": "recap_2",
+   "text": "Ammeters go in series."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Play the free Circuit Lab and Logic Lab games. The link is in the description!"
+  }
+ ]
+}

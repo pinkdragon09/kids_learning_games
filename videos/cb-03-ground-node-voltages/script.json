@@ -1,0 +1,89 @@
+{
+ "title": "Ground and Node Voltages: Draw a Voltage Map of Your Circuit",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A voltmeter never measures the voltage at one point. It always compares two points."
+  },
+  {
+   "id": "hook_2",
+   "text": "So how can we label every point in a circuit with a voltage?"
+  },
+  {
+   "id": "q",
+   "text": "Here's what we'll learn. How to pick a ground, how to find the voltage at every node, and why only differences really matter."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key idea one. Pick one point and call it ground. It's our zero, like sea level on a map."
+  },
+  {
+   "id": "k2",
+   "text": "Then every other point has a height, called its node voltage. A voltmeter reading is the difference between two heights."
+  },
+  {
+   "id": "s1",
+   "text": "Let's try an example. A twelve volt battery drives two, four, and six ohm resistors in series. That's twelve ohms in total."
+  },
+  {
+   "id": "s2",
+   "text": "So the current is twelve volts over twelve ohms, which is one amp, the same through every resistor."
+  },
+  {
+   "id": "s3",
+   "text": "Ground the bottom. The top is twelve volts. Each resistor drops current times resistance. So the nodes are twelve, ten, six, and zero volts."
+  },
+  {
+   "id": "s4",
+   "text": "Draw it as a staircase. The drops are two, four, and six volts, and they add up to the battery's twelve."
+  },
+  {
+   "id": "g1",
+   "text": "Here's key idea two. Now move ground to the second node. The labels change to plus two, zero, minus four, and minus ten volts."
+  },
+  {
+   "id": "g2",
+   "text": "But every difference stays the same. The staircase just slid down. Ground is only a reference, like choosing where to measure height from."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking a negative node voltage means something is broken. It only means that point is below the ground you chose."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. With ground at the bottom, a voltmeter connects between the ten volt node and the zero volt node."
+  },
+  {
+   "id": "try_2",
+   "text": "What does it read?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "It reads ten volts, the difference between the two heights. That's the drop across the four ohm and six ohm resistors together."
+  },
+  {
+   "id": "ans2",
+   "text": "Four plus six is ten volts. The voltage map and the drops agree."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: pick a ground as zero. Each node has a voltage, like a height. Readings are differences, and moving ground doesn't change them."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Play the free Circuit Lab and Logic Lab games. The link is in the description!"
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "title": "What Is a Capacitor? Two Plates, a Gap, and Stored Charge, Explained",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A camera flash charges up, then releases a burst of light. The part that stores that energy is a capacitor. So what's inside?"
+  },
+  {
+   "id": "q",
+   "text": "Here's what we'll learn. How a capacitor stores charge, what a farad is, and how much energy it holds."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key idea one. A capacitor is two metal plates with a gap between them. No charge ever crosses the gap."
+  },
+  {
+   "id": "k2",
+   "text": "Connect a battery. It pulls electrons off one plate and pushes them onto the other. One plate turns positive, the other negative."
+  },
+  {
+   "id": "k3",
+   "text": "As charge piles up, the plates push back harder, like a balloon getting tighter. When the plates match the battery's voltage, the flow stops."
+  },
+  {
+   "id": "k4",
+   "text": "Here's key idea two. The charge stored is capacitance times voltage. Q equals C V."
+  },
+  {
+   "id": "k4_2",
+   "text": "A farad is huge, so real capacitors use microfarads or picofarads."
+  },
+  {
+   "id": "s1",
+   "text": "Let's try an example. A one hundred microfarad capacitor is charged to nine volts."
+  },
+  {
+   "id": "s1_2",
+   "text": "The charge is one hundred times nine, which is nine hundred microcoulombs."
+  },
+  {
+   "id": "s2",
+   "text": "The energy stored is one half C V squared. That's one half, times one hundred microfarads, times eighty one."
+  },
+  {
+   "id": "s3",
+   "text": "That's about four point zero five millijoules. Small, but it can be released in a flash."
+  },
+  {
+   "id": "u1",
+   "text": "Capacitors are everywhere. They power camera flashes, smooth out bumpy power supplies, and even sense key presses in keyboards."
+  },
+  {
+   "id": "u2",
+   "text": "And once a capacitor is full, steady D C can't get through it. The gap blocks the current."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking charge flows through the gap. It doesn't. Charge just moves onto one plate and off the other."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. You double the voltage on the same capacitor, from nine to eighteen volts. What happens to the charge?"
+  },
+  {
+   "id": "try_2",
+   "text": "And to the energy?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "The charge doubles, because Q equals C V. It becomes eighteen hundred microcoulombs."
+  },
+  {
+   "id": "ans2",
+   "text": "But the energy goes up four times, because it depends on V squared. Two squared is four."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: two plates and a gap. Charge moves onto one plate and off the other."
+  },
+  {
+   "id": "recap_2",
+   "text": "Q equals C V, and the energy is one half C V squared."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Play the free Circuit Lab and Logic Lab games. The link is in the description!"
+  }
+ ]
+}
