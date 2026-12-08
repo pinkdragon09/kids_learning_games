@@ -1,0 +1,97 @@
+{
+ "title": "Potentiometers & Rheostats: How a Knob Controls Voltage",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Turn a volume knob, or slide a dimmer, and something changes smoothly. Inside is a resistor with a sliding contact."
+  },
+  {
+   "id": "q",
+   "text": "Here's what we'll learn. How a potentiometer gives any voltage you like, and how a rheostat dims a bulb."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key idea one. A potentiometer is a long resistor with a slider, called the wiper, that can touch it anywhere along its length."
+  },
+  {
+   "id": "k2",
+   "text": "Put the battery across the two ends. The wiper picks off part of the voltage. It's a voltage divider you can adjust."
+  },
+  {
+   "id": "k3",
+   "text": "Here's key idea two. Use just one end and the wiper, and you get a rheostat. It's a variable resistor, in series with a load."
+  },
+  {
+   "id": "s1",
+   "text": "Let's try an example. Nine volts sits across a ten kilohm potentiometer. The wiper is thirty percent of the way up from the bottom."
+  },
+  {
+   "id": "s2",
+   "text": "The output is thirty percent of nine volts. That's two point seven volts."
+  },
+  {
+   "id": "s3",
+   "text": "Slide the wiper up to sixty percent, and the output rises to five point four volts."
+  },
+  {
+   "id": "d1",
+   "text": "Now a dimmer. A six ohm bulb is on twelve volts, with a rheostat in series."
+  },
+  {
+   "id": "d1_2",
+   "text": "At zero ohms, two amps flow, and the bulb uses twenty four watts."
+  },
+  {
+   "id": "d2",
+   "text": "Turn the rheostat to six ohms. Now twelve ohms in total gives one amp, and the bulb uses only six watts."
+  },
+  {
+   "id": "d2_2",
+   "text": "That's a quarter of the power."
+  },
+  {
+   "id": "why",
+   "text": "Why it matters: radio knobs, game controllers, and light dimmers all use this idea. They turn a position into a voltage."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking half the current means half the power."
+  },
+  {
+   "id": "m1_2",
+   "text": "Power depends on current squared, so half the current gives a quarter of the power."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. The wiper on the nine volt potentiometer moves to seventy five percent. What is the output voltage?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Seventy five percent of nine volts is six point seven five volts."
+  },
+  {
+   "id": "ans2",
+   "text": "At the very top, you'd get the full nine volts. At the very bottom, zero."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: a potentiometer is an adjustable voltage divider. A rheostat is an adjustable resistor. Both turn a position into a change in the circuit."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Play the free Circuit Lab and Logic Lab games. The link is in the description!"
+  }
+ ]
+}

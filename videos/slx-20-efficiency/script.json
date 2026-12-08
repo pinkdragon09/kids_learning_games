@@ -1,0 +1,85 @@
+{
+ "title": "Efficiency, Step by Step: Where Does Wasted Energy Go?",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "No machine is perfect. Some of the energy always slips away, usually as heat. Efficiency tells us how much is actually useful."
+  },
+  {
+   "id": "q",
+   "text": "Here's our challenge. A toy motor runs on twelve volts and two amps. It delivers eighteen watts of motion. How efficient is it?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Find the input power. Then divide the useful output by the input, and turn it into a percent."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one. Energy is never destroyed. It changes form. Electric energy can become motion, light, sound, or heat."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key concept two. Efficiency is useful output divided by total input. A hundred percent would mean nothing is wasted."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one. The input power is twelve volts times two amps, which is twenty four watts."
+  },
+  {
+   "id": "s2",
+   "text": "Now for step two. Eighteen useful watts, over twenty four watts in, is zero point seven five, or seventy five percent."
+  },
+  {
+   "id": "s3",
+   "text": "Now for step three. The other six watts become heat. That's why motors get warm."
+  },
+  {
+   "id": "why",
+   "text": "Why it matters: an old style bulb turns only about five percent of its energy into light. The rest is heat."
+  },
+  {
+   "id": "why_2",
+   "text": "LEDs waste far less, so they save money."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking efficiency can be more than one hundred percent. You can never get out more energy than you put in."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. An electric kettle uses two thousand watts. Seventeen hundred watts go into heating the water."
+  },
+  {
+   "id": "try_2",
+   "text": "Find its efficiency, and the power lost."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Seventeen hundred over two thousand is zero point eight five, or eighty five percent."
+  },
+  {
+   "id": "ans2",
+   "text": "The other three hundred watts escape, mostly heating the kettle and the air around it."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: efficiency is useful output over input. Energy is never lost, only turned into forms we don't want, usually heat."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Play the free Circuit Lab and Logic Lab games. The link is in the description!"
+  }
+ ]
+}

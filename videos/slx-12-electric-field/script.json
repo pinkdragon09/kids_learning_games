@@ -1,0 +1,81 @@
+{
+ "title": "The Electric Field: Field Lines and E = F/q, Step by Step",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Two charges push or pull without touching. How does one charge know the other is there? It feels the electric field."
+  },
+  {
+   "id": "q",
+   "text": "Here's what we'll learn. What an electric field is, how to draw field lines, and how to find the field's strength."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key idea one. Every charge fills the space around it with an electric field. Another charge placed there feels a force."
+  },
+  {
+   "id": "k2",
+   "text": "We draw field lines to show it. They point away from positive charges, and toward negative charges."
+  },
+  {
+   "id": "k3",
+   "text": "Where the lines are crowded, the field is strong. Farther away, they spread out, and the field gets weaker."
+  },
+  {
+   "id": "k4",
+   "text": "Here's key idea two. Field strength is the force on each coulomb of charge. E equals F divided by q, in newtons per coulomb."
+  },
+  {
+   "id": "s1",
+   "text": "Let's try an example. A small test charge of two microcoulombs feels a force of zero point zero zero six newtons."
+  },
+  {
+   "id": "s2",
+   "text": "Divide the force by the charge. Zero point zero zero six, over two millionths, is three thousand newtons per coulomb."
+  },
+  {
+   "id": "s3",
+   "text": "The field points the same way as the force on a positive charge. A negative charge is pushed the opposite way."
+  },
+  {
+   "id": "why",
+   "text": "Why does this work? The field tells you the force on each coulomb. Multiply by any charge, and you get the force on that charge."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking the field depends on the test charge. Double the test charge, and the force doubles, but the field stays the same."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. A field is five thousand newtons per coulomb. What force acts on a four microcoulomb charge?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "The force is the charge times the field. Four millionths times five thousand is zero point zero two newtons."
+  },
+  {
+   "id": "ans2",
+   "text": "If the charge were negative, the force would be the same size, but pointing opposite to the field."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: field lines point away from positive and toward negative. Crowded lines mean a strong field. E equals F over q."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Play the free Circuit Lab and Logic Lab games. The link is in the description!"
+  }
+ ]
+}

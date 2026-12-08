@@ -1,0 +1,113 @@
+{
+ "title": "Why Battery Voltage Drops Under Load: Internal Resistance",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Start a car with the headlights on, and the lights dim for a moment. The battery's voltage drops. Why?"
+  },
+  {
+   "id": "q",
+   "text": "Here's our challenge. A nine volt battery has one ohm of resistance inside. It powers an eight ohm load."
+  },
+  {
+   "id": "q_2",
+   "text": "Find the current, and the voltage the load gets."
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Treat the battery as a perfect source, plus a small hidden resistor inside. Then it's just a series circuit."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one. Every real battery has a little resistance inside, from its chemicals and metal parts. We call it internal resistance."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key concept two. The full voltage the chemicals make is called the E M F."
+  },
+  {
+   "id": "k2_2",
+   "text": "Some of it is used up inside, before it reaches the outside."
+  },
+  {
+   "id": "k3",
+   "text": "So the voltage at the battery's terminals is the E M F, minus the current times the internal resistance."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one. The total resistance is eight plus one, which is nine ohms. Nine volts over nine ohms is one amp."
+  },
+  {
+   "id": "s2",
+   "text": "Now for step two. Inside the battery, one amp times one ohm uses up one volt."
+  },
+  {
+   "id": "s3",
+   "text": "So the load gets nine minus one, which is eight volts. Check it. One amp times eight ohms is eight volts."
+  },
+  {
+   "id": "s4",
+   "text": "Now short the battery with a plain wire. Only the inside resistance limits the current."
+  },
+  {
+   "id": "s4_2",
+   "text": "Nine over one is nine amps, and the battery gets hot!"
+  },
+  {
+   "id": "why",
+   "text": "Why does this work? The more current you draw, the more voltage is used up inside."
+  },
+  {
+   "id": "why_2",
+   "text": "That's why a starter motor's huge current dims the headlights."
+  },
+  {
+   "id": "why2",
+   "text": "It's also why a battery powering something reads less than its label. You can even find the inside resistance from two voltmeter readings."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking a battery always gives its labeled voltage. It only does that when almost no current flows."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. A one point five volt cell has half an ohm inside. It powers a two point five ohm bulb."
+  },
+  {
+   "id": "try_2",
+   "text": "Find the current and the terminal voltage."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "The total is three ohms. One point five over three is zero point five amps."
+  },
+  {
+   "id": "ans2",
+   "text": "The bulb gets zero point five times two point five, which is one point two five volts."
+  },
+  {
+   "id": "ans2_2",
+   "text": "A quarter of a volt is used up inside."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: a real battery is a perfect source, plus a small inside resistor. More current means more voltage lost, and a lower terminal voltage."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Play the free Circuit Lab and Logic Lab games. The link is in the description!"
+  }
+ ]
+}

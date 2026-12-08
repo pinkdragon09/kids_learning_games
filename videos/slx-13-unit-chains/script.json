@@ -1,0 +1,93 @@
+{
+ "title": "Q = It, W = QV, P = VI: Charge, Energy & Power Chained",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Current, charge, voltage, energy, power. Five quantities, and they all link together. Learn the links, and big problems become easy chains."
+  },
+  {
+   "id": "q",
+   "text": "Here's our challenge. A twelve volt car headlight draws five amps for ten minutes. Find the charge, the energy, and the power."
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Change the time to seconds. Then use three links: charge, then energy, then power."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one. Current is charge per second. So charge equals current times time, in coulombs."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key concept two. Voltage is energy per coulomb. So energy equals charge times voltage, in joules."
+  },
+  {
+   "id": "k3",
+   "text": "Here's key concept three. Power is energy per second. So power equals voltage times current, in watts."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one. Ten minutes is six hundred seconds. Five amps times six hundred seconds is three thousand coulombs."
+  },
+  {
+   "id": "s2",
+   "text": "Now for step two. Three thousand coulombs, times twelve volts, is thirty six thousand joules of energy."
+  },
+  {
+   "id": "s3",
+   "text": "Now for step three. Twelve volts times five amps is sixty watts."
+  },
+  {
+   "id": "s4",
+   "text": "Check it. Sixty watts for six hundred seconds is thirty six thousand joules. The chain agrees with itself!"
+  },
+  {
+   "id": "why",
+   "text": "Why does this work? Every unit is built from the others."
+  },
+  {
+   "id": "why_2",
+   "text": "A volt is a joule per coulomb, and a watt is a joule per second."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: using minutes instead of seconds. Amps are coulombs per second, so time must be in seconds."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. A nine volt toy draws zero point two amps for five minutes. Find the charge, the energy, and the power."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Five minutes is three hundred seconds. Zero point two times three hundred is sixty coulombs. Sixty times nine is five hundred forty joules."
+  },
+  {
+   "id": "ans2",
+   "text": "The power is nine times zero point two, which is one point eight watts. And one point eight times three hundred is five hundred forty."
+  },
+  {
+   "id": "ans2_2",
+   "text": "It checks!"
+  },
+  {
+   "id": "recap",
+   "text": "To recap: charge is current times time. Energy is charge times voltage. Power is voltage times current. Always use seconds."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Play the free Circuit Lab and Logic Lab games. The link is in the description!"
+  }
+ ]
+}

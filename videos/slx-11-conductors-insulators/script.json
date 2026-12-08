@@ -1,0 +1,85 @@
+{
+ "title": "Conductors vs Insulators: Why Wires Are Copper in Plastic",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Why are wires made of copper, wrapped in plastic? Because copper lets charge flow easily, and plastic almost stops it."
+  },
+  {
+   "id": "q",
+   "text": "Here's what we'll learn. What makes a conductor, what makes an insulator, and how to test any material with a battery and a bulb."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key idea one. In a metal, some electrons aren't tied to any one atom. These free electrons can drift through the whole metal."
+  },
+  {
+   "id": "k2",
+   "text": "Push them with a battery, and they flow. That's why metals like copper, silver, and aluminum are good conductors."
+  },
+  {
+   "id": "k3",
+   "text": "Here's key idea two. In an insulator, like rubber, glass, or plastic, every electron is held tightly. Almost no charge can move."
+  },
+  {
+   "id": "k4",
+   "text": "Silicon is in between. It's the material that diodes and LEDs are made from."
+  },
+  {
+   "id": "s1",
+   "text": "Let's try an example. A tester has a battery, a bulb, and two metal clips. Touch the clips to a material and watch the bulb."
+  },
+  {
+   "id": "s2",
+   "text": "A copper key and aluminum foil light the bulb brightly. They are good conductors."
+  },
+  {
+   "id": "s3",
+   "text": "Pencil graphite lights it dimly. It conducts, but with more resistance. A rubber eraser and glass don't light it at all."
+  },
+  {
+   "id": "why",
+   "text": "Why it matters: a wire needs a conductor inside and an insulator outside."
+  },
+  {
+   "id": "why_2",
+   "text": "The copper carries the current, and the plastic keeps it off your hands."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking all water is a good conductor. Pure water conducts very poorly. The dissolved salts are what carry the charge."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. Which of these light the tester bulb? Salt water, a steel nail, dry wood, and a plastic ruler."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "The steel nail lights it brightly, because steel is a metal. Salt water lights it dimly, because its dissolved salts carry charge."
+  },
+  {
+   "id": "ans2",
+   "text": "Dry wood and the plastic ruler are insulators, so the bulb stays dark."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: conductors have charges that are free to move. Insulators hold their electrons tight. Silicon sits in between."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Play the free Circuit Lab and Logic Lab games. The link is in the description!"
+  }
+ ]
+}

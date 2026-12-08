@@ -1,0 +1,85 @@
+{
+ "title": "Rank the Bulbs: Which Glows Brightest? Follow the Current",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Three identical bulbs, one battery. Which bulb glows brightest? You can rank them by following the current."
+  },
+  {
+   "id": "q",
+   "text": "Bulb A is in series with bulbs B and C, which are in parallel. Rank their brightness. Then, what happens when C is removed?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Brightness depends on power. Follow the current. All of it goes through A, then it splits between B and C."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one. Identical bulbs with the same current, or the same voltage, glow equally bright."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key concept two. Power grows with the square of the current. Double the current, and the bulb uses four times the power."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one. All the current flows through A. At the junction, it splits evenly, so B and C each get half."
+  },
+  {
+   "id": "s2",
+   "text": "So A has twice the current of B, and four times the power. A is brightest. B and C tie."
+  },
+  {
+   "id": "s3",
+   "text": "With a six volt battery, A gets four volts, and B and C get two volts each."
+  },
+  {
+   "id": "s4",
+   "text": "Now for step two. Remove C. Now A and B are simply in series, so they share six volts evenly, three volts each."
+  },
+  {
+   "id": "s5",
+   "text": "A drops from four volts to three, so it dims. B rises from two volts to three, so it gets brighter."
+  },
+  {
+   "id": "why",
+   "text": "Why does this work? Removing C raises the total resistance. Less current flows through A, so more of the voltage is left for B."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking the bulb closest to the battery is always brightest. Position doesn't matter. Only the current through it does."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. Bulb A is in parallel with bulbs B and C, which are in series. Rank the three bulbs."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "A gets the full six volts by itself. B and C share six volts, so each gets three."
+  },
+  {
+   "id": "ans2",
+   "text": "A has twice the voltage, so four times the power. A is brightest, and B and C tie."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: follow the current. Power goes with the square of current or voltage. Removing a parallel bulb changes everyone else."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Play the free Circuit Lab and Logic Lab games. The link is in the description!"
+  }
+ ]
+}

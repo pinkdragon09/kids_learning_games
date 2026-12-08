@@ -1,0 +1,97 @@
+{
+ "title": "Design a Logic Circuit From Words: Truth Table to Gates",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Engineers don't guess at logic circuits. They start with a rule in words, turn it into a truth table, and then build it from gates."
+  },
+  {
+   "id": "q",
+   "text": "Here's our challenge. An alarm should sound if the door opens while the system is armed, or any time the panic button is pressed."
+  },
+  {
+   "id": "q_2",
+   "text": "Design it."
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Name the inputs. Write the rule with and, or, and not. Check it with a truth table. Then draw the gates."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one. Each input is a one or a zero."
+  },
+  {
+   "id": "k1_2",
+   "text": "D means the door is open, A means armed, and P is the panic button. Y is the alarm."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key concept two. The word and becomes an and gate. The word or becomes an or gate. Listen for them in the rule."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one. Door open and armed is D and A. Add the panic button, and Y equals D and A, or P."
+  },
+  {
+   "id": "s2",
+   "text": "Now for step two. Three inputs make eight rows. The alarm is on in every row where P is one. That's four rows."
+  },
+  {
+   "id": "s3",
+   "text": "It's also on when D and A are both one, and P is zero. That's one more row, so five rows in all."
+  },
+  {
+   "id": "s4",
+   "text": "Now for step three. Feed D and A into an and gate. Feed its output, and P, into an or gate. That's the whole alarm!"
+  },
+  {
+   "id": "why",
+   "text": "Why does this work? The words of the rule map straight onto gates. The truth table checks that every situation does what we want."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: forgetting the rows where the panic button is pressed alone. Check every row, not just the ones you expect."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. Three judges vote yes or no. A light turns on when at least two say yes."
+  },
+  {
+   "id": "try_2",
+   "text": "How many rows of the truth table light it?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Four rows. Any two yes votes, which can happen three ways, plus all three yes votes."
+  },
+  {
+   "id": "ans2",
+   "text": "The expression is A and B, or B and C, or A and C. That's three and gates feeding into or gates."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: turn the words into an expression, check it with a truth table, then build it from gates."
+  },
+  {
+   "id": "recap_2",
+   "text": "The word and means an and gate."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Play the free Circuit Lab and Logic Lab games. The link is in the description!"
+  }
+ ]
+}

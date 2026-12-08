@@ -1,0 +1,105 @@
+{
+ "title": "How a Breadboard Works: Rows, Rails & the Shorting Mistake",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Real circuits are often built on a breadboard, a board full of little holes. No soldering needed."
+  },
+  {
+   "id": "hook_2",
+   "text": "But you have to know which holes are connected."
+  },
+  {
+   "id": "q",
+   "text": "Here's what we'll learn. How a breadboard's holes connect, the most common mistake, and how to build and measure an LED circuit."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key idea one. Each short row of five holes has a metal strip inside. Anything plugged into the same row is connected."
+  },
+  {
+   "id": "k2",
+   "text": "The gap down the middle splits every row in half. Holes on one side of the gap aren't joined to the other side."
+  },
+  {
+   "id": "k3",
+   "text": "Here's key idea two. The long rails along the edges run the whole length."
+  },
+  {
+   "id": "k3_2",
+   "text": "Use the red one for plus, and the blue one for minus."
+  },
+  {
+   "id": "s1",
+   "text": "Let's try an example. Build a battery, a resistor, and an LED in series. First, connect the battery to the two rails."
+  },
+  {
+   "id": "s2",
+   "text": "Plug the resistor from the plus rail into row one."
+  },
+  {
+   "id": "s2_2",
+   "text": "Then put the LED's long leg in row one, and its short leg in row four."
+  },
+  {
+   "id": "s3",
+   "text": "Finally, run a wire from row four to the minus rail. Now the current has one complete loop, and the LED lights."
+  },
+  {
+   "id": "s4",
+   "text": "To measure a voltage, touch the meter's two probes to the two ends of a part."
+  },
+  {
+   "id": "s4_2",
+   "text": "To measure current, the meter must become part of the loop."
+  },
+  {
+   "id": "why",
+   "text": "Why does this work? Each row acts like a junction. Parts in the same row are joined, just like a dot on a circuit diagram."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: plugging both legs of a resistor into the same row. The strip joins them, so the resistor is shorted and does nothing."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. An LED's legs are in rows seven and nine. The resistor runs from the plus rail to row eight. Nothing lights."
+  },
+  {
+   "id": "try_2",
+   "text": "What's wrong?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "The resistor and the LED don't share a row. The resistor ends in row eight, but the LED's legs are in rows seven and nine."
+  },
+  {
+   "id": "ans2",
+   "text": "Move the resistor's end into row seven, with the LED's long leg. Then add a wire from row nine to the minus rail."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: each row of five is joined, the center gap splits them, and the rails run the length."
+  },
+  {
+   "id": "recap_2",
+   "text": "Never put both legs of a part in one row."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Play the free Circuit Lab and Logic Lab games. The link is in the description!"
+  }
+ ]
+}

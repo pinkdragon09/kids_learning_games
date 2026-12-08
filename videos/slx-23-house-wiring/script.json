@@ -1,0 +1,97 @@
+{
+ "title": "How a House Is Wired: Hot, Neutral, Ground & Breakers",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Plug in two space heaters on the same circuit, and click! The power goes out. What happened inside the walls?"
+  },
+  {
+   "id": "q",
+   "text": "Here's what we'll learn."
+  },
+  {
+   "id": "q_2",
+   "text": "How a house is wired, what the three wires in a plug do, and how to tell when a breaker will trip."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key idea one. Everything in a house is wired in parallel."
+  },
+  {
+   "id": "k1_2",
+   "text": "Each outlet gets the full one hundred twenty volts, and works on its own."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key idea two. A plug has three prongs. The hot wire brings the current. The neutral wire carries it back."
+  },
+  {
+   "id": "k3",
+   "text": "The round ground prong is a safety path. If a hot wire touches a metal case, the current flows to ground, instead of through you."
+  },
+  {
+   "id": "k4",
+   "text": "Here's key idea three. Every circuit has a breaker. If too much current flows, the wires could overheat, so the breaker cuts the power."
+  },
+  {
+   "id": "s1",
+   "text": "Let's try an example. A fifteen amp circuit runs at one hundred twenty volts. You plug in two fifteen hundred watt heaters."
+  },
+  {
+   "id": "s2",
+   "text": "Each heater draws fifteen hundred over one hundred twenty, which is twelve and a half amps."
+  },
+  {
+   "id": "s3",
+   "text": "In parallel, the currents add. Twelve and a half plus twelve and a half is twenty five amps."
+  },
+  {
+   "id": "s3_2",
+   "text": "That's more than fifteen, so the breaker trips."
+  },
+  {
+   "id": "why",
+   "text": "Why it matters: more devices in parallel means more total current in the wires. Breakers stop the wires from getting dangerously hot."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking more devices in parallel means less current, like in series. In parallel, every device adds its own current."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. A one thousand watt microwave and an eight hundred watt toaster share a twenty amp circuit. Will the breaker trip?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Together they use eighteen hundred watts. Eighteen hundred over one hundred twenty is fifteen amps."
+  },
+  {
+   "id": "ans2",
+   "text": "Fifteen amps is less than twenty, so the breaker holds. Both can run at once."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: houses are wired in parallel. Hot brings the current, neutral returns it, and ground keeps you safe."
+  },
+  {
+   "id": "recap_2",
+   "text": "Currents add, and breakers set the limit."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Play the free Circuit Lab and Logic Lab games. The link is in the description!"
+  }
+ ]
+}

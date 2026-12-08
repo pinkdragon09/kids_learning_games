@@ -1,0 +1,93 @@
+{
+ "title": "Parallel Resistance Shortcuts: Equal R, Product Over Sum",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "On a timed test, every second counts. These shortcuts let you find parallel resistance in your head, and catch mistakes instantly."
+  },
+  {
+   "id": "q",
+   "text": "Here's our challenge. Find the total resistance of four twelve ohm resistors in parallel. Then a twelve ohm and a four ohm in parallel."
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Use three shortcuts: one for equal resistors, one for any two resistors, and a quick sanity check."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one. Adding a resistor in parallel adds another path. More paths make it easier for current, so the total resistance drops."
+  },
+  {
+   "id": "k2",
+   "text": "So a parallel total is always smaller than the smallest resistor. And a series total is always bigger than the biggest one."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one. For identical resistors in parallel, divide one resistor by how many there are. Twelve over four is three ohms."
+  },
+  {
+   "id": "s2",
+   "text": "Now for step two. For two resistors in parallel, multiply them, then divide by their sum. Twelve times four is forty eight."
+  },
+  {
+   "id": "s3",
+   "text": "Twelve plus four is sixteen. Forty eight over sixteen is three ohms."
+  },
+  {
+   "id": "s4",
+   "text": "Sanity check. Three ohms is less than four, the smallest resistor. That passes."
+  },
+  {
+   "id": "s5",
+   "text": "For three resistors, like six, three, and two ohms, think in sixths. One sixth, plus two sixths, plus three sixths, is one."
+  },
+  {
+   "id": "s5_2",
+   "text": "So the total is one ohm."
+  },
+  {
+   "id": "why",
+   "text": "Why does this work? In parallel, the paths add up, like extra lanes on a highway."
+  },
+  {
+   "id": "why_2",
+   "text": "Product over sum is that rule, worked out for two resistors."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: adding parallel resistors like series ones. Twelve and four in parallel is not sixteen. It has to be less than four."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. You have three one hundred ohm resistors. Use all three to build exactly one hundred fifty ohms."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Put two of them in parallel. Two equal resistors in parallel give half, which is fifty ohms."
+  },
+  {
+   "id": "ans2",
+   "text": "Then add the third one in series. One hundred plus fifty is one hundred fifty ohms."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: identical resistors, divide by how many. Two resistors, product over sum. And parallel is always less than the smallest."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Play the free Circuit Lab and Logic Lab games. The link is in the description!"
+  }
+ ]
+}

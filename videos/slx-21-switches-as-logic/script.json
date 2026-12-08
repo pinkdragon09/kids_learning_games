@@ -1,0 +1,109 @@
+{
+ "title": "Switches as Logic: AND, OR and the Staircase Light",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Long before computer chips, people built logic out of plain switches."
+  },
+  {
+   "id": "hook_2",
+   "text": "Two switches can make an AND gate, an OR gate, and even a light you control from two places."
+  },
+  {
+   "id": "q",
+   "text": "Here's our challenge. A staircase light has a switch at the bottom and a switch at the top."
+  },
+  {
+   "id": "q_2",
+   "text": "Either one can turn it on or off. How are they wired?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Try two switches in series, then in parallel. Write a truth table for each, and see if either one works."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one. Two switches in series make an AND gate. The bulb lights only if switch A and switch B are both closed."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key concept two. Two switches in parallel make an OR gate. Closing either one, or both, lights the bulb."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one, series. If one switch is open, the other switch can't turn the light on. That fails."
+  },
+  {
+   "id": "s2",
+   "text": "Now parallel. If one switch is closed, the light stays on, no matter what the other one does. That fails too."
+  },
+  {
+   "id": "s3",
+   "text": "Now for step three. Use two way switches, called S P D T switches. Each one connects its middle terminal to either of two wires."
+  },
+  {
+   "id": "s4",
+   "text": "Run two wires between them, called travelers. When both switches choose the same wire, the loop is complete, and the light is on."
+  },
+  {
+   "id": "s5",
+   "text": "Flip either switch, and they no longer match, so the light changes. Each flip toggles the light, from either end!"
+  },
+  {
+   "id": "why",
+   "text": "Why does this work? The light is on when the switches match, and off when they differ."
+  },
+  {
+   "id": "why_2",
+   "text": "That's the opposite of an X O R gate."
+  },
+  {
+   "id": "relay",
+   "text": "Switches can also be flipped by electricity. In a relay, a small current through a coil makes a magnet that closes a big switch."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking parallel switches make an AND gate. Parallel gives more paths, so it's OR. Series needs every switch, so it's AND."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. A machine runs only when both safety buttons are pressed. Should the buttons be in series or parallel?"
+  },
+  {
+   "id": "try_2",
+   "text": "Which gate is that?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "In series. The current must pass through both buttons, so both must be pressed."
+  },
+  {
+   "id": "ans2",
+   "text": "That's an AND gate. It keeps both of the worker's hands safely on the buttons."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: series switches make AND, and parallel switches make OR."
+  },
+  {
+   "id": "recap_2",
+   "text": "Two S P D T switches with two travelers control a light from two places."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Play the free Circuit Lab and Logic Lab games. The link is in the description!"
+  }
+ ]
+}

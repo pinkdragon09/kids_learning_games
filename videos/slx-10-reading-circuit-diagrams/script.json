@@ -1,0 +1,89 @@
+{
+ "title": "How to Read a Circuit Diagram: Symbols, Dots & Tracing",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Every circuit diagram is a map. Once you can read the symbols, you can trace exactly where the current goes."
+  },
+  {
+   "id": "q",
+   "text": "Here's what we'll learn. The common symbols, how to tell joined wires from crossing wires, and how to trace a path."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key idea one. A battery is a long line and a short line. The long line is the positive side."
+  },
+  {
+   "id": "k2",
+   "text": "A zigzag is a resistor. A circle with a cross is a bulb. A gap with a tilted line is an open switch."
+  },
+  {
+   "id": "k3",
+   "text": "Meters are circles with a letter. A means ammeter, and V means voltmeter. Ground looks like three shrinking lines."
+  },
+  {
+   "id": "k4",
+   "text": "Here's key idea two. Where wires join, we draw a dot. Wires that cross without a dot are not connected."
+  },
+  {
+   "id": "s1",
+   "text": "Let's try an example. Bulb A is in the main line. Bulbs B and C are in parallel branches. A switch sits in B's branch."
+  },
+  {
+   "id": "s2",
+   "text": "Trace the path from the plus side. Current flows through A, then splits between the two branches, and comes back together."
+  },
+  {
+   "id": "s3",
+   "text": "Now open the switch. B's branch is broken, so B goes out."
+  },
+  {
+   "id": "s3_2",
+   "text": "But A and C are still on a closed loop, so they stay lit."
+  },
+  {
+   "id": "why",
+   "text": "Why does this work? Current needs a complete loop. Any bulb on a loop that's still closed stays on."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking crossing wires are connected. Without a dot, they just pass over each other, like a bridge over a road."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. Move the switch into the main line, right next to the battery. Open it. Which bulbs stay lit?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "None of them. The main line carries all the current, so opening it breaks every loop."
+  },
+  {
+   "id": "ans2",
+   "text": "A switch in the main line controls everything. A switch in a branch controls only that branch."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: learn the symbols, look for dots at junctions, and trace loops from plus to minus."
+  },
+  {
+   "id": "recap_2",
+   "text": "A bulb is lit only on a closed loop."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Play the free Circuit Lab and Logic Lab games. The link is in the description!"
+  }
+ ]
+}

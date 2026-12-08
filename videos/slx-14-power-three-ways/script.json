@@ -1,0 +1,89 @@
+{
+ "title": "Electric Power Three Ways: P = VI, I²R or V²/R?",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "There are three formulas for electric power. Pick the right one, and the problem takes one step instead of three."
+  },
+  {
+   "id": "q",
+   "text": "Here's our challenge. A six ohm heater runs on twelve volts. Find its power three different ways, and see that they agree."
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Find the current with Ohm's law. Then try all three power formulas."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one. Power is voltage times current. That's the basic formula."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key concept two. Ohm's law says voltage is current times resistance. Swap that in, and power becomes current squared times resistance."
+  },
+  {
+   "id": "k3",
+   "text": "Or swap in current equals voltage over resistance. Then power becomes voltage squared over resistance."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one. Twelve volts over six ohms is two amps."
+  },
+  {
+   "id": "s2",
+   "text": "Now for step two. Volts times amps. Twelve times two is twenty four watts."
+  },
+  {
+   "id": "s3",
+   "text": "Current squared times resistance. Two squared is four, and four times six is twenty four watts."
+  },
+  {
+   "id": "s4",
+   "text": "Voltage squared over resistance. One hundred forty four over six is twenty four watts. All three agree!"
+  },
+  {
+   "id": "why",
+   "text": "Why does this work? They're really the same formula, written with different pieces. Use the one that matches what you already know."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: forgetting to square. Current squared times resistance means multiply the current by itself first."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. Three amps flow through a four ohm resistor. And one hundred twenty volts sits across two hundred forty ohms."
+  },
+  {
+   "id": "try_2",
+   "text": "Find each power."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "You know current and resistance, so use current squared times resistance. Three squared is nine, times four is thirty six watts."
+  },
+  {
+   "id": "ans2",
+   "text": "You know voltage and resistance, so use voltage squared over resistance. Fourteen thousand four hundred over two hundred forty is sixty watts."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: power is V times I, or I squared R, or V squared over R. Pick the one that uses what you know."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Play the free Circuit Lab and Logic Lab games. The link is in the description!"
+  }
+ ]
+}
