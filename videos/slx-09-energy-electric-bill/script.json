@@ -1,0 +1,101 @@
+{
+ "title": "Electrical Energy and Your Electric Bill, Step by Step: Joules, Watt Hours and kWh",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Your electric bill doesn't charge for watts or volts. It charges for kilowatt hours. Let's see what that means, and what a space heater costs."
+  },
+  {
+   "id": "q",
+   "text": "A fifteen hundred watt space heater runs for four hours. Electricity costs fifteen cents per kilowatt hour."
+  },
+  {
+   "id": "q_2",
+   "text": "How much energy is used, and what does it cost?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Energy is power times time. Convert watts to kilowatts, multiply by hours, then multiply by the price."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one. Power is how fast energy is used. One watt is one joule every second."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key concept two. Energy is power times time. One kilowatt hour is one thousand watts, used for one hour."
+  },
+  {
+   "id": "k3",
+   "text": "That's one thousand joules a second, for three thousand six hundred seconds. So one kilowatt hour is three point six million joules."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one. Fifteen hundred watts is one point five kilowatts."
+  },
+  {
+   "id": "s2",
+   "text": "Now for step two. One point five kilowatts, times four hours, is six kilowatt hours."
+  },
+  {
+   "id": "s3",
+   "text": "Now for step three. Six kilowatt hours, at fifteen cents each, is ninety cents."
+  },
+  {
+   "id": "why",
+   "text": "Why does this work? The meter adds up power over time, the way a water meter adds up flow."
+  },
+  {
+   "id": "why_2",
+   "text": "You pay for the total, not the rate."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: forgetting to convert. Fifteen hundred watts times four hours is six thousand watt hours. That's six kilowatt hours, not six thousand."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: mixing up power and energy. A powerful device used briefly can cost less than a small one left on all month."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. A sixty watt bulb and a ten watt LED each run five hours a day for thirty days."
+  },
+  {
+   "id": "try_2",
+   "text": "Find each one's energy and cost, at fifteen cents."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "That's one hundred fifty hours. The old bulb: sixty watts times one hundred fifty hours is nine kilowatt hours. That costs one dollar thirty five."
+  },
+  {
+   "id": "ans2",
+   "text": "The LED: ten watts times one hundred fifty hours is one point five kilowatt hours, about twenty three cents."
+  },
+  {
+   "id": "ans2_2",
+   "text": "Same light, about one sixth the cost!"
+  },
+  {
+   "id": "recap",
+   "text": "To recap: energy is power times time. Use kilowatts and hours to get kilowatt hours. Then multiply by the price per kilowatt hour."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Play the free Circuit Lab and Logic Lab games. The link is in the description!"
+  }
+ ]
+}

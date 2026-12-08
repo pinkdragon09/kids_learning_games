@@ -1,0 +1,149 @@
+{
+ "title": "Electrical Safety, Step by Step: Why Current, Not Voltage, Is What Hurts You",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A nine volt battery on your tongue just tingles. A wall outlet can kill. A static spark is thousands of volts, but harmless."
+  },
+  {
+   "id": "hook_2",
+   "text": "What's going on?"
+  },
+  {
+   "id": "q",
+   "text": "Here's what we'll learn. Why is current, not voltage, what hurts you? And how much current can a wall outlet push through your body?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our plan. Learn the danger levels for current. Then use Ohm's law with your body's resistance to find the current."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one. Current through your body does the harm. At about one milliamp, you feel it."
+  },
+  {
+   "id": "k1_2",
+   "text": "At about ten, your muscles lock and you can't let go."
+  },
+  {
+   "id": "k2",
+   "text": "At about one hundred milliamps through the chest, the heart can lose its rhythm and stop pumping. That's called fibrillation."
+  },
+  {
+   "id": "k3",
+   "text": "Here's key concept two. Your body has resistance. Dry skin is about one hundred thousand ohms. Wet skin can drop to about one thousand ohms."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one, dry hands on a one hundred twenty volt outlet. Current is voltage divided by resistance."
+  },
+  {
+   "id": "s2",
+   "text": "One hundred twenty over one hundred thousand is zero point zero zero one two amps. That's one point two milliamps, a painful tingle."
+  },
+  {
+   "id": "s3",
+   "text": "Now for step two, wet hands. One hundred twenty over one thousand is zero point one two amps."
+  },
+  {
+   "id": "s3_2",
+   "text": "That's one hundred twenty milliamps, enough to stop a heart!"
+  },
+  {
+   "id": "s4",
+   "text": "Now for step three, a nine volt battery on dry skin. Nine over one hundred thousand is about zero point zero nine milliamps."
+  },
+  {
+   "id": "s4_2",
+   "text": "You barely notice it."
+  },
+  {
+   "id": "why",
+   "text": "Why is a static spark safe? It's thousands of volts, but the charge is tiny, and it lasts about a millionth of a second."
+  },
+  {
+   "id": "why2",
+   "text": "Wall power is A C. It flips sixty times a second, which can lock your muscles and upset the heart."
+  },
+  {
+   "id": "why2_2",
+   "text": "D C tends to give one hard jolt instead."
+  },
+  {
+   "id": "safe1",
+   "text": "Safety devices help. A G F C I outlet compares the current going out with the current coming back."
+  },
+  {
+   "id": "safe1_2",
+   "text": "If they differ by about five milliamps, it cuts the power."
+  },
+  {
+   "id": "safe2",
+   "text": "A defibrillator uses a big, controlled shock to reset a quivering heart."
+  },
+  {
+   "id": "safe2_2",
+   "text": "And in a lightning storm, a car's metal body steers the current around you."
+  },
+  {
+   "id": "safe3",
+   "text": "Watch out for an arc flash, when current jumps through the air as a blast of hot plasma. It can burn you without any touch."
+  },
+  {
+   "id": "safe4",
+   "text": "Even static matters. A spark can ignite gas fumes at a pump, and it can destroy computer chips. That's why technicians wear grounding straps."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking high voltage alone is deadly. What matters is the current, and that depends on resistance and time."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: thinking low voltage is always safe."
+  },
+  {
+   "id": "m2_2",
+   "text": "A wet hand or a cut lowers your resistance, so even a modest voltage can push a dangerous current."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. Someone touches a one hundred twenty volt wire with sweaty hands, about ten thousand ohms. How much current flows?"
+  },
+  {
+   "id": "try_2",
+   "text": "How dangerous is it?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "One hundred twenty over ten thousand is zero point zero one two amps, or twelve milliamps."
+  },
+  {
+   "id": "ans2",
+   "text": "That's past the can't let go level. Luckily, a G F C I outlet would trip at about five milliamps and cut the power."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: current does the harm. Ten milliamps locks your muscles, and a hundred can stop the heart."
+  },
+  {
+   "id": "recap_2",
+   "text": "Wet skin lowers resistance, so the current rises."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Play the free Circuit Lab and Logic Lab games. The link is in the description!"
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "title": "Build Anything From NAND: Universal Gates and Multiplexers, Step by Step",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "With enough of just one kind of gate, the NAND gate, you can build any digital circuit at all. Let's see how."
+  },
+  {
+   "id": "q",
+   "text": "Here's our challenge. Build NOT, and, and or using only NAND gates. Then see how a multiplexer chooses between two inputs."
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. First make NOT from one NAND. Then flip a NAND back into and. Then use De Morgan's law to get or."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one. NAND means not and. Its output is zero only when both inputs are one. Otherwise, it's one."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key concept two. A gate is universal if it can build every other gate. NAND alone is universal, and so is NOR."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one. Tie both NAND inputs together. One in gives zero out, and zero in gives one out. That's a NOT gate."
+  },
+  {
+   "id": "s2",
+   "text": "Now for step two. Put a NOT after a NAND, and the two nots cancel. That's an and gate, built from two NANDs."
+  },
+  {
+   "id": "s3",
+   "text": "Now for step three, the or gate. De Morgan's law says A or B is the same as not, not A and not B."
+  },
+  {
+   "id": "s4",
+   "text": "So invert A and invert B with two NANDs. Then feed both into a third NAND. That's or, from three NAND gates."
+  },
+  {
+   "id": "k3",
+   "text": "Now the multiplexer. Think of a railroad switch. A select input, S, decides which track, A or B, reaches the output."
+  },
+  {
+   "id": "s5",
+   "text": "When S is zero, the output Y equals A. When S is one, Y equals B."
+  },
+  {
+   "id": "s5_2",
+   "text": "It's like a remote control for which signal gets through."
+  },
+  {
+   "id": "why",
+   "text": "Why does NAND work for everything? Every logic function can be written with and, or, and not. And NAND can make all three."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking two NANDs make an or gate. You have to invert both inputs first, so it takes three."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: mixing up the select line. In our multiplexer, S equal to zero picks A, not B."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. How many NAND gates make an or gate?"
+  },
+  {
+   "id": "try_2",
+   "text": "And for our multiplexer, with S equal to one, A zero, and B one, what's Y?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "It takes three NANDs. Two invert the inputs, and the third one combines them."
+  },
+  {
+   "id": "ans2",
+   "text": "With S equal to one, the multiplexer passes B. B is one, so Y is one."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: NAND is universal. One makes NOT, two make and, three make or."
+  },
+  {
+   "id": "recap_2",
+   "text": "A multiplexer uses its select input to pick which signal gets through."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Play the free Circuit Lab and Logic Lab games. The link is in the description!"
+  }
+ ]
+}

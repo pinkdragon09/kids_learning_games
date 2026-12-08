@@ -1,0 +1,109 @@
+{
+ "title": "Half Adders and Full Adders, Step by Step: Adding Binary With Logic Gates",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Every computer adds numbers with tiny circuits called adders. With just two kinds of logic gates, you can add binary digits. Let's build one!"
+  },
+  {
+   "id": "q",
+   "text": "Here's our challenge. Build a circuit that adds two bits. Then chain adders together to add one one plus zero one in binary."
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Write the truth table for adding two bits. Match each output column to a gate. Then pass the carry along."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one. In binary, zero plus one is one. But one plus one is one zero, which means two. Write zero, carry one."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key concept two. The sum bit is one when exactly one input is one. That's the X O R gate, exclusive or."
+  },
+  {
+   "id": "k3",
+   "text": "And the carry bit is one only when both inputs are one. That's an and gate. Together, they make a half adder."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one. A half adder can't take a carry from the column before."
+  },
+  {
+   "id": "s1_2",
+   "text": "A full adder has a third input, called carry in."
+  },
+  {
+   "id": "s2",
+   "text": "Now for step two. The full adder's sum bit is one when an odd number of its three inputs are one."
+  },
+  {
+   "id": "s3",
+   "text": "Its carry out is one when two or more of its inputs are one."
+  },
+  {
+   "id": "s4",
+   "text": "Now for step three. Add one one plus zero one. In the right column, one plus one is zero, carry one."
+  },
+  {
+   "id": "s5",
+   "text": "In the left column, one plus zero plus the carried one is zero again, carry one. That last carry becomes a new bit."
+  },
+  {
+   "id": "s6",
+   "text": "So one one plus zero one is one zero zero. That's three plus one equals four!"
+  },
+  {
+   "id": "why",
+   "text": "Why does this work? It's just like adding by hand in base ten. Each column adds its digits, plus the carry from the right."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: using an or gate for the sum."
+  },
+  {
+   "id": "m1_2",
+   "text": "One or one gives one, but the sum bit for one plus one must be zero."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: forgetting the final carry. Adding two numbers with two bits each can give a three bit answer."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. Use two full adders to add one zero plus one one. What are the sum bits, and the final carry?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Right column: zero plus one is one, with no carry. Left column: one plus one is zero, carry one."
+  },
+  {
+   "id": "ans2",
+   "text": "So the answer is one zero one. That's two plus three, which is five!"
+  },
+  {
+   "id": "recap",
+   "text": "To recap: the sum is X O R, and the carry is and. A full adder also takes a carry in."
+  },
+  {
+   "id": "recap_2",
+   "text": "Chain them, passing each carry to the left."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Play the free Circuit Lab and Logic Lab games. The link is in the description!"
+  }
+ ]
+}

@@ -1,0 +1,101 @@
+{
+ "title": "Metric Prefixes and Significant Figures for Circuit Lab, Step by Step",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "An answer of zero point zero one nine one four eight amps can lose points. Why? Too many digits, and no prefix. Let's fix both."
+  },
+  {
+   "id": "q",
+   "text": "A nine point zero volt battery drives a four hundred seventy ohm resistor. Find the current, with a metric prefix and the right significant figures."
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Use Ohm's law. Round to the fewest significant figures in the data. Then pick a prefix that makes the number friendly."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one. Metric prefixes step by a thousand. Mega means a million times, and kilo a thousand times."
+  },
+  {
+   "id": "k1_2",
+   "text": "Milli means one thousandth part, micro one millionth part, and nano one billionth part."
+  },
+  {
+   "id": "k2",
+   "text": "To convert, move the decimal three places per step. Four point seven kilohms is four thousand seven hundred ohms."
+  },
+  {
+   "id": "k2_2",
+   "text": "Twenty milliamps is zero point zero two amps."
+  },
+  {
+   "id": "k2b",
+   "text": "And two point two megohms is two million two hundred thousand ohms."
+  },
+  {
+   "id": "k3",
+   "text": "Here's key concept two. Significant figures show how precise a number is. Leading zeros don't count. Zero point zero one nine has two significant figures."
+  },
+  {
+   "id": "k4",
+   "text": "When you multiply or divide, keep as many significant figures as the least precise number. Nine point zero has two."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one. Nine point zero divided by four hundred seventy is zero point zero one nine one four eight, and more digits."
+  },
+  {
+   "id": "s2",
+   "text": "Now for step two. Nine point zero has two significant figures, so round to two. That's zero point zero one nine amps."
+  },
+  {
+   "id": "s3",
+   "text": "Now for step three. Move the decimal three places to get milliamps. Zero point zero one nine amps is nineteen milliamps."
+  },
+  {
+   "id": "why",
+   "text": "Why does this work? An answer can't be more precise than the measurements it came from. Extra digits pretend you know more than you do."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: moving the decimal the wrong way. Going to a smaller unit, like amps to milliamps, the number gets bigger."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: counting leading zeros as significant. In zero point zero one nine, only the one and the nine count."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. Convert zero point zero zero three five amps to milliamps. How many significant figures does it have?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Move the decimal three places to the right. Zero point zero zero three five amps is three point five milliamps."
+  },
+  {
+   "id": "ans2",
+   "text": "Only the three and the five count, so it has two significant figures. Three point five milliamps keeps both."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: prefixes step by a thousand. A smaller unit means a bigger number. Round to the fewest significant figures, then choose a friendly prefix."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Play the free Circuit Lab and Logic Lab games. The link is in the description!"
+  }
+ ]
+}

@@ -1,0 +1,105 @@
+{
+ "title": "The People Behind the Units, Part 2: Faraday, Boole, Hertz, Tesla and Edison",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Volts, amps and ohms honor early scientists. But Circuit Lab also names Hertz and Boole. Let's meet the people who shaped electricity next."
+  },
+  {
+   "id": "q",
+   "text": "Here's what we'll learn. Who discovered induction, turned logic into algebra, proved radio waves are real, and fought the current wars?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our plan. We'll walk along a timeline, then match each name to a discovery or a unit."
+  },
+  {
+   "id": "s1",
+   "text": "In eighteen thirty one, Michael Faraday moved a magnet through a coil of wire, and a current flowed. That's induction, the idea behind every generator."
+  },
+  {
+   "id": "s2",
+   "text": "George Boole wrote about logic as algebra in eighteen forty seven, and in The Laws of Thought in eighteen fifty four."
+  },
+  {
+   "id": "s2_2",
+   "text": "True and false became one and zero."
+  },
+  {
+   "id": "s3",
+   "text": "In nineteen thirty seven, Claude Shannon showed that Boole's algebra describes switch circuits. That idea led to digital computers."
+  },
+  {
+   "id": "s4",
+   "text": "Around eighteen eighty seven, Heinrich Hertz made sparks that sent invisible waves across his lab. He proved electromagnetic waves are real."
+  },
+  {
+   "id": "s5",
+   "text": "The unit of frequency, the hertz, is named for him. One hertz is one cycle per second."
+  },
+  {
+   "id": "s5_2",
+   "text": "Wall power in the United States is sixty hertz."
+  },
+  {
+   "id": "s6",
+   "text": "In the late eighteen hundreds came the current wars. Thomas Edison pushed direct current. Nikola Tesla and George Westinghouse pushed alternating current."
+  },
+  {
+   "id": "s7",
+   "text": "Alternating current won, because transformers can raise its voltage for long power lines. Westinghouse lit the Chicago World's Fair in eighteen ninety three."
+  },
+  {
+   "id": "s8",
+   "text": "And in eighteen ninety six, A C power from Niagara Falls reached the city of Buffalo, more than twenty miles away."
+  },
+  {
+   "id": "why",
+   "text": "Why does this matter? Generators, logic gates, radio, and the power grid all trace back to these people."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: crediting Edison with A C. Edison championed D C. Tesla and Westinghouse championed A C."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: thinking Boole built computers. He invented the algebra. Shannon connected it to circuits almost a century later."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. Match each name: Faraday, Boole, Hertz, and Westinghouse."
+  },
+  {
+   "id": "try_2",
+   "text": "The choices are A C power, induction, the unit of frequency, and logic algebra."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Faraday discovered induction. Boole invented logic algebra."
+  },
+  {
+   "id": "ans2",
+   "text": "Hertz gave his name to the unit of frequency. And Westinghouse championed A C power."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: Faraday, induction. Boole and Shannon, logic. Hertz, radio waves and frequency. Edison, D C. Tesla and Westinghouse, A C."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Play the free Circuit Lab and Logic Lab games. The link is in the description!"
+  }
+ ]
+}

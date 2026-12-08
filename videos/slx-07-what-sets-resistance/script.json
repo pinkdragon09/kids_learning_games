@@ -1,0 +1,109 @@
+{
+ "title": "What Sets Resistance? Length, Thickness, Material and Temperature, Step by Step",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Why are toaster wires made of nichrome, while the wires in your walls are thick copper?"
+  },
+  {
+   "id": "hook_2",
+   "text": "It all comes down to what sets a wire's resistance."
+  },
+  {
+   "id": "q",
+   "text": "Find the resistance of a ten meter copper wire, one square millimeter thick. Then compare a nichrome wire of the same size."
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Resistance is resistivity times length, divided by area. Convert the area to square meters first."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one. Metals conduct because some of their electrons are free to drift. In insulators like rubber, electrons are held tight."
+  },
+  {
+   "id": "k3",
+   "text": "Here's key concept two. A longer wire has more resistance. Double the length, and you double the resistance."
+  },
+  {
+   "id": "k4",
+   "text": "A thicker wire has less resistance. Double the diameter, and the area grows four times, so the resistance drops to a quarter."
+  },
+  {
+   "id": "k5",
+   "text": "And the material matters. Its resistivity, written with the Greek letter rho, says how strongly it resists current."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one. One square millimeter is one millionth of a square meter."
+  },
+  {
+   "id": "s2",
+   "text": "Now for step two. Copper's resistivity is about one point seven times ten to the minus eight ohm meters."
+  },
+  {
+   "id": "s3",
+   "text": "Multiply by ten meters, and divide by one millionth of a square meter. The copper wire is only about zero point one seven ohms."
+  },
+  {
+   "id": "s4",
+   "text": "Now for step three. Nichrome's resistivity is about sixty five times bigger. The same size wire is about eleven ohms."
+  },
+  {
+   "id": "s5",
+   "text": "That's why toasters use nichrome. Its high resistance means the heat is made in the element, not in the copper wires feeding it."
+  },
+  {
+   "id": "why",
+   "text": "Temperature matters too. In hot metal, the atoms jiggle more and get in the electrons' way."
+  },
+  {
+   "id": "why_2",
+   "text": "A glowing bulb filament has over ten times its cold resistance."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: converting square millimeters wrong. One square millimeter is ten to the minus six square meters, not ten to the minus three."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: thinking twice the diameter halves the resistance. Area goes with the diameter squared, so it drops to a quarter."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. A wire has two ohms of resistance."
+  },
+  {
+   "id": "try_2",
+   "text": "A new wire of the same metal is twice as long, and twice the diameter. What's its resistance?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Twice the length doubles it, to four ohms. Twice the diameter means four times the area, so divide by four."
+  },
+  {
+   "id": "ans2",
+   "text": "Four divided by four is one ohm."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: resistance is resistivity times length over area. Longer means more, thicker means less, and hot metal resists more."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Play the free Circuit Lab and Logic Lab games. The link is in the description!"
+  }
+ ]
+}

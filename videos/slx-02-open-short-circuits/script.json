@@ -1,0 +1,125 @@
+{
+ "title": "Open and Short Circuits, Step by Step: Troubleshooting Bulbs With a Voltmeter",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "One bulb in a string of lights goes dark. Did it break open, or short out?"
+  },
+  {
+   "id": "hook_2",
+   "text": "A voltmeter can tell you, and the other bulbs give clues."
+  },
+  {
+   "id": "q",
+   "text": "Three identical bulbs are in series on a six volt battery. One bulb fails. What happens to the others if it opens?"
+  },
+  {
+   "id": "q_2",
+   "text": "What if it shorts?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Replace the broken bulb with what it acts like. An open is a gap. A short is a plain wire."
+  },
+  {
+   "id": "strat1_2",
+   "text": "Then redo the voltages."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one. An open circuit is a break. No current can flow through it, like a bridge with a missing piece."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key concept two. A short circuit is a path with almost no resistance. Current rushes through it and skips the part it goes around."
+  },
+  {
+   "id": "k3",
+   "text": "And key concept three. In series, identical bulbs share the battery's voltage. Three bulbs on six volts get two volts each."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one, the open bulb. The gap stops all current, so every bulb goes out."
+  },
+  {
+   "id": "s2",
+   "text": "A voltmeter across the open bulb reads the full six volts. Across each good bulb it reads zero, because no current flows through them."
+  },
+  {
+   "id": "s3",
+   "text": "Now for step two, the shorted bulb. It acts like a wire. The two good bulbs now share six volts, so each gets three volts."
+  },
+  {
+   "id": "s4",
+   "text": "Power grows with voltage squared. Three over two, squared, is two point two five."
+  },
+  {
+   "id": "s4_2",
+   "text": "So each bulb glows about two and a quarter times as bright!"
+  },
+  {
+   "id": "s5",
+   "text": "Now for step three, the same bulbs in parallel. If one bulb opens, the others still get the full six volts. Nothing changes for them."
+  },
+  {
+   "id": "s6",
+   "text": "But if a parallel bulb shorts, the battery is connected straight across a wire. A huge current flows, the fuse blows, and everything goes out."
+  },
+  {
+   "id": "why",
+   "text": "Why does this work? The whole push of the battery lands across a gap, so an open gets all the voltage."
+  },
+  {
+   "id": "why_2",
+   "text": "A wire has no resistance, so a short gets none."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: expecting zero volts across an open. The voltmeter reads the full battery voltage there. Zero is across the good bulbs."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: thinking a series short is harmless. The remaining bulbs get more voltage, and they can overheat."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. Four identical bulbs are in series on twelve volts. One bulb shorts. What voltage does each remaining bulb get?"
+  },
+  {
+   "id": "try_2",
+   "text": "Brighter or dimmer?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Three bulbs now share twelve volts, so each gets four volts, up from three."
+  },
+  {
+   "id": "ans2",
+   "text": "Four over three, squared, is about one point eight. So each one glows about one point eight times as bright."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: an open is a gap that takes all the voltage. A short is a wire that takes none."
+  },
+  {
+   "id": "recap_2",
+   "text": "Redo the voltages, then compare brightness."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Play the free Circuit Lab and Logic Lab games. The link is in the description!"
+  }
+ ]
+}

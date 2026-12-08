@@ -1,0 +1,121 @@
+{
+ "title": "Batteries, Step by Step: Series vs Parallel Cells, mAh, and USB Charging Time",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A phone charger label says five volts, two amps. Your phone's battery says three thousand milliamp hours. How long will it take to charge?"
+  },
+  {
+   "id": "q",
+   "text": "The battery holds three thousand milliamp hours at three point seven volts. The charger gives five volts at two amps."
+  },
+  {
+   "id": "q_2",
+   "text": "About how long does charging take?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Turn the battery into energy, in watt hours. Turn the charger into power, in watts. Then divide, and allow for losses."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one. A cell is two different metals in an electrolyte."
+  },
+  {
+   "id": "k1_2",
+   "text": "A lemon with copper and zinc strips makes about zero point nine volts."
+  },
+  {
+   "id": "k2",
+   "text": "Cells in series add their voltages. Three lemons make about two point seven volts. That's enough to light a red LED, which needs about two."
+  },
+  {
+   "id": "k3",
+   "text": "Here's key concept two. Cells in parallel keep the same voltage, but add their capacity."
+  },
+  {
+   "id": "k3_2",
+   "text": "Capacity says how long a battery lasts, and we measure it in milliamp hours."
+  },
+  {
+   "id": "k4",
+   "text": "Take four double A cells, each one point five volts and two thousand milliamp hours. In series, six volts. In parallel, eight thousand milliamp hours."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one. Three thousand milliamp hours is three amp hours."
+  },
+  {
+   "id": "s1_2",
+   "text": "Times three point seven volts, that's eleven point one watt hours of energy."
+  },
+  {
+   "id": "s2",
+   "text": "Now for step two. The charger's power is volts times amps. Five times two is ten watts."
+  },
+  {
+   "id": "s3",
+   "text": "Now for step three. Eleven point one watt hours, divided by ten watts, is about one point one hours. That's with a perfect charger."
+  },
+  {
+   "id": "s4",
+   "text": "Real charging wastes some energy as heat. At eighty percent, only eight watts reach the battery."
+  },
+  {
+   "id": "s4_2",
+   "text": "Eleven point one over eight is about one point four hours."
+  },
+  {
+   "id": "why",
+   "text": "Why does this work? Watt hours measure energy, and watts measure how fast it flows."
+  },
+  {
+   "id": "why_2",
+   "text": "Energy divided by rate gives time, like miles divided by speed."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: dividing milliamp hours by the charger's amps. The battery and charger use different voltages, so compare energy instead."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: thinking parallel cells raise the voltage. Parallel adds capacity. Only series adds voltage."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. A tablet battery holds six thousand milliamp hours at three point seven volts. The charger gives five volts at three amps."
+  },
+  {
+   "id": "try_2",
+   "text": "About how long?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Six amp hours times three point seven is twenty two point two watt hours. The charger gives five times three, which is fifteen watts."
+  },
+  {
+   "id": "ans2",
+   "text": "Twenty two point two over fifteen is about one and a half hours. At eighty percent, that's twelve watts, so about one point nine hours."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: series adds volts, and parallel adds capacity. Energy is amp hours times volts. Divide by the charger's watts, then allow for losses."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Play the free Circuit Lab and Logic Lab games. The link is in the description!"
+  }
+ ]
+}
