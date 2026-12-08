@@ -1,0 +1,89 @@
+{
+ "title": "Black, Brown, or White? Recessive Epistasis in Mice",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Two black mice have sixty four babies. Some are black, some are brown, and some are pure white! How many of each should we expect?"
+  },
+  {
+   "id": "q",
+   "text": "Here are the genes. Big B makes black fur, little b makes brown. A second gene, big C, lets the color form at all. Little c, little c mice are white. Both parents are big B little b, big C little c."
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. We start with the normal nine, three, three, one dihybrid pattern. Then check which groups the second gene turns white, and regroup them."
+  },
+  {
+   "id": "k1",
+   "text": "Key concept one. Crossing two double heterozygotes gives four groups, in the ratio nine to three to three to one."
+  },
+  {
+   "id": "k2",
+   "text": "Key concept two. Epistasis means one gene hides the effect of another gene."
+  },
+  {
+   "id": "k3",
+   "text": "Here's key concept three. In recessive epistasis, two recessive copies of one gene mask the other gene completely."
+  },
+  {
+   "id": "s1",
+   "text": "Step one. Write the four groups. Nine with big B and big C. Three that are little b little b with big C. Three with big B that are little c little c. And one that is recessive for both."
+  },
+  {
+   "id": "s2",
+   "text": "Now for step two. We apply the C gene. Any mouse with little c, little c is white. So the group of three, and the group of one, both turn white."
+  },
+  {
+   "id": "s3",
+   "text": "Step three. Regroup. Nine black, three brown, and three plus one, four white. That's nine to three to four."
+  },
+  {
+   "id": "s4",
+   "text": "Step four. Scale to sixty four pups. Sixty four divided by sixteen is four. So thirty six black, twelve brown, and sixteen white."
+  },
+  {
+   "id": "s5",
+   "text": "Bonus question. Of the white mice, what fraction are recessive for both genes? One part out of four white parts. One fourth."
+  },
+  {
+   "id": "why",
+   "text": "Why does this happen? Making fur color is a pathway. If the first step is broken, it doesn't matter which color the second gene would have made."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: expecting four colors in a nine to three to three to one ratio. Epistasis merges two groups. The total is still sixteen, but there are only three colors."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. A black mouse, big B little b, big C little c, is crossed with a white mouse that is little b little b, little c little c. What ratio of colors do you expect?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "The white parent only gives little b, little c. The black parent gives four kinds of gametes equally. So one baby type is black, one is brown, and two have little c, little c, so they're white."
+  },
+  {
+   "id": "ans2",
+   "text": "One black, to one brown, to two white."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: start from nine to three to three to one, let the masking gene repaint its groups, then regroup and scale."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Gene Lab, our free interactive heredity tutorial. The link is in the description!"
+  }
+ ]
+}

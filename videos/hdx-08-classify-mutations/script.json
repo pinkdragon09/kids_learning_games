@@ -1,0 +1,89 @@
+{
+ "title": "Silent, Missense, Nonsense, or Frameshift? Classify Five Mutations",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "One letter can change everything, or nothing at all. Let's classify five mutations in the same gene, and see what each one does to the protein."
+  },
+  {
+   "id": "q",
+   "text": "The normal messenger RNA is A U G, G A A, U G G, C A U, U A A. That codes methionine, glutamic acid, tryptophan, histidine, then stop."
+  },
+  {
+   "id": "strat1",
+   "text": "Our strategy: line up the codons, make the change, re read the codons from the start, and compare the new protein with the old one."
+  },
+  {
+   "id": "k1",
+   "text": "Key concept one. A substitution swaps one base. It can be silent, with the same amino acid. Missense, with a different amino acid. Or nonsense, with an early stop."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key concept two. Inserting or deleting bases shifts the reading frame, unless the number is a multiple of three."
+  },
+  {
+   "id": "k3",
+   "text": "Key concept three. The genetic code is redundant. Several codons can code the same amino acid. That's why silent mutations exist."
+  },
+  {
+   "id": "s1",
+   "text": "Mutation one. G A A becomes G A G. Both are glutamic acid. The protein doesn't change. Silent."
+  },
+  {
+   "id": "s2",
+   "text": "Mutation two. G A A becomes G U A. That's valine instead of glutamic acid. Missense. The same kind of swap causes sickle cell anemia."
+  },
+  {
+   "id": "s3",
+   "text": "Mutation three. U G G becomes U G A. That's a stop codon. The protein ends early, after just two amino acids. Nonsense."
+  },
+  {
+   "id": "s4",
+   "text": "Mutation four. Delete the first G of the second codon. Now every codon after it shifts. A A U, G G C, A U U. Asparagine, glycine, isoleucine. Frameshift."
+  },
+  {
+   "id": "s5",
+   "text": "Mutation five. Delete all three bases, G A A. The frame stays in step. We just lose one amino acid. Methionine, tryptophan, histidine."
+  },
+  {
+   "id": "why",
+   "text": "So which one is usually the worst? The frameshift or the nonsense, because everything after the change is lost or scrambled."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: calling every deletion a frameshift. Deleting three bases removes one codon, and the frame stays the same."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. Insert one A right after the start codon. What happens to the protein?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "The messenger RNA becomes A U G, A G A, A U G, G C A, U U A, and so on."
+  },
+  {
+   "id": "ans2",
+   "text": "Methionine, arginine, methionine, alanine, leucine. Every codon after the insertion changes. It's a frameshift."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: substitutions can be silent, missense, or nonsense. Insertions and deletions shift the frame, unless they come in threes."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Gene Lab, our free interactive heredity tutorial. The link is in the description!"
+  }
+ ]
+}

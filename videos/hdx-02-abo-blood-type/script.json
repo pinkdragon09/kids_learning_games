@@ -1,0 +1,97 @@
+{
+ "title": "Blood Type Detective: An O Baby From A and B Parents",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A mom with type A blood and a dad with type B blood have a baby with type O blood. Is that even possible? And what's the chance their next baby is type AB?"
+  },
+  {
+   "id": "q",
+   "text": "Our questions. What are the parents' genotypes? What is the chance the next child is type AB? And what is the chance the next two children are both type O?"
+  },
+  {
+   "id": "strat1",
+   "text": "Our strategy: work backward from the baby to find the parents' hidden alleles. Then work forward with a Punnett square."
+  },
+  {
+   "id": "k1",
+   "text": "Key concept one. The ABO gene has three alleles. Big I A, big I B, and little i."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key concept two. Big I A and big I B are codominant. If you have both, both show, and you are type AB."
+  },
+  {
+   "id": "k3",
+   "text": "Key concept three. Little i is recessive. Type O means little i, little i. But type A can be big I A, big I A, or big I A, little i."
+  },
+  {
+   "id": "s1",
+   "text": "Step one. Work backward. The type O baby is little i, little i. It got one little i from each parent."
+  },
+  {
+   "id": "s2",
+   "text": "So mom is big I A, little i. And dad is big I B, little i. Each one is hiding a little i."
+  },
+  {
+   "id": "s3",
+   "text": "Step two. Draw the Punnett square. Mom's alleles go across the top, and dad's go down the side."
+  },
+  {
+   "id": "s4",
+   "text": "Fill it in. Big I A, big I B is type AB. Big I B, little i is type B. Big I A, little i is type A. And little i, little i is type O."
+  },
+  {
+   "id": "s5",
+   "text": "Four different blood types, one box each. So the chance of type AB is one fourth."
+  },
+  {
+   "id": "s6",
+   "text": "Now for step three. What is the chance the next two children are both type O? Each birth is independent, so multiply. One fourth times one fourth is one sixteenth."
+  },
+  {
+   "id": "why",
+   "text": "Why does this work? Each child gets a fresh, random allele from each parent. Earlier children don't change the odds for the next one."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking type A plus type B can never make type O. It can, if both parents carry a hidden little i."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: thinking that after one O baby, the next can't be O. Each child is a brand new coin flip."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. A mother with type AB blood and a father with type O blood. Which blood types can their children have, and with what chances?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Mom gives big I A or big I B. Dad can only give little i. So the children are big I A, little i, or big I B, little i."
+  },
+  {
+   "id": "ans2",
+   "text": "That's type A or type B, one half each. They can never be type AB, or type O!"
+  },
+  {
+   "id": "recap",
+   "text": "To recap: an O child reveals hidden little i alleles in both parents. Then a Punnett square gives the odds, and independent births multiply."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Gene Lab, our free interactive heredity tutorial. The link is in the description!"
+  }
+ ]
+}

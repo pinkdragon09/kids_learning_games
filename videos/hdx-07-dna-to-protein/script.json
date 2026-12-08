@@ -1,0 +1,93 @@
+{
+ "title": "From DNA to Protein: Read the Strands in the Right Direction",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Here is a stretch of DNA. Can you turn it into a protein? The trick is reading the strands in the right direction."
+  },
+  {
+   "id": "q",
+   "text": "The template strand reads three prime, T A C, G G A, C T T, A T T, five prime. Find the messenger RNA, the coding strand, the amino acids, and the anticodon for the second codon."
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. We pair up every base, keep the strands antiparallel, split the messenger RNA into codons, then look each codon up in the table."
+  },
+  {
+   "id": "k1",
+   "text": "Key concept one. Base pairing. In DNA, A pairs with T, and G pairs with C. In RNA, U takes the place of T."
+  },
+  {
+   "id": "k2",
+   "text": "Key concept two. Strands are antiparallel. If one runs three prime to five prime, its partner runs five prime to three prime."
+  },
+  {
+   "id": "k3",
+   "text": "Key concept three. RNA polymerase reads the template three prime to five prime, and builds the RNA five prime to three prime."
+  },
+  {
+   "id": "s1",
+   "text": "Step one. Pair each template base. T pairs with A, A with U, C with G. The messenger RNA is five prime, A U G, C C U, G A A, U A A, three prime."
+  },
+  {
+   "id": "s2",
+   "text": "Now for step two. The coding strand matches the messenger RNA, but with T instead of U. Five prime, A T G, C C T, G A A, T A A, three prime."
+  },
+  {
+   "id": "s3",
+   "text": "Step three. Read the codons from the five prime end. A U G is methionine, the start codon."
+  },
+  {
+   "id": "s4",
+   "text": "C C U is proline. G A A is glutamic acid. And U A A is a stop codon."
+  },
+  {
+   "id": "s5",
+   "text": "So the peptide is methionine, proline, glutamic acid. Three amino acids."
+  },
+  {
+   "id": "s6",
+   "text": "Now for step four. The anticodon for C C U pairs with it antiparallel. It is three prime, G G A, five prime."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: writing the RNA in the same direction as the template. They are antiparallel, so the ends flip."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: putting T in RNA. RNA uses U."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. The template strand is three prime, T A C, A A A, C C G, A C T, five prime. What's the peptide?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "The messenger RNA starts at the five prime end. First, A U G. Then, U U U. Then, G G C. And last, U G A."
+  },
+  {
+   "id": "ans2",
+   "text": "Methionine, phenylalanine, glycine, then stop."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: pair the bases, keep the strands antiparallel, read codons from the five prime end, and stop at the stop codon."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Gene Lab, our free interactive heredity tutorial. The link is in the description!"
+  }
+ ]
+}

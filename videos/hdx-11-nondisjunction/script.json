@@ -1,0 +1,93 @@
+{
+ "title": "Nondisjunction: Was It Meiosis I or Meiosis II? Count the Chromosomes",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A boy is born with two X chromosomes and one Y. Forty seven chromosomes in all. If the extra one came from his father, did the mistake happen in meiosis one, or meiosis two? Let's find out."
+  },
+  {
+   "id": "q",
+   "text": "First, we'll use a simple cell with four chromosomes, in two pairs. We'll follow a mistake in meiosis one, then in meiosis two, and count the chromosomes in each gamete."
+  },
+  {
+   "id": "strat1",
+   "text": "Our strategy: draw the chromosomes through each division. Track what separates at each step. Then compare the gametes."
+  },
+  {
+   "id": "k1",
+   "text": "Key concept one. In meiosis one, the homologous pairs separate. In meiosis two, the sister chromatids separate."
+  },
+  {
+   "id": "k2",
+   "text": "Key concept two. Nondisjunction is when a pair, or a set of sisters, fails to separate, and both move to the same side."
+  },
+  {
+   "id": "k3",
+   "text": "Key concept three. A gamete with one extra chromosome, joined with a normal gamete, makes a trisomy. One missing makes a monosomy."
+  },
+  {
+   "id": "s1",
+   "text": "Step one. Nondisjunction in meiosis one. One pair goes to the same side. One cell gets three chromosomes, and the other gets just one."
+  },
+  {
+   "id": "s2",
+   "text": "After meiosis two, all four gametes are abnormal. Two have three chromosomes, and two have only one."
+  },
+  {
+   "id": "s3",
+   "text": "Step two. Nondisjunction in meiosis two. Meiosis one is normal. But in one cell, two sisters stay together."
+  },
+  {
+   "id": "s4",
+   "text": "So here is the result: two normal gametes with two chromosomes, one with three, and one with one. Only half are abnormal."
+  },
+  {
+   "id": "s5",
+   "text": "Step three. The X X Y boy. Say the egg gave one X. Then the sperm carried both an X and a Y."
+  },
+  {
+   "id": "s6",
+   "text": "X and Y are a homologous pair. They separate in meiosis one. So a sperm with both means the father's meiosis one went wrong."
+  },
+  {
+   "id": "why",
+   "text": "Remember, meiosis two only separates sisters. A mistake there would give two X's, or two Y's, but never an X and a Y together."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking nondisjunction always makes just one bad gamete. In meiosis one, all four gametes are affected."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. A boy has forty seven chromosomes, X Y Y. The extra Y came from his father. Which meiotic division failed?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "The sperm carried two Y chromosomes. Those are the two sister chromatids of one Y."
+  },
+  {
+   "id": "ans2",
+   "text": "Sisters separate in meiosis two. So the error was in the father's meiosis two."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: pairs split in meiosis one, and sisters split in meiosis two. Look at what traveled together, and you can tell where it went wrong."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Gene Lab, our free interactive heredity tutorial. The link is in the description!"
+  }
+ ]
+}

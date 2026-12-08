@@ -1,0 +1,89 @@
+{
+ "title": "Two White Flowers Make Purple? The Complementation Test",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Cross two white flowers, and get all purple babies! It sounds like magic. But it tells scientists something very important about genes."
+  },
+  {
+   "id": "q",
+   "text": "A plant normally has purple flowers. Scientists find three white mutants, W one, W two, and W three. Each white color is recessive. W one crossed with W two gives purple. W one with W three gives white. W two with W three gives purple. How many genes are broken?"
+  },
+  {
+   "id": "strat1",
+   "text": "Our strategy: think of purple color as a pathway that needs every gene working. Then read each cross as a test. Purple babies mean different genes. White babies mean the same gene."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one. Purple pigment is made in steps. Each step needs an enzyme, made by a different gene."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key concept two. A recessive mutant needs two broken copies to show. One working copy is enough."
+  },
+  {
+   "id": "k3",
+   "text": "Key concept three. Complementation. If two mutants are broken in different genes, each parent supplies the working copy the other one lacks."
+  },
+  {
+   "id": "s1",
+   "text": "Step one. W one times W two gives purple. They complement, so they are broken in different genes."
+  },
+  {
+   "id": "s2",
+   "text": "Let's write it out. W one is little a little a, big B big B. W two is big A big A, little b little b. Their babies are big A little a, big B little b. Both steps work. Purple!"
+  },
+  {
+   "id": "s3",
+   "text": "Step two. W one times W three gives white. No complementation. So W three is broken in the same gene as W one."
+  },
+  {
+   "id": "s4",
+   "text": "Step three. W two times W three gives purple. Different genes, which agrees."
+  },
+  {
+   "id": "s5",
+   "text": "So there are two groups. W one and W three share one gene, and W two has the other. Two genes."
+  },
+  {
+   "id": "s6",
+   "text": "Bonus. Self cross the purple babies. Only plants with at least one big A and one big B are purple. Nine out of sixteen. The other seven are white. Nine to seven."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking purple babies mean the mutations repaired each other. Purple means different genes, each covered by a good copy from the other parent."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. Four white mutants. M one crossed with M two gives white. Every other pair gives purple. How many genes are involved?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "M one and M two fail to complement, so they share a gene. M three and M four complement with everyone."
+  },
+  {
+   "id": "ans2",
+   "text": "So the groups are M one and M two, then M three, then M four. Three genes."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: in a complementation test, purple babies mean different genes, and white babies mean the same gene. Count the groups to count the genes."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Gene Lab, our free interactive heredity tutorial. The link is in the description!"
+  }
+ ]
+}

@@ -1,0 +1,141 @@
+{
+ "title": "Chi-Square on a Dihybrid Cross: Do the Data Fit 9:3:3:1? Step by Step",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "You cross two pea plants and count one hundred sixty babies. The numbers aren't exactly nine to three to three to one."
+  },
+  {
+   "id": "hook_2",
+   "text": "Is that just chance, or is the hypothesis wrong?"
+  },
+  {
+   "id": "q",
+   "text": "You counted ninety six round yellow, twenty eight round green, thirty wrinkled yellow, and six wrinkled green."
+  },
+  {
+   "id": "q_2",
+   "text": "Do these data fit a nine, three, three, one ratio?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Find the expected counts. Compare each count with its expected value, using the kai square formula. Then check the critical value."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one. Real counts are never perfect. Flip a coin a hundred times, and you rarely get exactly fifty heads."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key concept two. For each group, take observed minus expected, square it, and divide by expected. Add them all up. That's chi square."
+  },
+  {
+   "id": "k3",
+   "text": "And key concept three. Degrees of freedom are the number of groups minus one. Here, four groups give three degrees of freedom."
+  },
+  {
+   "id": "k4",
+   "text": "If chi square is below the critical value, the differences could just be chance."
+  },
+  {
+   "id": "k4_2",
+   "text": "At the five percent level, with three degrees of freedom, the critical value is seven point eight one five."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one, the expected counts. Nine sixteenths of one sixty is ninety. Three sixteenths is thirty, twice. And one sixteenth is ten."
+  },
+  {
+   "id": "s2",
+   "text": "Now for step two. Round yellow: ninety six minus ninety is six. Six squared is thirty six. Thirty six over ninety is zero point four."
+  },
+  {
+   "id": "s3",
+   "text": "Round green: twenty eight minus thirty is minus two. Squared, that's four. Four over thirty is about zero point one three."
+  },
+  {
+   "id": "s4",
+   "text": "Wrinkled yellow is exactly thirty, so it adds zero. Wrinkled green: six minus ten is minus four. Sixteen over ten is one point six."
+  },
+  {
+   "id": "s5",
+   "text": "Now for step three, add them up."
+  },
+  {
+   "id": "s5_2",
+   "text": "Zero point four, plus zero point one three, plus zero, plus one point six, is about two point one three."
+  },
+  {
+   "id": "s6",
+   "text": "Two point one three is less than seven point eight one five. So the differences are small enough to be chance."
+  },
+  {
+   "id": "s6_2",
+   "text": "The data fit nine three three one."
+  },
+  {
+   "id": "why",
+   "text": "Why divide by the expected count? Being off by four matters more when you expected ten than when you expected ninety."
+  },
+  {
+   "id": "why_2",
+   "text": "Dividing scales each difference to its group."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: using percentages instead of actual counts. Kai square only works with the real numbers you counted."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: forgetting to square. Without squaring, the pluses and minuses would cancel out."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. A cross gives one hundred babies: eighty four tall, and sixteen short. Do they fit three to one?"
+  },
+  {
+   "id": "try_2",
+   "text": "For one degree of freedom, the critical value is three point eight four one."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Expected is seventy five tall and twenty five short. Nine squared over seventy five is one point zero eight."
+  },
+  {
+   "id": "ans1_2",
+   "text": "Nine squared over twenty five is three point two four."
+  },
+  {
+   "id": "ans2",
+   "text": "The total is four point three two. That's more than three point eight four one, so we reject the three to one hypothesis."
+  },
+  {
+   "id": "ans2_2",
+   "text": "Something else is going on."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: find the expected counts, then add up observed minus expected, squared, over expected."
+  },
+  {
+   "id": "recap_2",
+   "text": "Compare with the critical value for groups minus one degrees of freedom."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Gene Lab, our free interactive heredity tutorial. The link is in the description!"
+  }
+ ]
+}

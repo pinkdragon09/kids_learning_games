@@ -1,0 +1,97 @@
+{
+ "title": "Pedigree Detective: Rule Out Every Pattern, Then Find the Odds",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Two healthy parents have a daughter with a rare trait. Their healthy younger daughter marries a man who is a known carrier. What's the chance their baby has the trait? Let's be pedigree detectives."
+  },
+  {
+   "id": "q",
+   "text": "Here is the family. In generation one, two unaffected parents. In generation two, an unaffected son, an affected daughter, and an unaffected daughter who marries a carrier."
+  },
+  {
+   "id": "strat1",
+   "text": "Our strategy: test all four inheritance patterns, and rule out the ones that break a rule. Then use what's left to find each person's genotype, and multiply the chances."
+  },
+  {
+   "id": "k1",
+   "text": "Key concept one. A dominant trait can't appear in a child unless a parent has it."
+  },
+  {
+   "id": "k2",
+   "text": "Key concept two. For an X linked recessive trait, an affected daughter must have an affected father."
+  },
+  {
+   "id": "k3",
+   "text": "Here's key concept three. If we know someone does not have the trait, we cross out the impossible genotypes before computing chances."
+  },
+  {
+   "id": "s1",
+   "text": "Step one. Could it be autosomal dominant? The affected daughter has two unaffected parents. Ruled out."
+  },
+  {
+   "id": "s2",
+   "text": "X linked dominant? That also needs an affected parent. Ruled out."
+  },
+  {
+   "id": "s3",
+   "text": "X linked recessive? The affected daughter's father is unaffected. He can't give her a broken X. Ruled out."
+  },
+  {
+   "id": "s4",
+   "text": "That leaves autosomal recessive. The affected daughter is little a little a, so both parents are carriers, big A little a."
+  },
+  {
+   "id": "s5",
+   "text": "Step two. The healthy sister. A carrier cross gives big A big A, two big A little a, and little a little a. She is healthy, so cross out little a little a. Two of the three remaining boxes are carriers. Two thirds."
+  },
+  {
+   "id": "s6",
+   "text": "Step three. Her baby is affected only if she is a carrier, and she passes little a, and her husband passes little a. Two thirds, times one half, times one half."
+  },
+  {
+   "id": "s7",
+   "text": "That's two out of twelve, which is one sixth."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: saying the sister is a carrier with chance one half. Once we know she's healthy, only three boxes remain, and two are carriers."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: forgetting to multiply by her chance of being a carrier at all."
+  },
+  {
+   "id": "try",
+   "text": "Here is one for you to try. Suppose the healthy sister married a man who has the trait. What's the chance their baby has it?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "He is little a little a, so he always passes little a. She is a carrier two thirds of the time, and then passes little a half the time."
+  },
+  {
+   "id": "ans2",
+   "text": "Two thirds times one half. One third."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: rule out patterns using the family's clues, cross out impossible genotypes, then multiply the chances along the chain."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Gene Lab, our free interactive heredity tutorial. The link is in the description!"
+  }
+ ]
+}

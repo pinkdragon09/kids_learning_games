@@ -1,0 +1,93 @@
+{
+ "title": "The Lac Operon Switch: Predict Four Mutants",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Here's something cool: bacteria are thrifty. They only make the enzymes to digest lactose when lactose is around. How does a gene know when to switch on? And what happens when the switch breaks?"
+  },
+  {
+   "id": "q",
+   "text": "We'll predict whether the lac genes are on or off, with and without lactose, for normal cells and for four kinds of mutants."
+  },
+  {
+   "id": "strat1",
+   "text": "Our strategy: learn what each part does. Then, for each mutant, ask one question. Can the repressor sit on the operator, and block RNA polymerase?"
+  },
+  {
+   "id": "k1",
+   "text": "Key concept one. The operon has a promoter, where RNA polymerase binds, an operator, and the genes for digesting lactose."
+  },
+  {
+   "id": "k2",
+   "text": "Key concept two. A repressor protein binds the operator and blocks RNA polymerase. The genes are off."
+  },
+  {
+   "id": "k3",
+   "text": "Key concept three. Lactose acts as an inducer. It binds the repressor and changes its shape, so it falls off the operator. The genes turn on."
+  },
+  {
+   "id": "s1",
+   "text": "Normal cells. With no lactose, the repressor blocks the operator. Off. With lactose, the repressor lets go. On."
+  },
+  {
+   "id": "s2",
+   "text": "Now for mutant number one. The operator is changed, so the repressor can't bind. Nothing can block RNA polymerase. On, with or without lactose."
+  },
+  {
+   "id": "s3",
+   "text": "Next, mutant number two. The repressor gene is deleted. No repressor at all. Again, always on."
+  },
+  {
+   "id": "s4",
+   "text": "Next comes the third mutant. A repressor that can't bind lactose. It stays stuck on the operator. Always off, even with lactose."
+  },
+  {
+   "id": "s5",
+   "text": "And finally, the fourth mutant. The promoter is broken, so RNA polymerase can't bind. Always off."
+  },
+  {
+   "id": "why",
+   "text": "This is negative control. The repressor's job is to say no. Lactose takes the no away."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking lactose binds to the operator, or to the DNA. Lactose binds the repressor protein."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: mixing up the promoter and the operator. The promoter is where RNA polymerase lands. The operator is where the repressor sits."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. A cell has a repressor that can't bind the operator, but everything else is normal. Without lactose, are the genes on or off?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "If the repressor can't grab the operator, nothing blocks RNA polymerase."
+  },
+  {
+   "id": "ans2",
+   "text": "So the genes are on, even without lactose. Just like having no repressor at all."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: the repressor sits on the operator to block transcription, and lactose pulls it off. To predict a mutant, ask whether the repressor can still block RNA polymerase."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Gene Lab, our free interactive heredity tutorial. The link is in the description!"
+  }
+ ]
+}

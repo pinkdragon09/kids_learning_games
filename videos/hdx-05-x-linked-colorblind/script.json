@@ -1,0 +1,97 @@
+{
+ "title": "Color Blindness in the Family: X-Linked Odds, Step by Step",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A woman with normal vision has a color blind father. She marries a man with normal vision. Could their children be color blind?"
+  },
+  {
+   "id": "q",
+   "text": "We'll find her genotype, the chance that a son is color blind, the chance that their next child is a color blind son, and the chance that a daughter is color blind."
+  },
+  {
+   "id": "strat1",
+   "text": "Our strategy: track the X chromosomes. Find the mother's genotype from her father, then make a Punnett square with X and Y."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one. Red green color blindness is X linked recessive. The gene sits on the X chromosome."
+  },
+  {
+   "id": "k2",
+   "text": "Key concept two. Females have two X chromosomes, so one normal copy covers a broken one. Males have only one X, so a single broken copy shows."
+  },
+  {
+   "id": "k3",
+   "text": "Key concept three. A father gives his X to every daughter, and his Y to every son. Sons get their X from their mother."
+  },
+  {
+   "id": "s1",
+   "text": "Step one. Her father is color blind. He gave her his broken X. She has normal vision, so her other X is normal. She is a carrier."
+  },
+  {
+   "id": "s2",
+   "text": "Her husband has normal vision. A normal X, and a Y."
+  },
+  {
+   "id": "s3",
+   "text": "Step two. The Punnett square. Mom's two X chromosomes go across the top. Dad's X and Y go down the side."
+  },
+  {
+   "id": "s4",
+   "text": "The daughters all get dad's normal X. So they all have normal vision. The chance a daughter is color blind is zero."
+  },
+  {
+   "id": "s5",
+   "text": "The sons get a normal X or a broken X from mom. So the chance a son is color blind is one half."
+  },
+  {
+   "id": "s6",
+   "text": "But the chance their next child is a color blind son is one box out of four. One fourth."
+  },
+  {
+   "id": "why",
+   "text": "Why the difference? Asking about a son means we already know it's a boy. Asking about the next child also includes the chance of having a boy."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking a son can inherit color blindness from his father. A father passes his Y to sons, never his X."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: mixing up one half and one fourth. Read carefully. Is the question about a son, or about any child?"
+  },
+  {
+   "id": "try",
+   "text": "Your turn. A color blind man marries a carrier woman. What fraction of their daughters will be color blind? And what's the chance any child is color blind?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Dad gives his broken X to every daughter. Mom gives a broken X half the time. So half the daughters are color blind!"
+  },
+  {
+   "id": "ans2",
+   "text": "Sons get mom's X, so half the sons are color blind too. Overall, one half of all children."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: track the X chromosomes. Sons get their X from mom. And read whether the question is about a son, or about any child."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Gene Lab, our free interactive heredity tutorial. The link is in the description!"
+  }
+ ]
+}

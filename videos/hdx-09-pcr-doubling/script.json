@@ -1,0 +1,97 @@
+{
+ "title": "PCR by the Numbers: How Many Cycles to a Million Copies?",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A crime lab has only five copies of a DNA sample. That's far too little to study. P C R can turn it into millions. But how many cycles does it take?"
+  },
+  {
+   "id": "q",
+   "text": "Starting with five copies, and assuming perfect doubling, how many copies are there after ten cycles? And how many cycles until we pass one million?"
+  },
+  {
+   "id": "strat1",
+   "text": "Our strategy: understand one cycle, notice that every cycle doubles the DNA, then use powers of two."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one: denaturation. Heat to about ninety five degrees Celsius, and the two DNA strands separate."
+  },
+  {
+   "id": "k2",
+   "text": "Key concept two. Annealing. Cool to about fifty five degrees, so short primers stick to each strand."
+  },
+  {
+   "id": "k3",
+   "text": "Key concept three. Extension. At seventy two degrees, Taq polymerase adds nucleotides to the primers, building new strands five prime to three prime."
+  },
+  {
+   "id": "s1",
+   "text": "Step one. One cycle copies every strand, so the number of DNA molecules doubles."
+  },
+  {
+   "id": "s2",
+   "text": "Step two. After n cycles, the copies equal the starting number, times two to the n."
+  },
+  {
+   "id": "s3",
+   "text": "After ten cycles, that's five times two to the tenth. Two to the tenth is one thousand twenty four. So, five thousand one hundred twenty copies."
+  },
+  {
+   "id": "s4",
+   "text": "Step three. To reach one million, divide by five. We need two to the n to be at least two hundred thousand."
+  },
+  {
+   "id": "s5",
+   "text": "Two to the seventeenth is about one hundred thirty one thousand. Not enough. Two to the eighteenth is about two hundred sixty two thousand. Eighteen cycles!"
+  },
+  {
+   "id": "s6",
+   "text": "Check. Five times two hundred sixty two thousand is about one point three million."
+  },
+  {
+   "id": "why",
+   "text": "Why Taq polymerase? It comes from bacteria that live in hot springs, so it survives the ninety five degree steps in every cycle."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: adding instead of doubling. Ten cycles is not five plus twenty. It's five times one thousand twenty four."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: thinking P C R needs helicase to unzip the DNA. In P C R, heat separates the strands instead."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. Start with three copies. How many copies are there after twelve cycles?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Two to the twelfth is four thousand ninety six."
+  },
+  {
+   "id": "ans2",
+   "text": "Three times four thousand ninety six is twelve thousand two hundred eighty eight copies."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: each P C R cycle is denature, anneal, extend, and it doubles the DNA. Copies equal the start, times two to the n."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Gene Lab, our free interactive heredity tutorial. The link is in the description!"
+  }
+ ]
+}

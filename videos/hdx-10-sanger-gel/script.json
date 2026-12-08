@@ -1,0 +1,93 @@
+{
+ "title": "Read a Sanger Sequencing Gel, Then Find the Template",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "This gel holds a secret DNA sequence. Four lanes, and a ladder of bands. Can you read it? Let's decode a Sanger sequencing gel."
+  },
+  {
+   "id": "q",
+   "text": "In this gel, each lane got a different stopper: A, C, G, or T. Read the new strand, then write the template strand it was copied from."
+  },
+  {
+   "id": "strat1",
+   "text": "Our strategy: understand why each band stops where it does. Then read from the bottom, the shortest band, up to the top. Finally, pair the bases to get the template."
+  },
+  {
+   "id": "k1",
+   "text": "Key concept one. Sanger sequencing copies DNA like P C R, but with just one primer, plus a few special dideoxy nucleotides."
+  },
+  {
+   "id": "k2",
+   "text": "Key concept two. A dideoxy nucleotide is missing the three prime O H group. Once it's added, the strand can't grow any longer. It stops."
+  },
+  {
+   "id": "k3",
+   "text": "Here's key concept three. In a gel, shorter pieces travel farther. So the bottom band is the first base after the primer."
+  },
+  {
+   "id": "s1",
+   "text": "Step one. Find the lowest band. It's in the G lane. So the first base is G."
+  },
+  {
+   "id": "s2",
+   "text": "Now move up, one band at a time. A, then T, then T, then C, then A, then G."
+  },
+  {
+   "id": "s3",
+   "text": "So the new strand reads five prime, G A T T C A G, three prime."
+  },
+  {
+   "id": "s4",
+   "text": "Step two. The template pairs with it, antiparallel. G pairs with C, and A pairs with T. The template is three prime, C T A A G T C, five prime."
+  },
+  {
+   "id": "s5",
+   "text": "Written five prime to three prime, that's C T G A A T C."
+  },
+  {
+   "id": "why",
+   "text": "Why read it bottom to top? Polymerase always adds to the three prime end. So each longer piece is one base further along the strand."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: reading the gel from the top down. That gives the sequence backward."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: reporting the new strand when the question asks for the template."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. The bands from bottom to top are in lanes T, G, C, A, A. What is the new strand? And what is the template, written five prime to three prime?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "The new strand is five prime, T G C A A, three prime."
+  },
+  {
+   "id": "ans2",
+   "text": "The template pairs as three prime, A C G T T, five prime. Written five prime to three prime, that's T T G C A."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: each band ends with a dideoxy stopper. Read from the bottom up, then pair antiparallel to get the template."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Gene Lab, our free interactive heredity tutorial. The link is in the description!"
+  }
+ ]
+}

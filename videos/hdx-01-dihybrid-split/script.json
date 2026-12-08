@@ -1,0 +1,101 @@
+{
+ "title": "Split the Cross: Dihybrid Odds Without a 16-Box Square",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A pea plant that is round and yellow is crossed with one that is round and green. What fraction of the babies are round and green? You could draw a giant Punnett square. But there's a faster way."
+  },
+  {
+   "id": "q",
+   "text": "Here are the facts. Round, big R, beats wrinkled, little r. Yellow, big Y, beats green, little y. One parent is big R little r, big Y little y. The other is big R little r, little y little y."
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. We split the problem. Treat each gene as its own small cross, then multiply the answers together."
+  },
+  {
+   "id": "strat2",
+   "text": "First we'll count the gametes. Then we'll solve the seed shape, then the seed color, and finally combine them."
+  },
+  {
+   "id": "k1",
+   "text": "Key concept one. The law of segregation. Each parent passes on just one copy of each gene, chosen at random."
+  },
+  {
+   "id": "k2",
+   "text": "Key concept two. Independent assortment. Genes on different chromosomes are passed on independently, like flipping two separate coins."
+  },
+  {
+   "id": "k3",
+   "text": "Key concept three. The product rule. The chance that two independent things both happen is the chance of one, times the chance of the other."
+  },
+  {
+   "id": "s1",
+   "text": "Step one. Gametes. The first parent can give big R or little r, and big Y or little y. Two times two makes four kinds of gametes."
+  },
+  {
+   "id": "s2",
+   "text": "The second parent can give big R or little r, but only little y. So just two kinds of gametes."
+  },
+  {
+   "id": "s3",
+   "text": "Step two. Seed shape alone. Big R little r crossed with big R little r gives three round out of four."
+  },
+  {
+   "id": "s4",
+   "text": "Step three. Seed color alone. Big Y little y crossed with little y little y gives one half yellow, and one half green."
+  },
+  {
+   "id": "s5",
+   "text": "Now for step four. We multiply. Round, three fourths, times green, one half, gives three eighths."
+  },
+  {
+   "id": "s6",
+   "text": "And wrinkled and green? One fourth times one half is one eighth."
+  },
+  {
+   "id": "check",
+   "text": "Let's check with the full Punnett square. Four gametes across, two down, eight boxes. Count the round green boxes. Three out of eight. It matches!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: saying the big R little r, big Y little y plant makes only two kinds of gametes. It makes four, because the genes sort independently."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: adding the probabilities instead of multiplying. Round and green means both must happen, so multiply."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. Cross two plants that are big A little a, big B little b, big C little c. What fraction of the babies are recessive for all three genes? And what fraction show all three dominant traits?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "For each gene, the chance of recessive is one fourth. One fourth times one fourth times one fourth is one sixty fourth."
+  },
+  {
+   "id": "ans2",
+   "text": "And for all three dominant traits, it's three fourths, three times over. That's twenty seven out of sixty four."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: split a big cross into one gene at a time, solve each small cross, then multiply."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Gene Lab, our free interactive heredity tutorial. The link is in the description!"
+  }
+ ]
+}

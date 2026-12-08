@@ -1,0 +1,121 @@
+{
+ "title": "Hardy-Weinberg, Step by Step: How Many People Carry a Rare Allele?",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A rare recessive disorder affects one person in ten thousand. How many people carry the allele without knowing it? The answer is surprising."
+  },
+  {
+   "id": "q",
+   "text": "One in ten thousand people has a recessive disorder. Assuming Hardy Weinberg equilibrium, what fraction of people are carriers?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. The affected fraction is q squared. Take its square root to get q."
+  },
+  {
+   "id": "strat1_2",
+   "text": "Then find p, and then two p q, the carriers."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one."
+  },
+  {
+   "id": "k1_2",
+   "text": "For a gene with two alleles, p is how common the dominant allele is, and q is how common the recessive allele is."
+  },
+  {
+   "id": "k1_3",
+   "text": "p plus q equals one."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key concept two. In Hardy Weinberg equilibrium, the genotypes come out as p squared, two p q, and q squared."
+  },
+  {
+   "id": "k2_2",
+   "text": "Together they add up to one."
+  },
+  {
+   "id": "k3",
+   "text": "And key concept three. Only people with two recessive alleles show a recessive trait. So the affected fraction is q squared."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one. q squared is one over ten thousand, or zero point zero zero zero one."
+  },
+  {
+   "id": "s2",
+   "text": "Now for step two. The square root of zero point zero zero zero one is zero point zero one. That's q."
+  },
+  {
+   "id": "s3",
+   "text": "Now for step three. p is one minus q, which is zero point nine nine."
+  },
+  {
+   "id": "s4",
+   "text": "Now for step four. Two p q is two, times zero point nine nine, times zero point zero one."
+  },
+  {
+   "id": "s4_2",
+   "text": "That's about zero point zero two, or two percent."
+  },
+  {
+   "id": "s5",
+   "text": "That means about one person in fifty is a carrier. That's about two hundred times more carriers than affected people!"
+  },
+  {
+   "id": "why",
+   "text": "Why so many carriers? When an allele is rare, almost every copy is hiding in a carrier, paired with a dominant allele."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: using the affected fraction as q. It's q squared, so take the square root first."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: forgetting the two in two p q. A carrier can get the recessive allele from either parent."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. One in four hundred people has a recessive trait. What fraction of people are carriers?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "q squared is one over four hundred, so q is one over twenty, or zero point zero five. Then p is zero point nine five."
+  },
+  {
+   "id": "ans2",
+   "text": "Now the carriers. Two, times zero point nine five, times zero point zero five."
+  },
+  {
+   "id": "ans2_2",
+   "text": "That's zero point zero nine five, or about nine and a half percent."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: the affected fraction is q squared. Take the square root for q."
+  },
+  {
+   "id": "recap_2",
+   "text": "Then p is one minus q, and the carriers are two p q."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Gene Lab, our free interactive heredity tutorial. The link is in the description!"
+  }
+ ]
+}
