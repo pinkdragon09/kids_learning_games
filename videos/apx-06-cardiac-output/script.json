@@ -1,0 +1,105 @@
+{
+ "title": "Cardiac Output, Step by Step: Heart Rate × Stroke Volume",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Your heart beats about seventy times a minute, every minute of your life. How much blood does it actually pump?"
+  },
+  {
+   "id": "hook_2",
+   "text": "Let's find out with one simple formula."
+  },
+  {
+   "id": "q",
+   "text": "Here is the setup. The heart's ventricle fills to one hundred twenty milliliters, and fifty milliliters are left after each beat."
+  },
+  {
+   "id": "q_2",
+   "text": "The heart beats seventy times a minute. What is the cardiac output?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. First, find how much blood leaves with each beat. Then multiply by the number of beats per minute."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one. Stroke volume is the blood pumped out by one ventricle in one beat."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key concept two. The ventricle never empties completely. Stroke volume is the full volume, minus the volume left after it squeezes."
+  },
+  {
+   "id": "k3",
+   "text": "And key concept three. Cardiac output is the blood pumped per minute. It equals heart rate times stroke volume."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one. The ventricle fills to one hundred twenty milliliters. After the beat, fifty milliliters are left."
+  },
+  {
+   "id": "s2",
+   "text": "So the stroke volume is one twenty minus fifty, which is seventy milliliters per beat."
+  },
+  {
+   "id": "s3",
+   "text": "Now for step two. Seventy beats per minute, times seventy milliliters per beat, is four thousand nine hundred milliliters per minute."
+  },
+  {
+   "id": "s4",
+   "text": "That's about four point nine liters per minute."
+  },
+  {
+   "id": "s4_2",
+   "text": "An adult has about five liters of blood, so it goes all the way around about once a minute!"
+  },
+  {
+   "id": "why",
+   "text": "Why does this work? Every beat sends out one stroke volume. Count the beats in a minute, and you've counted all the blood."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: forgetting the units. Milliliters per beat, times beats per minute, gives milliliters per minute. Divide by one thousand to get liters."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: using the full volume as the stroke volume. Always subtract the blood that's left behind."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. A trained athlete has a resting heart rate of only fifty beats per minute. Their stroke volume is one hundred milliliters."
+  },
+  {
+   "id": "try_2",
+   "text": "Find the cardiac output."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Fifty times one hundred is five thousand milliliters per minute, or five point zero liters."
+  },
+  {
+   "id": "ans2",
+   "text": "That's about the same as the typical heart, with fewer beats. A trained heart pumps more per beat, so it can beat more slowly."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: stroke volume is the full volume minus what's left. Cardiac output is heart rate times stroke volume. Divide by one thousand for liters."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Body Lab, our free animated anatomy tutorial. The link is in the description!"
+  }
+ ]
+}

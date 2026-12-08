@@ -1,0 +1,117 @@
+{
+ "title": "Digestive Enzymes, Step by Step: Follow a Meal From Mouth to Small Intestine",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Here's a puzzle. A sandwich is made of starch, protein, and fat. Your body can't absorb any of them whole."
+  },
+  {
+   "id": "hook_2",
+   "text": "In this video, we'll follow a meal on a road trip, and meet the enzymes at each stop."
+  },
+  {
+   "id": "goal",
+   "text": "By the end, you'll know which enzyme breaks down which food, where it works, and what it makes."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key idea one. Enzymes are proteins that speed up chemical reactions. Digestive enzymes cut big food molecules into small pieces."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key idea two. Each enzyme fits one kind of food, called its substrate. The pieces it makes are called products."
+  },
+  {
+   "id": "k3",
+   "text": "And key idea three. Enzymes are picky about their surroundings. Each one works best at a certain p H."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with stop one, the mouth. Salivary amylase starts breaking starch into sugars. Chew a cracker long enough, and it starts to taste sweet!"
+  },
+  {
+   "id": "s2",
+   "text": "Now for stop two, the stomach. Pepsin starts cutting proteins into short chains, called peptides."
+  },
+  {
+   "id": "s3",
+   "text": "In the stomach, the acid makes it very acidic, about p H two. Pepsin works best there."
+  },
+  {
+   "id": "s3_2",
+   "text": "But the acid stops salivary amylase, so starch digestion pauses."
+  },
+  {
+   "id": "s4",
+   "text": "Now for stop three, the small intestine. The pancreas sends in a mix of enzymes. Pancreatic amylase finishes the starch."
+  },
+  {
+   "id": "s5",
+   "text": "Trypsin keeps cutting proteins into peptides."
+  },
+  {
+   "id": "s6",
+   "text": "And lipase breaks fats into fatty acids and glycerol."
+  },
+  {
+   "id": "s6_2",
+   "text": "But first, bile from the liver breaks big fat drops into tiny droplets, so lipase can reach more fat."
+  },
+  {
+   "id": "s7",
+   "text": "Finally, enzymes on the intestine wall finish the job, and the small pieces are absorbed into the blood."
+  },
+  {
+   "id": "why",
+   "text": "Why so many stops? Each enzyme needs its own conditions. Pepsin needs acid, but the enzymes from the pancreas need a neutral setting."
+  },
+  {
+   "id": "why_2",
+   "text": "So digestion happens in stages."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: calling bile an enzyme. Bile doesn't break any chemical bonds. It just breaks fat into smaller droplets, like dish soap on grease."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: thinking protein digestion starts in the mouth. It starts in the stomach, with pepsin."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. A meal has bread, a boiled egg, and butter. Where is each one digested, and by which enzyme?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Bread is mostly starch. It starts in the mouth, with salivary amylase."
+  },
+  {
+   "id": "ans2",
+   "text": "The egg is mostly protein. It starts in the stomach, with pepsin. The butter is fat."
+  },
+  {
+   "id": "ans2_2",
+   "text": "Most of it is digested in the small intestine, with lipase and bile."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: amylase starts starch in the mouth, pepsin starts protein in the stomach, and lipase digests fat in the small intestine, helped by bile."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Body Lab, our free animated anatomy tutorial. The link is in the description!"
+  }
+ ]
+}

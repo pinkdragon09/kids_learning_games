@@ -1,0 +1,101 @@
+{
+ "title": "Minute vs Alveolar Ventilation: Why Fast, Shallow Breathing Wastes Air",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Two people each move six liters of air every minute. But one of them gets much less fresh air to their alveoli."
+  },
+  {
+   "id": "hook_2",
+   "text": "How can that be?"
+  },
+  {
+   "id": "q",
+   "text": "Person one breathes five hundred milliliters per breath, twelve times a minute. Their dead space is one hundred fifty milliliters."
+  },
+  {
+   "id": "q_2",
+   "text": "How much air reaches the alveoli each minute?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. First, find the total air per minute. Then remove the dead space from every breath, and multiply again."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one. Tidal volume is the air in one normal breath. Minute ventilation is tidal volume times breaths per minute."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key concept two. Dead space is the air that fills your nose, trachea, and bronchi. It never reaches the alveoli."
+  },
+  {
+   "id": "k3",
+   "text": "And key concept three. Gas exchange happens only in the alveoli. Alveolar ventilation is tidal volume minus dead space, times the breathing rate."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one, minute ventilation. Five hundred milliliters times twelve breaths is six thousand milliliters per minute. That's six liters."
+  },
+  {
+   "id": "s2",
+   "text": "Now for step two. Each breath, the first one hundred fifty milliliters stays in the dead space."
+  },
+  {
+   "id": "s2_2",
+   "text": "Five hundred minus one fifty is three hundred fifty milliliters."
+  },
+  {
+   "id": "s3",
+   "text": "Now for step three. Three hundred fifty times twelve is four thousand two hundred milliliters per minute. That's the alveolar ventilation."
+  },
+  {
+   "id": "why",
+   "text": "Why does this matter? Dead space is the same size every breath. So the smaller each breath is, the bigger the fraction that's wasted."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: subtracting the dead space only once, from the minute total. Dead space is wasted on every single breath."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: thinking faster breathing always means more oxygen. Fast, shallow breaths can move lots of air, but deliver little to the alveoli."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. Person two breathes only two hundred fifty milliliters per breath, but twenty four times a minute. Same dead space."
+  },
+  {
+   "id": "try_2",
+   "text": "Find both ventilations."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Minute ventilation is two fifty times twenty four, which is six thousand milliliters. Exactly the same as person one!"
+  },
+  {
+   "id": "ans2",
+   "text": "But only one hundred milliliters per breath reaches the alveoli. One hundred times twenty four is just two thousand four hundred milliliters per minute."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: minute ventilation is tidal volume times rate. Alveolar ventilation subtracts the dead space from every breath first. Deep, slow breaths waste less."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Body Lab, our free animated anatomy tutorial. The link is in the description!"
+  }
+ ]
+}

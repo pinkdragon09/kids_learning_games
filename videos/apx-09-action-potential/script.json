@@ -1,0 +1,109 @@
+{
+ "title": "The Action Potential, Step by Step: Threshold, Sodium In, Potassium Out",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Every thought you have, and every move you make, runs on tiny electrical spikes in your neurons. Let's read one, step by step."
+  },
+  {
+   "id": "goal",
+   "text": "By the end, you'll be able to name each phase of an action potential on a voltage trace, and say which ions are moving."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key idea one. At rest, the inside of a neuron is negative, about minus seventy millivolts. That's the resting potential."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key idea two. Sodium is mostly outside the cell, and potassium is mostly inside. When their channels open, each one rushes across."
+  },
+  {
+   "id": "k3",
+   "text": "And key idea three. A neuron fires only if it reaches threshold, about minus fifty five millivolts. It's all or nothing."
+  },
+  {
+   "id": "k3_2",
+   "text": "Every spike is the same size."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one. A stimulus nudges the voltage up from minus seventy, toward threshold."
+  },
+  {
+   "id": "s2",
+   "text": "Now for step two, depolarization. At threshold, sodium channels fly open. Sodium rushes in, and the voltage shoots up to about plus thirty."
+  },
+  {
+   "id": "s3",
+   "text": "Now for step three, repolarization. Sodium channels close, and potassium channels open. Potassium flows out, and the voltage falls."
+  },
+  {
+   "id": "s4",
+   "text": "Step four, hyperpolarization. The potassium channels close slowly, so the voltage dips below rest, to about minus eighty."
+  },
+  {
+   "id": "s5",
+   "text": "And step five. The sodium potassium pump and leak channels bring it back to minus seventy, ready to fire again."
+  },
+  {
+   "id": "s6",
+   "text": "During the spike, the neuron can't fire again at all. That's the absolute refractory period. During the dip, it needs a bigger push."
+  },
+  {
+   "id": "s6_2",
+   "text": "That's the relative refractory period."
+  },
+  {
+   "id": "why",
+   "text": "Why does this matter? The refractory period keeps the signal moving one way, down the axon. It also limits how fast a neuron can fire."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking sodium flows out during repolarization. Sodium comes in on the way up. Potassium goes out on the way down."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: thinking a stronger stimulus makes a bigger spike. Every spike is the same height. A stronger stimulus makes spikes come more often."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. Here's a new trace, with four points marked by letters. Name the phase at each point."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Point A is on the way up. That's depolarization, with sodium rushing in. Point B is on the way down."
+  },
+  {
+   "id": "ans1_2",
+   "text": "That's repolarization, with potassium flowing out."
+  },
+  {
+   "id": "ans2",
+   "text": "Point C dips below rest. That's hyperpolarization. And point D is back at rest, at minus seventy millivolts."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: rest at minus seventy, threshold at minus fifty five, sodium in on the way up, potassium out on the way down."
+  },
+  {
+   "id": "recap_2",
+   "text": "then a dip, and back to rest."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Body Lab, our free animated anatomy tutorial. The link is in the description!"
+  }
+ ]
+}

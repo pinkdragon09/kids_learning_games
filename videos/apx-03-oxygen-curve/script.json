@@ -1,0 +1,125 @@
+{
+ "title": "The Oxygen Dissociation Curve, Step by Step: Shifts, CADET and the Bohr Effect",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Your blood picks up oxygen in the lungs, then lets it go in your muscles. How does hemoglobin know where to let go?"
+  },
+  {
+   "id": "hook_2",
+   "text": "In this video, we'll read the oxygen dissociation curve."
+  },
+  {
+   "id": "goal",
+   "text": "By the end, you'll know how to read the curve, how much oxygen gets unloaded, and which way the curve shifts, and why."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key idea one. Hemoglobin is the protein in red blood cells that carries oxygen. Each hemoglobin can carry up to four oxygen molecules."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key idea two. Oxygen pressure tells how much oxygen is around. In the lungs, it's about one hundred millimeters of mercury."
+  },
+  {
+   "id": "k2_2",
+   "text": "In resting muscle, it's about forty."
+  },
+  {
+   "id": "k3",
+   "text": "And key idea three. Saturation is the percent of hemoglobin's seats that are filled with oxygen."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one, read the curve. Find one hundred on the bottom axis, go up to the curve, then across."
+  },
+  {
+   "id": "s1_2",
+   "text": "About ninety eight percent saturated."
+  },
+  {
+   "id": "s2",
+   "text": "Now for step two. Find forty, for resting muscle. The curve is at about seventy five percent."
+  },
+  {
+   "id": "s3",
+   "text": "Now for step three, subtract. Ninety eight minus seventy five is about twenty three percent. That's how much oxygen gets dropped off in the muscle."
+  },
+  {
+   "id": "s4",
+   "text": "Now for step four, shifts. Some conditions push the curve to the right. Then hemoglobin holds oxygen less tightly, and unloads more."
+  },
+  {
+   "id": "s5",
+   "text": "Remember the word CADET, face right. C O two, Acid, two three B P G, Exercise, and Temperature."
+  },
+  {
+   "id": "s5_2",
+   "text": "More of any of these shifts the curve right."
+  },
+  {
+   "id": "s6",
+   "text": "This is called the Bohr effect. Busy muscles make carbon dioxide, acid, and heat. So they automatically get extra oxygen."
+  },
+  {
+   "id": "s7",
+   "text": "A left shift does the opposite. Hemoglobin grabs oxygen more tightly."
+  },
+  {
+   "id": "s7_2",
+   "text": "Fetal hemoglobin is shifted left, so a baby can pull oxygen from its mother's blood."
+  },
+  {
+   "id": "why",
+   "text": "Why is the curve S shaped? When one oxygen binds, hemoglobin changes shape, and the next oxygen binds more easily."
+  },
+  {
+   "id": "why_2",
+   "text": "So a small pressure drop in the steep middle releases lots of oxygen."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking a right shift means less oxygen for the tissues. It's the opposite."
+  },
+  {
+   "id": "m1_2",
+   "text": "Hemoglobin lets go more easily, so the tissues get more."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: reading the axes backwards. Oxygen pressure goes on the bottom axis. Saturation goes up the side."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. A patient has a high fever. Which way does the curve shift? And do their muscles get more oxygen, or less?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Fever means a higher temperature. That's the T in CADET, so the curve shifts to the right."
+  },
+  {
+   "id": "ans2",
+   "text": "Hemoglobin lets go of oxygen more easily, so the muscles get more oxygen."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: pressure on the bottom, saturation up the side. CADET shifts the curve right, and right means more unloading. Fetal hemoglobin shifts left."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Body Lab, our free animated anatomy tutorial. The link is in the description!"
+  }
+ ]
+}

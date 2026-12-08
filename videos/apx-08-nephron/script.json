@@ -1,0 +1,125 @@
+{
+ "title": "How the Nephron Makes Urine, Step by Step: Filtration, Reabsorption and Secretion",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Every day, your kidneys filter about one hundred eighty liters of fluid. But you only make about one and a half liters of urine."
+  },
+  {
+   "id": "hook_2",
+   "text": "Where does the rest go?"
+  },
+  {
+   "id": "goal",
+   "text": "By the end, you'll be able to trace fluid through a nephron, and tell whether a substance was filtered, reabsorbed, or secreted."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key idea one. A nephron is a tiny tube that makes urine. Each kidney has about a million of them."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key idea two. Three things happen. Filtration pushes fluid out of the blood. Reabsorption takes useful things back."
+  },
+  {
+   "id": "k2_2",
+   "text": "Secretion adds extra wastes into the tube."
+  },
+  {
+   "id": "k3",
+   "text": "And key idea three. What ends up in the urine is what was filtered, minus what was reabsorbed, plus what was secreted."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with stop one, a ball of capillaries called the glomerulus. Blood pressure pushes water, salts, glucose, and urea into the tube."
+  },
+  {
+   "id": "s1b",
+   "text": "Blood cells and big proteins are too large, so they stay in the blood."
+  },
+  {
+   "id": "s2",
+   "text": "Now for stop two, the proximal tubule. It takes back all the glucose and amino acids, and about two thirds of the water and salt."
+  },
+  {
+   "id": "s3",
+   "text": "Now for stop three, the loop of Henle. Water leaves on the way down. Salt is pumped out on the way up."
+  },
+  {
+   "id": "s3_2",
+   "text": "This makes the deep kidney very salty."
+  },
+  {
+   "id": "s4",
+   "text": "Now for stop four, the distal tubule. It fine tunes the salt, and secretes extra potassium and acid into the tube."
+  },
+  {
+   "id": "s5",
+   "text": "And stop five, the collecting duct. A hormone called A D H opens water channels here."
+  },
+  {
+   "id": "s5_2",
+   "text": "More A D H means more water goes back, and darker urine."
+  },
+  {
+   "id": "why",
+   "text": "Why filter so much, then take most of it back? It clears wastes from the blood quickly."
+  },
+  {
+   "id": "why_2",
+   "text": "The body just reclaims what it wants to keep."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking glucose in the urine is normal. Healthy kidneys take back all of it."
+  },
+  {
+   "id": "m1_2",
+   "text": "Glucose in the urine is a sign of diabetes."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: mixing up secretion and reabsorption. Secretion moves things into the tube. Reabsorption moves things back into the blood."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. Substance X is in the filtrate, but none is in the urine."
+  },
+  {
+   "id": "try_2",
+   "text": "Substance Y is not in the filtrate at all, but there's lots of it in the urine. What happened to each?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Let's start with X. It was filtered, then completely reabsorbed, just like glucose."
+  },
+  {
+   "id": "ans2",
+   "text": "Now for Y. It never got through the glomerulus. So it must have been secreted, moved from the blood into the tubule."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: filtration at the glomerulus, most reabsorption in the proximal tubule, water and salt in the loop of Henle."
+  },
+  {
+   "id": "recap_2",
+   "text": "then fine tuning before the urine leaves."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Body Lab, our free animated anatomy tutorial. The link is in the description!"
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "title": "Insulin and Glucagon, Step by Step: Blood Sugar Feedback and Type 1 vs Type 2 Diabetes",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "You eat a big bowl of pasta, and sugar floods your blood. The next morning, you skip breakfast."
+  },
+  {
+   "id": "hook_2",
+   "text": "Yet your blood sugar stays in a narrow range. How?"
+  },
+  {
+   "id": "goal",
+   "text": "By the end, you'll be able to trace the insulin and glucagon feedback loop, and explain the difference between type one and type two diabetes."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key idea one. Homeostasis means keeping the inside of the body steady."
+  },
+  {
+   "id": "k1_2",
+   "text": "Before eating, blood glucose stays around seventy to one hundred milligrams per deciliter."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key idea two. In negative feedback, the body's response pushes a change back the other way, like a thermostat."
+  },
+  {
+   "id": "k3",
+   "text": "And key idea three. The pancreas holds the controls. Beta cells make insulin, which lowers blood sugar. Alpha cells make glucagon, which raises it."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with scenario one, after a meal. Glucose from the food enters the blood, and blood sugar rises."
+  },
+  {
+   "id": "s2",
+   "text": "Beta cells in the pancreas sense the rise, and release insulin."
+  },
+  {
+   "id": "s3",
+   "text": "Insulin tells muscle and fat cells to take in glucose, and tells the liver to store it as glycogen. Blood sugar falls back to normal."
+  },
+  {
+   "id": "s4",
+   "text": "Now for scenario two, skipping breakfast. Blood sugar slowly falls. Alpha cells sense the drop, and release glucagon."
+  },
+  {
+   "id": "s5",
+   "text": "Glucagon tells the liver to break glycogen back into glucose, and release it. Blood sugar rises back to normal."
+  },
+  {
+   "id": "s6",
+   "text": "Now, diabetes. In type one diabetes, the immune system destroys the beta cells, so no insulin is made. People need insulin shots or a pump."
+  },
+  {
+   "id": "s7",
+   "text": "In type two diabetes, insulin is still made, but cells stop responding to it well. That's called insulin resistance."
+  },
+  {
+   "id": "s7_2",
+   "text": "It's often managed with diet, exercise, and medicine."
+  },
+  {
+   "id": "why",
+   "text": "Why use two hormones? With one to push down and one to push up, the body can correct a change in either direction."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: mixing up glucagon and glycogen. Glucagon is the hormone. Glycogen is the stored form of glucose, in the liver and muscles."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: thinking type two means no insulin at all. In type two, the body usually makes insulin, but the cells don't respond well."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. A person with type one diabetes eats a meal, and forgets their insulin. What happens to their blood sugar, and why?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Their blood sugar rises, and stays high. Their beta cells can't make insulin, so the loop never kicks in."
+  },
+  {
+   "id": "ans2",
+   "text": "Without insulin, muscle and fat cells can't take in much glucose, so it builds up in the blood. That's why they need insulin with meals."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: when sugar is high, beta cells release insulin, and cells take in glucose."
+  },
+  {
+   "id": "recap_2",
+   "text": "When sugar is low, alpha cells release glucagon, and the liver releases glucose."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Body Lab, our free animated anatomy tutorial. The link is in the description!"
+  }
+ ]
+}

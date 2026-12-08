@@ -1,0 +1,105 @@
+{
+ "title": "Reading Blood Pressure, Step by Step: Systolic, Diastolic, Pulse Pressure and MAP",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A nurse reads your blood pressure as one twenty over eighty."
+  },
+  {
+   "id": "hook_2",
+   "text": "What do those two numbers mean, and what else can we figure out from them?"
+  },
+  {
+   "id": "q",
+   "text": "For a reading of one twenty over eighty, find the pulse pressure and the mean arterial pressure."
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Name the two numbers. Subtract them to get the pulse pressure. Then use it to find the average pressure."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one. The top number is the highest pressure, when the heart squeezes. It's called the systolic pressure."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key concept two. The bottom number is the lowest pressure, when the heart relaxes and refills. It's called the diastolic pressure."
+  },
+  {
+   "id": "k3",
+   "text": "Here's key concept three. Pulse pressure is the difference between the two. It's the bump you feel as your pulse."
+  },
+  {
+   "id": "k4",
+   "text": "And key concept four. Mean arterial pressure is the average push on your organs. It's the bottom number, plus one third of the pulse pressure."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one. The top number, one twenty, is systolic. The bottom number, eighty, is diastolic. Both are in millimeters of mercury."
+  },
+  {
+   "id": "s2",
+   "text": "Now for step two. One twenty minus eighty is forty. That's the pulse pressure."
+  },
+  {
+   "id": "s3",
+   "text": "Now for step three. Divide forty by three. That's about thirteen point three."
+  },
+  {
+   "id": "s4",
+   "text": "Eighty plus thirteen point three is about ninety three. So the mean arterial pressure is about ninety three millimeters of mercury."
+  },
+  {
+   "id": "why",
+   "text": "Why not just take the halfway point, one hundred? In each beat, the heart spends about two thirds of the time relaxing."
+  },
+  {
+   "id": "why_2",
+   "text": "So the average sits closer to the bottom number."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: adding one third of the pulse pressure to the top number. Always start from the bottom number."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: mixing up the two numbers. The systolic pressure is always the bigger one, when the heart squeezes."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. A reading is one thirty over eighty five. Find the pulse pressure and the mean arterial pressure."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "The pulse pressure is one thirty minus eighty five, which is forty five."
+  },
+  {
+   "id": "ans2",
+   "text": "One third of forty five is fifteen. Eighty five plus fifteen is one hundred. So the mean arterial pressure is one hundred millimeters of mercury."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: the reading is systolic over diastolic. Pulse pressure is the difference."
+  },
+  {
+   "id": "recap_2",
+   "text": "Mean arterial pressure is the bottom number plus one third of the pulse pressure."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Body Lab, our free animated anatomy tutorial. The link is in the description!"
+  }
+ ]
+}

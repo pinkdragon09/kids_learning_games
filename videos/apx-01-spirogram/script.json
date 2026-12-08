@@ -1,0 +1,133 @@
+{
+ "title": "Reading a Spirogram: Obstructive or Restrictive? FEV1/FVC, Step by Step",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A patient blows out as hard and as fast as they can into a machine called a spirometer."
+  },
+  {
+   "id": "hook_2",
+   "text": "From one curve, can we tell what kind of lung problem they have?"
+  },
+  {
+   "id": "q",
+   "text": "They blow out four point zero liters in total. In the first second, they blow out two point four liters."
+  },
+  {
+   "id": "q_2",
+   "text": "Is this normal, obstructive, or restrictive?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Find the two key numbers on the curve. Divide them to get a ratio."
+  },
+  {
+   "id": "strat1_2",
+   "text": "Then use the ratio, and the size, to decide."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one."
+  },
+  {
+   "id": "k1_2",
+   "text": "F V C, the forced vital capacity, is all the air you can blow out after the deepest breath you can take."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key concept two. F E V one is the air you blow out in just the first second."
+  },
+  {
+   "id": "k2_2",
+   "text": "Healthy lungs push out most of their air in that second."
+  },
+  {
+   "id": "k3",
+   "text": "Here's key concept three. In obstructive disease, like asthma or C O P D, the airways are narrow."
+  },
+  {
+   "id": "k3_2",
+   "text": "Air comes out slowly, so the ratio drops below about seventy percent."
+  },
+  {
+   "id": "k4",
+   "text": "And key concept four. In restrictive disease, like scarred lungs, the lungs can't expand fully."
+  },
+  {
+   "id": "k4_2",
+   "text": "The total is small, but the air still comes out fast."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one, read the curve. It levels off at four point zero liters. That's the F V C."
+  },
+  {
+   "id": "s2",
+   "text": "Now for step two. At one second, the curve is at two point four liters. That's the F E V one."
+  },
+  {
+   "id": "s3",
+   "text": "Now for step three, divide. Two point four over four point zero is zero point six, or sixty percent."
+  },
+  {
+   "id": "s4",
+   "text": "Sixty percent is below seventy percent. Air is coming out too slowly, so this pattern is obstructive, like asthma or C O P D."
+  },
+  {
+   "id": "why",
+   "text": "Why does the ratio work? Narrow airways slow the air down, so less comes out in the first second."
+  },
+  {
+   "id": "why_2",
+   "text": "Stiff lungs hold less air, but what they hold rushes out."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: dividing the wrong way. The ratio is always the first second over the total, so it's less than one."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: calling every small total restrictive. Check the ratio first. A low ratio means obstructive, even if the total is small too."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. This patient should have an F V C of about four liters."
+  },
+  {
+   "id": "try_2",
+   "text": "They blow out two point five liters total, and two point two in the first second. Which pattern is it?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Two point two over two point five is zero point eight eight, or eighty eight percent. The ratio is normal, so the airways aren't blocked."
+  },
+  {
+   "id": "ans2",
+   "text": "But look at the total. Two point five liters is much smaller than expected. Small lungs with a normal ratio means restrictive."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: find F V C and F E V one, then divide. Below seventy percent means obstructive."
+  },
+  {
+   "id": "recap_2",
+   "text": "A normal ratio with a small total means restrictive."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Body Lab, our free animated anatomy tutorial. The link is in the description!"
+  }
+ ]
+}

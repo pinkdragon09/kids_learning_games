@@ -1,0 +1,125 @@
+{
+ "title": "Primary vs Secondary Immune Response, Step by Step: How Vaccines and Boosters Work",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Why do most people get chickenpox only once? And why do some vaccines need a booster shot? The answer is in one graph."
+  },
+  {
+   "id": "hook_2",
+   "text": "In this video, we'll learn to read it."
+  },
+  {
+   "id": "goal",
+   "text": "By the end, you'll be able to compare the primary and secondary immune responses, and spot which is which on a graph."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key idea one. Antibodies are Y shaped proteins made by B cells. They stick to one specific germ, and mark it for destruction."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key idea two. The first time you meet a germ, the B cells that match it are rare. They need time to multiply."
+  },
+  {
+   "id": "k3",
+   "text": "And key idea three. After an infection, some of those B cells become memory cells."
+  },
+  {
+   "id": "k3_2",
+   "text": "They stay in your body for years, ready to respond fast."
+  },
+  {
+   "id": "s1",
+   "text": "Let's read the graph. Time is on the bottom, in days. Antibody level is up the side. The first arrow is the first exposure."
+  },
+  {
+   "id": "s2",
+   "text": "Here's step one, the primary response. For several days, almost nothing happens. That's the lag."
+  },
+  {
+   "id": "s3",
+   "text": "Then antibodies rise, and peak around day ten to fourteen. Most of the early antibodies are a type called I g M."
+  },
+  {
+   "id": "s4",
+   "text": "Now for step two, the secondary response. At day thirty, the same germ shows up again."
+  },
+  {
+   "id": "s4_2",
+   "text": "This time, antibodies rise in just one to three days."
+  },
+  {
+   "id": "s5",
+   "text": "The peak is much higher, often ten to a hundred times higher. Most of the antibodies are I g G, and they last much longer."
+  },
+  {
+   "id": "s6",
+   "text": "Now for step three, compare. The secondary response is faster, bigger, and lasts longer. That's thanks to the memory cells."
+  },
+  {
+   "id": "why",
+   "text": "Why does this matter? A vaccine gives you the first exposure safely, without the illness."
+  },
+  {
+   "id": "why_2",
+   "text": "A booster triggers the strong secondary response, and builds even more memory."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking the secondary response has no lag at all."
+  },
+  {
+   "id": "m1_2",
+   "text": "There's still a short lag, just one to three days instead of a week or more."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: mixing up the antibody types. I g M comes first in the primary response."
+  },
+  {
+   "id": "m2_2",
+   "text": "I g G is the main type in the secondary response."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. This graph shows two curves, A and B, each after a shot. Which curve shows the booster?"
+  },
+  {
+   "id": "try_2",
+   "text": "And how can you tell?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Curve B is the booster. It starts rising within a couple of days, and climbs much higher than curve A."
+  },
+  {
+   "id": "ans2",
+   "text": "That's the secondary response. Memory cells from the first shot were ready to go."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: the primary response is slow and small, mostly I g M."
+  },
+  {
+   "id": "recap_2",
+   "text": "The secondary response is fast, big, and long lasting, mostly I g G, thanks to memory cells."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Body Lab, our free animated anatomy tutorial. The link is in the description!"
+  }
+ ]
+}
