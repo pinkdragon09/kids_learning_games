@@ -26,7 +26,7 @@ They use the same `run_clc.py --pre apx|mtx|hdx` and `clcx_chapters.py` steps.
 short circuits, safety, prefixes, adders, NAND and multiplexers, resistivity, the people behind the units, energy
 bills); and `tools/make_cb.py` writes the five Circuit Basics concept videos (`cb-NN-*`: current, voltage, node
 voltages, capacitors, RC charging), which use the kit's time-driven parts (`flow`, `readout`, `lcurve`,
-`hcharges`) for moving charges, live meters and curves. `tools/levels_2027.py` labels every title and description
+`hcharges`) for moving charges, live meters and curves. `tools/make_slx2.py` writes fifteen more Circuit Lab tutorials (`slx-10..24`: reading diagrams, conductors, the electric field, unit chains, power three ways, ranking bulbs, current dividers, internal resistance, potentiometers, breadboards, efficiency, switch logic, truth tables to gates, house wiring and parallel shortcuts). `tools/make_lab.py` writes the hands-on lab videos `lab-02..06` (breadboard build, multimeter part 2, soldering, the parts kit, troubleshooting); their pictures are hand-written `lab.js` files drawn with `tools/hands-kit.js` (digital hands, breadboard, multimeter and parts). `tools/levels_2027.py` labels every title and description
 Regional, State & National or General for the 2027 Div B rules; `clcx_chapters.py` re-applies it, and
 `youtube_upload.py` applies it and refuses `<` or `>` in a title or description.
 The five `circuit-lab-*-v2` Shorts are narrated versions of the captioned Shorts in
@@ -172,6 +172,26 @@ The five `circuit-lab-*-v2` Shorts are narrated versions of the captioned Shorts
 | Circuit Lab explained 7: What Sets Resistance? Length, Thickness, Material and Temperature, Step by Step | [`slx-07-what-sets-resistance`](slx-07-what-sets-resistance) | Circuit Lab |
 | Circuit Lab explained 8: The People Behind the Units, Part 2: Faraday, Boole, Hertz, Tesla and Edison | [`slx-08-people-behind-units-2`](slx-08-people-behind-units-2) | Circuit Lab |
 | Circuit Lab explained 9: Electrical Energy and Your Electric Bill, Step by Step: Joules, Watt Hours and kWh | [`slx-09-energy-electric-bill`](slx-09-energy-electric-bill) | Circuit Lab |
+| Circuit Lab explained 10: How to Read a Circuit Diagram: Symbols, Junction Dots, and Tracing the Current | [`slx-10-reading-circuit-diagrams`](slx-10-reading-circuit-diagrams) | Circuit Lab |
+| Circuit Lab explained 11: Conductors, Insulators, and Silicon: Why Wires Are Copper Inside and Plastic Outside | [`slx-11-conductors-insulators`](slx-11-conductors-insulators) | Circuit Lab |
+| Circuit Lab explained 12: The Electric Field, Explained: Field Lines and E = F/q, Step by Step | [`slx-12-electric-field`](slx-12-electric-field) | Circuit Lab |
+| Circuit Lab explained 13: Charge, Energy and Power in One Problem: Q = It, W = QV, P = VI, Step by Step | [`slx-13-unit-chains`](slx-13-unit-chains) | Circuit Lab |
+| Circuit Lab explained 14: Electric Power Three Ways: P = VI, I²R and V²/R, and Which One to Use | [`slx-14-power-three-ways`](slx-14-power-three-ways) | Circuit Lab |
+| Circuit Lab explained 15: Rank the Bulbs: Which Glows Brightest? Follow the Current, Step by Step | [`slx-15-rank-the-bulbs`](slx-15-rank-the-bulbs) | Circuit Lab |
+| Circuit Lab explained 16: How Current Splits in Parallel: The Current Divider, Step by Step | [`slx-16-current-divider`](slx-16-current-divider) | Circuit Lab |
+| Circuit Lab explained 17: Why a Battery's Voltage Drops Under Load: Internal Resistance, Step by Step | [`slx-17-internal-resistance`](slx-17-internal-resistance) | Circuit Lab |
+| Circuit Lab explained 18: Potentiometers and Rheostats: How a Knob Controls Voltage, Step by Step | [`slx-18-potentiometers-rheostats`](slx-18-potentiometers-rheostats) | Circuit Lab |
+| Circuit Lab explained 19: How a Breadboard Works: Rows, Rails, and the Mistake That Shorts Your Resistor | [`slx-19-breadboards`](slx-19-breadboards) | Circuit Lab |
+| Circuit Lab explained 20: Efficiency, Step by Step: Where Does the Wasted Energy Go? | [`slx-20-efficiency`](slx-20-efficiency) | Circuit Lab |
+| Circuit Lab explained 21: Switches as Logic Gates: AND, OR, and the Two-Switch Staircase Light | [`slx-21-switches-as-logic`](slx-21-switches-as-logic) | Circuit Lab |
+| Circuit Lab explained 22: Design a Logic Circuit From Words: Truth Table to Gates, Step by Step | [`slx-22-truth-table-to-circuit`](slx-22-truth-table-to-circuit) | Circuit Lab |
+| Circuit Lab explained 23: How Your House Is Wired: Parallel Outlets, Hot, Neutral, Ground, and Breakers | [`slx-23-house-wiring`](slx-23-house-wiring) | Circuit Lab |
+| Circuit Lab explained 24: Parallel Resistance Shortcuts: Equal Resistors, Product Over Sum, and a Quick Check | [`slx-24-resistance-shortcuts`](slx-24-resistance-shortcuts) | Circuit Lab |
+| Circuit Lab hands-on 2: Breadboard Hands-On: Your First LED Build, Step by Step | [`lab-02-breadboard-hands-on`](lab-02-breadboard-hands-on) | Circuit Lab |
+| Circuit Lab hands-on 3: Multimeter Part 2: Continuity Beep, Diode Test & the Fuse | [`lab-03-multimeter-2`](lab-03-multimeter-2) | Circuit Lab |
+| Circuit Lab hands-on 4: Soldering for Kids: Safety First, Then the Shiny Volcano | [`lab-04-soldering-basics`](lab-04-soldering-basics) | Circuit Lab |
+| Circuit Lab hands-on 5: Know Your Circuit Parts: Looks, Symbols & Which Way In | [`lab-05-parts-kit`](lab-05-parts-kit) | Circuit Lab |
+| Circuit Lab hands-on 6: Why Won't My LED Light? Safe Lab Habits & Troubleshooting | [`lab-06-safe-habits-troubleshooting`](lab-06-safe-habits-troubleshooting) | Circuit Lab |
 | Circuit Basics 1: What Is Electric Current, Really? Charge per Second, Explained | [`cb-01-what-is-current`](cb-01-what-is-current) | Circuit Lab |
 | Circuit Basics 2: What Is Voltage? Energy per Charge, Explained With a Lift and a Slide | [`cb-02-what-is-voltage`](cb-02-what-is-voltage) | Circuit Lab |
 | Circuit Basics 3: Ground and Node Voltages: Draw a Voltage Map of Your Circuit | [`cb-03-ground-node-voltages`](cb-03-ground-node-voltages) | Circuit Lab |

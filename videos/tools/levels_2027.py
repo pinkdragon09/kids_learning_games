@@ -19,7 +19,8 @@ EXTRA = {**{d: "R" for d in ["apx-01-spirogram", "apx-02-ventilation", "apx-03-o
              "apx-07-blood-pressure", "apx-08-nephron", "apx-09-action-potential", "apx-10-glucose-feedback",
              "mtx-05-relative-humidity", "mtx-08-coriolis-winds", "xpl-08-thevenin-equivalent", "xpl-09-capacitors-series-parallel"]}}
 LEVELS = {**EXTRA, **MAP}
-PREFIX_LEVELS = {"slx-": "R", "cb-01": "R", "cb-02": "R", "cb-03": "R", "cb-04": "G", "cb-05": "G"}   # slx: slide-deck topics; cb: Circuit Basics (04-05 capacitors: General)
+PREFIX_LEVELS = {"slx-": "R", "cb-01": "R", "cb-02": "R", "cb-03": "R", "cb-04": "G", "cb-05": "G",
+                 "lab-02": "R", "lab-03": "R", "lab-04": "G", "lab-05": "R", "lab-06": "R"}   # lab: hands-on labs (04 soldering: General)   # slx: slide-deck topics; cb: Circuit Basics (04-05 capacitors: General)
 EVENTS = [("Circuit Lab", "Circuit Lab", "Circuit Lab"), ("Heredity", "Heredity", "Heredity"),
           ("Meteorology", "Meteorology", "Meteorology"), ("Anatomy", "Anatomy & Physiology", "Anatomy")]
 HEAD = {"R": "Level: REGIONAL (required at Regional, State and National tournaments).",
