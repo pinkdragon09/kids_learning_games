@@ -20,6 +20,8 @@ ap.add_argument("--privacy", choices=["private", "unlisted", "public"], required
 ap.add_argument("--made-for-kids", choices=["yes", "no"], required=True)
 a = ap.parse_args()
 vd = pathlib.Path(a.video_dir).resolve(); meta = json.loads((vd / "youtube.json").read_text())
+import sys; sys.path.insert(0, str(pathlib.Path(__file__).parent)); from levels_2027 import label, check_brackets
+meta = label(vd.name, meta); check_brackets(meta)   # SciOly 2027 Div B level label (idempotent)
 SCOPES = ["https://www.googleapis.com/auth/youtube.upload", "https://www.googleapis.com/auth/youtube.readonly"]
 tok = pathlib.Path(a.client_secret).with_name("youtube_token.json")
 creds = Credentials.from_authorized_user_file(str(tok), SCOPES) if tok.exists() else None

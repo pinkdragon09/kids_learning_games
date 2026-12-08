@@ -7,3 +7,4 @@ out/still_*.png
 */out/still_*.png
 audio/.*.trim.wav
 */audio/.*.trim.wav
+__pycache__/

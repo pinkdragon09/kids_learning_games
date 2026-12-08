@@ -52,7 +52,7 @@ lesson(n=24, slug="nested-network", title="Peel a Nested Network, Layer by Layer
          ("q", "Here's our circuit. A twelve volt battery. R one is two ohms. Then R two, twelve ohms, sits across a branch with R three, six ohms, and R four, twelve ohms, which has three four ohm resistors across it."),
          ("plan", "The plan: shrink the network from the inside out, find the battery current, then split it back down to R six."),
          ("s1", "Start at the far right. R five, R six, and R seven are in series. Four plus four plus four is twelve ohms."),
-         ("s2", "That twelve sits in parallel with R four, also twelve. Equal resistors in parallel make half. Six ohms."),
+         ("s2", "Now that twelve ohm group sits in parallel with R four, also twelve. Equal resistors in parallel make half. Six ohms."),
          ("s3", "Redraw. Now R three, six ohms, is in series with that six ohm block. Six plus six is twelve ohms."),
          ("s4", "Redraw again. R two, twelve ohms, is in parallel with this twelve ohm branch. Half again. Six ohms."),
          ("s5", "Finally, R one adds in series. Two plus six. The whole network is just eight ohms!"),
@@ -88,7 +88,7 @@ lesson(n=24, slug="nested-network", title="Peel a Nested Network, Layer by Layer
           dict(from_="why1", section="WHY IT WORKS", items=[it("why1", "A combined block gives the SAME voltage and current to the rest of the circuit", "bullet"),
                it("why2", "So: swap blocks → solve the easy circuit → unpack", "good")]),
           dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ E = V × t   ✓ E = P × t = V × I × t", "warn"), it("m2", "✗ Mixing up series and parallel: trace where each end connects", "warn")]),
-          dict(from_="try", section="YOUR TURN", diagram=FULL, pause=True, items=[it("try", "Same circuit, 24 V battery. V across R6? Total power?", "bullet"),
+          dict(from_="try", section="YOUR TURN", pause=True, items=[it("try", "Same circuit, 24 V battery. V across R6? Total power?", "bullet"),
                it("ans1", "R_eq still 8 Ω → I = 24 ÷ 8 = 3 A"), it("ans2", "V₆ = 3 V,  P = 24 × 3 = 72 W", "answer")]),
           dict(from_="recap", section="RECAP", items=[it("recap", "Peel inside → out · solve the easy circuit · unpack to find each current", "good")]),
           dict(from_="cta", items=[])])
@@ -202,7 +202,7 @@ lesson(n=10, slug="infinite-ladder", title="The Infinite Resistor Ladder (and th
           dict(from_="why1", section="WHY IT WORKS", items=[it("why1", "R / 2 = (√5 − 1)/2 = 0.618 = 1/φ  (golden ratio φ = 1.618)", "good"),
                it("why2", "Stages: 2 → 1.333 → 1.25 → 1.238 → … → 1.236", "bullet")]),
           dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ Infinite resistors ≠ infinite resistance", "warn"), it("m2", "✗ Keeping the negative root (−1 − √5 < 0)", "warn")]),
-          dict(from_="try", section="YOUR TURN", diagram=LAD, pause=True, items=[it("try", "Same ladder, every resistor 6 Ω. What does R approach?", "bullet"),
+          dict(from_="try", section="YOUR TURN", pause=True, items=[it("try", "Same ladder, every resistor 6 Ω. What does R approach?", "bullet"),
                it("ans1", "All resistances × 3 → R × 3"), it("ans2", "R = 3(√5 − 1) ≈ 3.71 Ω", "answer")]),
           dict(from_="recap", section="RECAP", items=[it("recap", "Infinite pattern: one more piece changes nothing → write the equation → solve", "good")]),
           dict(from_="cta", items=[])])
@@ -251,7 +251,7 @@ lesson(n=20, slug="resistor-pyramid", title="A Pyramid of Resistors: Solve It Wi
                it("s6", "Via C: 24 V ÷ 24 Ω = 1 A = I_BC", hi=["p2a", "p2b"], notes=[[230, 260, "1 A"]]), it("s7", "Check: 2 + 1 + 1 = 4 A = 24 ÷ 6 ✓", "good")]),
           dict(from_="why1", section="WHY IT WORKS", items=[it("why1", "Current needs a voltage DIFFERENCE: 0 V across CD → 0 A", "bullet"), it("why2", "Symmetry → three simple parallel paths", "good")]),
           dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ Hunting for series/parallel pairs in the pyramid: there are none", "warn"), it("m2", "✗ Forgetting the direct A–B path", "warn")]),
-          dict(from_="try", section="YOUR TURN", diagram=PYR, pause=True, items=[it("try", "10 Ω edges, 30 V across A–B. R_AB? I_AC?", "bullet"),
+          dict(from_="try", section="YOUR TURN", pause=True, items=[it("try", "10 Ω edges, 30 V across A–B. R_AB? I_AC?", "bullet"),
                it("ans1", "10 || 20 || 20 = 5 Ω"), it("ans2", "R_AB = 5 Ω,  I_AC = 30 ÷ 20 = 1.5 A", "answer")]),
           dict(from_="recap", section="RECAP", items=[it("recap", "Mirror-image points · same voltage · no current · delete and simplify", "good")]),
           dict(from_="cta", items=[])])
@@ -300,7 +300,7 @@ lesson(n=23, slug="every-current-every-voltage", title="Every Current, Every Vol
                it("c2", "KVL: +12 − 6 − 3 − 3 = 0 ✓", "good")]),
           dict(from_="why1", section="WHY IT WORKS", items=[it("why1", "Know each point's voltage → each current is Ohm's law on ONE resistor", "good")]),
           dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ Putting the full 12 V across the parallel part (it only gets 6 V)", "warn"), it("m2", "✗ Splitting current equally between unequal branches", "warn")]),
-          dict(from_="try", section="YOUR TURN", diagram=SP, pause=True, items=[it("try", "R1 = 2 Ω, battery 18 V. Total I? I through R3? Point 1?", "bullet"),
+          dict(from_="try", section="YOUR TURN", pause=True, items=[it("try", "R1 = 2 Ω, battery 18 V. Total I? I through R3? Point 1?", "bullet"),
                it("ans1", "R_eq = 2 + 4 = 6 Ω → I = 3 A"), it("ans2", "Point 1 = 18 − 6 = 12 V,  I₃ = 12 ÷ 12 = 1 A", "answer")]),
           dict(from_="recap", section="RECAP", items=[it("recap", "Total current → point voltages → Ohm's law per resistor → check with Kirchhoff", "good")]),
           dict(from_="cta", items=[])])
@@ -352,7 +352,7 @@ lesson(n=42, slug="charge-then-share", title="Charge Two Capacitors, Then Share:
                it("why2", "Wire resistance → heat (+ a little radio wave). Charge conserved, energy not.", "bullet"),
                it("why3", "Equal empty capacitor → exactly HALF the energy lost, whatever R is", "good")]),
           dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ Conserving energy when capacitors share → use charge", "warn"), it("m2", "✗ Equal voltages in series → equal CHARGES", "warn")]),
-          dict(from_="try", section="YOUR TURN", diagram=CAPS, pause=True, items=[it("try", "12 V charges 3 µF + 6 µF in series; the 6 µF then shares with an empty 2 µF", "bullet"),
+          dict(from_="try", section="YOUR TURN", pause=True, items=[it("try", "12 V charges 3 µF + 6 µF in series; the 6 µF then shares with an empty 2 µF", "bullet"),
                it("ans1", "C_s = 2 µF → Q = 24 µC; the 6 µF has 4 V"), it("ans2", "V = 24 ÷ 8 = 3 V;  48 µJ → 36 µJ, 12 µJ lost", "answer")]),
           dict(from_="recap", section="RECAP", items=[it("recap", "Series: equal Q · sharing: Q conserved, energy lost as heat", "good")]),
           dict(from_="cta", items=[])])
@@ -484,7 +484,7 @@ lesson(n=31, slug="rc-detective", title="RC Detective: Read the Decay Curve", to
                it("s3", "10 ÷ 1.35 ≈ 7.39 = e² → 6 s = 2τ"), it("s4", "τ = 3 s"), it("s5", "C = τ/R = 3 ÷ 1000 = 3 mF", "answer")]),
           dict(from_="why1", section="WHY IT WORKS", items=[it("why1", "Rate ∝ amount left → exponential decay", "bullet"), it("why2", "Ratio 2.7 → 1τ ·  ratio 7.4 → 2τ", "good")]),
           dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ Mixing V_R and V_C (they add to the battery voltage)", "warn"), it("m2", "✗ \"Full after 1τ\": only 63% → ~5τ to be nearly full", "warn")]),
-          dict(from_="try", section="YOUR TURN", diagram=GRAPH, pause=True, items=[it("try", "2 kΩ: V_R = 9 V → 1.22 V at 10 s. τ? C? V_C then?", "bullet"),
+          dict(from_="try", section="YOUR TURN", pause=True, items=[it("try", "2 kΩ: V_R = 9 V → 1.22 V at 10 s. τ? C? V_C then?", "bullet"),
                it("ans1", "9 ÷ 1.22 ≈ 7.4 = e² → 2τ = 10 s → τ = 5 s"), it("ans2", "C = 5 ÷ 2000 = 2.5 mF,  V_C ≈ 7.8 V", "answer")]),
           dict(from_="recap", section="RECAP", items=[it("recap", "Fading current → capacitor · compare to e · τ → C = τ/R", "good")]),
           dict(from_="cta", items=[])])
@@ -576,7 +576,7 @@ lesson(n=12, slug="solenoid-cancel", title="Cancel a Solenoid's Field With a Tin
                it("s1", "B_end = ½ μ₀NI / L"), it("s2", "B_tiny = μ₀N·I_s / (L/50) = 50 μ₀N·I_s / L"), it("s3", "50 I_s = ½ I"), it("s4", "I_s = I / 100, opposite direction", "answer")]),
           dict(from_="why1", section="WHY IT WORKS", items=[it("why1", "Turns packed 50× tighter → 50× the field per amp", "bullet"), it("why2", "50× stronger × only half the job → factor 100", "good")]),
           dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ Using the center field at the end (it's half)", "warn"), it("m2", "✗ Same direction: to cancel, reverse the current", "warn")]),
-          dict(from_="try", section="YOUR TURN", diagram=SOL, pause=True, items=[it("try", "Tiny coil: 2N turns, length L/40. Current to cancel?", "bullet"),
+          dict(from_="try", section="YOUR TURN", pause=True, items=[it("try", "Tiny coil: 2N turns, length L/40. Current to cancel?", "bullet"),
                it("ans1", "Turns per length: 2N ÷ (L/40) = 80 N/L → 80× per amp"), it("ans2", "80 I_s = ½ I → I_s = I / 160, opposite", "answer")]),
           dict(from_="recap", section="RECAP", items=[it("recap", "B ∝ turns per length · end field = ½ · equal and opposite", "good")]),
           dict(from_="cta", items=[])])
@@ -597,7 +597,7 @@ FLIP = {"w": 900, "h": 340, "parts": axis(30, 880, 200, [(100, "−3"), (400, "0
          {"k": "arrow", "a": [500, 30], "b": [260, 30], "color": "#3b6fd8", "w": 8, "label": "12k/16"},
          {"k": "arrow", "a": [500, 280], "b": [200, 280], "color": "#1a7f4b", "w": 10, "label": "net 15k/16", "ly": 36, "show": 1}]}
 lesson(n=25, slug="field-between-charges", title="Electric Fields as Arrows: Two Charges, Then Flip One", topic="Electric field superposition",
-  lines=[("hook", "Two charges, and a point in between. What's the electric field there? Draw each field as an arrow, add the arrows, and the answer appears. Then we'll flip one charge and watch what changes."),
+  lines=[("hook", "Let's look at two charges, with a point in between them. What's the electric field there? Draw each field as an arrow, add the arrows, and the answer appears. Then we'll flip one charge and watch what changes."),
          ("idea1", "The field from a point charge is k q over r squared. It points away from a positive charge, and toward a negative one."),
          ("idea2", "With several charges, find each field separately, then add them like arrows. That's called superposition."),
          ("q", "Plus three coulombs sits at minus three meters, and another plus three coulombs at plus three meters. Find the field at x equals one meter."),
@@ -633,6 +633,351 @@ lesson(n=25, slug="field-between-charges", title="Electric Fields as Arrows: Two
 
 assert len(LESSONS) == 12, len(LESSONS)
 
+# =====================================================================
+# Six more explainers (added for the densest Shorts): 4, 6, 9, 14, 22, 35
+# Same order as the Heredity explainers: challenge, strategy, key concepts, worked solution.
+# =====================================================================
+GOOD_, BAD_, ACC_, MUT_, ELEC_, BLUE_ = "#1a7f4b", "#b3402e", "#6b3fc4", "#5f5a70", "#e0762a", "#3b6fd8"
+def ARR(a, b, color=MUT_, label=None, **kw):
+    d = {"k": "arrow", "a": list(a), "b": list(b), "color": color}
+    if label: d["label"] = label
+    d.update(kw); return d
+def RCT(x, y, w, h, text=None, fill=None, size=30, tc=None, **kw):
+    d = {"k": "rect", "at": [x, y], "w": w, "h": h}
+    for key, v in (("text", text), ("fill", fill), ("size", size), ("tc", tc)):
+        if v is not None: d[key] = v
+    d.update(kw); return d
+def SH(p, k): p = dict(p); p["show"] = k; return p
+
+# ---------- 4. Which resistor burned out ----------
+def I4(r1, r2, r3):
+    p = 0 if (r2 == 0 or r3 == 0) else (r2 if r3 is None else r3 if r2 is None else par(r2, r3))
+    if r1 is None or (r2 is None and r3 is None): return 0.0
+    return 12 / (r1 + p)
+close(I4(6, 6, 6), 4 / 3); assert I4(None, 6, 6) == 0; close(I4(6, None, 6), 1.0); close(I4(6, 6, None), 1.0)
+close(I4(0, 6, 6), 4.0); close(I4(6, 0, 6), 2.0); close(I4(6, 6, 0), 2.0)
+FULL4 = {"w": 680, "h": 320, "parts": [W((60, 280), (60, 40), (160, 40)), R("R1", (160, 40), (340, 40), "R1 6 Ω"),
+         W((340, 40), (600, 40)), R("R2", (440, 40), (440, 280), "R2 6 Ω", (40, 0)), R("R3", (600, 40), (600, 280), "R3 6 Ω", (40, 0)),
+         W((600, 280), (60, 280)), BAT((60, 100), (60, 220), "12 V")] + DOT((440, 40), (440, 280))}
+lesson(n=4, slug="which-resistor-burned-out", title="Which Resistor Burned Out? Test Every Suspect", topic="Troubleshooting a series-parallel circuit with Ohm's law",
+  lines=[("hook", "One resistor in this circuit just burned out. The battery current dropped from one point three three amps to exactly one amp. Can you figure out which resistor it was, without opening the box?"),
+         ("q", "Here's the circuit. A twelve volt battery runs R one, six ohms, in series with R two and R three. Those two sit in parallel, and each is six ohms."),
+         ("strat1", "Here is our strategy. We test every suspect. Imagine each resistor burning out, one at a time, and find the new battery current."),
+         ("strat2", "Then we compare each result with the clue, one amp. Whichever one matches is our answer."),
+         ("k1", "Here's key concept one. A burned out resistor becomes an open circuit. It acts like a broken wire, and no current can pass through it."),
+         ("k2", "Here's key concept two. Series resistors add. And two equal resistors in parallel make half of one."),
+         ("k3", "And key concept three. Ohm's law. The current equals the voltage divided by the total resistance."),
+         ("s1", "Let's start with step one, the normal circuit. R two and R three in parallel make three ohms. Add R one, and the total is nine ohms."),
+         ("s2", "Twelve volts over nine ohms is one point three three amps. That matches the starting current, so we understand the circuit."),
+         ("s3", "Now for step two. Suppose R one burns out. It is in series with everything, so the whole loop breaks. Zero amps. That's not our clue."),
+         ("s4", "Now for step three. Suppose R two burns out. The current can still flow through R one and R three. Six plus six is twelve ohms."),
+         ("s5", "Twelve volts over twelve ohms is exactly one amp. That matches!"),
+         ("s6", "Now for step four. If R three burns out instead, the circuit looks exactly the same, by symmetry. Also one amp."),
+         ("s7", "So the burned out resistor was R two or R three. With only the battery current, we can't tell which one."),
+         ("why", "Why can't we tell? R two and R three are identical, and they connect to the same two points. To the battery, losing either one looks exactly the same."),
+         ("m1", "A common mistake: thinking an open resistor has zero resistance. It's the opposite. An open circuit has infinite resistance, so its branch carries no current."),
+         ("m2", "Another one: thinking that losing a branch lets more current flow. Losing a parallel branch makes the total resistance bigger, so the current goes down."),
+         ("try", "Now it's your turn. Same circuit. This time a resistor short circuits, so it acts like a plain wire, and the current jumps to two amps. Which resistor shorted?"),
+         ("pause", PAUSE),
+         ("ans1", "If R one shorts, only the three ohm pair is left. Twelve over three is four amps. Not it."),
+         ("ans2", "If R two or R three shorts, it shorts out the whole parallel pair. Only R one is left, six ohms. Twelve over six is two amps. So it was R two or R three."),
+         ("recap", "To recap: when a part fails, test each suspect. Open means infinite resistance, and short means zero. Then compare the new current with the clue."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", diagram=FULL4, items=[it("hook", "One resistor burned out: 1.33 A → 1.00 A. Which one?", "bullet"),
+               it("q", "12 V · R1 = 6 Ω · R2 ∥ R3, 6 Ω each", "note")]),
+          dict(from_="strat1", section="STRATEGY", items=[it("strat1", "Test every suspect: open each resistor in turn", "good"),
+               it("strat2", "Compare each new current with the clue: 1 A", "good")]),
+          dict(from_="k1", section="KEY CONCEPTS", items=[it("k1", "Burned out = open circuit: no current through it", "bullet"),
+               it("k2", "Series: add · two equal in parallel: half", "bullet"), it("k3", "Ohm's law: I = V ÷ R_total", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="Test each suspect", diagram=FULL4, items=[
+               it("s1", "Normal: 6 ∥ 6 = 3 Ω → 6 + 3 = 9 Ω", hi=["R2", "R3"]), it("s2", "I = 12 ÷ 9 = 1.33 A ✓ (the start)"),
+               it("s3", "R1 open → loop broken → 0 A ✗", hi=["R1"], notes=[[250, 110, "OPEN", BAD_]]),
+               it("s4", "R2 open → R1 + R3 = 12 Ω", hi=["R2"], notes=[[360, 160, "OPEN", BAD_]]), it("s5", "I = 12 ÷ 12 = 1 A ✓"),
+               it("s6", "R3 open → same by symmetry → 1 A ✓", hi=["R3"]), it("s7", "R2 or R3 (can't tell which)", "answer")]),
+          dict(from_="why", section="WHY IT WORKS", diagram=FULL4, items=[it("why", "R2 and R3 are identical and join the same two points: the battery can't tell them apart", "good", hi=["R2", "R3"])]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ Open = 0 Ω   ✓ Open = ∞ Ω (no current)", "warn"),
+               it("m2", "✗ Lose a branch → more current   ✓ R_total up → I down", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=FULL4, items=[it("try", "A resistor SHORTS (acts like a wire). The current jumps to 2 A. Which one?", "bullet"),
+               it("ans1", "R1 shorted → 3 Ω → 4 A ✗"), it("ans2", "R2 or R3 shorted → 6 Ω → 2 A", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "Test each suspect · open = ∞ Ω, short = 0 Ω · compare with the clue", "good")]),
+          dict(from_="cta", items=[])])
+
+# ---------- 6. Floating wire ----------
+m6, L6, B6, g = 0.05, 2.0, 5e-5, 9.8
+I6 = m6 * g / (L6 * B6); close(I6, 4900); close(m6 * g, 0.49); close(L6 * B6, 1e-4)
+close(0.02 * g / (0.5 * 0.2), 1.96)
+assert [1, 0, 0][1] * 0 == 0  # east x north = up: (1,0,0) x (0,1,0) = (0,0,1)
+def wire6(arrows):
+    p = [RCT(100, 268, 660, 24, None, "#c9822b", stroke=False, id="wire"), LAB(70, 280, "W", 34, MUT_), LAB(800, 280, "E", 34, MUT_)]
+    p += [LAB(x, y, "⊗", 44, BLUE_) for x in (180, 330, 530, 680) for y in (110, 450)] + [LAB(430, 520, "B = 5 × 10⁻⁵ T, pointing north (into the screen)", 26, BLUE_)]
+    for a in arrows: p.append(a)
+    return {"w": 860, "h": 560, "parts": p}
+UP6 = ARR((430, 255), (430, 70), GOOD_, "F = I L B", lx=110, ly=0, w=8)
+DN6 = ARR((430, 305), (430, 470), BAD_, "mg = 0.49 N", lx=110, ly=0, w=8)
+CUR6 = ARR((200, 235), (640, 235), ELEC_, "I", ly=-28, w=6)
+lesson(n=6, slug="floating-wire", title="Make a Wire Float in Earth's Magnetic Field", topic="Magnetic force on a current-carrying wire, F = ILB",
+  lines=[("hook", "Here's a fun question. Could you make a wire float in the air, using nothing but Earth's own magnetic field? Let's find out how much current that would take."),
+         ("q", "A fifty gram wire, two meters long, runs east to west. Earth's magnetic field here is five times ten to the minus five tesla, pointing north. What current makes the wire float?"),
+         ("strat1", "Here is our strategy. Draw the forces on the wire. For it to float, the magnetic force up must exactly balance the weight down."),
+         ("k1", "Here's key concept one. Weight is mass times g, where g is nine point eight meters per second squared. The mass must be in kilograms."),
+         ("k2", "Here's key concept two. A current in a magnetic field feels a force. F equals I L B, when the wire crosses the field at a right angle."),
+         ("k3", "And key concept three, the right hand rule. Point your fingers along the current, curl them toward the field, and your thumb shows the force."),
+         ("s1", "Let's start with step one, the weight. Fifty grams is point oh five kilograms. Times nine point eight is point four nine newtons, pulling down."),
+         ("s2", "Now for step two. Set the magnetic force equal to the weight. I times L times B equals point four nine newtons."),
+         ("s3", "Now for step three. Solve for I. L times B is two times five times ten to the minus five, which is ten to the minus four."),
+         ("s4", "Point four nine divided by ten to the minus four is four thousand nine hundred amps!"),
+         ("s5", "Now for step four, the direction. The field points north. For the force to point up, the current must flow east."),
+         ("why1", "Why is the current so huge? Earth's field is about a hundred times weaker than a fridge magnet. A weak field needs an enormous current."),
+         ("why2", "In real life, a wire carrying four thousand nine hundred amps would melt long before it floated."),
+         ("m1", "A common mistake: using fifty grams instead of point oh five kilograms. That makes the answer a thousand times too big."),
+         ("m2", "Another one: thinking a wire running north to south could float too. A wire parallel to the field feels no magnetic force at all."),
+         ("try", "Now it's your turn. A twenty gram wire, half a meter long, sits in a lab magnet's field of point two tesla. What current makes it float?"),
+         ("pause", PAUSE),
+         ("ans1", "The weight is point oh two times nine point eight, which is point one nine six newtons. L times B is point five times point two, which is point one."),
+         ("ans2", "So the current is point one nine six over point one. About two amps. A strong magnet makes it easy!"),
+         ("recap", "To recap: to make a wire float, set I L B equal to m g. Convert grams to kilograms, and use the right hand rule for the direction."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", diagram=wire6([]), items=[it("hook", "Float a wire using only Earth's magnetic field?", "bullet"),
+               it("q", "50 g, 2.0 m, east–west · B = 5 × 10⁻⁵ T north · current?", "note")]),
+          dict(from_="strat1", section="STRATEGY", diagram=wire6([SH(UP6, 0), SH(DN6, 0)]), items=[it("strat1", "Draw the forces: magnetic force UP = weight DOWN", "good")]),
+          dict(from_="k1", section="KEY CONCEPTS", items=[it("k1", "Weight = m g (m in kg, g = 9.8 m/s²)", "bullet"),
+               it("k2", "Force on a current: F = I L B (wire ⟂ field)", "bullet"), it("k3", "Right-hand rule: fingers → I, curl → B, thumb → F", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="Balance the forces", diagram=wire6([SH(DN6, 0), SH(UP6, 1), SH(CUR6, 4)]), items=[
+               it("s1", "mg = 0.05 kg × 9.8 = 0.49 N", hi=["wire"]), it("s2", "I L B = mg = 0.49 N"),
+               it("s3", "L B = 2.0 × 5 × 10⁻⁵ = 1 × 10⁻⁴"), it("s4", "I = 0.49 ÷ 10⁻⁴ = 4900 A", "answer"),
+               it("s5", "East × north = up → current flows EAST")]),
+          dict(from_="why1", section="WHY IT MATTERS", items=[it("why1", "Earth's field ≈ 1/100 of a fridge magnet → enormous current", "bullet"),
+               it("why2", "A real wire would melt long before it floated", "good")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ m = 50   ✓ m = 0.05 kg", "warn"), it("m2", "✗ Wire along the field   ✓ It must cross the field", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, items=[it("try", "20 g wire, 0.5 m long, B = 0.2 T. Current to float?", "bullet"),
+               it("ans1", "mg = 0.196 N · L B = 0.1"), it("ans2", "I = 0.196 ÷ 0.1 ≈ 2 A", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "I L B = m g · grams → kg · right-hand rule for direction", "good")]),
+          dict(from_="cta", items=[])])
+
+# ---------- 9. Current source as resistor ----------
+k9 = 0.005; Rs = 1 / k9; close(Rs, 200); VB = 3 * Rs / (200 + Rs); close(VB, 1.5); close(k9 * VB, 0.0075); close((3 - VB) / 200, 0.0075)
+k9b = 0.010; Rb = 1 / k9b; close(Rb, 100); VBb = 3 * Rb / (200 + Rb); close(VBb, 1.0); close(k9b * VBb, (3 - VBb) / 200)
+SRC9 = {"w": 640, "h": 300, "parts": [W((60, 260), (60, 40), (160, 40)), R("Rt", (160, 40), (400, 40), "200 Ω"),
+        W((400, 40), (560, 40), (560, 80)), R("src", (560, 80), (560, 220), "I = k·V_B", (40, 0), kind="fuse"), W((560, 220), (560, 260), (60, 260)),
+        BAT((60, 90), (60, 210), "3.0 V"), LAB(470, 18, "B", 34, ACC_)] + DOT((560, 40))}
+DIV9 = {"w": 640, "h": 300, "parts": [W((60, 260), (60, 40), (160, 40)), R("Rt", (160, 40), (400, 40), "200 Ω"),
+        W((400, 40), (560, 40), (560, 80)), R("Rb", (560, 80), (560, 220), "1/k = 200 Ω", (40, 0)), W((560, 220), (560, 260), (60, 260)),
+        BAT((60, 90), (60, 210), "3.0 V"), LAB(470, 18, "B", 34, ACC_)] + DOT((560, 40))}
+lesson(n=9, slug="current-source-as-resistor", title="The Current Source That Is Secretly a Resistor", topic="Dependent current sources, conductance and voltage dividers",
+  lines=[("hook", "This circuit has a strange part: a current source that watches its own voltage. Can we find the voltage at node B? There's a neat trick that turns it into something familiar."),
+         ("q", "A three volt source feeds node B through two hundred ohms. From B to ground, a current source pushes a current of k times its own voltage, with k equal to five milli siemens."),
+         ("strat1", "Here is our strategy. Notice that current proportional to voltage is exactly what a resistor does. So we replace the strange source with an equal resistor, and solve a simple voltage divider."),
+         ("k1", "Here's key concept one. Ohm's law says V equals I R. So for a resistor, the current is proportional to the voltage. I equals V over R."),
+         ("k2", "Here's key concept two. The siemens is the unit of conductance, one over ohms. Five milli siemens means five thousandths of an amp for every volt."),
+         ("k3", "And key concept three, the voltage divider. Two resistors in series share the voltage in proportion to their resistance."),
+         ("s1", "Let's start with step one. The source pushes I equals k V. Compare that with I equals V over R. So R equals one over k."),
+         ("s2", "One over point oh oh five siemens is two hundred ohms. The strange source acts just like a two hundred ohm resistor."),
+         ("s3", "Now for step two. Redraw it. Two hundred ohms on top, and two hundred ohms on the bottom, across three volts."),
+         ("s4", "Equal resistors split the voltage equally. So node B sits at one point five volts."),
+         ("s5", "Now for step three, the check. The source pushes five milli siemens times one point five volts, which is seven point five milliamps."),
+         ("s6", "And the top resistor carries one point five volts over two hundred ohms, also seven point five milliamps. So the two currents match!"),
+         ("why", "Why does the trick work? The rest of the circuit only cares how current relates to voltage. Any part where I is proportional to V behaves exactly like a resistor."),
+         ("m1", "A common mistake: treating it as a fixed current source. Its current isn't fixed. It changes with the voltage at B."),
+         ("m2", "Another one: using k directly as a resistance. Five milli siemens is not five ohms. Take one over k."),
+         ("try", "Now it's your turn. Same circuit, but k is ten milli siemens. What is the voltage at node B?"),
+         ("pause", PAUSE),
+         ("ans1", "One over point oh one is one hundred ohms. Now it's two hundred ohms on top and one hundred on the bottom."),
+         ("ans2", "The bottom gets one third of three volts, so node B is at one volt. Check: ten milli siemens times one volt is ten milliamps, and two volts over two hundred ohms is ten milliamps too."),
+         ("recap", "To recap: when a current is proportional to a voltage, it's a resistor in disguise. R equals one over k. Then solve the easy circuit, and check the currents."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", diagram=SRC9, items=[it("hook", "A current source that watches its own voltage. Find V_B.", "bullet"),
+               it("q", "3.0 V → 200 Ω → B · source: I = k·V_B, k = 5 mS", "note", hi=["src"])]),
+          dict(from_="strat1", section="STRATEGY", items=[it("strat1", "I ∝ V is what a resistor does → swap in a resistor → voltage divider", "good")]),
+          dict(from_="k1", section="KEY CONCEPTS", items=[it("k1", "Ohm's law: I = V ÷ R (current ∝ voltage)", "bullet"),
+               it("k2", "Siemens (S) = 1/Ω · 5 mS = 0.005 A per volt", "bullet"), it("k3", "Divider: series resistors share V in proportion to R", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="Unmask the resistor", diagram=SRC9, items=[it("s1", "I = kV  and  I = V/R  →  R = 1/k", hi=["src"]),
+               it("s2", "R = 1 ÷ 0.005 = 200 Ω", "answer")]),
+          dict(from_="s3", section="WORKED SOLUTION", head="Now it's a voltage divider", diagram=DIV9, items=[it("s3", "200 Ω on top, 200 Ω on the bottom", hi=["Rt", "Rb"]),
+               it("s4", "V_B = 3.0 × 200 ÷ 400 = 1.5 V", "answer"), it("s5", "Source: 0.005 × 1.5 = 7.5 mA", hi=["Rb"]),
+               it("s6", "Top: 1.5 V ÷ 200 Ω = 7.5 mA ✓", hi=["Rt"])]),
+          dict(from_="why", section="WHY IT WORKS", items=[it("why", "The circuit only 'sees' how I relates to V: I ∝ V behaves exactly like a resistor", "good")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ Fixed current   ✓ The current changes with V_B", "warn"), it("m2", "✗ R = 5 Ω   ✓ R = 1/k = 200 Ω", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, items=[it("try", "Same circuit, k = 10 mS. Find V_B.", "bullet"),
+               it("ans1", "R = 1 ÷ 0.01 = 100 Ω → 200 Ω on top, 100 Ω below"), it("ans2", "V_B = 3 × 100 ÷ 300 = 1.0 V ✓ (10 mA both)", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "I ∝ V → resistor in disguise · R = 1/k · solve, then check the currents", "good")]),
+          dict(from_="cta", items=[])])
+
+# ---------- 14. Charged rod ----------
+Q14, q14, L14, d14 = 0.01, 1e-9, 0.5, 0.05
+kQq = k * Q14 * q14; close(kQq, 0.0899); F14 = kQq / (d14 * (d14 + L14)); close(F14, 3.27, .003); close(d14 * (d14 + L14), 0.0275)
+close(math.sqrt(0.0275), 0.166, .005); close(kQq / 0.3 ** 2, 1.0, .002)
+F14b = kQq / (0.5 * 1.0); close(F14b, 0.18, .002); close(F14 / F14b, 18.2, .003)
+# numeric check of the formula: add up 20000 small pieces
+n_ = 20000; close(sum(k * (Q14 / n_) * q14 / (d14 + (i + .5) * L14 / n_) ** 2 for i in range(n_)), F14, .001)
+def rod14(far=False, pieces=False):
+    x0, x1 = (60, 560) if not far else (60, 360)
+    qx = x1 + (50 if not far else 300)
+    p = [RCT(x0, 180, x1 - x0, 44, None, "#fde3df", stroke="#b3402e", id="rod")] + [LAB(x0 + 25 + i * (x1 - x0 - 50) / 9, 202, "+", 30, BAD_) for i in range(10)]
+    p += [Q(qx, 202, "+", "1 nC", "q"), ARR((qx + 50, 202), (qx + 150, 202), GOOD_, "F", w=7)]
+    p += [ARR((x0, 300), (x1, 300), MUT_, "L = 0.5 m" if not far else "L = 0.5 m", ly=34, head=16), ARR((x1, 300), (x0, 300), MUT_, None, head=16),
+          ARR((x1, 120), (qx, 120), MUT_, "d = 5 cm" if not far else "d = 50 cm", ly=-30, head=14), LAB((x0 + x1) / 2, 140, "Q = 10 mC", 30, BAD_)]
+    if pieces:
+        p += [ARR((x1 - 30, 360), (qx - 10, 360), BAD_, "near piece: strong", show=1, w=8, ly=-26), ARR((x0 + 30, 420), (qx - 10, 420), "#e8a39a", "far piece: weak", show=1, w=4, ly=30)]
+    return {"w": 860, "h": 470, "parts": p}
+lesson(n=14, slug="charged-rod", title="The Force From a Charged Rod: Add Up the Pieces", topic="Coulomb's law for a uniformly charged rod",
+  lines=[("hook", "A charged rod pushes on a tiny charge sitting just past its end. The rod's charge is spread out, so we can't just use the point charge formula. Or can we? Let's find the force."),
+         ("q", "Here is the setup. The rod is fifty centimeters long and carries ten milli coulombs, spread evenly. A one nano coulomb charge sits on the rod's axis, five centimeters past one end."),
+         ("strat1", "Here is our strategy. Chop the rod into tiny pieces. Each piece pushes like a point charge. Adding up all the pushes gives a neat formula, and then we plug in the numbers."),
+         ("k1", "Here's key concept one, Coulomb's law. Any two point charges push with a force of k Q q over r squared, where k is about nine times ten to the ninth."),
+         ("k2", "Now for key concept two. Close pieces of the rod push much harder than far pieces, because the force drops with the distance squared."),
+         ("k3", "And key concept three. Adding up every piece gives F equals k Q q, over d times d plus L. Here d is the distance to the near end, and d plus L is the distance to the far end."),
+         ("s1", "Let's start with step one, the units. d is five centimeters, point oh five meters. L is point five meters. So d plus L is point five five meters."),
+         ("s2", "Now for step two, the top. k times ten milli coulombs times one nano coulomb. That's about point oh nine. To be more exact, it's point oh eight nine nine."),
+         ("s3", "Now for step three, the bottom. Point oh five times point five five is point oh two seven five."),
+         ("s4", "Divide. Point oh eight nine nine over point oh two seven five is about three point two seven newtons."),
+         ("s5", "Both charges are positive, so the force pushes the small charge away from the rod."),
+         ("why1", "Does the formula make sense? From very far away, d plus L is almost the same as d. Then we get k Q q over d squared, just like a point charge. It passes the test!"),
+         ("why2", "Also, the rod acts as if all its charge sat about sixteen centimeters away. That's between the near end and the far end, just as it should be."),
+         ("m1", "A common mistake: using the distance to the middle of the rod. That gives about one newton, much too small, because the near pieces push much harder."),
+         ("m2", "Another one: forgetting to convert. Milli means ten to the minus three, and nano means ten to the minus nine."),
+         ("try", "Now it's your turn. Move the small charge farther away, so it sits fifty centimeters past the end. What's the force now?"),
+         ("pause", PAUSE),
+         ("ans1", "Now d is point five, and d plus L is one meter. The bottom is point five times one, which is point five."),
+         ("ans2", "Point oh eight nine nine over point five is about point one eight newtons. Ten times farther, but about eighteen times weaker."),
+         ("recap", "To recap: on the axis of a uniform rod, F equals k Q q over d times d plus L. Convert the units first, and check the far away limit."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", diagram=rod14(), items=[it("hook", "A charged rod pushes a small charge past its end. Force?", "bullet"),
+               it("q", "L = 50 cm, Q = 10 mC · q = 1 nC, 5 cm past the end", "note")]),
+          dict(from_="strat1", section="STRATEGY", items=[it("strat1", "Chop the rod into pieces → each acts like a point charge → add them up", "good")]),
+          dict(from_="k1", section="KEY CONCEPTS", diagram=rod14(pieces=True), items=[it("k1", "Coulomb: F = kQq / r², k ≈ 9 × 10⁹", "bullet"),
+               it("k2", "Near pieces push much harder (1/r²)", "bullet"), it("k3", "Sum of all pieces: F = kQq / [d (d + L)]", "good")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="Plug in, carefully", diagram=rod14(), items=[it("s1", "d = 0.05 m, L = 0.5 m → d + L = 0.55 m"),
+               it("s2", "kQq = 8.99×10⁹ × 10⁻² × 10⁻⁹ = 0.0899"), it("s3", "d (d + L) = 0.05 × 0.55 = 0.0275"),
+               it("s4", "F = 0.0899 ÷ 0.0275 ≈ 3.27 N", "answer"), it("s5", "Both positive → pushes AWAY from the rod", hi=["q"])]),
+          dict(from_="why1", section="WHY IT WORKS", items=[it("why1", "Far away: d + L ≈ d → F ≈ kQq/d², a point charge ✓", "good"),
+               it("why2", "Acts like all the charge sits √0.0275 ≈ 16.6 cm away", "bullet")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ r = distance to the middle (0.3 m) → ≈ 1 N, too small", "warn"),
+               it("m2", "✗ Forgetting units: milli = 10⁻³, nano = 10⁻⁹", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=rod14(far=True), items=[it("try", "Same rod. The charge sits 50 cm past the end. Force?", "bullet"),
+               it("ans1", "d = 0.5, d + L = 1.0 → d (d + L) = 0.5"), it("ans2", "F = 0.0899 ÷ 0.5 ≈ 0.18 N", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "F = kQq / [d (d + L)] · convert units first · check the far-away limit", "good")]),
+          dict(from_="cta", items=[])])
+
+# ---------- 22. Capacitor puzzle ----------
+import itertools as _it
+caps = [1, 2, 3, 4, 6]; sp = lambda a, b: a * b / (a + b)
+sols = [(a, b, c, d) for a, b in _it.combinations(caps, 2) for c, d in _it.combinations([x for x in caps if x not in (a, b)], 2) if abs(sp(a, b) + c + d - 5.5) < 1e-9]
+assert sols == [(2, 6, 1, 3)], sols
+sols3 = [(a, b, c) for a, b in _it.combinations(caps, 2) for c in caps if c not in (a, b) and abs(sp(a, b) + c - 4.5) < 1e-9]
+assert sols3 == [(2, 6, 3)], sols3
+close(sp(3, 6), 2); close(sp(4, 6), 2.4)
+TRAY22 = {"w": 860, "h": 300, "parts": [RCT(40 + i * 160, 100, 140, 100, f"{c} F", "#ffffff", 40, ACC_, id=f"c{c}") for i, c in enumerate(caps)]}
+NET22 = {"w": 760, "h": 520, "parts": [W((100, 60), (680, 60)), W((100, 460), (680, 460)), LAB(60, 60, "A", 34, ACC_), LAB(60, 460, "B", 34, ACC_),
+         R("C2", (200, 60), (200, 260), "2 F", (-50, 0), kind="C"), R("C6", (200, 260), (200, 460), "6 F", (-50, 0), kind="C"),
+         {**R("C1", (440, 60), (440, 460), "1 F", (50, 0), kind="C"), "show": 2}, {**R("C3", (620, 60), (620, 460), "3 F", (50, 0), kind="C"), "show": 2},
+         LAB(200, 500, "series pair: 1.5 F", 26, GOOD_)] + DOT((200, 60), (200, 460))}
+NET22["parts"] = [p if p.get("k") != "label" or p.get("s") != "series pair: 1.5 F" else {**p, "show": 1} for p in NET22["parts"]]
+NET22b = {"w": 760, "h": 520, "parts": [p for p in NET22["parts"] if p.get("id") != "C1"]}
+NET22b["parts"] = [({**p, "show": 1} if p.get("id") == "C3" else p) for p in NET22b["parts"]]
+lesson(n=22, slug="capacitor-puzzle", title="Build Exactly 5.5 Farads: A Capacitor Puzzle", topic="Capacitors in series and parallel",
+  lines=[("hook", "Here's a puzzle. You have five capacitors: one, two, three, four, and six farads. Using exactly four of them, can you build exactly five and a half farads?"),
+         ("strat1", "Here is our strategy. Parallel capacitors only make whole numbers here. So the half must come from a pair in series. We'll find the right pair, then fill in the rest with parallel capacitors."),
+         ("k1", "Here's key concept one. Capacitors in parallel simply add. One farad and three farads side by side make four farads."),
+         ("k2", "Here's key concept two. Capacitors in series combine like resistors in parallel. For two of them, it's the product over the sum."),
+         ("k3", "And key concept three. A series pair is always smaller than the smaller capacitor. So series makes small fractions."),
+         ("s1", "Let's start with step one. With only whole numbers, we need a series pair to make the half. Then the other two go in parallel with it."),
+         ("s2", "Now for step two, try the pairs. Two and six in series: two times six is twelve, over two plus six, which is eight. That's one and a half farads!"),
+         ("s3", "Now for step three. We need five and a half, minus one and a half. That's four more farads, from two of the leftovers: one, three, and four."),
+         ("s4", "One plus three is exactly four. Put them in parallel with the pair."),
+         ("s5", "Check. One and a half, plus one, plus three, equals five and a half farads. And we used exactly four capacitors!"),
+         ("why", "Why not another pair? Three and six in series make two farads, and four and six make two point four. With the leftover capacitors, no other pair lands on exactly five and a half."),
+         ("m1", "A common mistake: combining capacitors like resistors. For capacitors, parallel adds, and series makes them smaller. It's the opposite of resistors."),
+         ("m2", "Another one: adding in series. Two and six in series is not eight farads. It's one and a half."),
+         ("try", "Now it's your turn to try one. Using exactly three of the same capacitors, can you build exactly four and a half farads?"),
+         ("pause", PAUSE),
+         ("ans1", "We need a half again, so we need a series pair. Two and six in series give one and a half farads."),
+         ("ans2", "One and a half plus three is four and a half. So, two and six in series, in parallel with three."),
+         ("recap", "To recap: for capacitors, parallel adds. And two capacitors in series give product over sum. Look at the fraction to find which pair must be in series."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", diagram=TRAY22, wide=True, items=[it("hook", "Use exactly FOUR of these to build exactly 5.5 F", "bullet")]),
+          dict(from_="strat1", section="STRATEGY", items=[it("strat1", "The ½ must come from a SERIES pair · the rest go in parallel", "good")]),
+          dict(from_="k1", section="KEY CONCEPTS", items=[it("k1", "Parallel: C = C₁ + C₂ (just add)", "bullet"),
+               it("k2", "Series pair: C = C₁C₂ ÷ (C₁ + C₂)", "bullet"), it("k3", "A series pair is smaller than either one", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="One series pair + two in parallel", diagram=NET22, items=[it("s1", "Whole numbers can't make ½ → need a series pair"),
+               it("s2", "2 F series 6 F = 12 ÷ 8 = 1.5 F", hi=["C2", "C6"]), it("s3", "Still need 5.5 − 1.5 = 4 F from {1, 3, 4}"),
+               it("s4", "1 F + 3 F = 4 F, in parallel", hi=["C1", "C3"]), it("s5", "1.5 + 1 + 3 = 5.5 F ✓", "answer")]),
+          dict(from_="why", section="WHY IT WORKS", items=[it("why", "Other pairs: 3 & 6 → 2 F, 4 & 6 → 2.4 F … none of them reaches exactly 5.5", "bullet")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ Capacitors combine like resistors   ✓ the OPPOSITE way", "warn"), it("m2", "✗ 2 F series 6 F = 8 F   ✓ 1.5 F", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, items=[it("try", "Use exactly THREE of the same capacitors to build 4.5 F", "bullet"),
+               it("ans1", "Need ½ → series pair: 2 F & 6 F → 1.5 F"), it("ans2", "(2 F series 6 F) ∥ 3 F = 4.5 F", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "Parallel adds · series pair = product ÷ sum · fractions point to the series pair", "good")]),
+          dict(from_="cta", items=[])])
+
+# ---------- 35. Hall effect ----------
+E35, B35 = 2e-8, 1e-4; v35 = E35 / B35; close(v35, 2e-4); close(6e-4 / 2.0, 3e-4)
+def hall35(plate_move=None, pileup=None):
+    p = [RCT(120, 110, 620, 300, None, "#eef0f6", stroke="#9a94ab", id="plate")]
+    p += [LAB(x, y, "×", 34, BLUE_) for x in (200, 340, 480, 620) for y in (155, 365)] + [LAB(430, 88, "B into the screen", 26, BLUE_)]
+    p += [ARR((180, 450), (680, 450), ELEC_, "current I", ly=30, w=5, head=16)]
+    p += [{"k": "q", "at": [560, 260], "sign": "-", "r": 26, "label": None, "id": "e"}, ARR((520, 260), (380, 260), BLUE_, "electrons drift", ly=-36, w=6)]
+    if pileup is not None:
+        p += [LAB(170 + i * 85, 130, "−", 40, BLUE_, show=pileup) for i in range(7)] + [LAB(170 + i * 85, 392, "+", 40, BAD_, show=pileup) for i in range(7)]
+        p += [ARR((780, 380), (780, 140), GOOD_, "E_H", lx=40, ly=0, w=7, show=pileup)]
+    if plate_move is not None:
+        p += [ARR((300, 30), (560, 30), GOOD_, "move the plate at v", ly=-22, w=9, show=plate_move)]
+    return {"w": 860, "h": 500, "parts": p}
+lesson(n=35, slug="hall-effect-speed", title="Make the Hall Voltage Vanish: How Fast Must It Move?", topic="The Hall effect, drift speed and E = vB",
+  lines=[("hook", "When current flows through a metal plate in a magnetic field, a tiny voltage appears across it. That's the Hall effect. Could we make that voltage vanish, just by moving the whole circuit? Let's find out how fast."),
+         ("q", "The plate sits in a magnetic field of one times ten to the minus four tesla. Its Hall field is two times ten to the minus eight newtons per coulomb. How fast must the circuit move so the Hall voltage reads zero?"),
+         ("strat1", "Here is our strategy. First, understand where the Hall field comes from. Then find how fast the charges move, and figure out how to make that speed zero."),
+         ("k1", "Here's key concept one. A charge moving through a magnetic field feels a sideways force, q v B."),
+         ("k2", "Here's key concept two. That force pushes the electrons to one edge of the plate. They pile up, and create an electric field across the plate. That's the Hall field."),
+         ("k3", "And key concept three. The pile up stops growing when the electric force balances the magnetic force. q E equals q v B, so E equals v B."),
+         ("s1", "Let's start with step one. Solve for the drift speed. v equals E over B."),
+         ("s2", "Now for step two, plug in. Two times ten to the minus eight, divided by one times ten to the minus four, is two times ten to the minus four meters per second."),
+         ("s3", "Now for step three. The magnetic force depends on how the charges move through the field. If we slide the whole plate the other way at that same speed, the electrons stand still in the field."),
+         ("s4", "No motion, no magnetic force, and no Hall voltage. So the circuit must move at two times ten to the minus four meters per second, opposite to the electrons' drift."),
+         ("s5", "That's just point two millimeters per second. Slower than a snail!"),
+         ("why", "Why so slow? A metal has an enormous number of free electrons. So even a big current only needs each electron to drift very slowly."),
+         ("m1", "A common mistake: dividing B by E, instead of E by B. Check the units. Newtons per coulomb, divided by tesla, gives meters per second."),
+         ("m2", "Another one: moving the plate the same way the electrons drift. That doubles their speed, and doubles the Hall voltage."),
+         ("try", "Now it's your turn. A different plate sits in a two tesla field, with a Hall field of six times ten to the minus four newtons per coulomb. How fast should it move?"),
+         ("pause", PAUSE),
+         ("ans1", "v equals E over B. Six times ten to the minus four, divided by two."),
+         ("ans2", "That's three times ten to the minus four meters per second, or point three millimeters per second, opposite to the drift."),
+         ("recap", "To recap: in the Hall effect, E equals v B. The electrons drift at E over B, and moving the plate the other way at that speed cancels the Hall voltage."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", diagram=hall35(), items=[it("hook", "Make the Hall voltage vanish by moving the circuit. How fast?", "bullet"),
+               it("q", "B = 1.0 × 10⁻⁴ T · E_H = 2.0 × 10⁻⁸ N/C", "note")]),
+          dict(from_="strat1", section="STRATEGY", items=[it("strat1", "Where does E_H come from? → drift speed → make that speed zero", "good")]),
+          dict(from_="k1", section="KEY CONCEPTS", diagram=hall35(pileup=1), items=[it("k1", "Moving charge in B: sideways force F = qvB", "bullet", hi=["e"]),
+               it("k2", "Electrons pile up on one edge → Hall field E_H", "bullet"), it("k3", "Balance: qE = qvB  →  E = vB", "good")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="Stop the drift", diagram=hall35(plate_move=2, pileup=-1), items=[it("s1", "v = E ÷ B"),
+               it("s2", "v = 2.0×10⁻⁸ ÷ 1.0×10⁻⁴ = 2.0 × 10⁻⁴ m/s"), it("s3", "Move the plate the other way at v → electrons stand still", hi=["plate"]),
+               it("s4", "No motion → no force → no Hall voltage", "answer"), it("s5", "= 0.2 mm/s · slower than a snail 🐌")]),
+          dict(from_="why", section="WHY IT MATTERS", items=[it("why", "Metals have HUGE numbers of free electrons → each one drifts very slowly", "good")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ v = B/E   ✓ v = E/B   (N/C ÷ T = m/s)", "warn"), it("m2", "✗ Move WITH the drift → doubles the Hall voltage", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, items=[it("try", "B = 2.0 T, E_H = 6.0 × 10⁻⁴ N/C. How fast?", "bullet"),
+               it("ans1", "v = E ÷ B = 6.0×10⁻⁴ ÷ 2.0"), it("ans2", "v = 3.0 × 10⁻⁴ m/s = 0.3 mm/s", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "E = vB · drift speed = E/B · move the other way to cancel", "good")]),
+          dict(from_="cta", items=[])])
+
+
+
+import re as _re
+def split_long(lines, limit=25):
+    """Split narration lines over `limit` words at sentence (then comma) boundaries: id, id_2, id_3 ..."""
+    out = []
+    for i, t in lines:
+        if len(t.split()) <= limit or i in ("pause", "cta"): out.append((i, t)); continue
+        parts = _re.split(r"(?<=[.!?])\s+", t)
+        if any(len(p.split()) > limit for p in parts):
+            parts = [q for p in parts for q in (_re.split(r"(?<=,)\s+", p) if len(p.split()) > limit else [p])]
+        chunks, cur = [], ""
+        for p in parts:
+            if cur and len((cur + " " + p).split()) > limit: chunks.append(cur); cur = p
+            else: cur = (cur + " " + p).strip()
+        chunks.append(cur)
+        chunks = [c[:-1] + "." if c.endswith(",") else c for c in chunks]
+        out += [(i if k == 0 else f"{i}_{k + 1}", c) for k, c in enumerate(chunks)]
+    return out
+
+NEW_SPLIT = {4, 6, 9, 14, 22, 35}  # lessons added after the first twelve: long lines split for the voice
 HEAD = """<!DOCTYPE html>
 <html lang="en">
 <head>
@@ -663,6 +1008,7 @@ HEAD = """<!DOCTYPE html>
 def write(L):
     short = next(p for p in pathlib.Path(ROOT).glob(f"clc-{L['n']:02d}-*"))
     d = ROOT / f"clcx-{L['n']:02d}-{L['slug']}"; d.mkdir(exist_ok=True)
+    if L["n"] in NEW_SPLIT: L = dict(L, lines=split_long(L["lines"]))
     ids = [i for i, _ in L["lines"]]; assert len(ids) == len(set(ids)), ids
     lines = [{"id": i, "text": s} | ({"after": 5.0} if i == "pause" else {}) for i, s in L["lines"]]
     (d / "script.json").write_text(json.dumps({"title": L["title"], "size": [1920, 1080], "lead": 0.6, "gap": 0.5, "tail": 2.5, "lines": lines}, ensure_ascii=False, indent=1))

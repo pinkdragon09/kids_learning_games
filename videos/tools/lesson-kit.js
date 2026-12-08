@@ -17,7 +17,9 @@
    plus circle {at, r, fill?, stroke?, text?}, ellipse {at, rx, ry, stroke?}, curve {pts, color?, dash?},
    rect {at:[x,y], w, h, fill?, stroke?, text?, size?}, table {at:[x,y], cw, ch, rows:[[...]], head?: true}
    Any part may carry show: k / hide: k (indices of the scene's items) to appear or vanish with an item.
-   Table rows highlight with hi ids 'row1', 'row2', ... */
+   Table rows highlight with hi ids 'row1', 'row2', ...
+   Genetics: person {at, sex:'m'|'f', st:'aff'|'car'|'un'|'unk', label?, g?} (pedigree symbol), chrom {at, h, w, color, two?, band?, ang?}.
+   LESSON.cta = {top, big, sub} replaces the Circuit Lab end card. */
 (function () {
 const TL = window.TIMELINE, LS = window.LESSON, W = 1920, H = 1080;
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
@@ -60,6 +62,14 @@ const tCta = T('cta');
 const PAUSE_END = L.pause ? (TL.lines[TL.lines.findIndex(l => l.id === 'pause') + 1] || { start: E('pause') + 4 }).start : 0;
 
 /* ---------- schematic parts ---------- */
+/* time-driven parts (flow, readout, lcurve, charges): elapsed time from item `start` (or the scene start), frozen at item `stop` */
+let DYN = { t: 0, s: null };
+function elT(p) { const s = DYN.s; if (!s) return -1; const t0 = p.start != null ? s.times[p.start] : s.t0; if (t0 == null) return -1;
+  let tt = DYN.t; if (p.stop != null && s.times[p.stop] != null) tt = Math.min(tt, s.times[p.stop]); return tt - t0; }
+function F(p) { const e = elT(p); if (p.f === 'up') return e <= 0 ? 0 : 1 - Math.exp(-e / p.tau); if (p.f === 'down') return e <= 0 ? 1 : Math.exp(-e / p.tau);
+  if (p.f === 'lin') return e <= 0 ? 0 : clamp(e / p.dur); return 1; }
+function along(pts, d) { for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], l = Math.hypot(x1 - x0, y1 - y0); if (d <= l) return [x0 + (x1 - x0) * d / l, y0 + (y1 - y0) * d / l]; d -= l; } return pts[pts.length - 1]; }
+function plen(pts) { let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return L; }
 const HI = '#f2b705';
 function lead(a, b, len) { const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy), ux = dx / d, uy = dy / d, m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], h = Math.min(len, d) / 2; return { p: [m[0] - ux * h, m[1] - uy * h], q: [m[0] + ux * h, m[1] + uy * h], ux, uy, m, d, ang: Math.atan2(dy, dx) }; }
 function partLabel(p, g, s) { if (!p.label) return; const off = p.labelOff || (Math.abs(g.uy) > .7 ? [46, 0] : [0, -44]); text(p.label, g.m[0] + off[0], g.m[1] + off[1], s, C.accent, 800, off[0] > 0 ? 'left' : off[0] < 0 ? 'right' : 'center'); }
@@ -92,12 +102,44 @@ function drawPart(p, hi, S) {
       if (/AND/.test(ty)) { ctx.moveTo(x - 50, y - 45); ctx.lineTo(x, y - 45); ctx.arc(x, y, 45, -Math.PI / 2, Math.PI / 2); ctx.lineTo(x - 50, y + 45); ctx.closePath(); }
       else if (/OR/.test(ty)) { ctx.moveTo(x - 55, y - 45); ctx.quadraticCurveTo(x + 10, y - 45, x + 50, y); ctx.quadraticCurveTo(x + 10, y + 45, x - 55, y + 45); ctx.quadraticCurveTo(x - 25, y, x - 55, y - 45); }
       else { ctx.moveTo(x - 40, y - 38); ctx.lineTo(x + 34, y); ctx.lineTo(x - 40, y + 38); ctx.closePath(); }
-      ctx.fill(); ctx.stroke(); if (/^N|NOT/.test(ty)) { const bx = /NOT/.test(ty) ? x + 44 : x + (/OR/.test(ty) ? 60 : 55); ctx.beginPath(); ctx.arc(bx, y, 10, 0, 7); ctx.fill(); ctx.stroke(); }
+      ctx.fill(); ctx.stroke(); if (/^X/.test(ty)) { ctx.beginPath(); ctx.moveTo(x - 69, y - 45); ctx.quadraticCurveTo(x - 39, y, x - 69, y + 45); ctx.stroke(); }
+      if (/^N|NOT/.test(ty)) { const bx = /NOT/.test(ty) ? x + 44 : x + (/OR/.test(ty) ? 60 : 55); ctx.beginPath(); ctx.arc(bx, y, 10, 0, 7); ctx.fill(); ctx.stroke(); }
       if (p.label) text(p.label, x, y + 78, LS2, C.accent, 800); if (p.out != null) text(String(p.out), x + 100, y - 30, 40 / S, p.out ? C.good : C.bad, 900); break; }
+    case 'flow': { const L = plen(p.pts), e = elT(p), n = p.n || 16; const d = e <= 0 ? 0 : (p.tau ? p.v * p.tau * (1 - Math.exp(-e / p.tau)) : p.v * e);
+      for (let i = 0; i < n; i++) { let u = ((i * L / n + d * (p.dir || 1)) % L + L) % L; if (!p.loop && L - u < 4) continue; const [x, y] = along(p.pts, u);
+        ctx.beginPath(); ctx.arc(x, y, p.r || 9, 0, 7); ctx.fillStyle = p.color || C.blue; ctx.fill(); if (p.sign) text(p.sign, x, y + 1, (p.r || 9) * 1.6, C.white, 900); } break; }
+    case 'readout': { const [x, y] = p.at, v = (p.a || 0) * F(p) + (p.b || 0), str = (p.fmt || '{}').replace('{}', v.toFixed(p.dec == null ? 1 : p.dec)), fs = (p.size || 34) / S;
+      if (p.box !== false) { const w = Math.max(tw(str, fs, 900) + 30 / S, p.w || 0); rr(x - w / 2, y - fs * .85, w, fs * 1.7, 12); ctx.fillStyle = '#1d1a2e'; ctx.fill(); }
+      text(str, x, y + 2 / S, fs, p.color || '#7CFC9A', 900); if (p.label) text(p.label, x, y - fs * 1.4, 24 / S, C.muted, 800); break; }
+    case 'lcurve': { const f = F(p), pts = p.pts, m = (pts.length - 1) * f, k = Math.floor(m); if (f <= 0) break; const out = pts.slice(0, k + 1);
+      if (k < pts.length - 1) { const [x0, y0] = pts[k], [x1, y1] = pts[k + 1], r = m - k; out.push([x0 + (x1 - x0) * r, y0 + (y1 - y0) * r]); }
+      line(out, p.w || 7, p.color || C.accent); const [hx, hy] = out[out.length - 1]; ctx.beginPath(); ctx.arc(hx, hy, 10, 0, 7); ctx.fillStyle = p.color || C.accent; ctx.fill(); break; }
+    case 'charges': { const k = Math.round((p.n || 8) * F(p)), [x1, x2] = [p.x1, p.x2], [y1, y2] = [p.y1, p.y2];
+      for (let i = 0; i < k; i++) { const y = y1 + (i + .5) * (y2 - y1) / (p.n || 8); text('+', x1 - 22, y, 34 / S * Math.min(1, S * 1.5), C.bad, 900); text('−', x2 + 22, y, 34 / S * Math.min(1, S * 1.5), C.blue, 900); } break; }
+    case 'hcharges': { const n = p.n || 6, k = Math.round(n * F(p)), fs = 34 / S * Math.min(1, S * 1.5);
+      for (let i = 0; i < k; i++) { const x = p.x1 + (i + .5) * (p.x2 - p.x1) / n; text('+', x, p.yt, fs, C.bad, 900); text('−', x, p.yb, fs, C.blue, 900); } break; }
     case 'circle': { const [x, y] = p.at; glow(x, y, p.r + 14); ctx.beginPath(); ctx.arc(x, y, p.r, 0, 7); if (p.fill) { ctx.fillStyle = p.fill; ctx.fill(); } if (p.stroke !== false) { ctx.strokeStyle = p.stroke || C.wire; ctx.lineWidth = p.lw || 6; ctx.stroke(); } if (p.text) text(p.text, x, y + 2, (p.size || 30) / S, p.tc || C.ink, 900); break; }
     case 'ellipse': { const [x, y] = p.at; ctx.beginPath(); ctx.ellipse(x, y, p.rx, p.ry, 0, 0, 7); ctx.strokeStyle = p.stroke || C.bad; ctx.lineWidth = p.lw || 10; ctx.stroke(); break; }
     case 'curve': line(p.pts, p.w || 6, p.color || C.accent, p.dash); break;
+    case 'poly': ctx.beginPath(); p.pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); ctx.fillStyle = p.color || C.accent; ctx.fill(); break;
     case 'rect': { const [x, y] = p.at; if (hi > 0) withAlpha(hi * .55, () => { rr(x - 12, y - 12, p.w + 24, p.h + 24, 18); ctx.fillStyle = HI; ctx.fill(); }); rr(x, y, p.w, p.h, p.r || 14); ctx.fillStyle = p.fill || C.white; ctx.fill(); if (p.stroke !== false) { ctx.strokeStyle = p.stroke || C.wire; ctx.lineWidth = 5; ctx.stroke(); } if (p.text) text(p.text, x + p.w / 2, y + p.h / 2 + 2, (p.size || 30) / S, p.tc || C.ink, 900); break; }
+    case 'person': { const [x, y] = p.at, r = p.r || 40; glow(x, y, r + 20);
+      const path = () => { ctx.beginPath(); if (p.sex === 'm') ctx.rect(x - r, y - r, 2 * r, 2 * r); else ctx.arc(x, y, r, 0, 7); };
+      path(); ctx.fillStyle = C.white; ctx.fill();
+      if (p.st === 'aff') { path(); ctx.fillStyle = p.color || C.wire; ctx.fill(); }
+      if (p.st === 'car') { ctx.save(); path(); ctx.clip(); ctx.fillStyle = p.color || C.wire; ctx.fillRect(x, y - r - 2, r + 2, 2 * r + 4); ctx.restore(); }
+      if (p.st === 'unk') text('?', x, y + 2, r * 1.2, C.accent, 900);
+      path(); ctx.strokeStyle = C.wire; ctx.lineWidth = 6; ctx.stroke();
+      if (p.label) text(p.label, x, y + r + 30, 26 / S, C.muted, 800);
+      if (p.g) text(p.g, x, y + r + (p.label ? 66 : 32), (p.gs || 32) / S, p.gc || C.accent, 900);
+      break; }
+    case 'chrom': { const [x, y] = p.at, h = p.h || 120, w = p.w || 26, col = p.color || C.blue, ang = p.ang || 0;
+      if (hi > 0) withAlpha(hi * .55, () => { rr(x - w * 1.8, y - h / 2 - 16, w * 3.6, h + 32, 20); ctx.fillStyle = HI; ctx.fill(); });
+      ctx.save(); ctx.translate(x, y); ctx.rotate(ang);
+      const rod = dx => { rr(dx - w / 2, -h / 2, w, h, w / 2); ctx.fillStyle = col; ctx.fill(); ctx.strokeStyle = 'rgba(0,0,0,.25)'; ctx.lineWidth = 3; ctx.stroke();
+        if (p.band) { ctx.fillStyle = p.band; ctx.fillRect(dx - w / 2 + 2, -h / 2 + h * .18, w - 4, h * .14); } };
+      if (p.two) { rod(-w * .55); rod(w * .55); ctx.beginPath(); ctx.ellipse(0, 0, w * .9, w * .45, 0, 0, 7); ctx.fillStyle = col; ctx.fill(); } else rod(0);
+      ctx.restore(); if (p.label) text(p.label, x, y + h / 2 + 30, 26 / S, C.muted, 800); break; }
     case 'table': { const [x0, y0] = p.at, cw = p.cw, ch = p.ch;
       p.rows.forEach((row, r) => { const y = y0 + r * ch, rh = hiOf('row' + r);
         if (p.head && r === 0) { rr(x0, y, cw * row.length, ch, 10); ctx.fillStyle = C.soft; ctx.fill(); }
@@ -112,6 +154,7 @@ function diagram(s, t, box) {
   const S = Math.min((box.w - 60) / D.w, (box.h - 60) / D.h), ox = box.x + (box.w - D.w * S) / 2, oy = box.y + (box.h - D.h * S) / 2;
   const cur = s.times.filter(x => t >= x - .05).length - 1; // index of the newest item
   hiOf = id => { let a = 0; (s.items || []).forEach((it, i) => { if (!it.hi || !it.hi.includes(id)) return; const end = i + 1 < s.times.length ? s.times[i + 1] : s.t1; a = Math.max(a, win(t, s.times[i] - .1, end + .1, .3, .3)); }); return a; };
+  DYN = { t, s };
   ctx.save(); ctx.translate(ox, oy); ctx.scale(S, S);
   D.parts.forEach(p => {
     if ((p.show != null && s.times[p.show] == null)) return;
@@ -130,10 +173,10 @@ const KIND = { eq: { c: C.ink, w: 800 }, bullet: { c: C.ink, w: 700 }, answer: {
 function items(s, t, box) {
   const its = s.items || []; if (!its.length) return;
   const shown = s.times.filter(x => t >= x - .05).length; if (!shown) return;
-  let size = box === FULL ? (its.length > 4 ? 52 : 60) : its.length > 7 ? 38 : its.length > 5 ? 42 : 48; const gap = size * .55;
+  let size = box === FULL ? (its.length > 4 ? 52 : 60) : its.length > 7 ? 38 : its.length > 5 ? 42 : 48; let gap = size * .55;
   const blocks = its.map(it => wrap(it.text, size, box.w - 110, (KIND[it.kind || 'eq'] || KIND.eq).w));
   let tot = blocks.reduce((a, b) => a + b.length * size * 1.22 + gap * 1.4, 0);
-  while (tot > box.h - 40 && size > 28) { size -= 2; tot = blocks.reduce((a, b) => a + b.length * size * 1.22 + size * .8, 0); }
+  while (tot > box.h - 40 && size > 26) { size -= 2; gap = size * .45; tot = blocks.reduce((a, b) => a + b.length * size * 1.22 + size * .5 + gap, 0); }
   let y = box.y + 20;
   its.forEach((it, i) => {
     const lines = wrap(it.text, size, box.w - 110, (KIND[it.kind || 'eq'] || KIND.eq).w), h = lines.length * size * 1.22 + size * .5;
@@ -185,9 +228,10 @@ function cta(t) {
   const a = prog(t, tCta - .1, .5); if (a <= 0) return;
   withAlpha(a, () => { ctx.fillStyle = 'rgba(246,245,251,.9)'; ctx.fillRect(0, 160, W, 790);
     at(W / 2, 560, lerp(.92, 1, easeOut(prog(t, tCta - .1, .5))), () => { card(-640, -320, 1280, 640, 50);
-      text('Practice more Circuit Lab', 0, -200, 60, C.ink, 900);
-      text('CIRCUIT LAB CHALLENGE', 0, -100, 84, C.accent, 900);
-      text('44 Shorts + free interactive games · no sign-up', 0, 0, 38, C.muted, 700);
+      const K = LS.cta || { top: 'Practice more Circuit Lab', big: 'CIRCUIT LAB CHALLENGE', sub: '44 Shorts + free interactive games · no sign-up' };
+      text(K.top, 0, -200, 60, C.ink, 900);
+      let bs = 84; while (tw(K.big, bs, 900) > 1180) bs -= 4; text(K.big, 0, -100, bs, C.accent, 900);
+      text(K.sub, 0, 0, 38, C.muted, 700);
       const b = 1 + .04 * Math.sin(t * 6); at(0, 130, b, () => pill('▶  Links in the description', 0, 0, 44, C.accent, C.white, 50, 104));
       text('pinkdragon09.github.io/kids_learning_games', 0, 240, 32, C.muted, 700); }); });
 }
@@ -200,7 +244,7 @@ function scene(s, t) {
     if (s.diagram && s.wide) { card(TOP.x, TOP.y, TOP.w, TOP.h); diagram(s, t, TOP); items(s, t, BELOW); }
     else if (s.diagram) { card(LEFT.x, LEFT.y, LEFT.w, LEFT.h); diagram(s, t, LEFT); items(s, t, RIGHT); }
     else items(s, t, FULL);
-    countdown(t, s, s.diagram && !s.wide ? RIGHT.x + RIGHT.w / 2 : W / 2, s.diagram && !s.wide ? 600 : s.wide ? 720 : 620);
+    if (s.pauseAt) countdown(t, s, s.pauseAt[0], s.pauseAt[1]); else countdown(t, s, s.diagram && !s.wide ? RIGHT.x + RIGHT.w / 2 : W / 2, s.diagram && !s.wide ? 600 : s.wide ? 720 : 620);
   });
 }
 window.renderAt = t => {

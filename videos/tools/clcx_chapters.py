@@ -2,18 +2,20 @@
 
 Chapters start at the first scene of each section; YouTube needs the first at 0:00, at least three,
 and each at least 10 s long, so shorter ones are merged into the one before.
-usage: clcx_chapters.py
+usage: clcx_chapters.py [prefix]   (default clcx; e.g. hdx)
 """
-import json, pathlib, re
+import json, pathlib, re, sys
+sys.path.insert(0, str(pathlib.Path(__file__).parent)); from levels_2027 import label
+PRE = sys.argv[1] if len(sys.argv) > 1 else "clcx"
 V = pathlib.Path(__file__).resolve().parent.parent
 NAMES = {"THE IDEA": "The big idea", "WORKED SOLUTION": "Worked solution", "CHECK WITH KIRCHHOFF": "Check with Kirchhoff",
-         "WHY IT WORKS": "Why it works", "COMMON MISTAKE": "Common mistakes", "YOUR TURN": "Your turn (pause and try)", "RECAP": "Recap"}
-for d in sorted(V.glob("clcx-[0-9][0-9]-*")):
+         "WHY IT WORKS": "Why it works", "WHY IT MATTERS": "Why it matters", "STRATEGY": "Strategy", "KEY CONCEPTS": "Key concepts", "COMMON MISTAKE": "Common mistakes", "KEY IDEAS": "Key ideas", "STEP BY STEP": "Step by step", "WORKED EXAMPLE": "Worked example", "YOUR TURN": "Your turn (pause and try)", "RECAP": "Recap"}
+for d in sorted(V.glob(f"{PRE}-[0-9][0-9]-*")):
     tlp = d / "timeline.json"
     if not tlp.exists(): continue
     tl = json.loads(tlp.read_text()); L = {l["id"]: l for l in tl["lines"]}
     scenes = json.loads((d / "lesson.js").read_text().split("=", 1)[1].strip().rstrip(";"))["scenes"]
-    ch = [(0.0, "The challenge")]
+    ch = [(0.0, {"WHAT WE'LL LEARN": "What we'll learn"}.get(scenes[0].get("section"), "The challenge"))]
     for s in scenes:
         name = NAMES.get(s.get("section"))
         if name and name != ch[-1][1] and all(name != c[1] for c in ch):
@@ -28,5 +30,6 @@ for d in sorted(V.glob("clcx-[0-9][0-9]-*")):
     block = "CHAPTERS\n" + "\n".join(f"{fmt(t)} {n}" for t, n in out)
     yp = d / "youtube.json"; y = json.loads(yp.read_text())
     y["description"] = re.sub(r"CHAPTERS[^\n]*(\n\d+:\d\d [^\n]*)*", block, y["description"], count=1)
+    y = label(d.name, y)   # keep the SciOly 2027 level label after regeneration
     yp.write_text(json.dumps(y, ensure_ascii=False, indent=2) + "\n")
     print(d.name, fmt(tl["duration"]), len(out), "chapters")
