@@ -1,0 +1,137 @@
+{
+ "title": "Why the Right Side of a Hurricane Is Worse: Add the Forward Speed, Step by Step",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A hurricane's winds can be much stronger on one side than the other. Which side is worse, and by how much? Let's work it out."
+  },
+  {
+   "id": "q",
+   "text": "A hurricane's winds spin at one hundred miles per hour around its eye. The whole storm moves north at twenty miles per hour."
+  },
+  {
+   "id": "q_2",
+   "text": "How strong are the winds on its east and west sides?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Find which way the wind blows on each side. Where it blows the way the storm moves, add the speeds."
+  },
+  {
+   "id": "strat1_2",
+   "text": "Where it blows against, subtract."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one. In the Northern Hemisphere, hurricane winds spin counterclockwise, seen from above."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key concept two. The storm's forward motion adds to the wind on one side, and subtracts on the other. The ground feels the total."
+  },
+  {
+   "id": "k3",
+   "text": "And key concept three, the Saffir Simpson scale."
+  },
+  {
+   "id": "k3_2",
+   "text": "Category one starts at seventy four miles per hour, category two at ninety six, and category three at one hundred eleven."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one. The storm moves north."
+  },
+  {
+   "id": "s1_2",
+   "text": "Facing north, the east side is on the right, and the west side is on the left."
+  },
+  {
+   "id": "s2",
+   "text": "Now for step two. Counterclockwise winds blow north on the east side, the same way the storm moves."
+  },
+  {
+   "id": "s2_2",
+   "text": "On the west side, they blow south, against it."
+  },
+  {
+   "id": "s3",
+   "text": "Now for step three. East side: one hundred plus twenty is one hundred twenty miles per hour. That's a category three!"
+  },
+  {
+   "id": "s4",
+   "text": "West side: one hundred minus twenty is eighty miles per hour. That's only a category one."
+  },
+  {
+   "id": "s5",
+   "text": "So the right side, compared with the storm's motion, is forty miles per hour stronger."
+  },
+  {
+   "id": "s5_2",
+   "text": "The storm surge is usually worst there too, especially in the right front."
+  },
+  {
+   "id": "why",
+   "text": "Why does this matter? People on the right side of the track get stronger winds and a bigger storm surge."
+  },
+  {
+   "id": "why_2",
+   "text": "Real storms are messier, but this simple model shows the main idea."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking right always means east. Right is relative to the direction the storm moves."
+  },
+  {
+   "id": "m1_2",
+   "text": "For a storm moving west, the right side is the north side."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: forgetting the hemisphere. In the Southern Hemisphere, storms spin clockwise, so the left side is the stronger one."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. A hurricane's winds spin at ninety miles per hour, and it moves west at fifteen."
+  },
+  {
+   "id": "try_2",
+   "text": "Which side is stronger, and what are the wind speeds on each side?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Facing west, the right side is the north side. There, the winds blow west, with the storm."
+  },
+  {
+   "id": "ans1_2",
+   "text": "Ninety plus fifteen is one hundred five, a category two."
+  },
+  {
+   "id": "ans2",
+   "text": "On the south side, ninety minus fifteen is seventy five miles per hour, a category one."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: face the way the storm moves."
+  },
+  {
+   "id": "recap_2",
+   "text": "In the Northern Hemisphere, add the forward speed on the right side, and subtract it on the left."
+  },
+  {
+   "id": "cta",
+   "text": "Ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

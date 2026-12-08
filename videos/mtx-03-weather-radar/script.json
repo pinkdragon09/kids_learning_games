@@ -1,0 +1,125 @@
+{
+ "title": "How to Read Weather Radar, Step by Step: Reflectivity, Velocity and Hook Echoes",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Weather radar can spot a tornado forming before anyone sees it."
+  },
+  {
+   "id": "hook_2",
+   "text": "In this video, we'll learn to read the two main radar images, and find the signs of rotation."
+  },
+  {
+   "id": "goal",
+   "text": "By the end, you'll know what reflectivity and velocity show, what the colors mean, and how to spot a hook echo and a velocity couplet."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key idea one. A radar sends out pulses of radio waves. Raindrops and hail bounce some of the waves back to the radar."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key idea two. Reflectivity measures how much energy comes back, in units called d B Z. Bigger drops, and hail, send back more."
+  },
+  {
+   "id": "k3",
+   "text": "And key idea three. Velocity uses the Doppler effect. It shows whether the drops are moving toward the radar, or away from it."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one, reflectivity. Greens are light rain, around twenty to thirty d B Z. Yellow and orange are heavier rain, around forty."
+  },
+  {
+   "id": "s2",
+   "text": "Reds are very heavy rain, fifty and above. Pinks and purples, above sixty five, often mean hail."
+  },
+  {
+   "id": "s3",
+   "text": "Now for step two, the hook echo. In a rotating storm called a supercell, rain can wrap around the spinning updraft."
+  },
+  {
+   "id": "s3_2",
+   "text": "On radar, it looks like a hook."
+  },
+  {
+   "id": "s4",
+   "text": "Now for step three, velocity. Green means moving toward the radar. Red means moving away. A handy way to remember: red runs away."
+  },
+  {
+   "id": "s5",
+   "text": "Now for step four, the couplet. Look for bright green right next to bright red, in a small area."
+  },
+  {
+   "id": "s5_2",
+   "text": "Air on one side comes toward the radar, and on the other side goes away."
+  },
+  {
+   "id": "s6",
+   "text": "That means the air is spinning."
+  },
+  {
+   "id": "s6_2",
+   "text": "A strong, tight couplet near a hook echo can lead to a tornado warning, even before a tornado is seen."
+  },
+  {
+   "id": "why",
+   "text": "Why use both images? Reflectivity shows where the rain and hail are. Velocity shows how the air moves."
+  },
+  {
+   "id": "why_2",
+   "text": "Together, they reveal storms that are starting to rotate."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking red on the velocity image means heavy rain. On the velocity image, colors show motion, not rain."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: calling any red and green a couplet. When wind blows straight past the radar, half the screen is green, and half is red."
+  },
+  {
+   "id": "m2_2",
+   "text": "That's just normal wind."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. Here are three velocity images, A, B, and C. The radar is the black dot. Which one shows rotation?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Image A is all green, so the air is moving toward the radar. Image B splits in half right through the radar."
+  },
+  {
+   "id": "ans1_2",
+   "text": "That's just wind blowing past."
+  },
+  {
+   "id": "ans2",
+   "text": "Image C has a small, tight patch of green right next to red, off to the side of the radar. That's a rotation couplet."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: reflectivity shows rain and hail, and velocity shows motion. Green is toward, red is away."
+  },
+  {
+   "id": "recap_2",
+   "text": "A tight couplet near a hook echo means rotation."
+  },
+  {
+   "id": "cta",
+   "text": "Ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

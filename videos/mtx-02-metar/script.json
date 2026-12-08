@@ -1,0 +1,121 @@
+{
+ "title": "How to Decode a METAR Weather Report, Step by Step",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Pilots get weather reports that look like a secret code. They're called METARs. In this video, we'll crack the code, one group at a time."
+  },
+  {
+   "id": "goal",
+   "text": "By the end, you'll be able to read the station, the time, the wind, the visibility, the clouds, the temperature, and the pressure."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key idea one. A METAR is a routine weather report from an airport, usually sent every hour."
+  },
+  {
+   "id": "k1_2",
+   "text": "Each group of letters and numbers is one piece of weather."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key idea two. The groups always come in the same order. So once you know the order, you know what each group means."
+  },
+  {
+   "id": "k3",
+   "text": "And key idea three, cloud cover. F E W means a few clouds. S C T is scattered. B K N is broken."
+  },
+  {
+   "id": "k3_2",
+   "text": "And O V C is overcast."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with the first group, K X Y Z. That's the station code."
+  },
+  {
+   "id": "s1_2",
+   "text": "A K at the start means a station in the lower forty eight states."
+  },
+  {
+   "id": "s2",
+   "text": "Next comes one two one eight five three Z. It's the twelfth day of the month, at eighteen fifty three, in universal time."
+  },
+  {
+   "id": "s3",
+   "text": "Now the wind. Three one zero, one five, G two five, K T. The wind blows from three hundred ten degrees, at fifteen knots."
+  },
+  {
+   "id": "s3_2",
+   "text": "G means gusts, up to twenty five knots."
+  },
+  {
+   "id": "s4",
+   "text": "Next, ten S M. The visibility is ten statute miles."
+  },
+  {
+   "id": "s5",
+   "text": "Now the clouds. B K N, zero three five. Broken clouds. Add two zeros to get the height: thirty five hundred feet."
+  },
+  {
+   "id": "s6",
+   "text": "Next, M zero two, slash, M zero eight. M means minus. The temperature is minus two degrees Celsius, and the dew point is minus eight."
+  },
+  {
+   "id": "s7",
+   "text": "And finally, A three zero one two. That's the altimeter setting, thirty point one two inches of mercury."
+  },
+  {
+   "id": "why",
+   "text": "Why use a code? Airports send thousands of reports every hour. A short, fixed format lets pilots and computers read them quickly, in any language."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking the wind direction is where the wind goes. Just like on a weather map, it's where the wind comes from."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: forgetting the two zeros on cloud heights. Zero three five means thirty five hundred feet, not thirty five."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. Here's a new report. Decode the wind, the visibility, the weather, the clouds, and the temperature."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "One eight zero, zero eight, K T means wind from the south, one hundred eighty degrees, at eight knots."
+  },
+  {
+   "id": "ans1_2",
+   "text": "Three miles visibility, and R A means rain."
+  },
+  {
+   "id": "ans2",
+   "text": "The clouds are O V C, zero one two. That's overcast at twelve hundred feet."
+  },
+  {
+   "id": "ans2_2",
+   "text": "Twelve slash eleven means twelve degrees, with a dew point of eleven. The air is nearly saturated."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: station, time, wind, visibility, weather, clouds, temperature and dew point, then pressure. Always in that order."
+  },
+  {
+   "id": "cta",
+   "text": "Ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

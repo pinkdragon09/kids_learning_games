@@ -1,0 +1,113 @@
+{
+ "title": "Why Winds Curve: Pressure, Coriolis, Friction and Buys Ballot's Law, Step by Step",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Air flows from high pressure toward low pressure. So why doesn't the wind blow straight into a storm? Instead, it spins around it."
+  },
+  {
+   "id": "goal",
+   "text": "By the end, you'll know why winds blow along the isobars, why lows spin counterclockwise in the north."
+  },
+  {
+   "id": "goal_2",
+   "text": "and how to find the low with your back to the wind."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key idea one. Isobars are lines of equal pressure. A force pushes air from high pressure toward low pressure, straight across the isobars."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key idea two. Earth spins under the moving air. In the Northern Hemisphere, moving air curves to the right. That's called the Coriolis effect."
+  },
+  {
+   "id": "k3",
+   "text": "And key idea three. Near the ground, friction slows the wind. Slower wind gets turned less."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start high above the ground. Air starts moving toward the low, and the Coriolis effect turns it to the right."
+  },
+  {
+   "id": "s2",
+   "text": "It keeps turning until the two forces balance. Then the wind blows parallel to the isobars. That's called the geostrophic wind."
+  },
+  {
+   "id": "s3",
+   "text": "Now come down to the surface. Friction slows the wind, so the turning gets weaker. The wind crosses the isobars a little, toward the low."
+  },
+  {
+   "id": "s4",
+   "text": "Around a low in the Northern Hemisphere, that makes winds spiral in, counterclockwise. Around a high, they spiral out, clockwise."
+  },
+  {
+   "id": "s5",
+   "text": "In the Southern Hemisphere, everything flips. Lows spin clockwise."
+  },
+  {
+   "id": "s6",
+   "text": "This gives a handy rule, called Buys Ballot's law. In the Northern Hemisphere, stand with your back to the wind."
+  },
+  {
+   "id": "s6_2",
+   "text": "Low pressure is on your left."
+  },
+  {
+   "id": "why",
+   "text": "Why doesn't air just rush into the low? The Coriolis effect keeps turning it sideways, so it circles the low instead of filling it quickly."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking the Coriolis effect makes the wind faster. It only changes the wind's direction, never its speed."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: thinking sinks drain the other way because of the Coriolis effect. A sink is far too small."
+  },
+  {
+   "id": "m2_2",
+   "text": "It matters for big systems, like storms."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. You're in the Northern Hemisphere, and the wind is blowing from the west. Which way is the low pressure?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Stand with your back to the wind. Wind from the west means you face east."
+  },
+  {
+   "id": "ans1_2",
+   "text": "Low pressure is on your left, so it's to the north."
+  },
+  {
+   "id": "ans2",
+   "text": "Bonus: in the Southern Hemisphere, the rule flips. The low would be on your right, to the south."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: pressure pushes air toward the low, Coriolis turns it right in the north, and friction lets it cross toward the low."
+  },
+  {
+   "id": "recap_2",
+   "text": "Back to the wind, low on the left."
+  },
+  {
+   "id": "cta",
+   "text": "Ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

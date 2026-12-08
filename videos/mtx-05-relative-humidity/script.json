@@ -1,0 +1,137 @@
+{
+ "title": "Relative Humidity vs Dew Point, Step by Step: Why Afternoons Feel Drier",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "On a summer morning, the air feels damp and foggy. By the afternoon, it feels dry."
+  },
+  {
+   "id": "hook_2",
+   "text": "But the amount of water in the air hardly changed. What's going on?"
+  },
+  {
+   "id": "q",
+   "text": "At dawn, the temperature and the dew point are both fifteen degrees Celsius."
+  },
+  {
+   "id": "q_2",
+   "text": "By three in the afternoon, it's thirty degrees, but the dew point is still fifteen. Find the relative humidity at each time."
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Use the dew point to find how much water vapor is in the air."
+  },
+  {
+   "id": "strat1_2",
+   "text": "Use the temperature to find how much it could hold. Then divide."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one. Warm air can hold much more water vapor than cold air. The amount almost doubles for every ten degrees."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key concept two. The dew point is the temperature the air must cool to, to become saturated."
+  },
+  {
+   "id": "k2_2",
+   "text": "It tells you how much water vapor is really there."
+  },
+  {
+   "id": "k3",
+   "text": "And key concept three. Relative humidity compares the two."
+  },
+  {
+   "id": "k3_2",
+   "text": "It's the water vapor the air has, divided by the most it could hold, times one hundred."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one. From the table, air at fifteen degrees can hold about ten point eight grams of water vapor per kilogram."
+  },
+  {
+   "id": "s2",
+   "text": "At dawn, the dew point equals the temperature. The air has ten point eight, out of a possible ten point eight. That's one hundred percent."
+  },
+  {
+   "id": "s2_2",
+   "text": "Hello, fog!"
+  },
+  {
+   "id": "s3",
+   "text": "Now for step two, the afternoon. The dew point is still fifteen, so the air still has about ten point eight grams."
+  },
+  {
+   "id": "s4",
+   "text": "But at thirty degrees, the air could hold about twenty seven point six grams."
+  },
+  {
+   "id": "s5",
+   "text": "Ten point eight over twenty seven point six is about zero point three nine. So the relative humidity has dropped to about thirty nine percent."
+  },
+  {
+   "id": "why",
+   "text": "Why does this happen? The sun warms the air, which raises how much it could hold."
+  },
+  {
+   "id": "why_2",
+   "text": "The water in it stays the same, so the percentage falls."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking high relative humidity always means lots of water."
+  },
+  {
+   "id": "m1_2",
+   "text": "Cold air at one hundred percent can hold less water than hot air at forty percent."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: dividing the wrong way. The dew point gives the water you have, on top."
+  },
+  {
+   "id": "m2_2",
+   "text": "The temperature gives the most you could hold, on the bottom."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. The dew point stays at ten degrees all day. At seven in the morning, it's ten degrees."
+  },
+  {
+   "id": "try_2",
+   "text": "At three in the afternoon, it's twenty five. Find the relative humidity at each time."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "At seven, the temperature equals the dew point, so the relative humidity is one hundred percent."
+  },
+  {
+   "id": "ans2",
+   "text": "At three, it's seven point seven over twenty point three, which is about thirty eight percent. Same water, much lower humidity."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: the dew point tells you the water the air has. The temperature tells you the most it could hold."
+  },
+  {
+   "id": "recap_2",
+   "text": "Divide them to get the relative humidity."
+  },
+  {
+   "id": "cta",
+   "text": "Ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

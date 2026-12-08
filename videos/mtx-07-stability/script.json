@@ -1,0 +1,121 @@
+{
+ "title": "Stable or Unstable Air? Lift a Parcel and Compare Lapse Rates, Step by Step",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Some days, puffy clouds grow into towering thunderstorms. Other days, the sky stays flat and calm."
+  },
+  {
+   "id": "hook_2",
+   "text": "The difference is called stability, and we can test it with a bubble of air."
+  },
+  {
+   "id": "q",
+   "text": "A weather balloon measures the air. The surface is twenty degrees Celsius, and the air cools six point five degrees for every kilometer up."
+  },
+  {
+   "id": "q_2",
+   "text": "Is the air stable or unstable?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Lift an imaginary bubble of air one kilometer. Find its temperature, and compare it with the air around it."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one. A bubble of rising air is called a parcel. As it rises, the pressure drops, so it expands and cools."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key concept two. A dry parcel cools at about ten degrees per kilometer. That's called the dry adiabatic lapse rate."
+  },
+  {
+   "id": "k3",
+   "text": "Here's key concept three. The air around the parcel has its own cooling rate. A weather balloon measures it."
+  },
+  {
+   "id": "k4",
+   "text": "And key concept four. A parcel colder than the air around it is denser, so it sinks back. That's stable. A warmer parcel keeps rising."
+  },
+  {
+   "id": "k4_2",
+   "text": "That's unstable."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one. Lift the parcel one kilometer. It cools ten degrees, from twenty down to ten degrees Celsius."
+  },
+  {
+   "id": "s2",
+   "text": "Now for step two. The air around it cools six point five degrees per kilometer."
+  },
+  {
+   "id": "s2_2",
+   "text": "At one kilometer, it's twenty minus six point five, which is thirteen point five."
+  },
+  {
+   "id": "s3",
+   "text": "Now for step three, compare. The parcel is ten degrees, but the air around it is thirteen point five. The parcel is colder and heavier."
+  },
+  {
+   "id": "s4",
+   "text": "So it sinks back down. The air is stable. Clouds stay flat, and the sky stays calm."
+  },
+  {
+   "id": "why",
+   "text": "Why does this work? Think of a hot air balloon. Warmer than the air around it, it floats up. Colder, it sinks."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: comparing the parcel with its own starting temperature. Always compare it with the air around it, at the same height."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: thinking a rising parcel warms up. Rising air always cools."
+  },
+  {
+   "id": "m2_2",
+   "text": "The question is whether it cools faster or slower than the air around it."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. On a hot afternoon, the surface is thirty degrees, and the air cools twelve degrees per kilometer."
+  },
+  {
+   "id": "try_2",
+   "text": "Lift a dry parcel one kilometer. Stable, or unstable?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "The parcel cools ten degrees, to twenty. The air around it cools twelve degrees, to eighteen."
+  },
+  {
+   "id": "ans2",
+   "text": "The parcel is two degrees warmer than the air around it, so it keeps rising. The air is unstable. Watch for growing clouds!"
+  },
+  {
+   "id": "recap",
+   "text": "To recap: lift the parcel at ten degrees per kilometer, and compare it with the air around it at the same height."
+  },
+  {
+   "id": "recap_2",
+   "text": "Colder sinks, so it's stable. Warmer rises, so it's unstable."
+  },
+  {
+   "id": "cta",
+   "text": "Ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

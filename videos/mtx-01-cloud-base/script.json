@@ -1,0 +1,121 @@
+{
+ "title": "How High Is the Cloud Base? Dew Point and Lapse Rates, Step by Step",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "On a warm afternoon, puffy clouds all start at the same height, with flat bottoms. Can we predict that height from just two numbers?"
+  },
+  {
+   "id": "q",
+   "text": "The surface temperature is thirty degrees Celsius, and the dew point is eighteen. How high is the cloud base? And what's the temperature there?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Find the gap between temperature and dew point. Turn the gap into a height."
+  },
+  {
+   "id": "strat1_2",
+   "text": "Then cool the air on its way up."
+  },
+  {
+   "id": "k1",
+   "text": "Here's key concept one. The dew point is the temperature where air becomes saturated."
+  },
+  {
+   "id": "k1_2",
+   "text": "Cool a rising parcel of air to its dew point, and a cloud forms."
+  },
+  {
+   "id": "k2",
+   "text": "Here's key concept two. Rising air expands and cools. Dry air cools about ten degrees Celsius for every kilometer. That's the dry adiabatic lapse rate."
+  },
+  {
+   "id": "k3",
+   "text": "And key concept three. The parcel's dew point drops too, but only about two degrees per kilometer."
+  },
+  {
+   "id": "k3_2",
+   "text": "So the gap closes by about eight degrees per kilometer."
+  },
+  {
+   "id": "k4",
+   "text": "One thousand meters divided by eight is one hundred twenty five. So each degree of gap means about one hundred twenty five meters."
+  },
+  {
+   "id": "s1",
+   "text": "Let's start with step one, find the gap. Thirty minus eighteen is twelve degrees."
+  },
+  {
+   "id": "s2",
+   "text": "Now for step two. Twelve times one hundred twenty five is one thousand five hundred meters. That's the cloud base."
+  },
+  {
+   "id": "s3",
+   "text": "Now for step three. The air rose one point five kilometers, cooling ten degrees per kilometer. That's fifteen degrees cooler."
+  },
+  {
+   "id": "s4",
+   "text": "Thirty minus fifteen is fifteen degrees Celsius at the cloud base."
+  },
+  {
+   "id": "s5",
+   "text": "Let's check. The dew point dropped two degrees per kilometer, so eighteen minus three is fifteen. Temperature equals dew point. A cloud forms!"
+  },
+  {
+   "id": "why",
+   "text": "Why the flat bottoms? Air rising from the same ground reaches its dew point at the same height."
+  },
+  {
+   "id": "why_2",
+   "text": "Above that, it cools more slowly, because condensation releases heat."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: using ten degrees per kilometer inside the cloud. Saturated air cools more slowly, about six degrees per kilometer."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: multiplying the temperature, or the dew point, by one twenty five. Always subtract first, and multiply the gap."
+  },
+  {
+   "id": "try",
+   "text": "Now it's your turn. The temperature is twenty five degrees, and the dew point is seventeen."
+  },
+  {
+   "id": "try_2",
+   "text": "How high is the cloud base, and how warm is it there?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "The gap is eight degrees. Eight times one hundred twenty five is one thousand meters."
+  },
+  {
+   "id": "ans2",
+   "text": "Rising one kilometer cools the air ten degrees. Twenty five minus ten is fifteen degrees Celsius at the cloud base."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: the gap times one hundred twenty five meters gives the cloud base."
+  },
+  {
+   "id": "recap_2",
+   "text": "Then cool the air ten degrees per kilometer to find its temperature."
+  },
+  {
+   "id": "cta",
+   "text": "Ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}
