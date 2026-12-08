@@ -1,0 +1,18 @@
+{
+  "title": "Know Your Circuit Parts: Looks, Symbols & Which Way In | SciOly 2027 Div B Circuit Lab: Regional",
+  "description": "Science Olympiad 2027 Division B, Circuit Lab. Level: REGIONAL (required at Regional, State and National tournaments).\nHands-on lab 5: the parts in a Circuit Lab kit, what each looks like, its symbol, and which way it goes in.\n\nCHAPTERS\n0:00 The parts box\n0:35 Batteries, jumpers and clips\n0:52 Switches\n1:08 Potentiometer, fuse and relay\n1:44 Your turn (pause and try)\n1:59 Recap\n\nResistor: tan body, colored stripes, zigzag symbol, either way in.\nLED: long leg plus, flat rim on the minus side, triangle-into-a-bar symbol with light arrows. It must go in the right way.\nBattery: red wire plus, black wire minus; in the symbol the long line is plus.\nPush button: connects only while pressed. SPST: two legs, open or closed. SPDT: three legs, the middle leg connects to one side or the other.\nPotentiometer: three pins; the outer two are the ends, the middle is the wiper.\nFuse: a thin wire that melts if the current is too big; either way in.\nRelay: a coil plus a switch; a small current in the coil flips a switch for a bigger circuit.\n\nUse batteries only. Never practice on wall outlets.\n\n🎮 Practice free with interactive games (no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/\n\nOriginal practice material. Not affiliated with or endorsed by Science Olympiad, Inc.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#CircuitLab #ScienceOlympiad #Electronics #HandsOn #Physics",
+  "tags": [
+    "electronic components",
+    "circuit symbols",
+    "LED",
+    "resistor",
+    "SPDT switch",
+    "potentiometer",
+    "relay",
+    "fuse",
+    "Circuit Lab",
+    "Science Olympiad"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

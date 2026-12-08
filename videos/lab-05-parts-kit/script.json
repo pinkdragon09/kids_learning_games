@@ -1,0 +1,120 @@
+{
+ "title": "Know Your Circuit Parts: Looks, Symbols & Which Way In",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.9,
+ "tail": 3.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A Circuit Lab station comes with a box of parts. Let's learn what each one looks like, its symbol, and which way it goes in."
+  },
+  {
+   "id": "r1",
+   "text": "This is a resistor. It has a tan body with colored stripes. The stripes tell its resistance."
+  },
+  {
+   "id": "r2",
+   "text": "Its symbol is a zigzag. A resistor has no plus or minus side, so it can go in either way."
+  },
+  {
+   "id": "l1",
+   "text": "This is an LED, a light emitting diode."
+  },
+  {
+   "id": "l2",
+   "text": "The long leg is plus. A flat spot on the rim marks the minus leg."
+  },
+  {
+   "id": "l3",
+   "text": "Its symbol is a triangle pointing into a bar, with two little arrows for light."
+  },
+  {
+   "id": "l3_2",
+   "text": "An LED must go in the right way, or it won't light."
+  },
+  {
+   "id": "b1",
+   "text": "This is a battery. A nine volt battery uses a snap. AA batteries sit in a holder."
+  },
+  {
+   "id": "b2",
+   "text": "The red wire is plus, and the black wire is minus. In the symbol, the long line is plus."
+  },
+  {
+   "id": "w1",
+   "text": "Jumper wires connect holes on a breadboard. Alligator clips grab onto a part's legs."
+  },
+  {
+   "id": "s1",
+   "text": "Now the switches. A push button connects only while you press it."
+  },
+  {
+   "id": "s2",
+   "text": "A simple on off switch, called S P S T, has two legs. It's either open or closed."
+  },
+  {
+   "id": "s3",
+   "text": "An S P D T switch has three legs. The middle leg connects to one side or the other."
+  },
+  {
+   "id": "p1",
+   "text": "A potentiometer also has three pins. The two outer pins are the ends of the resistor."
+  },
+  {
+   "id": "p2",
+   "text": "The middle pin is the wiper. It slides along the resistor when you turn the knob."
+  },
+  {
+   "id": "f1",
+   "text": "This is a fuse. A thin wire inside melts if the current gets too big, and the circuit opens."
+  },
+  {
+   "id": "f2",
+   "text": "Its symbol is a small box with a line through it. A fuse can go in either way."
+  },
+  {
+   "id": "y1",
+   "text": "Finally, a relay. Inside, there's a coil and a switch."
+  },
+  {
+   "id": "y2",
+   "text": "A small current in the coil makes a magnet, and the magnet flips the switch. So a small circuit can control a bigger one."
+  },
+  {
+   "id": "y3",
+   "text": "Two pins go to the coil. The other pins are the switch."
+  },
+  {
+   "id": "try",
+   "text": "Your turn! Which of these parts must go in the right way around? The resistor, the LED, or the fuse?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!"
+  },
+  {
+   "id": "ans1",
+   "text": "Only the LED. It's a diode, so current flows through it only one way."
+  },
+  {
+   "id": "ans2",
+   "text": "Resistors and fuses work either way around."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: learn each part's look and its symbol. LEDs and batteries have a plus side. Resistors and fuses don't."
+  },
+  {
+   "id": "recap2",
+   "text": "And three legs means a choice: the middle leg of an S P D T switch, or the wiper of a potentiometer."
+  },
+  {
+   "id": "cta",
+   "text": "Practice more circuits for free with the link below. See you next time!"
+  }
+ ]
+}

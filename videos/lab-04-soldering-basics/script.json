@@ -1,0 +1,132 @@
+{
+ "title": "Soldering for Kids: Safety First, Then the Shiny Volcano",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.9,
+ "tail": 3.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Soldering joins wires and parts with melted metal. It's how real gadgets are built."
+  },
+  {
+   "id": "rule",
+   "text": "First, an important note. Science Olympiad Circuit Lab never uses soldering. The rules don't allow it. This video is for building projects at home."
+  },
+  {
+   "id": "safe0",
+   "text": "Soldering is hot work, so safety comes first. Here are six rules."
+  },
+  {
+   "id": "s1",
+   "text": "One. Always have an adult with you."
+  },
+  {
+   "id": "s2",
+   "text": "Two. Wear safety glasses. Hot solder can spit."
+  },
+  {
+   "id": "s3",
+   "text": "Three. The tip is about three hundred fifty degrees Celsius. Never touch it, and hold the iron only by its handle."
+  },
+  {
+   "id": "s4",
+   "text": "Four. When you're not using the iron, put it back in its stand. Every single time."
+  },
+  {
+   "id": "s5",
+   "text": "Five. Use lead free solder, and use a fan or an open window to carry the smoke away."
+  },
+  {
+   "id": "s6",
+   "text": "Six. Wash your hands when you're done."
+  },
+  {
+   "id": "kit",
+   "text": "Here's the kit. A soldering iron in its stand, a damp sponge, solder wire, and a circuit board with copper pads."
+  },
+  {
+   "id": "tin1",
+   "text": "Step one. Tin the tip. Wipe it on the damp sponge, then melt a little solder onto it."
+  },
+  {
+   "id": "tin2",
+   "text": "A shiny tip carries heat much better."
+  },
+  {
+   "id": "place",
+   "text": "Step two. Push the part's leg through the hole, and bend it a little so it can't fall out."
+  },
+  {
+   "id": "heat",
+   "text": "Step three. Touch the iron to the pad and the leg together. Count to two while they heat up."
+  },
+  {
+   "id": "feed",
+   "text": "Step four. Feed the solder into the joint, on the side away from the iron. Not onto the iron."
+  },
+  {
+   "id": "flow",
+   "text": "The hot pad and leg melt the solder, and it flows all around them."
+  },
+  {
+   "id": "remove",
+   "text": "Step five. Pull the solder away first. Then lift the iron away, and put it back in its stand."
+  },
+  {
+   "id": "shiny",
+   "text": "A good joint is shiny and smooth, shaped like a little volcano around the leg."
+  },
+  {
+   "id": "trim",
+   "text": "Step six. Trim the extra leg just above the joint, and hold the end so it doesn't fly."
+  },
+  {
+   "id": "try",
+   "text": "Your turn! Look at these two joints. One is shiny and shaped like a cone."
+  },
+  {
+   "id": "try_2",
+   "text": "One is dull and lumpy, like a ball. Which one is good?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!"
+  },
+  {
+   "id": "ans1",
+   "text": "The shiny volcano is good. The dull, lumpy ball is called a cold joint."
+  },
+  {
+   "id": "ans2",
+   "text": "A cold joint happens when the pad wasn't hot enough. Reheat it, and add a little fresh solder."
+  },
+  {
+   "id": "mistakes",
+   "text": "Before we finish, watch out for two common mistakes."
+  },
+  {
+   "id": "m1",
+   "text": "The first mistake is melting solder on the iron and dripping it onto the joint. Heat the joint, and let the joint melt the solder."
+  },
+  {
+   "id": "m2",
+   "text": "The second mistake is setting the iron down on the table. Always put it back in its stand."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: an adult, safety glasses, and the iron in its stand. Heat the pad and the leg, then feed in the solder."
+  },
+  {
+   "id": "recap2",
+   "text": "Look for a shiny volcano. And remember, there's no soldering at Circuit Lab competitions."
+  },
+  {
+   "id": "cta",
+   "text": "Practice more circuits for free with the link below. See you next time!"
+  }
+ ]
+}

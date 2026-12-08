@@ -1,0 +1,16 @@
+{
+  "title": "Multimeter Part 2: Continuity Beep, Diode Test & the Fuse | SciOly 2027 Div B Circuit Lab: Regional",
+  "description": "Science Olympiad 2027 Division B, Circuit Lab. Level: REGIONAL (required at Regional, State and National tournaments).\nHands-on lab 3: three more multimeter tools, the continuity beep, the diode test and the fuse.\n\nCHAPTERS\n0:00 Three more tools\n0:10 Continuity beep\n0:45 Diode test\n1:23 The fuse\n1:59 Your turn (pause and try)\n2:25 Common mistakes\n2:39 Recap\n\n🔊 Continuity (beep): power OFF first. Probes together → beep. A good wire beeps; a broken one shows OL. Two holes in the same breadboard row beep; different rows don't.\n🔺 Diode test: red probe on the long leg, black on the short leg. The LED glows faintly and a red LED reads about 1.8 V. Blue and white LEDs read about 3 V: that's normal. Swapped probes read OL.\n🧯 The fuse: the red lead in the mA jack + probes across a battery = a blown fuse. Symptom: the meter turns on but current always reads 0. Move the red lead back to VΩ every time.\n\nYour turn: red probe on leg A reads 1.8 V, on leg B reads OL, so leg A is plus.\n\nUse batteries only. Never practice on wall outlets.\n\n🎮 Practice free with interactive games (no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/\n\nOriginal practice material. Not affiliated with or endorsed by Science Olympiad, Inc.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#CircuitLab #ScienceOlympiad #Electronics #HandsOn #Physics",
+  "tags": [
+    "multimeter",
+    "continuity test",
+    "diode test",
+    "multimeter fuse",
+    "test an LED",
+    "Circuit Lab",
+    "Science Olympiad",
+    "electronics for kids"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

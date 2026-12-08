@@ -1,0 +1,132 @@
+{
+ "title": "Why Won't My LED Light? Safe Lab Habits & Troubleshooting",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.9,
+ "tail": 3.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Your circuit is built, but nothing lights up. Don't panic! Today, safe habits, and how to find the problem."
+  },
+  {
+   "id": "h0",
+   "text": "First, four safe lab habits."
+  },
+  {
+   "id": "h1",
+   "text": "One. Keep the power off while you wire. Connect the battery last."
+  },
+  {
+   "id": "h2",
+   "text": "Two. Before you connect the battery, look for shorts."
+  },
+  {
+   "id": "h2b",
+   "text": "A short is a wire that goes straight from plus to minus, with no part in between."
+  },
+  {
+   "id": "h3",
+   "text": "Three. After you power up, hold a finger near the parts, but not on them."
+  },
+  {
+   "id": "h3b",
+   "text": "If anything feels warm or smells funny, unplug the battery right away."
+  },
+  {
+   "id": "h4",
+   "text": "Four. Use only batteries. Never plug your project into a wall outlet."
+  },
+  {
+   "id": "t0",
+   "text": "Now, troubleshooting. When nothing works, check in this order."
+  },
+  {
+   "id": "t1",
+   "text": "Check one, the battery. Set your meter to DC volts, and measure it. A nine volt battery should read close to nine volts."
+  },
+  {
+   "id": "t2",
+   "text": "Check two, the LED's direction. Is the long leg on the plus side? If not, turn it around."
+  },
+  {
+   "id": "t3",
+   "text": "Check three, the rows. Does every part share a row with the next part? Trace the loop with your finger."
+  },
+  {
+   "id": "t4",
+   "text": "Check four, loose wires. Press each jumper in firmly. A wire that's only half in isn't connected."
+  },
+  {
+   "id": "t5",
+   "text": "Check five, the meter. Unplug the battery, then use the continuity beep to test each wire and row."
+  },
+  {
+   "id": "ex1",
+   "text": "Let's try it. This LED circuit is dark."
+  },
+  {
+   "id": "ex2",
+   "text": "The battery reads nine point three volts. That's fine."
+  },
+  {
+   "id": "ex3",
+   "text": "The LED's long leg is on the plus side. That's fine too."
+  },
+  {
+   "id": "ex4",
+   "text": "Now the rows. The resistor ends in row six, but the LED starts in row seven. Found it!"
+  },
+  {
+   "id": "ex5",
+   "text": "Unplug the battery. Move the resistor's leg into row seven, plug the battery back in, and the LED lights up."
+  },
+  {
+   "id": "try",
+   "text": "Your turn! An LED circuit is dark. The battery reads nine volts, and the rows are right."
+  },
+  {
+   "id": "try_2",
+   "text": "But the LED still won't light. Look closely at the board. What's wrong?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!"
+  },
+  {
+   "id": "ans1",
+   "text": "The LED is in backward. Its short leg is on the plus side, and it only lets current through one way."
+  },
+  {
+   "id": "ans2",
+   "text": "Turn it around, so the long leg is on the plus side, and it lights."
+  },
+  {
+   "id": "mistakes",
+   "text": "Before we finish, watch out for two common mistakes."
+  },
+  {
+   "id": "m1",
+   "text": "The first mistake is changing wires with the battery still connected. Unplug it first."
+  },
+  {
+   "id": "m2",
+   "text": "The second mistake is checking things at random. Follow the same order every time, so you don't miss anything."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: keep the power off while wiring, look for shorts, and check for warm parts."
+  },
+  {
+   "id": "recap2",
+   "text": "If it doesn't work, check the battery, the LED, the rows, the loose wires, and then use the meter."
+  },
+  {
+   "id": "cta",
+   "text": "Practice more circuits for free with the link below. See you next time!"
+  }
+ ]
+}

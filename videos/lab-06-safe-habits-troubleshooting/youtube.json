@@ -1,0 +1,16 @@
+{
+  "title": "Why Won't My LED Light? Safe Lab Habits & Troubleshooting | SciOly 2027 Div B Circuit Lab: Regional",
+  "description": "Science Olympiad 2027 Division B, Circuit Lab. Level: REGIONAL (required at Regional, State and National tournaments).\nHands-on lab 6: safe lab habits, and a step-by-step order for finding what's wrong with a circuit.\n\nCHAPTERS\n0:00 Four safe lab habits\n0:37 The troubleshooting order\n1:15 Worked example\n1:38 Your turn (pause and try)\n2:02 Common mistakes\n2:18 Recap\n\n🦺 Safe habits: power off while you wire, battery last · look for shorts (a wire straight from + to −) · a finger near (not on) the parts: warm or smelly, unplug right away · batteries only, never a wall outlet.\n🔎 When nothing lights, check in this order:\n1. the battery (DC volts: a 9 V battery reads close to 9 V)\n2. the LED's direction (long leg on the plus side)\n3. the rows (each part shares a row with the next)\n4. loose wires (press each jumper in firmly)\n5. the meter (battery unplugged, continuity beep on each wire and row)\n\nYour turn: battery fine, rows right, but the LED's short leg is on the plus side, so it's in backward. Turn it around.\n\nUse batteries only. Never practice on wall outlets.\n\n🎮 Practice free with interactive games (no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/\n\nOriginal practice material. Not affiliated with or endorsed by Science Olympiad, Inc.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#CircuitLab #ScienceOlympiad #Electronics #HandsOn #Physics",
+  "tags": [
+    "troubleshooting circuits",
+    "LED not lighting",
+    "electronics safety",
+    "breadboard",
+    "multimeter",
+    "Circuit Lab",
+    "Science Olympiad",
+    "electronics for kids"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

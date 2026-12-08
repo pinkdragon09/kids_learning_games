@@ -1,0 +1,128 @@
+{
+ "title": "Breadboard Hands-On: Your First LED Build, Step by Step",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.9,
+ "tail": 3.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "You know how a breadboard works. Now let's build on one, with our own hands, one step at a time."
+  },
+  {
+   "id": "kit",
+   "text": "Here's our kit. A breadboard, a nine volt battery with a snap, a resistor, a red LED, and two jumper wires."
+  },
+  {
+   "id": "rule",
+   "text": "First, a safety habit. The battery goes in last. We always build with the power off."
+  },
+  {
+   "id": "recall",
+   "text": "A quick reminder. The five holes in each numbered row are joined inside. The rails run along the edges."
+  },
+  {
+   "id": "bend1",
+   "text": "Step one. Bend the resistor's legs. Hold the body, and fold each leg straight down."
+  },
+  {
+   "id": "bend2",
+   "text": "Bend each leg close to the body, so the legs land four rows apart."
+  },
+  {
+   "id": "trim",
+   "text": "Very long legs can flop over and touch other parts. Trim them shorter with cutters, and hold the end so it doesn't fly."
+  },
+  {
+   "id": "push1",
+   "text": "Step two. Line the legs up over row three and row seven. Then push straight down, firmly."
+  },
+  {
+   "id": "push2",
+   "text": "Push until the body sits close to the board. A leg that's only half in may not touch the metal inside."
+  },
+  {
+   "id": "led1",
+   "text": "Step three. Find the LED's long leg. The long leg is the plus side."
+  },
+  {
+   "id": "led2",
+   "text": "Put the long leg in row seven, the same row as the resistor's end. Put the short leg in row eight."
+  },
+  {
+   "id": "jump1",
+   "text": "Step four. Jumper wires. Here's a good habit. Red wires for plus, and black wires for minus."
+  },
+  {
+   "id": "jump2",
+   "text": "Run a red jumper from the plus rail to row three."
+  },
+  {
+   "id": "jump3",
+   "text": "Then run a black jumper from row eight to the minus rail."
+  },
+  {
+   "id": "check1",
+   "text": "Step five. Before any power, trace the loop with your finger."
+  },
+  {
+   "id": "check2",
+   "text": "Plus rail, red wire, resistor, LED, black wire, minus rail. Each part shares a row with the next one."
+  },
+  {
+   "id": "check3",
+   "text": "Also make sure no part has both legs in the same row."
+  },
+  {
+   "id": "power1",
+   "text": "Step six. Now connect the battery. The red snap wire goes to the plus rail. The black one goes to the minus rail."
+  },
+  {
+   "id": "power2",
+   "text": "The LED lights up! If it doesn't, unplug the battery first, and then look again."
+  },
+  {
+   "id": "try",
+   "text": "Your turn! The LED's short leg is in row eight, but the black jumper starts in row nine. Will the LED light?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!"
+  },
+  {
+   "id": "ans1",
+   "text": "No, it won't. Row eight and row nine aren't joined, so the loop has a gap."
+  },
+  {
+   "id": "ans2",
+   "text": "Move the black jumper into row eight, and the LED lights."
+  },
+  {
+   "id": "mistakes",
+   "text": "Before we finish, watch out for two common mistakes."
+  },
+  {
+   "id": "m1",
+   "text": "The first mistake is a leg that's only half pushed in. The part looks fine, but it isn't connected."
+  },
+  {
+   "id": "m2",
+   "text": "The second mistake is a wire in the wrong rail. Plus and minus get mixed up, and the LED stays dark."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: build with the power off, push parts in firmly, and use red for plus and black for minus."
+  },
+  {
+   "id": "recap2",
+   "text": "Trace the loop row by row, and connect the battery last."
+  },
+  {
+   "id": "cta",
+   "text": "Practice more circuits for free with the link below. See you next time!"
+  }
+ ]
+}

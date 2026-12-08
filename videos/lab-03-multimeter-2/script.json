@@ -1,0 +1,148 @@
+{
+ "title": "Multimeter Part 2: Continuity Beep, Diode Test & the Fuse",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.9,
+ "tail": 3.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "In part one, we measured volts, ohms, and amps. Today, three more tools hiding on the same dial."
+  },
+  {
+   "id": "plan",
+   "text": "The continuity beep, the diode test, and the fuse inside the meter."
+  },
+  {
+   "id": "c1",
+   "text": "Let's start with continuity. Turn the dial to the beep symbol. The red lead stays in the V and ohm jack."
+  },
+  {
+   "id": "c2",
+   "text": "First, the power must be off. Unplug the battery before you test for continuity."
+  },
+  {
+   "id": "c3",
+   "text": "Touch the two probes together. Beep! That's the sound of a good connection."
+  },
+  {
+   "id": "c4",
+   "text": "Now let's test a jumper wire. Touch one probe to each end."
+  },
+  {
+   "id": "c5",
+   "text": "Beep! This wire is good."
+  },
+  {
+   "id": "c6",
+   "text": "Try the next wire. No beep, and the display shows O L. This wire is broken inside, so throw it away."
+  },
+  {
+   "id": "c7",
+   "text": "You can test a breadboard row the same way. Two holes in the same row beep. Holes in different rows don't."
+  },
+  {
+   "id": "d1",
+   "text": "Next, the diode test. Turn the dial to the diode symbol, a triangle pointing at a bar."
+  },
+  {
+   "id": "d2",
+   "text": "An LED is a diode. A diode lets current through in only one direction."
+  },
+  {
+   "id": "d3",
+   "text": "Touch the red probe to the long leg, and the black probe to the short leg."
+  },
+  {
+   "id": "d4",
+   "text": "The LED glows a tiny bit, and the display reads about one point eight volts for a red LED."
+  },
+  {
+   "id": "d5",
+   "text": "Other colors read higher. Blue and white LEDs read about three volts. That's normal, not broken."
+  },
+  {
+   "id": "d6",
+   "text": "Now swap the probes. The display shows O L. No current flows backward through an LED."
+  },
+  {
+   "id": "d7",
+   "text": "So the diode test finds the legs. When it glows, the red probe is on the plus leg."
+  },
+  {
+   "id": "f1",
+   "text": "Finally, the fuse. To measure current, the red lead goes in the milliamps jack, and the meter goes in series."
+  },
+  {
+   "id": "f2",
+   "text": "Inside, a tiny fuse protects the meter. Too much current melts its thin wire, and the circuit opens."
+  },
+  {
+   "id": "f3",
+   "text": "The easiest way to blow it is touching the probes across a battery while the red lead is in the milliamps jack."
+  },
+  {
+   "id": "f4",
+   "text": "Nothing slows the current down. It rushes through the meter, and pop! The fuse melts."
+  },
+  {
+   "id": "f5",
+   "text": "A blown fuse is sneaky. The meter still turns on, but the current always reads zero."
+  },
+  {
+   "id": "f6",
+   "text": "So when you finish measuring current, move the red lead back to the V and ohm jack. Every time."
+  },
+  {
+   "id": "try",
+   "text": "Your turn! An LED's legs were cut to the same length."
+  },
+  {
+   "id": "try_2",
+   "text": "With the red probe on leg A, the meter reads one point eight volts. With the red probe on leg B, it reads O L."
+  },
+  {
+   "id": "try_3",
+   "text": "Which leg is plus?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!"
+  },
+  {
+   "id": "ans1",
+   "text": "Leg A is plus. The meter reads a voltage only when the red probe is on the plus leg."
+  },
+  {
+   "id": "ans2",
+   "text": "Mark leg A with a little bend, so you remember which way it goes in."
+  },
+  {
+   "id": "mistakes",
+   "text": "Before we finish, watch out for two common mistakes."
+  },
+  {
+   "id": "m1",
+   "text": "The first mistake is testing continuity with the battery still connected. Always unplug the power first."
+  },
+  {
+   "id": "m2",
+   "text": "The second mistake is leaving the red lead in the milliamps jack. That's how fuses get blown."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: a beep means connected, and O L means not connected."
+  },
+  {
+   "id": "recap2",
+   "text": "The diode test lights an LED and finds its plus leg. And after measuring current, move the red lead back."
+  },
+  {
+   "id": "cta",
+   "text": "Practice more circuits for free with the link below. See you next time!"
+  }
+ ]
+}

@@ -1,0 +1,16 @@
+{
+  "title": "Breadboard Hands-On: Your First LED Build, Step by Step | SciOly 2027 Div B Circuit Lab: Regional",
+  "description": "Science Olympiad 2027 Division B, Circuit Lab. Level: REGIONAL (required at Regional, State and National tournaments).\nHands-on lab 2: building your first circuit on a breadboard, one action at a time.\n\nCHAPTERS\n0:00 Our kit and the safety habit\n0:23 Bend and trim the resistor\n0:41 Push parts in firmly\n0:53 Add the LED\n1:04 Jumper wires: red and black\n1:17 Trace the loop\n1:32 Power up\n1:44 Your turn (pause and try)\n2:03 Common mistakes\n2:17 Recap\n\n🔋 Build with the power OFF. The battery goes in last.\n🦵 Bend the resistor's legs close to the body so they land four rows apart; trim very long legs, holding the end.\n👇 Push parts straight down until they sit close to the board. A half-in leg may not touch the metal strip.\n💡 The LED's long leg is plus. It shares a row with the resistor's end.\n🔴⚫ Red jumpers for plus, black jumpers for minus.\n☝️ Before power, trace the loop: + rail → red wire → resistor → LED → black wire → − rail. No part has both legs in one row.\n\nYour turn: the LED's short leg is in row 8 but the black jumper starts in row 9, so the loop has a gap. Move the jumper into row 8.\n\nUse batteries only. Never practice on wall outlets.\n\n🎮 Practice free with interactive games (no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/\n\nOriginal practice material. Not affiliated with or endorsed by Science Olympiad, Inc.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#CircuitLab #ScienceOlympiad #Electronics #HandsOn #Physics",
+  "tags": [
+    "breadboard",
+    "how to use a breadboard",
+    "LED circuit",
+    "jumper wires",
+    "Circuit Lab",
+    "Science Olympiad",
+    "electronics for kids",
+    "hands-on"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}
