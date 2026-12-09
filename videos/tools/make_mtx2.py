@@ -1,4 +1,4 @@
-"""Generate Meteorology tutorials mtx-09..38 (1920x1080), 2027 Div B "Severe Weather & Storms".
+"""Generate Meteorology tutorials mtx-09..48 (1920x1080), 2027 Div B "Severe Weather & Storms".
 
 Group A (mtx-09..18): key concepts, all Regional. Group B (mtx-19..28): reading data (Stüve, Skew-T, hodograph,
 radar, satellite, maps, models, IDF curves). Drawn by tools/lesson-kit.js. Every diagram is
@@ -2012,6 +2012,631 @@ video(id="mtx-38", slug="rate-the-tornado-damage-survey", level="R", title="Rate
                it("ans1", "Strongest 112 · EF2 is 111–135"), it("ans2", "EF2, just barely", "answer")]),
           dict(from_="recap", section="RECAP", items=[it("recap", "Survey · strongest estimate · EF scale · worst damage sets the rating", "good")])])
 check(round(sum(w for _, w in SURVEY) / 4), 129)
+
+# ================= GROUP D: more problem solving (mtx-39..48) =================
+def axes(x0, y0, w, h, xt, yt, fx, fy, xlab="", ylab="", size=20):
+    """Plain axes: x0,y0 = bottom-left. xt/yt = [(value, text)]; fx/fy map value → px."""
+    out = [wire((x0, y0), (x0 + w, y0), color=INK, w=3), wire((x0, y0), (x0, y0 - h), color=INK, w=3)]
+    for v, t in xt: out += [wire((fx(v), y0), (fx(v), y0 + 8), color=INK, w=2), lab(fx(v), y0 + 30, t, size, MUTED)]
+    for v, t in yt: out += [wire((x0 - 8, fy(v)), (x0, fy(v)), color=INK, w=2), lab(x0 - 14, fy(v), t, size, MUTED, "right")]
+    if xlab: out.append(lab(x0 + w / 2, y0 + 62, xlab, size + 2, INK))
+    if ylab: out.append(lab(x0, y0 - h - 26, ylab, size + 2, INK, "left"))
+    return out
+def tokens(x0, y0, toks, size=26, gap=12, wmax=860, rowh=60, colors=None, shows=None):
+    """METAR groups as boxes, wrapped into rows. Returns (parts, centers)."""
+    out, cen, x, y = [], [], x0, y0
+    for k, t in enumerate(toks):
+        w = len(t) * size * .74 + 24
+        if x + w > x0 + wmax: x, y = x0, y + rowh
+        c = (colors or {}).get(k, "#ffffff"); sh = (shows or {}).get(k)
+        out.append(rect(x, y, w, 48, t, "#ffffff", size, INK, stroke=MUTED, r=6))
+        if sh is not None: out.append(rect(x, y, w, 48, t, c, size, INK, stroke=INK, r=6, show=sh))
+        cen.append((x + w / 2, y + 24)); x += w + gap
+    return out, cen
+
+# ---------- mtx-39  is it severe? decode a METAR ----------
+KT_MPH = 1.15078
+SEV_KT, SEV_HAIL = 50, 1.0
+check(round(SEV_KT * KT_MPH), 58)
+M39 = ["METAR", "KZZA", "152153Z", "27038G62KT", "1SM", "+TSRAGR", "BKN015CB", "24/19", "A2981", "RMK", "PK WND 27064/2147", "PRESRR", "GR 1 1/4"]
+M39T = ["METAR", "KZZA", "160022Z", "22032G48KT", "3SM", "TSRAGR", "BKN030CB", "26/21", "A2990", "RMK", "PK WND 22049/0011", "GR 3/4"]
+def metar_wind(g): d, s, gu = int(g[:3]), int(g[3:5]), int(g[6:8]); return d, s, gu
+check(metar_wind(M39[3]), (270, 38, 62)); check(metar_wind(M39T[3]), (220, 32, 48))
+PK39, HAIL39, PK39T, HAIL39T = 64, 1.25, 49, .75
+check(int(M39[10].split()[2][3:5]), PK39); check(int(M39T[10].split()[2][3:5]), PK39T)
+check((PK39 >= SEV_KT, HAIL39 >= SEV_HAIL, PK39T >= SEV_KT, HAIL39T >= SEV_HAIL), (True, True, False, False))
+_t39, _c39 = tokens(20, 20, M39, colors={3: "#fde7b0", 5: "#fde7b0", 10: "#f8c9c9", 11: "#f8c9c9", 12: "#f8c9c9"}, shows={3: 0, 5: 1, 10: 2, 11: 2, 12: 2})
+W39 = {"w": 900, "h": 640, "parts": _t39 + [
+    lab(450, 270, "wind 270° (west) · 38 kt · gusts 62 kt", 28, INK, show=0),
+    lab(450, 320, "+ heavy · TS thunderstorm · RA rain · GR hail", 28, INK, show=1),
+    lab(450, 370, "peak wind 64 kt at 21:47 · pressure rising rapidly · hail 1¼ in", 26, INK, show=2),
+    lab(450, 450, "64 kt ≥ 50 kt  ✓      1¼ in ≥ 1 in  ✓", 34, BAD, show=4),
+    lab(450, 510, "SEVERE", 44, BAD, show=4)]}
+_t39t, _ = tokens(20, 20, M39T, colors={10: "#d6eedb", 11: "#d6eedb"}, shows={10: 1, 11: 1})
+TRY39 = {"w": 900, "h": 520, "parts": _t39t + [lab(450, 300, "49 kt < 50 kt · ¾ in < 1 in", 34, GOOD, show=1), lab(450, 370, "not severe", 40, GOOD, show=2)]}
+KEY39 = {"w": 900, "h": 560, "parts": [table(60, 10, 380, 60, [["Code", "Meaning"], ["G", "gust"], ["+  /  −", "heavy  /  light"], ["TS · RA · GR", "thunderstorm · rain · hail"], ["RMK", "remarks follow"], ["PK WND", "peak wind"], ["PRESRR", "pressure rising rapidly"]], 26),
+    lab(450, 500, "Severe: gust ≥ 50 kt (58 mph) · hail ≥ 1 in · tornado", 28, BAD, show=2)]}
+
+video(id="mtx-39", slug="decode-a-metar-is-it-severe", level="R", title="Is It Severe? Decode a Thunderstorm METAR",
+  topic="decoding an airport METAR weather report group by group (wind and gusts, present weather codes, remarks such as peak wind and hail size) and testing it against the National Weather Service severe thunderstorm criteria",
+  tags=["METAR", "weather observation", "severe thunderstorm", "peak wind", "hail size", "aviation weather", "decoding weather reports", "NWS severe criteria"],
+  lines=[("hook", "Now, airports report the weather in a short code called a METAR. Can you tell from one report if a storm was severe?"),
+         ("q", "Now, here's the problem. A weather station sends this report as a thunderstorm passes over. Decode it group by group."),
+         ("q2", "Then decide: does this storm meet the National Weather Service severe criteria?"),
+         ("strat1", "Here is our strategy. Read the report from left to right. Then compare the strongest wind and the hail size with the severe criteria."),
+         ("k1", "Now, key concept one. A METAR always runs in the same order: station, time, wind, visibility, weather, clouds, temperature, and pressure."),
+         ("k2", "Now, key concept two. G means gust, plus means heavy, T S means thunderstorm, and G R means hail. Remarks come last."),
+         ("k3", "Now, key concept three. A storm is severe with a gust of fifty knots or more, hail an inch or larger, or a tornado."),
+         ("s1", "Now, step one. The wind is from two hundred seventy degrees, the west, at thirty eight knots, gusting to sixty two."),
+         ("s2", "Now, step two. Plus, T S, R A, G R means a heavy thunderstorm with rain and hail."),
+         ("s3", "Now, step three. The remarks show a peak wind of sixty four knots, pressure rising rapidly, and hail one and a quarter inches."),
+         ("s4", "Now, a sharp pressure jump like that means the gust front's cold, heavy air just arrived."),
+         ("s5", "Now, the test. Sixty four knots beats fifty, and the hail beats one inch. The storm is severe, on two counts."),
+         ("m1", "A common mistake: comparing miles per hour with knots. Fifty knots is about fifty eight miles per hour."),
+         ("m2", "Another one: skipping the remarks. The peak wind and the hail size often hide at the very end."),
+         ("try", "Now, your turn. A second report shows gusts to forty eight knots, a peak wind of forty nine, and three quarter inch hail. Severe?"),
+         ("pause", PAUSE),
+         ("ans1", "Forty nine knots is just under fifty. Three quarter inch hail is just under one inch."),
+         ("ans2", "So it's close, but it's not severe. No severe criterion is met."),
+         ("recap", "Now, to recap: decode the report in order, read the remarks, then compare the strongest wind and largest hail with the severe criteria."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", items=[it("hook", "One airport report: was the storm severe?", "bullet"),
+               it("q", "Decode a thunderstorm METAR, group by group", "note"), it("q2", "Does it meet the NWS severe criteria?", "bullet")]),
+          dict(from_="strat1", section="STRATEGY", items=[it("strat1", "Decode left to right · compare wind and hail with the criteria", "good")]),
+          dict(from_="k1", section="KEY CONCEPTS", head="Reading a METAR", diagram=KEY39, items=[it("k1", "Order: station · time · wind · visibility · weather · clouds · temp · pressure", "bullet"),
+               it("k2", "G gust · + heavy · TS thunderstorm · GR hail · RMK remarks", "bullet"), it("k3", "Severe: gust ≥ 50 kt · hail ≥ 1 in · tornado", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="Decode the report", diagram=W39, items=[it("s1", "27038G62KT → west at 38 kt, gusts 62"), it("s2", "+TSRAGR → heavy thunderstorm, rain, hail"),
+               it("s3", "Remarks: peak wind 64 kt · hail 1¼ in"), it("s4", "PRESRR → the gust front arrived"), it("s5", "64 ≥ 50 and 1¼ ≥ 1 → severe", "answer")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ Mixing knots and mph → 50 kt ≈ 58 mph", "warn"),
+               it("m2", "✗ Skipping the remarks → peak wind and hail size hide there", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=TRY39, items=[it("try", "Gusts 48 kt · peak 49 kt · hail ¾ in: severe?", "bullet"),
+               it("ans1", "49 < 50 kt · ¾ < 1 in"), it("ans2", "Close, but not severe", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "Decode in order · read the remarks · test wind and hail", "good")])])
+
+# ---------- mtx-40  storm-relative velocity ----------
+MOT40, MOT40T = 30, -20
+V40 = (MOT40 - 25, MOT40 + 25); V40T = (MOT40T - 25, MOT40T + 25)
+check(V40, (5, 55)); check(tuple(v - MOT40 for v in V40), (-25, 25))
+check(V40T, (-45, 5)); check(tuple(v - MOT40T for v in V40T), (-25, 25))
+check([round(vortex2(11 + d, 8, 11, 8, 2.6, 25, MOT40)) for d in (-2.6, 2.6)], [5, 55])
+def vpanel(x0, y0, mean, cs=24, **kw):
+    return [rect(x0, y0, 22 * cs, 16 * cs, None, "#f7f6fa", stroke=MUTED, r=6, **kw)] + cells(x0, y0, 22, 16, cs, lambda i, j: vortex2(i, j, 11, 8, 2.6, 25, mean), vcolor, **kw)
+def gate_marks(x0, y0, vals, color_l, color_r, cs=24, dy=0, **kw):
+    xl, xr, y = x0 + (11 - 2.6) * cs, x0 + (11 + 2.6) * cs, y0 + 8 * cs
+    f = lambda v: f"{v:+d} kt" if v else "0 kt"
+    return [circ(xl, y, 9, INK, stroke=False, **kw), circ(xr, y, 9, INK, stroke=False, **kw),
+            lab(xl - 20, y0 + 16 * cs + 34, f(vals[0]), 32, color_l, "right", **kw), lab(xr + 20, y0 + 16 * cs + 34, f(vals[1]), 32, color_r, "left", **kw),
+            wire((xl, y + 12), (xl - 12, y0 + 16 * cs + 14), color=INK, w=2, **kw), wire((xr, y + 12), (xr + 12, y0 + 16 * cs + 14), color=INK, w=2, **kw)]
+W40 = {"w": 1500, "h": 560, "parts": vpanel(90, 60, MOT40) + gate_marks(90, 60, V40, RED, RED) + [lab(354, 34, "Base velocity", 28, INK), lab(354, 520, "storm moves away at 30 kt", 24, MUTED)] +
+       vpanel(910, 60, 0, show=1) + [lab(1174, 34, "Storm-relative (− 30 kt)", 28, ACC, show=0)] +
+       gate_marks(910, 60, (-25, 25), GOOD, RED, show=1)[::2] + gate_marks(910, 60, (-25, 25), GOOD, RED, show=2)[1::2] + [ell(1174, 252, 120, 90, INK, 5, show=3), lab(1174, 520, "couplet: 25 kt in, 25 kt out", 26, INK, show=3)]}
+TRY40 = {"w": 900, "h": 520, "parts": vpanel(186, 40, MOT40T) + gate_marks(186, 40, V40T, GOOD, RED) + [lab(450, 500, "storm moves toward the radar at 20 kt", 26, MUTED),
+         lab(450, 20, "storm-relative: −25 kt and +25 kt → couplet", 26, ACC, show=2)]}
+KEY40 = {"w": 900, "h": 460, "parts": [circ(450, 380, 14, INK, stroke=False), lab(450, 420, "radar", 22, INK), arrow((520, 300), (720, 120), RED), lab(720, 100, "away: + (red)", 26, RED),
+         arrow((180, 120), (380, 300), GOOD, show=1), lab(180, 100, "toward: − (green)", 26, GOOD, show=1), lab(450, 40, "SRV = base velocity − storm motion", 30, ACC, show=2)]}
+
+video(id="mtx-40", slug="storm-relative-velocity", level="R", title="Storm-Relative Velocity: Unmask the Hidden Spin",
+  topic="why base velocity can hide a rotating storm, and how subtracting the storm's motion along the radar beam (storm-relative velocity) reveals the inbound-outbound couplet",
+  tags=["storm relative velocity", "Doppler radar", "velocity couplet", "mesocyclone", "radar meteorology", "base velocity", "tornado warning", "storm motion"],
+  lines=[("hook", "Now, this storm is rotating, but the radar's velocity picture is almost all one color. Where did the spin go?"),
+         ("q", "Now, here's the problem. The storm moves away from the radar at thirty knots. Two neighboring gates read five and fifty five knots away."),
+         ("q2", "Remove the storm's own motion. Is a rotation couplet hiding here?"),
+         ("strat1", "Here is our strategy. Subtract the storm's motion from every gate. What's left is the wind relative to the storm."),
+         ("k1", "Now, key concept one. Base velocity shows wind toward or away from the radar, including the storm's own movement."),
+         ("k2", "Now, key concept two. Away from the radar counts as positive, shown in red. Toward the radar counts as negative, shown in green."),
+         ("k3", "Now, key concept three. Storm relative velocity is the base velocity minus the storm's motion along the same beam."),
+         ("s1", "Now, step one. The storm moves away at thirty knots, so its motion counts as plus thirty."),
+         ("s2", "Now, step two. Five minus thirty is minus twenty five. That gate is really inbound."),
+         ("s3", "Now, step three. Fifty five minus thirty is plus twenty five. That gate stays outbound."),
+         ("s4", "Side by side, twenty five knots toward and twenty five knots away. That's a rotation couplet."),
+         ("m1", "A common mistake: adding the storm's motion instead of subtracting it. That makes the colors even more lopsided."),
+         ("m2", "Another one: forgetting the sign. A storm moving toward the radar has a negative motion."),
+         ("try", "Now, your turn. A storm moves toward the radar at twenty knots. Two gates read forty five inbound and five outbound. Find storm relative values."),
+         ("pause", PAUSE),
+         ("ans1", "The storm's motion is minus twenty, so subtracting it adds twenty. Minus forty five becomes minus twenty five."),
+         ("ans2", "And five becomes twenty five. It's a couplet: twenty five knots in, twenty five knots out."),
+         ("recap", "Now, to recap: give the storm's motion a sign, subtract it from each gate, and look for strong inbound beside strong outbound."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", items=[it("hook", "A rotating storm that looks all one color", "bullet"),
+               it("q", "Storm moves away at 30 kt · gates read +5 and +55 kt", "note"), it("q2", "Is a couplet hiding?", "bullet")]),
+          dict(from_="strat1", section="STRATEGY", items=[it("strat1", "Subtract the storm's motion from every gate", "good")]),
+          dict(from_="k1", section="KEY CONCEPTS", head="Signs and motion", diagram=KEY40, items=[it("k1", "Base velocity includes the storm's motion", "bullet"),
+               it("k2", "Away = + (red) · toward = − (green)", "bullet"), it("k3", "Storm-relative = base − storm motion", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="Remove the motion", diagram=W40, items=[it("s1", "Storm motion = +30 kt"), it("s2", "5 − 30 = −25 kt (inbound)"),
+               it("s3", "55 − 30 = +25 kt (outbound)"), it("s4", "−25 beside +25 → rotation couplet", "answer")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ Adding the motion → subtract it", "warn"),
+               it("m2", "✗ Dropping the sign → toward the radar is negative", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=TRY40, items=[it("try", "Motion 20 kt toward · gates −45 and +5 kt", "bullet"),
+               it("ans1", "−45 − (−20) = −25 kt"), it("ans2", "5 − (−20) = +25 kt → couplet", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "Sign the motion · subtract it · find inbound beside outbound", "good")])])
+
+# ---------- mtx-41  radar beam height ----------
+RE_KM, KE, MI_KM, FT_KM = 6371.0, 4 / 3, 1.609344, 3280.84
+def beam_ft(mi, elev=.5):
+    r = mi * MI_KM; R = KE * RE_KM; th = math.radians(elev)
+    return (math.sqrt(r * r + R * R + 2 * r * R * math.sin(th)) - R) * FT_KM
+def r100(x): return int(round(x / 100) * 100)
+check([r100(beam_ft(m)) for m in (20, 100, 80)], [1100, 9600, 6900])
+def tilt_curve_ft(mi): r = mi * MI_KM; return r * math.sin(math.radians(.5)) * FT_KM, r * r / (2 * KE * RE_KM) * FT_KM
+_t, _c = tilt_curve_ft(100); check(_c > _t, True)
+ROT_FT = 5000
+BX = lambda mi: 110 + mi * 6.4
+BY = lambda ft: 560 - ft * .042
+def beam41(marks, shows):
+    out = [poly([(BX(0), BY(0)), (BX(120), BY(0)), (BX(120), BY(ROT_FT)), (BX(0), BY(ROT_FT))], "rgba(217,56,74,.10)"),
+           lab(BX(118), BY(700), "low-level rotation: below 5,000 ft", 22, RED, "right")]
+    out += axes(BX(0), BY(0), BX(120) - BX(0), BY(0) - BY(12000), [(m, f"{m}") for m in range(0, 121, 20)], [(f, f"{f // 1000}k") for f in range(0, 12001, 2000)], BX, BY, "distance from radar (miles)", "beam center (ft)")
+    out.append(curve(*[(BX(m), BY(beam_ft(m))) for m in range(0, 121, 2)], color=ACC, w=6))
+    for m, sh in zip(marks, shows):
+        h = beam_ft(m); col = GOOD if h < ROT_FT else BAD
+        out += [wire((BX(m), BY(0)), (BX(m), BY(h)), color=col, w=3, dash=[8, 6], show=sh), circ(BX(m), BY(h), 11, col, stroke=False, show=sh),
+                lab(BX(m) + (22 if m < 90 else -16), BY(h) + (22 if m < 90 else -24), f"≈ {r100(h):,} ft", 24, col, "left" if m < 90 else "right", show=sh)]
+    return out
+W41 = {"w": 900, "h": 660, "parts": beam41((20, 100), (0, 2))}
+TRY41 = {"w": 900, "h": 660, "parts": beam41((80,), (1,))}
+_E41 = lambda a: (80 + 1200 * math.sin(a), 1500 - 1200 * math.cos(a))       # radar sits on top of the curve
+_R41, _TL41 = _E41(0), .03                                                   # beam tilt (exaggerated for the picture)
+_BY41 = lambda x: _R41[1] - (x - _R41[0]) * math.tan(_TL41)
+_G41 = _E41(.5)
+KEY41 = {"w": 900, "h": 460, "parts": [curve(*[_E41(a / 100) for a in range(-6, 63, 2)], color="#8fae6b", w=8), circ(*_R41, 12, INK, stroke=False), lab(_R41[0], _R41[1] + 36, "radar", 22, INK),
+         arrow(_R41, (860, _BY41(860)), ACC), lab(640, _BY41(640) - 30, "beam: nearly straight", 26, ACC),
+         wire((_G41[0], _G41[1] - 8), (_G41[0], _BY41(_G41[0]) + 8), color=RED, w=3, dash=[8, 6], show=0),
+         lab(_G41[0] - 14, (_G41[1] + _BY41(_G41[0])) / 2, "gap grows", 24, RED, "right", show=0), lab(220, 410, "the ground drops away", 26, MUTED, show=0),
+         lab(450, 60, "model: earth 4/3 its real size", 26, INK, show=1)]}
+
+video(id="mtx-41", slug="radar-beam-height", level="R", title="Radar Beam Height: Why Far Tornadoes Get Missed",
+  topic="how the height of a radar beam grows with distance because of the beam's tilt and the earth's curvature (standard four-thirds earth model), and why low-level rotation far from a radar can be overshot",
+  tags=["radar beam height", "Doppler radar", "NEXRAD", "earth curvature", "mesocyclone", "tornado detection", "radar limitations", "storm spotters"],
+  lines=[("hook", "Now, a tornado can spin right beneath a radar beam and never show up. How can a radar miss it?"),
+         ("q", "Now, here's the problem. A radar scans at its lowest tilt, half a degree. One storm is twenty miles away, another one hundred miles."),
+         ("q2", "Each storm has rotation below five thousand feet. Can the beam see it at each distance?"),
+         ("strat1", "Here is our strategy. Find the beam's height at each distance. Then compare it with the height of the rotation."),
+         ("k1", "Now, key concept one. The radar beam travels nearly straight, but the earth curves away beneath it. So the beam gets higher with distance."),
+         ("k2", "Now, key concept two. Air bends the beam slightly downward. Forecasters model this with an earth four thirds its real size."),
+         ("k3", "Now, key concept three. Even a tiny half degree tilt adds height. The beam climbs from both the tilt and the curve."),
+         ("s1", "Now, step one. At twenty miles, the beam's center is only about eleven hundred feet up."),
+         ("s2", "That's well below five thousand feet. The radar sees the rotation."),
+         ("s3", "Now, step two. At one hundred miles, the beam's center is nearly ten thousand feet up."),
+         ("s4", "That's far above the rotation. The beam overshoots it, and the radar misses the low spin."),
+         ("m1", "A common mistake: ignoring the earth's curve. At long range, the curve adds even more height than the tilt."),
+         ("m2", "Another one: thinking radar sees everything. Far from the radar, storm spotters on the ground fill the gap."),
+         ("try", "Now, your turn. A third storm is eighty miles away, with rotation below five thousand feet. Can the radar see it?"),
+         ("pause", PAUSE),
+         ("ans1", "At eighty miles, the beam's center is about seven thousand feet up."),
+         ("ans2", "That's above the rotation, so the radar likely misses it. Reports from storm spotters really matter here."),
+         ("recap", "Now, to recap: beam height grows with distance, from both tilt and curvature. Far from the radar, low rotation hides beneath the beam."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", items=[it("hook", "How can a radar miss a tornado?", "bullet"),
+               it("q", "0.5° beam · storms at 20 and 100 miles", "note"), it("q2", "Rotation below 5,000 ft: seen or missed?", "bullet")]),
+          dict(from_="strat1", section="STRATEGY", items=[it("strat1", "Beam height at each distance · compare with 5,000 ft", "good")]),
+          dict(from_="k1", section="KEY CONCEPTS", head="Why the beam climbs", diagram=KEY41, items=[it("k1", "Beam goes straight · the earth curves away", "bullet"),
+               it("k2", "Standard model: earth 4/3 its real size", "bullet"), it("k3", "Height comes from tilt + curvature", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="Beam height vs distance", diagram=W41, items=[it("s1", "20 mi → ≈ 1,100 ft"), it("s2", "Below 5,000 ft → seen", "good"),
+               it("s3", "100 mi → ≈ 9,600 ft"), it("s4", "Above the rotation → missed", "answer")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ Ignoring curvature → at 100 mi it adds more than the tilt", "warn"),
+               it("m2", "✗ Radar sees everything → spotters fill the gaps", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=TRY41, items=[it("try", "Storm at 80 miles · rotation below 5,000 ft", "bullet"),
+               it("ans1", "80 mi → ≈ 6,900 ft"), it("ans2", "Above the rotation → likely missed", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "Beam rises with distance · low rotation far away hides below it", "good")])])
+
+# ---------- mtx-42  arrival and lead time ----------
+def arrive(dist, mph, start_min=0): return start_min + dist / mph * 60
+T0_42, WARN42 = 15 * 60, 15 * 60 + 15
+def hm(m): m = round(m); h = m // 60; return f"{(h - 1) % 12 + 1}:{m % 60:02d}"
+check([hm(arrive(30, 40, T0_42)), hm(arrive(70, 40, T0_42)), hm(arrive(30, 60, T0_42))], ["3:45", "4:45", "3:30"])
+check([round(arrive(d, s, T0_42) - WARN42) for d, s in ((30, 40), (70, 40), (30, 60))], [30, 90, 15])
+SX42 = lambda mi: 90 + mi * 10
+def map42(shows, gust=False):
+    out = [rect(40, 60, 820, 420, None, "#eef3e6", stroke=False, r=12), wire((SX42(0), 90), (SX42(0) - 20, 250), (SX42(0), 450), color=RED, w=12),
+           lab(SX42(0), 490, "squall line at 3:00", 24, RED), arrow((SX42(0) + 40, 270), (SX42(0) + 130, 270), RED, "40 mph")]
+    for name, d, sh in (("Town A", 30, shows[0]), ("Town B", 70, shows[1])):
+        out += [circ(SX42(d), 270, 16, ACC, stroke="#ffffff", lw=3), lab(SX42(d), 230, name, 26, INK), lab(SX42(d), 320, f"{d} mi", 22, MUTED)]
+        if sh is not None: out.append(lab(SX42(d), 370, f"arrives {hm(arrive(d, 40, T0_42))}", 24, BAD, show=sh))
+    out.append(lab(450, 30, "warning issued at 3:15", 26, INK))
+    return out
+W42 = {"w": 900, "h": 520, "parts": map42((1, 3))}
+TRY42 = {"w": 900, "h": 520, "parts": [p_ for p_ in map42((None, None)) if p_.get("label") != "40 mph"] +
+         [arrow((SX42(0) + 50, 400), (SX42(0) + 200, 400), ORNG, "gust front 60 mph"), lab(SX42(30), 430, "arrives 3:30", 24, BAD, show=1)]}
+KEY42 = {"w": 900, "h": 400, "parts": [lab(450, 80, "time = distance ÷ speed", 40, ACC), lab(450, 190, "lead time = arrival − warning", 36, INK, show=1),
+         lab(450, 300, "gust fronts can race ahead of the rain", 28, ORNG, show=2)]}
+
+video(id="mtx-42", slug="storm-arrival-and-lead-time", level="R", title="When Will the Storm Hit? Arrival and Lead Time",
+  topic="computing when a moving squall line and its gust front reach towns from distance and speed, and the warning lead time each town gets",
+  tags=["squall line", "storm motion", "warning lead time", "severe thunderstorm warning", "gust front", "storm arrival time", "distance speed time", "severe weather safety"],
+  lines=[("hook", "Now, a squall line is racing east. How much warning will two towns get before it hits?"),
+         ("q", "Now, here's the problem. At three o'clock, the line is thirty miles west of Town A, and seventy miles west of Town B."),
+         ("q2", "It moves east at forty miles per hour. A warning goes out at three fifteen. Find each arrival time and lead time."),
+         ("strat1", "Here is our strategy. Divide distance by speed to get travel time. Then subtract the warning time from the arrival time."),
+         ("k1", "Now, key concept one. Travel time equals distance divided by speed. Forty miles per hour covers forty miles every hour."),
+         ("k2", "Now, key concept two. Lead time is the time between the warning and the storm's arrival."),
+         ("k3", "Now, key concept three. Gust fronts often race ahead of the storm, so damaging winds can arrive early."),
+         ("s1", "Now, step one. Town A: thirty miles at forty miles per hour is three quarters of an hour. That's forty five minutes."),
+         ("s2", "So the line reaches Town A at three forty five. The lead time is thirty minutes."),
+         ("s3", "Now, step two. Town B: seventy miles at forty miles per hour is one and three quarter hours."),
+         ("s4", "So it reaches Town B at four forty five. The lead time is a full ninety minutes."),
+         ("m1", "A common mistake: dividing speed by distance. Always divide distance by speed to get hours."),
+         ("m2", "Another one: converting hours wrong. Three quarters of an hour is forty five minutes, not seventy five."),
+         ("try", "Now, your turn. A gust front races ahead at sixty miles per hour. When does it reach Town A, and what's the lead time?"),
+         ("pause", PAUSE),
+         ("ans1", "Thirty miles at sixty miles per hour is half an hour. It arrives at three thirty."),
+         ("ans2", "So the lead time is only fifteen minutes, half of what the line itself gives."),
+         ("recap", "Now, to recap: divide distance by speed, add that to the start time, then subtract the warning time to get lead time."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", items=[it("hook", "A squall line racing toward two towns", "bullet"),
+               it("q", "3:00 · Town A 30 mi · Town B 70 mi · moving 40 mph", "note"), it("q2", "Warning at 3:15 · arrival and lead time?", "bullet")]),
+          dict(from_="strat1", section="STRATEGY", items=[it("strat1", "time = distance ÷ speed · lead = arrival − warning", "good")]),
+          dict(from_="k1", section="KEY CONCEPTS", head="Timing a storm", diagram=KEY42, items=[it("k1", "time = distance ÷ speed", "bullet"),
+               it("k2", "Lead time: warning → arrival", "bullet"), it("k3", "Gust fronts can arrive first", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="Two towns", diagram=W42, items=[it("s1", "A: 30 ÷ 40 = ¾ h = 45 min"), it("s2", "A: arrives 3:45 · lead 30 min", "good"),
+               it("s3", "B: 70 ÷ 40 = 1¾ h"), it("s4", "B: arrives 4:45 · lead 90 min", "answer")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ speed ÷ distance → distance ÷ speed", "warn"),
+               it("m2", "✗ ¾ h = 75 min → it's 45 min", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=TRY42, items=[it("try", "Gust front at 60 mph: Town A arrival and lead?", "bullet"),
+               it("ans1", "30 ÷ 60 = ½ h → 3:30"), it("ans2", "Lead time 15 min", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "distance ÷ speed · add to start · subtract the warning", "good")])])
+
+# ---------- mtx-43  lake-effect snow ----------
+LAKE_T, T850, LE_MIN = 8, -12, 13
+check((LAKE_T - T850, LAKE_T - T850 >= LE_MIN), (20, True))
+LAKE_LEN, LAKE_WID = 180, 50
+LX43 = lambda mi: 90 + mi * 4
+LY43 = lambda mi: 250 + mi * 4
+def lake43(wind, shows):
+    pts = [(LX43(180 / 2 + 90 * math.cos(a / 30 * math.pi)), LY43(25 * math.sin(a / 30 * math.pi))) for a in range(60)]
+    out = [rect(20, 40, 860, 520, None, "#eef3e6", stroke=False, r=12), poly(pts, SEA), lab(LX43(90), LY43(0), "Long Lake · 8 °C", 26, "#ffffff"),
+           lab(LX43(90), LY43(-36) - 40, "North Town", 24, INK), circ(LX43(90), LY43(-30) - 10, 12, ACC, stroke="#ffffff", lw=3),
+           lab(LX43(90), LY43(36) + 50, "South Town", 24, INK), circ(LX43(90), LY43(30) + 10, 12, ACC, stroke="#ffffff", lw=3),
+           lab(LX43(190) - 10, LY43(0) - 40, "East Town", 24, INK, "right"), circ(LX43(186), LY43(0), 12, ACC, stroke="#ffffff", lw=3)]
+    if wind == "W":
+        out += [arrow((LX43(-10), LY43(0)), (LX43(20), LY43(0)), INK, "west wind"), wire((LX43(5), LY43(0) + 70), (LX43(175), LY43(0) + 70), color=ACC, w=4, show=shows[0]),
+                lab(LX43(90), LY43(0) + 96, "fetch ≈ 180 miles", 24, ACC, show=shows[0]),
+                poly([(LX43(140), LY43(-8)), (LX43(196), LY43(-12)), (LX43(196), LY43(12)), (LX43(140), LY43(8))], "rgba(59,111,216,.35)", show=shows[1]),
+                lab(LX43(190) - 10, LY43(0) + 40, "heavy snow", 24, BLUE, "right", show=shows[1])]
+    else:
+        out += [arrow((LX43(20), LY43(-60)), (LX43(20), LY43(-30)), INK, "north wind"), wire((LX43(40), LY43(-25)), (LX43(40), LY43(25)), color=ACC, w=4, show=shows[0]),
+                lab(LX43(40) - 12, LY43(0), "≈ 50 mi", 22, ACC, "right", show=shows[0]),
+                poly([(LX43(30), LY43(20)), (LX43(150), LY43(20)), (LX43(150), LY43(42)), (LX43(30), LY43(42))], "rgba(59,111,216,.22)", show=shows[1])]
+    out.append(lab(450, 530, "air at 850 hPa (≈ 1,500 m): −12 °C", 24, INK))
+    return out
+W43 = {"w": 900, "h": 600, "parts": lake43("W", (1, 2))}
+TRY43 = {"w": 900, "h": 600, "parts": lake43("N", (1, 2))}
+KEY43 = {"w": 900, "h": 420, "parts": [lab(450, 70, "lake − air at 850 hPa ≥ ≈ 13 °C", 34, ACC), lab(450, 170, "fetch: distance the wind crosses water", 30, INK, show=1),
+         lab(450, 260, "longer fetch → more heat and moisture", 28, MUTED, show=1), lab(450, 350, "snow falls where the air leaves the lake", 30, BLUE, show=2)]}
+
+video(id="mtx-43", slug="lake-effect-snow-which-town", level="R", title="Lake-Effect Snow: Which Town Gets Buried?",
+  topic="deciding where lake-effect snow falls from the lake-to-850 hPa temperature difference, the wind direction, and the fetch across the water",
+  tags=["lake effect snow", "fetch", "850 mb temperature", "snow bands", "Great Lakes weather", "winter weather", "snowsquall", "downwind shore"],
+  lines=[("hook", "Now, some towns near the Great Lakes get feet of snow from one cold wind, while towns nearby get almost none. Why?"),
+         ("q", "Now, here's the problem. A long lake runs west to east. The water is eight degrees Celsius. Air fifteen hundred meters up is minus twelve."),
+         ("q2", "A cold wind blows from the west. Which town gets buried: the north, the south, or the east town?"),
+         ("strat1", "Here is our strategy. Check if the air is cold enough over the lake. Then follow the wind across the water."),
+         ("k1", "Now, key concept one. Lake effect snow needs a big temperature difference, about thirteen degrees or more, between the lake and the air aloft."),
+         ("k2", "Now, key concept two. Fetch is the distance the wind travels over water. A longer fetch picks up more heat and moisture."),
+         ("k3", "Now, key concept three. The snow falls downwind, on the shore where the air leaves the lake."),
+         ("s1", "Now, step one. From eight degrees down to minus twelve is a twenty degree difference. That's well over thirteen, so lake effect snow is likely."),
+         ("s2", "Now, step two. A west wind crosses the lake's full length, about one hundred eighty miles. That's a long fetch."),
+         ("s3", "Now, step three. The air leaves the lake at its east end. So the east town gets buried."),
+         ("s4", "The north and south towns sit beside the band, so they see little snow."),
+         ("m1", "A common mistake: picking the upwind shore. Snow falls where the air leaves the lake, not where it arrives."),
+         ("m2", "Another one: ignoring fetch. A short trip across the water makes weaker snow bands."),
+         ("try", "Now, your turn. Same temperatures, but the wind now blows from the north, straight across the lake's fifty mile width. What happens?"),
+         ("pause", PAUSE),
+         ("ans1", "Now the south shore is downwind, so the south town gets the snow."),
+         ("ans2", "But the fetch is only fifty miles, so the bands are weaker, with less snow than the east town got."),
+         ("recap", "Now, to recap: check the temperature difference, follow the wind to the downwind shore, and remember that a longer fetch means heavier snow."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", items=[it("hook", "Feet of snow in one town, none next door", "bullet"),
+               it("q", "Lake 8 °C · air at 850 hPa −12 °C", "note"), it("q2", "West wind: which town is buried?", "bullet")]),
+          dict(from_="strat1", section="STRATEGY", items=[it("strat1", "Cold enough? · then follow the wind", "good")]),
+          dict(from_="k1", section="KEY CONCEPTS", head="Lake-effect ingredients", diagram=KEY43, items=[it("k1", "Lake − air aloft ≥ ≈ 13 °C", "bullet"),
+               it("k2", "Longer fetch → more heat and moisture", "bullet"), it("k3", "Snow falls on the downwind shore", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="Follow the wind", diagram=W43, items=[it("s1", "8 − (−12) = 20 °C ≥ 13 → likely"), it("s2", "West wind: fetch ≈ 180 miles"),
+               it("s3", "Air leaves at the east end → East Town buried", "answer"), it("s4", "North and South Towns: little snow")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ Upwind shore → snow falls downwind", "warn"),
+               it("m2", "✗ Ignoring fetch → short fetch, weaker bands", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=TRY43, items=[it("try", "North wind · fetch ≈ 50 miles: what happens?", "bullet"),
+               it("ans1", "South shore is downwind → South Town"), it("ans2", "Shorter fetch → weaker bands, less snow", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "ΔT ≥ 13 °C · downwind shore · longer fetch = heavier snow", "good")])])
+
+# ---------- mtx-44  severe hail sizing ----------
+HAIL = [("Pea", .25, "¼"), ("Penny", .75, "¾"), ("Nickel", .875, "⅞"), ("Quarter", 1.0, "1"), ("Half dollar", 1.25, "1¼"), ("Ping pong ball", 1.5, "1½"), ("Golf ball", 1.75, "1¾"), ("Baseball", 2.75, "2¾")]
+HZ = {n: s for n, s, _ in HAIL}
+SEV_MPH = 58
+REP44 = [("hail", "Pea"), ("hail", "Penny"), ("hail", "Quarter"), ("hail", "Golf ball"), ("wind", 55), ("wind", 60)]
+REP44T = [("hail", "Nickel"), ("hail", "Half dollar"), ("hail", "Ping pong ball"), ("wind", 58)]
+def severe(r): return HZ[r[1]] >= SEV_HAIL if r[0] == "hail" else r[1] >= SEV_MPH
+check([severe(r) for r in REP44], [False, False, True, True, False, True]); check([severe(r) for r in REP44T], [False, True, True, True])
+HTAB = [["Hail looks like", "Size (in)"]] + [[n, t] for n, _, t in HAIL]
+KEY44 = {"w": 900, "h": 640, "parts": [table(120, 10, 330, 62, HTAB, 28), lab(450, 610, "severe: hail ≥ 1 in · gust ≥ 58 mph · any tornado", 26, BAD, show=1)]}
+def rep_rows(reps, shows, x0=60, y0=30):
+    out = []
+    for k, (r, sh) in enumerate(zip(reps, shows)):
+        y = y0 + k * 86; txt = f"{r[1]} hail" if r[0] == "hail" else f"{r[1]} mph gust"
+        out += [rect(x0, y, 500, 66, txt, "#ffffff", 30, INK, stroke=MUTED, r=8)]
+        if sh is not None:
+            ok = severe(r); det = f"{[t for n, _, t in HAIL if n == r[1]][0]} in" if r[0] == "hail" else f"{r[1]} mph"
+            out += [lab(x0 + 530, y + 33, f"{det}  {'✓ severe' if ok else '✗ no'}", 30, BAD if ok else MUTED, "left", show=sh)]
+    return out
+W44 = {"w": 900, "h": 560, "parts": rep_rows(REP44, (0, 0, 1, 1, 2, 2))}
+TRY44 = {"w": 900, "h": 400, "parts": rep_rows(REP44T, (1, 1, 1, 2))}
+
+video(id="mtx-44", slug="severe-hail-size-reports", level="R", title="Is That Hail Severe? Sizing Storm Reports",
+  topic="converting spotter hail reports from everyday objects (pea, penny, quarter, golf ball) into inches and deciding which hail and wind reports meet the National Weather Service severe criteria",
+  tags=["hail size", "severe hail", "storm reports", "storm spotter", "severe thunderstorm criteria", "hail chart", "wind gust", "National Weather Service"],
+  lines=[("hook", "Now, spotters report hail by comparing it to everyday objects. Which reports make a storm severe?"),
+         ("q", "Now, here's the problem. Six reports come in. Four report hail: pea, penny, quarter, and golf ball size."),
+         ("q2", "Two report winds: a fifty five mile per hour gust and a sixty mile per hour gust. Which reports are severe?"),
+         ("strat1", "Here is our strategy. Turn each hail object into inches, using a size chart. Then compare every report with the severe criteria."),
+         ("k1", "Now, key concept one. Spotters compare hail to objects. A pea is a quarter inch. A quarter coin is a full inch."),
+         ("k2", "Now, key concept two. Severe hail is one inch or larger. A severe gust is fifty eight miles per hour or more."),
+         ("k3", "Now, key concept three. Just one severe report is enough. A tornado also makes any storm severe."),
+         ("s1", "Now, step one. Pea hail is a quarter inch, and penny hail is three quarters. Both are too small."),
+         ("s2", "Now, step two. Quarter hail is exactly one inch, so it counts. Golf ball hail, at one and three quarters, counts too."),
+         ("s3", "Now, step three. Fifty five miles per hour is below fifty eight. Sixty is above it, so that gust counts."),
+         ("s4", "So three of the six reports are severe: quarter hail, golf ball hail, and the sixty mile per hour gust."),
+         ("m1", "A common mistake: using the old rule. Before twenty ten, penny size hail counted. Now the rule is one inch."),
+         ("m2", "Another one: mixing up a quarter inch and a quarter coin. Pea hail is a quarter inch. Quarter hail is one inch."),
+         ("try", "Now, your turn. Reports: nickel hail, half dollar hail, ping pong ball hail, and a fifty eight mile per hour gust. Which are severe?"),
+         ("pause", PAUSE),
+         ("ans1", "Nickel hail is seven eighths of an inch, too small. Half dollar is one and a quarter. Ping pong is one and a half."),
+         ("ans2", "Fifty eight miles per hour meets the rule exactly. So three of the four reports are severe."),
+         ("recap", "Now, to recap: convert objects to inches, then check hail against one inch and gusts against fifty eight miles per hour."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", items=[it("hook", "Hail reported as everyday objects", "bullet"),
+               it("q", "Hail: pea · penny · quarter · golf ball", "note"), it("q2", "Gusts: 55 mph · 60 mph · which are severe?", "bullet")]),
+          dict(from_="strat1", section="STRATEGY", items=[it("strat1", "Objects → inches · compare with the criteria", "good")]),
+          dict(from_="k1", section="KEY CONCEPTS", head="Hail size chart", diagram=KEY44, items=[it("k1", "Pea ¼ in · quarter coin 1 in", "bullet"),
+               it("k2", "Severe: hail ≥ 1 in · gust ≥ 58 mph", "bullet"), it("k3", "One severe report is enough · tornado = severe", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="Check each report", diagram=W44, items=[it("s1", "Pea ¼ · penny ¾ → too small"), it("s2", "Quarter 1 · golf ball 1¾ → severe"),
+               it("s3", "55 mph no · 60 mph yes"), it("s4", "3 of 6 severe", "answer")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ Old ¾ in rule → 1 in since 2010", "warn"),
+               it("m2", "✗ Quarter inch ≠ quarter coin (1 in)", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=TRY44, items=[it("try", "Nickel · half dollar · ping pong · 58 mph gust", "bullet"),
+               it("ans1", "Nickel ⅞ no · half dollar 1¼ · ping pong 1½ yes"), it("ans2", "58 mph meets it · 3 of 4 severe", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "Objects → inches · hail ≥ 1 in · gust ≥ 58 mph", "good")])])
+
+# ---------- mtx-45  hurricane track math ----------
+MI_DEG = 69
+def track(lat1, lat2, hrs, coast):
+    d = (lat2 - lat1) * MI_DEG; v = d / hrs; rem = (coast - lat2) * MI_DEG
+    return round(d, 1), round(v, 2), round(rem, 1), round(rem / v, 2)
+check(track(24.0, 25.5, 6, 28.5), (103.5, 17.25, 207.0, 12.0))
+check(track(20.0, 20.8, 6, 23.2), (55.2, 9.2, 165.6, 18.0))
+check(round(math.cos(math.radians(45)) * MI_DEG), 49)
+LY45 = lambda lat: 560 - (lat - 23) * 80
+def grid45(fixes, coast, labels, shows, land_show, lat0=23, lat1=29.5):
+    ly = lambda lat: 560 - (lat - lat0) * 500 / (lat1 - lat0)
+    out = [rect(150, ly(lat1), 600, ly(lat0) - ly(lat1), None, "#eaf2fb", stroke=False, r=.01), poly([(150, ly(lat1)), (750, ly(lat1)), (750, ly(coast)), (150, ly(coast))], "#e8efe0"),
+           wire((150, ly(coast)), (750, ly(coast)), color="#8a6f3d", w=5), lab(760, ly(coast), f"coast {coast}°N", 22, "#8a6f3d", "left")]
+    for la in range(math.ceil(lat0), int(lat1) + 1):
+        out += [wire((150, ly(la)), (750, ly(la)), color="#c9c3d8", w=1.5, dash=[6, 6]), lab(140, ly(la), f"{la}°N", 20, MUTED, "right")]
+    for (la, t), sh in zip(fixes, labels):
+        out += [circ(450, ly(la), 14, RED, stroke="#ffffff", lw=3), lab(475, ly(la), f"{la:.1f}°N · {t}", 24, INK, "left")]
+    out += [arrow((450, ly(fixes[0][0]) - 16), (450, ly(fixes[1][0]) + 16), RED, show=shows[0]),
+            wire((450, ly(fixes[1][0]) - 16), (450, ly(coast) + 6), color=RED, w=4, dash=[10, 8], show=shows[1]), circ(450, ly(coast), 12, BAD, stroke=False, show=land_show)]
+    return out
+W45 = {"w": 900, "h": 600, "parts": grid45([(24.0, "noon"), (25.5, "6 PM")], 28.5, (0, 0), (0, 2), 3) + [lab(470, 120, "landfall ≈ 6 AM", 26, BAD, "left", show=3)]}
+TRY45 = {"w": 900, "h": 600, "parts": grid45([(20.0, "midnight"), (20.8, "6 AM")], 23.2, (0, 0), (None, None), 2, 19.5, 24) + [lab(470, 90, "landfall ≈ midnight", 26, BAD, "left", show=2)]}
+KEY45 = {"w": 900, "h": 400, "parts": [lab(450, 80, "1° of latitude ≈ 69 miles", 40, ACC), lab(450, 180, "speed = distance ÷ hours between fixes", 32, INK, show=1),
+         lab(450, 280, "latitude up = moving north", 30, MUTED, show=2)]}
+
+video(id="mtx-45", slug="hurricane-track-math", level="R", title="Hurricane Track Math: Speed and Landfall Time",
+  topic="using six-hourly hurricane center fixes in latitude to find forward speed and direction (one degree of latitude is about 69 miles) and estimate the landfall time",
+  tags=["hurricane track", "forward speed", "latitude", "landfall", "hurricane forecasting", "best track", "tropical cyclone", "storm motion"],
+  lines=[("hook", "Now, forecasters fix a hurricane's position every six hours. With just two fixes, you can estimate when it will make landfall."),
+         ("q", "Now, here's the problem. At noon, the center is at twenty four point zero north. At six PM, it's at twenty five point five north."),
+         ("q2", "The longitude stays the same. The coast lies at twenty eight point five north. Find the speed, direction, and landfall time."),
+         ("strat1", "Here is our strategy. Turn the change in latitude into miles. Divide by six hours. Then use that speed to reach the coast."),
+         ("k1", "Now, key concept one. One degree of latitude is about sixty nine miles, anywhere on Earth."),
+         ("k2", "Now, key concept two. Forward speed is the distance moved, divided by the time between fixes. Fixes are often six hours apart."),
+         ("k3", "Now, key concept three. Latitude going up means moving north. Longitude staying the same means no east or west motion."),
+         ("s1", "Now, step one. Twenty five point five minus twenty four is one point five degrees, straight north."),
+         ("s2", "Now, step two. One point five times sixty nine is about one hundred four miles in six hours. That's about seventeen miles per hour."),
+         ("s3", "Now, step three. The coast is three more degrees north. That's about two hundred seven miles."),
+         ("s4", "Two hundred seven miles at about seventeen miles per hour takes about twelve hours. Landfall comes around six AM."),
+         ("m1", "A common mistake: forgetting the time between fixes. One hundred four miles is per six hours, not per hour."),
+         ("m2", "Another one: using sixty nine miles for longitude. Degrees of longitude shrink as you go toward the poles."),
+         ("try", "Now, your turn. At midnight, it's at twenty point zero north. At six AM, twenty point eight. The coast is at twenty three point two."),
+         ("pause", PAUSE),
+         ("ans1", "Point eight degrees is about fifty five miles in six hours. That's about nine miles per hour."),
+         ("ans2", "Two point four more degrees is about one hundred sixty six miles. That takes about eighteen hours, so landfall comes near midnight."),
+         ("recap", "Now, to recap: degrees times sixty nine gives miles. Divide by the hours between fixes. Then divide the distance left by that speed."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", items=[it("hook", "Two fixes → a landfall estimate", "bullet"),
+               it("q", "Noon 24.0°N · 6 PM 25.5°N · same longitude", "note"), it("q2", "Coast 28.5°N · speed, direction, landfall?", "bullet")]),
+          dict(from_="strat1", section="STRATEGY", items=[it("strat1", "Degrees → miles · ÷ 6 h · distance left ÷ speed", "good")]),
+          dict(from_="k1", section="KEY CONCEPTS", head="Track math", diagram=KEY45, items=[it("k1", "1° latitude ≈ 69 miles", "bullet"),
+               it("k2", "speed = distance ÷ time between fixes", "bullet"), it("k3", "Latitude up = north", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="Speed, then landfall", diagram=W45, items=[it("s1", "25.5 − 24.0 = 1.5° north"), it("s2", "1.5 × 69 ≈ 104 mi in 6 h ≈ 17 mph"),
+               it("s3", "3.0° to the coast ≈ 207 mi"), it("s4", "207 ÷ 17.25 ≈ 12 h → landfall ≈ 6 AM", "answer")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ 104 mph → it's 104 miles per 6 hours", "warn"),
+               it("m2", "✗ 69 miles for longitude → it shrinks toward the poles", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=TRY45, items=[it("try", "Midnight 20.0°N · 6 AM 20.8°N · coast 23.2°N", "bullet"),
+               it("ans1", "0.8 × 69 ≈ 55 mi ÷ 6 h ≈ 9 mph"), it("ans2", "2.4° ≈ 166 mi → ≈ 18 h → near midnight", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "Degrees × 69 · ÷ hours · distance left ÷ speed", "good")])])
+
+# ---------- mtx-46  station model pressure and gradient ----------
+def decode_p(code): n = int(code); return (900 if n >= 500 else 1000) + n / 10
+check([decode_p(c) for c in ("228", "172", "056", "962", "132", "985", "004", "899")], [1022.8, 1017.2, 1005.6, 996.2, 1013.2, 998.5, 1000.4, 989.9])
+ST46 = [("Inland", "228"), ("Hills", "172"), ("Coast", "056"), ("Buoy", "962")]
+P46 = [decode_p(c) for _, c in ST46]
+D46 = [round(a - b, 1) for a, b in zip(P46, P46[1:])]
+check(D46, [5.6, 11.6, 9.4]); check(D46.index(max(D46)), 1)
+def station(x, y, name, code, dec=None, dshow=None):
+    out = [circ(x, y, 22, "#ffffff", stroke=INK, lw=4), lab(x, y - 50, code, 32, INK), lab(x, y + 48, name, 24, MUTED)]
+    if dec: out.append(lab(x, y + 88, f"{dec:.1f} mb", 26, ACC, show=dshow))
+    return out
+SX46 = lambda k: 110 + k * 220
+W46 = {"w": 900, "h": 600, "parts": [rect(20, 40, 640, 480, None, "#e8efe0", stroke=False, r=12), rect(660, 40, 220, 480, None, "#cfe3f7", stroke=False, r=12),
+       lab(770, 80, "nor'easter offshore", 22, BLUE), lab(340, 560, "stations 100 miles apart", 24, MUTED)] +
+       sum([station(SX46(k), 200, n, c, p, 0 if k < 2 else 1) for k, ((n, c), p) in enumerate(zip(ST46, P46))], []) +
+       sum([[lab((SX46(k) + SX46(k + 1)) / 2, 380, f"−{d}", 30, BAD if k == 1 else INK, show=2)] for k, d in enumerate(D46)], []) +
+       [wire((SX46(1) + 30, 420), (SX46(2) - 30, 420), color=BAD, w=6, show=3), lab((SX46(1) + SX46(2)) / 2, 460, "tightest · strongest wind", 26, BAD, show=3)]}
+TRY46 = {"w": 900, "h": 420, "parts": station(260, 200, "Station E", "004", 1000.4, 1) + station(600, 200, "Station F", "899", 989.9, 2)}
+KEY46 = {"w": 900, "h": 420, "parts": [table(110, 10, 230, 70, [["Code", "Rule", "Pressure"], ["132", "starts < 5 → 10__", "1013.2 mb"], ["985", "starts ≥ 5 → 9__", "998.5 mb"]], 28),
+         lab(450, 300, "bigger change over the same distance → stronger wind", 28, BAD, show=2)]}
+
+video(id="mtx-46", slug="station-model-pressure-gradient", level="R", title="Decode Station Pressures: Where Is the Wind Strongest?",
+  topic="decoding three-digit sea level pressure codes from station models (adding 9 or 10 and the decimal) and finding the tightest pressure gradient and strongest winds around a nor'easter",
+  tags=["station model", "sea level pressure", "pressure gradient", "nor'easter", "weather map", "millibars", "isobars", "surface observations"],
+  lines=[("hook", "Now, a nor'easter is spinning off the coast. Station reports can show exactly where the wind will howl."),
+         ("q", "Now, here's the problem. Four stations, one hundred miles apart, report pressures: two two eight, one seven two, zero five six, and nine six two."),
+         ("q2", "Decode each pressure. Where is the pressure gradient tightest, with the strongest winds?"),
+         ("strat1", "Here is our strategy. Decode each three digit code into millibars. Then find the biggest change between neighbors."),
+         ("k1", "Now, key concept one. Station models drop the leading nine or ten, and the decimal point, from the sea level pressure."),
+         ("k2", "Now, key concept two. If the code starts with five or more, put nine in front. Otherwise, put ten. Then add the decimal."),
+         ("k3", "Now, key concept three. A bigger pressure change over the same distance means a tighter gradient and stronger wind."),
+         ("s1", "Now, step one. Two two eight is ten twenty two point eight. One seven two is ten seventeen point two."),
+         ("s2", "Zero five six is ten oh five point six. Nine six two starts with nine, so it's nine ninety six point two."),
+         ("s3", "Now, step two. The changes are five point six, eleven point six, and nine point four millibars."),
+         ("s4", "The biggest drop, eleven point six, is between the hills and the coast. That's where the winds are strongest."),
+         ("m1", "A common mistake: putting ten in front of nine six two. One thousand ninety six millibars would be a record high, not a nor'easter."),
+         ("m2", "Another one: forgetting the decimal. Two two eight means ten twenty two point eight, not twelve twenty eight."),
+         ("try", "Now, your turn. Decode two more codes: zero zero four, and eight nine nine."),
+         ("pause", PAUSE),
+         ("ans1", "Zero zero four starts below five, so put ten in front. That's one thousand point four millibars."),
+         ("ans2", "Eight nine nine starts above five, so put nine in front. That's nine eighty nine point nine millibars."),
+         ("recap", "Now, to recap: add nine or ten in front, place the decimal, then find the biggest change between stations for the strongest winds."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", items=[it("hook", "Where will the nor'easter's wind howl?", "bullet"),
+               it("q", "Codes 228 · 172 · 056 · 962 · 100 mi apart", "note"), it("q2", "Decode · find the tightest gradient", "bullet")]),
+          dict(from_="strat1", section="STRATEGY", items=[it("strat1", "Decode to mb · biggest change between neighbors", "good")]),
+          dict(from_="k1", section="KEY CONCEPTS", head="Coded pressure", diagram=KEY46, items=[it("k1", "Code drops the leading 9 or 10 and the decimal", "bullet"),
+               it("k2", "Starts ≥ 5 → 9__ · otherwise → 10__", "bullet"), it("k3", "Bigger change per distance → stronger wind", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="Decode and compare", diagram=W46, items=[it("s1", "228 → 1022.8 · 172 → 1017.2"), it("s2", "056 → 1005.6 · 962 → 996.2"),
+               it("s3", "Changes: 5.6 · 11.6 · 9.4 mb"), it("s4", "Hills → coast: tightest, strongest wind", "answer")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ 962 → 1096.2 → it's 996.2", "warn"),
+               it("m2", "✗ Forgetting the decimal → 228 is 1022.8", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=TRY46, items=[it("try", "Decode 004 and 899", "bullet"),
+               it("ans1", "004 → 1000.4 mb"), it("ans2", "899 → 989.9 mb", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "9 or 10 in front · decimal · biggest change = strongest wind", "good")])])
+
+# ---------- mtx-47  historic hurricanes compared ----------
+# Figures from NHC Tropical Cyclone Reports (checked Dec 2026):
+#  Andrew (1992, 2005 addendum): FL landfall 24 Aug 0905 UTC, 145 kt, 922 mb, Cat 5; peak storm tide 16.9 ft (Biscayne Bay, MSL).
+#  Katrina (2005): Buras LA 29 Aug 1110 UTC, 110 kt, 920 mb, Cat 3; surge high-water mark 27.8 ft at Pass Christian MS.
+#  Sandy (2012): post-tropical landfall near Brigantine NJ, 70 kt, 945 mb; surge 12.65 ft at Kings Point NY;
+#    tropical-storm-force wind diameter about 870 n mi; effects enhanced by the fall full-moon tides.
+H47 = [("Andrew", 1992, "Cat 5 · S. Florida", 145, 922, 16.9, "storm tide"), ("Katrina", 2005, "Cat 3 · Louisiana", 110, 920, 27.8, "surge (MS)"),
+       ("Sandy", 2012, "post-tropical · N.J.", 70, 945, 12.65, "surge (N.Y.)")]
+def mph5(kt): return int(round(kt * KT_MPH / 5) * 5)
+check([mph5(k) for _, _, _, k, _, _, _ in H47], [165, 125, 80]); check([round(s) for *_, s, _ in H47], [17, 28, 13])
+check(round(870 * KT_MPH, -2), 1000.0)
+check([n for n, *_ in sorted(H47, key=lambda h: h[4])], ["Katrina", "Andrew", "Sandy"])
+T47 = [["Storm", "Landfall", "Wind", "Pressure", "Peak water"]] + [[f"{n} {y}", l, f"{mph5(k)} mph", f"{p} mb", f"≈ {round(s)} ft"] for n, y, l, k, p, s, _ in H47]
+T47[1][1], T47[2][1], T47[3][1] = "Cat 5 · Fla.", "Cat 3 · La.", "post-trop. · N.J."
+def tab47(**kw): return table(10, 20, 176, 72, T47, 22, **kw)
+W47 = {"w": 900, "h": 560, "parts": [tab47(), lab(450, 340, "Andrew: storm tide · Katrina, Sandy: surge · NHC reports", 20, MUTED),
+       lab(450, 410, "Sandy's gale-force winds ≈ 1,000 miles across", 30, BAD, show=3), lab(450, 470, "+ full-moon high tides · crowded coast", 28, BAD, show=4)]}
+TRY47 = {"w": 900, "h": 560, "parts": [tab47(), lab(450, 400, "lowest → highest: Katrina 920 · Andrew 922 · Sandy 945", 28, ACC, show=1)]}
+KEY47 = {"w": 900, "h": 400, "parts": [lab(450, 70, "category = peak wind only", 36, ACC), lab(450, 170, "surge also depends on size, fetch, and tide", 30, INK, show=1),
+         lab(450, 270, "lower pressure ≠ always stronger winds", 30, MUTED, show=0)]}
+
+video(id="mtx-47", slug="andrew-katrina-sandy-compared", level="R", title="Andrew, Katrina, Sandy: Why Size Mattered",
+  topic="comparing Hurricanes Andrew (1992), Katrina (2005) and Sandy (2012) using landfall wind, central pressure and peak storm surge from the National Hurricane Center's Tropical Cyclone Reports, and why Sandy's huge wind field made its surge so damaging",
+  tags=["Hurricane Andrew", "Hurricane Katrina", "Hurricane Sandy", "storm surge", "hurricane size", "central pressure", "Saffir-Simpson scale", "historic hurricanes"],
+  lines=[("hook", "Now, three famous storms: Andrew, Katrina, and Sandy. The weakest winds didn't mean the smallest disaster."),
+         ("q", "Now, here's the problem. This table lists each storm's landfall winds, central pressure, and peak water rise, from Hurricane Center reports."),
+         ("q2", "Sandy's winds were the weakest. Why was its storm surge still so damaging?"),
+         ("strat1", "Here is our strategy. Compare the columns. Then look for what the wind speed column doesn't show."),
+         ("k1", "Now, key concept one. Lower central pressure usually means a stronger storm, but not always the strongest winds at landfall."),
+         ("k2", "Now, key concept two. Surge depends on more than wind speed: the storm's size, how far wind blows over water, and the tide."),
+         ("k3", "Now, key concept three. The category measures only peak wind. It says nothing about how big the storm is."),
+         ("s1", "Now, step one. Andrew had the strongest winds, about one hundred sixty five miles per hour, and a storm tide near seventeen feet."),
+         ("s2", "Katrina hit Louisiana as a category three, but with the lowest pressure. Its surge reached about twenty eight feet in Mississippi."),
+         ("s3", "Sandy had only about eighty mile per hour winds, yet its surge reached about thirteen feet in New York."),
+         ("s4", "Now, step two. Sandy's gale force winds spread about a thousand miles across. That huge wind field pushed water over a vast area."),
+         ("s5", "It also arrived during full moon high tides, and struck a crowded coast. Size and timing mattered more than wind speed."),
+         ("m1", "A common mistake: judging a storm by category alone. Sandy was no longer officially a hurricane at landfall, yet it was devastating."),
+         ("m2", "Another one: thinking the lowest pressure means the strongest winds. Katrina had lower pressure than Andrew, but weaker winds."),
+         ("try", "Now, your turn. Rank the three storms by central pressure, from lowest to highest."),
+         ("pause", PAUSE),
+         ("ans1", "Katrina was lowest, at nine hundred twenty millibars. Andrew was next, at nine hundred twenty two."),
+         ("ans2", "Sandy was highest, at nine hundred forty five millibars."),
+         ("recap", "Now, to recap: wind sets the category, but size, fetch, and tide drive the surge. Read every column before judging a storm."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", items=[it("hook", "Andrew · Katrina · Sandy", "bullet"),
+               it("q", "Landfall wind · pressure · peak water (NHC reports)", "note"), it("q2", "Weakest winds, yet a damaging surge: why?", "bullet")]),
+          dict(from_="strat1", section="STRATEGY", items=[it("strat1", "Compare columns · find what wind speed misses", "good")]),
+          dict(from_="k1", section="KEY CONCEPTS", head="What drives surge", diagram=KEY47, items=[it("k1", "Lower pressure ≠ always the strongest winds", "bullet"),
+               it("k2", "Surge: size · fetch · tide, not just wind", "bullet"), it("k3", "Category = peak wind only", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="Read the table", diagram=W47, items=[it("s1", "Andrew: 165 mph · ≈ 17 ft"), it("s2", "Katrina: Cat 3 · 920 mb · ≈ 28 ft"),
+               it("s3", "Sandy: 80 mph · ≈ 13 ft"), it("s4", "Sandy: winds ≈ 1,000 miles across"), it("s5", "Size + tides + crowded coast", "answer")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ Category alone → Sandy was no longer officially a hurricane", "warn"),
+               it("m2", "✗ Lowest pressure = strongest wind → Katrina vs Andrew", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=TRY47, items=[it("try", "Rank by central pressure, lowest first", "bullet"),
+               it("ans1", "Katrina 920 · Andrew 922"), it("ans2", "Sandy 945", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "Wind sets the category · size, fetch, tide drive surge", "good")])])
+
+# ---------- mtx-48  river hydrograph ----------
+def gam(s, tp, k): return 0.0 if s <= 0 else (s / tp) ** k * math.exp(k * (1 - s / tp))
+def hydro(t0, tp, k, base, A): return lambda t: base + A * gam(t - t0, tp, k)
+def crossings(f, fs, t_end=72):
+    ts = [i / 100 for i in range(int(t_end * 100))]; v = [f(t) for t in ts]
+    up = next(t for t, x in zip(ts, v) if x >= fs); dn = next(t for t, x in zip(ts, v) if t > up and x < fs); return up, dn
+RURAL, URBAN, TRYH = hydro(6, 24, 7.8, 8, 14), hydro(6, 4, 2, 8, 11), hydro(3, 12, 2.6, 7, 11)
+FS48, FS48T = 16, 15
+_ru, _rd = crossings(RURAL, FS48); _uu, _ud = crossings(URBAN, FS48); _tu, _td = crossings(TRYH, FS48T)
+check((round(_ru), round(_rd), round(_rd - _ru)), (22, 40, 18)); check((round(RURAL(30)), 30 - 6), (22, 24))
+check((round(URBAN(10)), 10 - 6, round(_ud - _uu)), (19, 4, 5)); check((round(_tu), round(_td), round(TRYH(15)), 15 - 3), (10, 22, 18, 12))
+HX48 = lambda h: 110 + h * 13.5
+HY48 = lambda ft: 540 - ft * 18
+def hyd48(curves, fs, marks, rain_h, tmax=54):
+    out = axes(HX48(0), HY48(0), HX48(tmax) - HX48(0), HY48(0) - HY48(24), [(h, f"{h}") for h in range(0, tmax + 1, 6)], [(f, f"{f}") for f in range(0, 25, 4)], HX48, HY48, "hours", "river stage (ft)")
+    out += [rect(HX48(rain_h - 1.5), HY48(24), HX48(3) - HX48(0), 40, None, BLUE, stroke=False, r=.01), lab(HX48(rain_h) + 30, HY48(24) + 20, "rain peak", 20, BLUE, "left"),
+            wire((HX48(0), HY48(fs)), (HX48(tmax), HY48(fs)), color=BAD, w=3, dash=[10, 8]), lab(HX48(tmax), HY48(fs) - 16, f"flood stage {fs} ft", 20, BAD, "right")]
+    for f, col, name, sh in curves:
+        out.append(curve(*[(HX48(t / 2), HY48(f(t / 2))) for t in range(0, tmax * 2 + 1)], color=col, w=6, show=sh))
+        if name: out.append(lab(HX48(tmax) - 4, HY48(f(tmax)) - 18, name, 22, col, "right", show=sh))
+    return out + marks
+W48 = {"w": 900, "h": 640, "parts": hyd48([(RURAL, ACC, "rural river", None), (URBAN, ORNG, "", 4)], FS48,
+       [circ(HX48(30), HY48(22), 10, ACC, stroke=False, show=0), lab(HX48(30), HY48(22) - 26, "crest 22 ft · hour 30", 22, ACC, show=0),
+        wire((HX48(6), HY48(3)), (HX48(30), HY48(3)), color=INK, w=3, show=1), lab(HX48(18), HY48(3) - 18, "lag 24 h", 22, INK, show=1),
+        wire((HX48(30), HY48(3)), (HX48(30), HY48(22)), color=INK, w=2, dash=[6, 6], show=1), wire((HX48(6), HY48(3)), (HX48(6), HY48(23)), color=INK, w=2, dash=[6, 6], show=1),
+        circ(HX48(22), HY48(16), 9, BAD, stroke=False, show=2), circ(HX48(40), HY48(16), 9, BAD, stroke=False, show=2), lab(HX48(36), HY48(16) + 30, "18 h above", 22, BAD, show=3),
+        lab(HX48(53), HY48(5.5), "urban: fast up, fast down", 22, ORNG, "right", show=4)], 6)}
+TRY48 = {"w": 900, "h": 640, "parts": hyd48([(TRYH, ACC, "", None)], FS48T, [lab(HX48(15), HY48(18) - 24, "crest", 22, ACC),
+         wire((HX48(3), HY48(3)), (HX48(15), HY48(3)), color=INK, w=3, show=1), lab(HX48(9), HY48(3) - 16, "lag 12 h", 22, INK, show=1),
+         wire((HX48(15), HY48(3)), (HX48(15), HY48(18)), color=INK, w=2, dash=[6, 6], show=1), wire((HX48(3), HY48(3)), (HX48(3), HY48(23)), color=INK, w=2, dash=[6, 6], show=1),
+         circ(HX48(10), HY48(15), 9, BAD, stroke=False, show=2), circ(HX48(22), HY48(15), 9, BAD, stroke=False, show=2), lab(HX48(16), HY48(15) + 30, "≈ 12 h above", 22, BAD, show=2)], 3, 48)}
+KEY48 = {"w": 900, "h": 420, "parts": [lab(450, 70, "stage = river height · crest = highest point", 30, ACC), lab(450, 170, "lag time = rain peak → crest", 32, INK, show=1),
+         lab(450, 270, "urban: flashy · rural: slow and long", 30, ORNG, show=2)]}
+
+video(id="mtx-48", slug="read-a-river-hydrograph", level="R", title="Read a River Hydrograph: Lag Time and Flood Hours",
+  topic="reading a river hydrograph to find the crest, the lag time after peak rainfall, and the hours above flood stage, and why urban streams rise and fall faster than rural rivers (as in the Midwest's Great Flood of 1993)",
+  tags=["hydrograph", "river flooding", "flood stage", "lag time", "river crest", "urban flooding", "Great Flood of 1993", "flash flood"],
+  lines=[("hook", "Now, in the summer of nineteen ninety three, Midwest rivers stayed above flood stage for weeks. A hydrograph shows how a flood rises and falls."),
+         ("q", "Now, here's the problem. Heavy rain peaks at hour six. A rural river's height is graphed for two days. Flood stage is sixteen feet."),
+         ("q2", "Find the lag time, the peak height, and how many hours the river stays above flood stage."),
+         ("strat1", "Here is our strategy. Read the crest from the graph. Then find where the curve crosses the flood line going up and coming down."),
+         ("k1", "Now, key concept one. A hydrograph plots river height, called stage, over time. The highest point is the crest."),
+         ("k2", "Now, key concept two. Lag time is the gap between the rain's peak and the river's crest."),
+         ("k3", "Now, key concept three. Pavement sends water to streams fast. Urban streams rise and fall quickly. Rural rivers respond slowly."),
+         ("s1", "Now, step one. The river crests at hour thirty, at twenty two feet."),
+         ("s2", "Now, step two. Thirty minus six gives a lag time of twenty four hours."),
+         ("s3", "Now, step three. The curve crosses sixteen feet at hour twenty two going up, and at hour forty coming down."),
+         ("s4", "So the river stays above flood stage for about eighteen hours."),
+         ("s5", "Compare an urban stream. It crests just four hours after the rain, but stays above flood stage only about five hours."),
+         ("m1", "A common mistake: measuring lag from when the rain starts. Lag runs from the rain's peak to the river's crest."),
+         ("m2", "Another one: reading the crest time as the flood's length. Duration runs between the two flood stage crossings."),
+         ("try", "Now, your turn. Rain peaks at hour three. This river crests at hour fifteen, above a fifteen foot flood stage. Find the lag and duration."),
+         ("pause", PAUSE),
+         ("ans1", "Fifteen minus three gives a lag time of twelve hours."),
+         ("ans2", "The curve stays above fifteen feet from about hour ten to hour twenty two. That's about twelve hours."),
+         ("recap", "Now, to recap: find the crest, measure lag from the rain's peak, and time the flood between the two flood stage crossings."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", items=[it("hook", "1993: Midwest rivers flooded for weeks", "bullet"),
+               it("q", "Rain peaks at hour 6 · flood stage 16 ft", "note"), it("q2", "Lag time · peak · hours above flood stage?", "bullet")]),
+          dict(from_="strat1", section="STRATEGY", items=[it("strat1", "Read the crest · find both flood-line crossings", "good")]),
+          dict(from_="k1", section="KEY CONCEPTS", head="Reading a hydrograph", diagram=KEY48, items=[it("k1", "Stage = river height · crest = highest", "bullet"),
+               it("k2", "Lag = rain peak → crest", "bullet"), it("k3", "Urban: flashy · rural: slow", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="The rural river", diagram=W48, items=[it("s1", "Crest: 22 ft at hour 30"), it("s2", "Lag: 30 − 6 = 24 h"),
+               it("s3", "Crosses 16 ft at hours 22 and 40"), it("s4", "≈ 18 hours above flood stage", "answer"), it("s5", "Urban: lag ≈ 4 h · above ≈ 5 h")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ Lag from rain start → from rain peak", "warn"),
+               it("m2", "✗ Crest time as duration → use the two crossings", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=TRY48, items=[it("try", "Rain peak hour 3 · crest hour 15 · flood stage 15 ft", "bullet"),
+               it("ans1", "Lag: 15 − 3 = 12 h"), it("ans2", "Above from hour 10 to 22 ≈ 12 h", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "Crest · lag from rain peak · time between crossings", "good")])])
 
 # ---------- writer ----------
 def lint(V):

@@ -1,0 +1,89 @@
+{
+ "title": "Radar Beam Height: Why Far Tornadoes Get Missed",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Now, a tornado can spin right beneath a radar beam and never show up. How can a radar miss it?"
+  },
+  {
+   "id": "q",
+   "text": "Now, here's the problem. A radar scans at its lowest tilt, half a degree. One storm is twenty miles away, another one hundred miles."
+  },
+  {
+   "id": "q2",
+   "text": "Each storm has rotation below five thousand feet. Can the beam see it at each distance?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Find the beam's height at each distance. Then compare it with the height of the rotation."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. The radar beam travels nearly straight, but the earth curves away beneath it. So the beam gets higher with distance."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. Air bends the beam slightly downward. Forecasters model this with an earth four thirds its real size."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. Even a tiny half degree tilt adds height. The beam climbs from both the tilt and the curve."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. At twenty miles, the beam's center is only about eleven hundred feet up."
+  },
+  {
+   "id": "s2",
+   "text": "That's well below five thousand feet. The radar sees the rotation."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step two. At one hundred miles, the beam's center is nearly ten thousand feet up."
+  },
+  {
+   "id": "s4",
+   "text": "That's far above the rotation. The beam overshoots it, and the radar misses the low spin."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: ignoring the earth's curve. At long range, the curve adds even more height than the tilt."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: thinking radar sees everything. Far from the radar, storm spotters on the ground fill the gap."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A third storm is eighty miles away, with rotation below five thousand feet. Can the radar see it?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "At eighty miles, the beam's center is about seven thousand feet up."
+  },
+  {
+   "id": "ans2",
+   "text": "That's above the rotation, so the radar likely misses it. Reports from storm spotters really matter here."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap: beam height grows with distance, from both tilt and curvature. Far from the radar, low rotation hides beneath the beam."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

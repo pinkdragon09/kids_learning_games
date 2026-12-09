@@ -1,0 +1,89 @@
+{
+ "title": "When Will the Storm Hit? Arrival and Lead Time",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Now, a squall line is racing east. How much warning will two towns get before it hits?"
+  },
+  {
+   "id": "q",
+   "text": "Now, here's the problem. At three o'clock, the line is thirty miles west of Town A, and seventy miles west of Town B."
+  },
+  {
+   "id": "q2",
+   "text": "It moves east at forty miles per hour. A warning goes out at three fifteen. Find each arrival time and lead time."
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Divide distance by speed to get travel time. Then subtract the warning time from the arrival time."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. Travel time equals distance divided by speed. Forty miles per hour covers forty miles every hour."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. Lead time is the time between the warning and the storm's arrival."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. Gust fronts often race ahead of the storm, so damaging winds can arrive early."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. Town A: thirty miles at forty miles per hour is three quarters of an hour. That's forty five minutes."
+  },
+  {
+   "id": "s2",
+   "text": "So the line reaches Town A at three forty five. The lead time is thirty minutes."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step two. Town B: seventy miles at forty miles per hour is one and three quarter hours."
+  },
+  {
+   "id": "s4",
+   "text": "So it reaches Town B at four forty five. The lead time is a full ninety minutes."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: dividing speed by distance. Always divide distance by speed to get hours."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: converting hours wrong. Three quarters of an hour is forty five minutes, not seventy five."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A gust front races ahead at sixty miles per hour. When does it reach Town A, and what's the lead time?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Thirty miles at sixty miles per hour is half an hour. It arrives at three thirty."
+  },
+  {
+   "id": "ans2",
+   "text": "So the lead time is only fifteen minutes, half of what the line itself gives."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap: divide distance by speed, add that to the start time, then subtract the warning time to get lead time."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

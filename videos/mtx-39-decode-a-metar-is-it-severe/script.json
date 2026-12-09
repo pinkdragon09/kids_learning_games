@@ -1,0 +1,93 @@
+{
+ "title": "Is It Severe? Decode a Thunderstorm METAR",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Now, airports report the weather in a short code called a METAR. Can you tell from one report if a storm was severe?"
+  },
+  {
+   "id": "q",
+   "text": "Now, here's the problem. A weather station sends this report as a thunderstorm passes over. Decode it group by group."
+  },
+  {
+   "id": "q2",
+   "text": "Then decide: does this storm meet the National Weather Service severe criteria?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Read the report from left to right. Then compare the strongest wind and the hail size with the severe criteria."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. A METAR always runs in the same order: station, time, wind, visibility, weather, clouds, temperature, and pressure."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. G means gust, plus means heavy, T S means thunderstorm, and G R means hail. Remarks come last."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. A storm is severe with a gust of fifty knots or more, hail an inch or larger, or a tornado."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. The wind is from two hundred seventy degrees, the west, at thirty eight knots, gusting to sixty two."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. Plus, T S, R A, G R means a heavy thunderstorm with rain and hail."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. The remarks show a peak wind of sixty four knots, pressure rising rapidly, and hail one and a quarter inches."
+  },
+  {
+   "id": "s4",
+   "text": "Now, a sharp pressure jump like that means the gust front's cold, heavy air just arrived."
+  },
+  {
+   "id": "s5",
+   "text": "Now, the test. Sixty four knots beats fifty, and the hail beats one inch. The storm is severe, on two counts."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: comparing miles per hour with knots. Fifty knots is about fifty eight miles per hour."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: skipping the remarks. The peak wind and the hail size often hide at the very end."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A second report shows gusts to forty eight knots, a peak wind of forty nine, and three quarter inch hail. Severe?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Forty nine knots is just under fifty. Three quarter inch hail is just under one inch."
+  },
+  {
+   "id": "ans2",
+   "text": "So it's close, but it's not severe. No severe criterion is met."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap: decode the report in order, read the remarks, then compare the strongest wind and largest hail with the severe criteria."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "title": "Is That Hail Severe? Sizing Storm Reports",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Now, spotters report hail by comparing it to everyday objects. Which reports make a storm severe?"
+  },
+  {
+   "id": "q",
+   "text": "Now, here's the problem. Six reports come in. Four report hail: pea, penny, quarter, and golf ball size."
+  },
+  {
+   "id": "q2",
+   "text": "Two report winds: a fifty five mile per hour gust and a sixty mile per hour gust. Which reports are severe?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Turn each hail object into inches, using a size chart. Then compare every report with the severe criteria."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. Spotters compare hail to objects. A pea is a quarter inch. A quarter coin is a full inch."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. Severe hail is one inch or larger. A severe gust is fifty eight miles per hour or more."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. Just one severe report is enough. A tornado also makes any storm severe."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. Pea hail is a quarter inch, and penny hail is three quarters. Both are too small."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. Quarter hail is exactly one inch, so it counts. Golf ball hail, at one and three quarters, counts too."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. Fifty five miles per hour is below fifty eight. Sixty is above it, so that gust counts."
+  },
+  {
+   "id": "s4",
+   "text": "So three of the six reports are severe: quarter hail, golf ball hail, and the sixty mile per hour gust."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: using the old rule. Before twenty ten, penny size hail counted. Now the rule is one inch."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: mixing up a quarter inch and a quarter coin. Pea hail is a quarter inch. Quarter hail is one inch."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Reports: nickel hail, half dollar hail, ping pong ball hail, and a fifty eight mile per hour gust. Which are severe?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Nickel hail is seven eighths of an inch, too small. Half dollar is one and a quarter. Ping pong is one and a half."
+  },
+  {
+   "id": "ans2",
+   "text": "Fifty eight miles per hour meets the rule exactly. So three of the four reports are severe."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap: convert objects to inches, then check hail against one inch and gusts against fifty eight miles per hour."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

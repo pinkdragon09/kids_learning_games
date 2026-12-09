@@ -1,0 +1,93 @@
+{
+ "title": "Read a River Hydrograph: Lag Time and Flood Hours",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Now, in the summer of nineteen ninety three, Midwest rivers stayed above flood stage for weeks. A hydrograph shows how a flood rises and falls."
+  },
+  {
+   "id": "q",
+   "text": "Now, here's the problem. Heavy rain peaks at hour six. A rural river's height is graphed for two days. Flood stage is sixteen feet."
+  },
+  {
+   "id": "q2",
+   "text": "Find the lag time, the peak height, and how many hours the river stays above flood stage."
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Read the crest from the graph. Then find where the curve crosses the flood line going up and coming down."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. A hydrograph plots river height, called stage, over time. The highest point is the crest."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. Lag time is the gap between the rain's peak and the river's crest."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. Pavement sends water to streams fast. Urban streams rise and fall quickly. Rural rivers respond slowly."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. The river crests at hour thirty, at twenty two feet."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. Thirty minus six gives a lag time of twenty four hours."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. The curve crosses sixteen feet at hour twenty two going up, and at hour forty coming down."
+  },
+  {
+   "id": "s4",
+   "text": "So the river stays above flood stage for about eighteen hours."
+  },
+  {
+   "id": "s5",
+   "text": "Compare an urban stream. It crests just four hours after the rain, but stays above flood stage only about five hours."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: measuring lag from when the rain starts. Lag runs from the rain's peak to the river's crest."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: reading the crest time as the flood's length. Duration runs between the two flood stage crossings."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Rain peaks at hour three. This river crests at hour fifteen, above a fifteen foot flood stage. Find the lag and duration."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Fifteen minus three gives a lag time of twelve hours."
+  },
+  {
+   "id": "ans2",
+   "text": "The curve stays above fifteen feet from about hour ten to hour twenty two. That's about twelve hours."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap: find the crest, measure lag from the rain's peak, and time the flood between the two flood stage crossings."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

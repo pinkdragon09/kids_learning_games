@@ -1,0 +1,89 @@
+{
+ "title": "Lake-Effect Snow: Which Town Gets Buried?",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Now, some towns near the Great Lakes get feet of snow from one cold wind, while towns nearby get almost none. Why?"
+  },
+  {
+   "id": "q",
+   "text": "Now, here's the problem. A long lake runs west to east. The water is eight degrees Celsius. Air fifteen hundred meters up is minus twelve."
+  },
+  {
+   "id": "q2",
+   "text": "A cold wind blows from the west. Which town gets buried: the north, the south, or the east town?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Check if the air is cold enough over the lake. Then follow the wind across the water."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. Lake effect snow needs a big temperature difference, about thirteen degrees or more, between the lake and the air aloft."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. Fetch is the distance the wind travels over water. A longer fetch picks up more heat and moisture."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. The snow falls downwind, on the shore where the air leaves the lake."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. From eight degrees down to minus twelve is a twenty degree difference. That's well over thirteen, so lake effect snow is likely."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. A west wind crosses the lake's full length, about one hundred eighty miles. That's a long fetch."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. The air leaves the lake at its east end. So the east town gets buried."
+  },
+  {
+   "id": "s4",
+   "text": "The north and south towns sit beside the band, so they see little snow."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: picking the upwind shore. Snow falls where the air leaves the lake, not where it arrives."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: ignoring fetch. A short trip across the water makes weaker snow bands."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Same temperatures, but the wind now blows from the north, straight across the lake's fifty mile width. What happens?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Now the south shore is downwind, so the south town gets the snow."
+  },
+  {
+   "id": "ans2",
+   "text": "But the fetch is only fifty miles, so the bands are weaker, with less snow than the east town got."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap: check the temperature difference, follow the wind to the downwind shore, and remember that a longer fetch means heavier snow."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

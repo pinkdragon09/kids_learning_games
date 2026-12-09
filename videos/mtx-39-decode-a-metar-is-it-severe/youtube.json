@@ -1,0 +1,22 @@
+{
+  "title": "Is It Severe? Decode a Thunderstorm METAR | SciOly 2027 Div B Meteorology: Regional",
+  "description": "Science Olympiad 2027 Division B, Meteorology. Level: REGIONAL (required at Regional, State and National tournaments).\nDecoding an airport METAR weather report group by group (wind and gusts, present weather codes, remarks such as peak wind and hail size) and testing it against the National Weather Service severe thunderstorm criteria.\n\nCHAPTERS\n0:00 The challenge\n0:25 Key concepts\n0:47 Worked solution\n1:17 Common mistakes\n1:28 Your turn (pause and try)\n1:51 Recap\n\nThe challenge, the overall strategy, the key concepts, an animated worked solution, common mistakes, and a new problem to try yourself.\n\n⛈️ Practice it in Storm Spotter Academy, a free meteorology training game (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/science-olympiad/meteorology/\n\nOriginal practice problem. Not affiliated with or endorsed by Science Olympiad, Inc.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#Meteorology #Weather #ScienceOlympiad #EarthScience",
+  "tags": [
+    "METAR",
+    "weather observation",
+    "severe thunderstorm",
+    "peak wind",
+    "hail size",
+    "aviation weather",
+    "decoding weather reports",
+    "NWS severe criteria",
+    "meteorology",
+    "weather",
+    "severe weather",
+    "Science Olympiad",
+    "Division B",
+    "Storm Spotter Academy"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

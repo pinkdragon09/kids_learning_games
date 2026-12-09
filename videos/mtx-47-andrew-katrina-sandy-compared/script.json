@@ -1,0 +1,93 @@
+{
+ "title": "Andrew, Katrina, Sandy: Why Size Mattered",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Now, three famous storms: Andrew, Katrina, and Sandy. The weakest winds didn't mean the smallest disaster."
+  },
+  {
+   "id": "q",
+   "text": "Now, here's the problem. This table lists each storm's landfall winds, central pressure, and peak water rise, from Hurricane Center reports."
+  },
+  {
+   "id": "q2",
+   "text": "Sandy's winds were the weakest. Why was its storm surge still so damaging?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Compare the columns. Then look for what the wind speed column doesn't show."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. Lower central pressure usually means a stronger storm, but not always the strongest winds at landfall."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. Surge depends on more than wind speed: the storm's size, how far wind blows over water, and the tide."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. The category measures only peak wind. It says nothing about how big the storm is."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. Andrew had the strongest winds, about one hundred sixty five miles per hour, and a storm tide near seventeen feet."
+  },
+  {
+   "id": "s2",
+   "text": "Katrina hit Louisiana as a category three, but with the lowest pressure. Its surge reached about twenty eight feet in Mississippi."
+  },
+  {
+   "id": "s3",
+   "text": "Sandy had only about eighty mile per hour winds, yet its surge reached about thirteen feet in New York."
+  },
+  {
+   "id": "s4",
+   "text": "Now, step two. Sandy's gale force winds spread about a thousand miles across. That huge wind field pushed water over a vast area."
+  },
+  {
+   "id": "s5",
+   "text": "It also arrived during full moon high tides, and struck a crowded coast. Size and timing mattered more than wind speed."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: judging a storm by category alone. Sandy was no longer officially a hurricane at landfall, yet it was devastating."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: thinking the lowest pressure means the strongest winds. Katrina had lower pressure than Andrew, but weaker winds."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Rank the three storms by central pressure, from lowest to highest."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Katrina was lowest, at nine hundred twenty millibars. Andrew was next, at nine hundred twenty two."
+  },
+  {
+   "id": "ans2",
+   "text": "Sandy was highest, at nine hundred forty five millibars."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap: wind sets the category, but size, fetch, and tide drive the surge. Read every column before judging a storm."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "title": "Decode Station Pressures: Where Is the Wind Strongest?",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Now, a nor'easter is spinning off the coast. Station reports can show exactly where the wind will howl."
+  },
+  {
+   "id": "q",
+   "text": "Now, here's the problem. Four stations, one hundred miles apart, report pressures: two two eight, one seven two, zero five six, and nine six two."
+  },
+  {
+   "id": "q2",
+   "text": "Decode each pressure. Where is the pressure gradient tightest, with the strongest winds?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Decode each three digit code into millibars. Then find the biggest change between neighbors."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. Station models drop the leading nine or ten, and the decimal point, from the sea level pressure."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. If the code starts with five or more, put nine in front. Otherwise, put ten. Then add the decimal."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. A bigger pressure change over the same distance means a tighter gradient and stronger wind."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. Two two eight is ten twenty two point eight. One seven two is ten seventeen point two."
+  },
+  {
+   "id": "s2",
+   "text": "Zero five six is ten oh five point six. Nine six two starts with nine, so it's nine ninety six point two."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step two. The changes are five point six, eleven point six, and nine point four millibars."
+  },
+  {
+   "id": "s4",
+   "text": "The biggest drop, eleven point six, is between the hills and the coast. That's where the winds are strongest."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: putting ten in front of nine six two. One thousand ninety six millibars would be a record high, not a nor'easter."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: forgetting the decimal. Two two eight means ten twenty two point eight, not twelve twenty eight."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Decode two more codes: zero zero four, and eight nine nine."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Zero zero four starts below five, so put ten in front. That's one thousand point four millibars."
+  },
+  {
+   "id": "ans2",
+   "text": "Eight nine nine starts above five, so put nine in front. That's nine eighty nine point nine millibars."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap: add nine or ten in front, place the decimal, then find the biggest change between stations for the strongest winds."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

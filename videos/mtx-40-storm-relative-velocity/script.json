@@ -1,0 +1,89 @@
+{
+ "title": "Storm-Relative Velocity: Unmask the Hidden Spin",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Now, this storm is rotating, but the radar's velocity picture is almost all one color. Where did the spin go?"
+  },
+  {
+   "id": "q",
+   "text": "Now, here's the problem. The storm moves away from the radar at thirty knots. Two neighboring gates read five and fifty five knots away."
+  },
+  {
+   "id": "q2",
+   "text": "Remove the storm's own motion. Is a rotation couplet hiding here?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Subtract the storm's motion from every gate. What's left is the wind relative to the storm."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. Base velocity shows wind toward or away from the radar, including the storm's own movement."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. Away from the radar counts as positive, shown in red. Toward the radar counts as negative, shown in green."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. Storm relative velocity is the base velocity minus the storm's motion along the same beam."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. The storm moves away at thirty knots, so its motion counts as plus thirty."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. Five minus thirty is minus twenty five. That gate is really inbound."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. Fifty five minus thirty is plus twenty five. That gate stays outbound."
+  },
+  {
+   "id": "s4",
+   "text": "Side by side, twenty five knots toward and twenty five knots away. That's a rotation couplet."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: adding the storm's motion instead of subtracting it. That makes the colors even more lopsided."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: forgetting the sign. A storm moving toward the radar has a negative motion."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A storm moves toward the radar at twenty knots. Two gates read forty five inbound and five outbound. Find storm relative values."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "The storm's motion is minus twenty, so subtracting it adds twenty. Minus forty five becomes minus twenty five."
+  },
+  {
+   "id": "ans2",
+   "text": "And five becomes twenty five. It's a couplet: twenty five knots in, twenty five knots out."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap: give the storm's motion a sign, subtract it from each gate, and look for strong inbound beside strong outbound."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

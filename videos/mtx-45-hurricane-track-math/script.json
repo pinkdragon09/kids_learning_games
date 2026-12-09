@@ -1,0 +1,89 @@
+{
+ "title": "Hurricane Track Math: Speed and Landfall Time",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Now, forecasters fix a hurricane's position every six hours. With just two fixes, you can estimate when it will make landfall."
+  },
+  {
+   "id": "q",
+   "text": "Now, here's the problem. At noon, the center is at twenty four point zero north. At six PM, it's at twenty five point five north."
+  },
+  {
+   "id": "q2",
+   "text": "The longitude stays the same. The coast lies at twenty eight point five north. Find the speed, direction, and landfall time."
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Turn the change in latitude into miles. Divide by six hours. Then use that speed to reach the coast."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. One degree of latitude is about sixty nine miles, anywhere on Earth."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. Forward speed is the distance moved, divided by the time between fixes. Fixes are often six hours apart."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. Latitude going up means moving north. Longitude staying the same means no east or west motion."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. Twenty five point five minus twenty four is one point five degrees, straight north."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. One point five times sixty nine is about one hundred four miles in six hours. That's about seventeen miles per hour."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. The coast is three more degrees north. That's about two hundred seven miles."
+  },
+  {
+   "id": "s4",
+   "text": "Two hundred seven miles at about seventeen miles per hour takes about twelve hours. Landfall comes around six AM."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: forgetting the time between fixes. One hundred four miles is per six hours, not per hour."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: using sixty nine miles for longitude. Degrees of longitude shrink as you go toward the poles."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. At midnight, it's at twenty point zero north. At six AM, twenty point eight. The coast is at twenty three point two."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Point eight degrees is about fifty five miles in six hours. That's about nine miles per hour."
+  },
+  {
+   "id": "ans2",
+   "text": "Two point four more degrees is about one hundred sixty six miles. That takes about eighteen hours, so landfall comes near midnight."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap: degrees times sixty nine gives miles. Divide by the hours between fixes. Then divide the distance left by that speed."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}
