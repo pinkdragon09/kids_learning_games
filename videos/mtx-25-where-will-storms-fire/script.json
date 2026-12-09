@@ -1,0 +1,93 @@
+{
+ "title": "Where Will Storms Fire? Read the Surface Map",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Now, storm chasers study a surface map every morning. A few lines on that map tell them where storms will fire."
+  },
+  {
+   "id": "q",
+   "text": "Now, this map shows a low, a warm front, a cold front, and a dryline. Four towns are marked A, B, C, and D."
+  },
+  {
+   "id": "q2",
+   "text": "Which town is most likely to see severe storms this afternoon?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Find the warm, humid air. Then find something that lifts it."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. Fronts and drylines are boundaries between air masses. They lift warm air, and that starts storms."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. The warm sector, between the warm front and the cold front, holds the warm, humid air that feeds storms."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. Isobars are lines of equal pressure. Where they're packed tightly, the wind is strongest."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. Town A is behind the cold front, in cooler, drier air. Storms are unlikely."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. Town C is north of the warm front. Cool air near the ground keeps it stable."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. Town D is west of the dryline, in hot, dry air. There's not enough moisture to build storms."
+  },
+  {
+   "id": "s4",
+   "text": "Now, step four. Town B is in the warm sector, just east of the dryline. It has warm, humid air, plus lift."
+  },
+  {
+   "id": "s5",
+   "text": "So town B is the most likely place for severe storms."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: picking the town closest to the low. The low isn't the trigger. Look for warm, humid air with lift."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: forgetting the dryline. On the Plains, it's one of the most common places for storms to fire."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Towns X, Y, and Z share one air mass. The isobars are packed tightest at Y. Where is the wind strongest?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Now, tightly packed isobars mean the pressure changes quickly over a short distance."
+  },
+  {
+   "id": "ans2",
+   "text": "So the wind is strongest at Y."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap: find the warm sector, find a boundary that lifts the air, and remember that tight isobars mean strong wind."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

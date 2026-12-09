@@ -1,0 +1,89 @@
+{
+ "title": "Find the Lightning Strike: Bearings and Flash-to-Bang",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Now, lightning detectors can pinpoint a strike miles away within a fraction of a second. How do they know where it hit?"
+  },
+  {
+   "id": "q",
+   "text": "Now, here's the problem. Sensor A sees a strike at bearing forty five degrees. Sensor B, forty kilometers east, sees it at three hundred fifteen."
+  },
+  {
+   "id": "q2",
+   "text": "Where did the lightning strike?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Draw a line from each sensor in the direction it reports. The strike is where the lines cross."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. A bearing is a compass direction, measured clockwise from north. Ninety is east, one eighty is south."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. One sensor gives only a direction. Two sensors, far apart, give two lines that cross at one point."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. Light arrives almost instantly. Sound travels about one kilometer every three seconds."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. From sensor A, forty five degrees points northeast. Draw that line."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. From sensor B, three hundred fifteen degrees points northwest. Draw that line."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. The lines cross twenty kilometers east and twenty kilometers north of sensor A. That's the strike."
+  },
+  {
+   "id": "s4",
+   "text": "It's about twenty eight kilometers from each sensor, halfway between them."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: measuring bearings counterclockwise, or from east. Bearings start at north and go clockwise."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: thinking you're safe because thunder sounds far away. If you can hear thunder, lightning can reach you."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. You see a flash, then count fifteen seconds before the thunder. How far away was the strike?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Sound travels about one kilometer every three seconds. Fifteen divided by three is five."
+  },
+  {
+   "id": "ans2",
+   "text": "So the strike was about five kilometers away. Head indoors."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap: bearings start at north and go clockwise, two lines cross at the strike, and every three seconds of delay is one kilometer."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

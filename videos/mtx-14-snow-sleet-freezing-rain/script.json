@@ -1,0 +1,93 @@
+{
+ "title": "Snow, Sleet, Freezing Rain or Rain? Read the Layers",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Same storm, same clouds, but one town gets snow, the next gets ice pellets, and the next gets a glaze of ice. Why?"
+  },
+  {
+   "id": "q",
+   "text": "A weather balloon finds freezing air at the ground, but only three hundred meters deep. Above that is a warm layer, then freezing air again."
+  },
+  {
+   "id": "q2",
+   "text": "Snow is falling from the cloud. What reaches the ground?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Follow one snowflake down. At each layer, ask: does it melt, or does it freeze?"
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. Most rain outside the tropics starts as ice. In the Bergeron process, ice crystals grow by stealing vapor from supercooled droplets."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. In warm clouds, drops grow another way. They bump into each other and merge. That's collision and coalescence."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. Whether snow, sleet, freezing rain, or rain reaches you depends on the temperature layers it falls through."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. The snowflake falls out of the cold cloud. Above the warm layer, it's still snow."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. The warm layer is above freezing, so the snowflake melts into a raindrop."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. The cold layer near the ground is only three hundred meters deep. That's too thin for the drop to refreeze."
+  },
+  {
+   "id": "s4",
+   "text": "The drop stays liquid, but colder than freezing. That's supercooled. When it hits a road or a tree, it freezes into a glaze."
+  },
+  {
+   "id": "s5",
+   "text": "So the answer is freezing rain. Enough of it makes an ice storm."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: looking only at the ground temperature. Sleet and freezing rain both have freezing air at the ground. The layers above decide."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: mixing up sleet and freezing rain. Sleet hits the ground as ice pellets. Freezing rain hits as liquid, then freezes."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. This time, the freezing air near the ground is one and a half kilometers deep, under a thin warm layer. What falls?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "The warm layer melts the snowflake. Then the drop falls through a deep cold layer, with plenty of time to refreeze."
+  },
+  {
+   "id": "ans2",
+   "text": "So it lands as ice pellets. We call that sleet."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: cold all the way, snow. Warm layer, then deep cold layer, sleet. Warm layer, then thin cold layer, freezing rain. Warm below, rain."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "title": "How Hail Grows: Updraft Speed vs Hail Size",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Hail falls in summer, when it's warm outside. So how can a ball of ice grow as big as a golf ball?"
+  },
+  {
+   "id": "q",
+   "text": "A thunderstorm's updraft blows upward at about sixty five miles per hour. About how big can its hail grow? And is it severe hail?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Learn how a hailstone grows. Then use a table that matches updraft speed to hail size."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. High in a storm, cloud drops stay liquid below freezing. They're supercooled. When they touch ice, they freeze on. That's riming."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. A hailstone keeps growing while the updraft holds it up. Bigger stones are heavier, so they need stronger updrafts."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. In the United States, hail one inch across or larger, about the size of a quarter, counts as severe."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. Start with a small ball of soft ice, called graupel. The updraft carries it through the supercooled water."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. Layers form. Where water freezes slowly, the ice is clear. Where it freezes fast and traps air bubbles, the ice is milky."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. Read the table. Golf ball hail, about one and three quarter inches, needs an updraft of about sixty four miles per hour."
+  },
+  {
+   "id": "s4",
+   "text": "Our updraft is about sixty five, so hail could grow to golf ball size. That's bigger than one inch, so it's severe."
+  },
+  {
+   "id": "s5",
+   "text": "When the stone gets too heavy, or slips out of the updraft, it falls to the ground."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking each layer means one trip up and down. The layers show changing growth conditions, not a simple count of trips."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: thinking hail needs cold weather at the ground. It grows high in the storm, where it's below freezing even in summer."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. A storm drops hail the size of a tennis ball, about two and a half inches across. About how strong was the updraft?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "On the table, tennis ball hail matches an updraft of about seventy seven miles per hour."
+  },
+  {
+   "id": "ans2",
+   "text": "So the updraft was about seventy seven miles per hour, and the hail was severe."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: supercooled drops freeze onto ice, the updraft holds the stone up, stronger updrafts make bigger hail, and one inch or more is severe."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

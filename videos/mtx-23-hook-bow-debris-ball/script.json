@@ -1,0 +1,89 @@
+{
+ "title": "Hook Echo, Bow Echo, Debris Ball: Read the Radar",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Now, radar images can look like random blobs of color. But some shapes are warning signs that forecasters spot in seconds."
+  },
+  {
+   "id": "q",
+   "text": "Now, three radar images. A has a hook. B is a line bent like a bow. C has a round blob at a hook's tip."
+  },
+  {
+   "id": "q2",
+   "text": "Which danger does each one warn about? And which one shows a tornado already on the ground?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Match each shape to the storm that makes it. Then check one more radar product for debris."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. Reflectivity shows how much of the radar beam bounces back. Heavy rain and hail look red and purple."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. A hook echo forms when rain wraps around a supercell's rotating updraft."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. Correlation coefficient measures how alike the targets are. Raindrops score near one. Mixed debris scores much lower."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. Image A, the hook echo, marks a rotating supercell. Tornadoes often form near the hook."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. Image B, the bow echo. Air rushing in from behind pushes the middle forward. It warns of damaging straight line winds."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. Image C. The round blob at the hook's tip is a debris ball: leaves, wood, and dirt lifted by a tornado."
+  },
+  {
+   "id": "s4",
+   "text": "Check the correlation coefficient there. It drops far below one, because debris comes in every shape. So a tornado is on the ground."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking a hook proves a tornado. A hook means rotation. Debris, or a spotter, confirms the tornado."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: reading low correlation coefficient as heavy rain. Heavy rain still scores high. Low values mean mixed shapes, like debris."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A line of storms bulges forward in the middle, like a bow. What is the main danger?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Air rushing down from behind pushes the middle of the line forward."
+  },
+  {
+   "id": "ans2",
+   "text": "So the main danger is damaging straight line winds."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap: a hook means rotation, a bow means straight line winds, and a debris ball with low correlation coefficient means a tornado."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

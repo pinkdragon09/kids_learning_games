@@ -1,0 +1,89 @@
+{
+ "title": "Doppler Velocity: Find the Rotation Couplet",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Now, Doppler radar can't see wind directly. It only measures whether things move toward it or away. That's enough to find a tornado."
+  },
+  {
+   "id": "q",
+   "text": "Now, on this velocity image, the radar is to the south. A patch of bright green sits right next to a patch of bright red."
+  },
+  {
+   "id": "q2",
+   "text": "What does that mean, and which way is the air spinning?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Decode the colors. Then imagine standing at the radar, looking out at the storm."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. Green means inbound, moving toward the radar. Red means outbound, moving away. Brighter colors mean faster."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. Radar only sees the part of the wind along its beam. Wind blowing across the beam shows up gray."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. Storm relative velocity subtracts the storm's own motion, so the spin stands out more clearly."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. Strong inbound right next to strong outbound is called a velocity couplet. It means rotation."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. Look out from the radar. Green is on the left, and red is on the right."
+  },
+  {
+   "id": "s3",
+   "text": "On the left, air comes toward you. On the right, it moves away. That's counterclockwise, the way most tornadic storms spin."
+  },
+  {
+   "id": "s4",
+   "text": "Now, step three. When a couplet is very strong and very tight, forecasters call it a tornado vortex signature."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking red means danger and green means calm. On a velocity image, colors show direction, not danger."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: forgetting where the radar is. Left and right only make sense when you look out from the radar."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Looking out from the radar, this couplet has red on the left and green on the right. Which way is it spinning?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "On the left, air moves away. On the right, air comes toward you."
+  },
+  {
+   "id": "ans2",
+   "text": "So it's spinning clockwise."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap: green is inbound, red is outbound, and a tight couplet means rotation. Green left and red right, looking out, means counterclockwise."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

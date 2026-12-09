@@ -19,8 +19,10 @@ EXTRA = {**{d: "R" for d in ["apx-01-spirogram", "apx-02-ventilation", "apx-03-o
              "apx-07-blood-pressure", "apx-08-nephron", "apx-09-action-potential", "apx-10-glucose-feedback",
              "mtx-05-relative-humidity", "mtx-08-coriolis-winds", "xpl-08-thevenin-equivalent", "xpl-09-capacitors-series-parallel"]}}
 LEVELS = {**EXTRA, **MAP}
-PREFIX_LEVELS = {"slx-": "R", "cb-01": "R", "cb-02": "R", "cb-03": "R", "cb-04": "G", "cb-05": "G",
-                 "lab-02": "R", "lab-03": "R", "lab-04": "G", "lab-05": "R", "lab-06": "R"}   # lab: hands-on labs (04 soldering: General)   # slx: slide-deck topics; cb: Circuit Basics (04-05 capacitors: General)
+PREFIX_LEVELS = {"hdx-16": "R", "hdx-17": "R", "hdx-18": "R", "hdx-19": "R", "hdx-20": "R", "hdx-21": "R", "hdx-22": "R", "hdx-23": "R", "hdx-26": "R", "hdx-24": "S", "hdx-25": "S", "hds-01": "R", "hds-02": "R", "hds-03": "R", "hds-04": "R", "hds-05": "R", "hds-06": "R", "hds-07": "R", "hds-08": "R", "hds-11": "R", "hds-09": "S", "hds-10": "S",
+                 "slx-": "R", "cb-01": "R", "cb-02": "R", "cb-03": "R", "cb-04": "G", "cb-05": "G",
+                 "lab-02": "R", "lab-03": "R", "lab-04": "G", "lab-05": "R", "lab-06": "R",
+                 **{f"mtx-{n:02d}": "R" for n in range(9, 39)}, "mtx-20": "S", "mtx-28": "S", "mtx-31": "S", "mtx-32": "S", "mtx-36": "S"}   # lab: hands-on labs (04 soldering: General)   # slx: slide-deck topics; cb: Circuit Basics (04-05 capacitors: General)
 EVENTS = [("Circuit Lab", "Circuit Lab", "Circuit Lab"), ("Heredity", "Heredity", "Heredity"),
           ("Meteorology", "Meteorology", "Meteorology"), ("Anatomy", "Anatomy & Physiology", "Anatomy")]
 HEAD = {"R": "Level: REGIONAL (required at Regional, State and National tournaments).",

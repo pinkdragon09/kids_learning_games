@@ -1,0 +1,89 @@
+{
+ "title": "Read a Karyotype: Count, Pair, and Write the Code",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Doctors can photograph all of a person's chromosomes in one picture, called a karyotype. What can it tell us, and what can't it?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Learn how a karyotype is made. Then count, pair, and write the result in a standard code."
+  },
+  {
+   "id": "k1",
+   "text": "Key concept one. Humans have twenty two pairs of autosomes, plus two sex chromosomes. X X is female, and X Y is male."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. Homolog pairs are matched by size, by where the centromere sits, and by their stripe pattern, called bands."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. The code. First the total number, then the sex chromosomes, then any extra or missing chromosome."
+  },
+  {
+   "id": "s1",
+   "text": "Step one. Collect dividing cells, and stop them at metaphase, when the chromosomes are most condensed."
+  },
+  {
+   "id": "s2",
+   "text": "Step two. Stain them, so each chromosome shows its bands. Then take a picture."
+  },
+  {
+   "id": "s3",
+   "text": "Step three. Pair the homologs, and line them up from biggest to smallest, roughly. Number one is the largest."
+  },
+  {
+   "id": "s4",
+   "text": "Step four. Count. Here, chromosome twenty one has three copies. That's forty seven chromosomes in total."
+  },
+  {
+   "id": "s5",
+   "text": "The sex chromosomes are X and Y. So we write forty seven, X Y, plus twenty one. That's trisomy twenty one, or Down syndrome."
+  },
+  {
+   "id": "s6",
+   "text": "Two more codes. Forty five, X means just one X and no second sex chromosome. Forty seven, X X Y has an extra X."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: expecting to see a point mutation. One changed base is far too small. Karyotypes show big changes, like deletions and translocations."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: forgetting to include the sex chromosomes in the total count."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. A karyotype reads forty seven, X X, plus eighteen. What does it mean?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Forty seven chromosomes. X X means female. Plus eighteen means an extra chromosome eighteen."
+  },
+  {
+   "id": "ans2",
+   "text": "So it's a female with trisomy eighteen."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: arrest, stain, pair, count. Then write the total, the sex chromosomes, and any extra or missing one."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Gene Lab, our free interactive heredity tutorial. The link is in the description!"
+  }
+ ]
+}

@@ -1,0 +1,97 @@
+{
+ "title": "Four Kinds of Thunderstorm and Their Life Cycle",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "One storm rains for half an hour and fades. Another spins for hours and drops giant hail. Why are thunderstorms so different?"
+  },
+  {
+   "id": "q",
+   "text": "Here are three storm reports. Storm A lives less than an hour. Storm B is a cluster where new towers keep forming. Storm C rotates."
+  },
+  {
+   "id": "q2",
+   "text": "Which kind of thunderstorm is each one?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. First learn the life cycle of one storm cell. Then ask how many cells there are, and whether the updraft rotates."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. Every storm cell has three stages. In the cumulus stage, warm air rises. Only updrafts, and no rain yet."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. In the mature stage, rain falls and drags air down. Updrafts and downdrafts sit side by side. It's the strongest stage."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. In the dissipating stage, the downdraft takes over and cuts off the warm air. The storm rains itself out."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. Storm A. One cell, one life cycle, gone in under an hour. That's a single cell storm."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. Storm B. Each cell's cold outflow lifts warm air next to it, so new cells keep forming. That's a multicell storm."
+  },
+  {
+   "id": "s3",
+   "text": "Each cell lives a short life, but the group lasts for hours. Multicells can form clusters, or long lines called squall lines."
+  },
+  {
+   "id": "s4",
+   "text": "Now, step three. Storm C. One huge cell with a rotating updraft is a supercell. Its updraft and downdraft stay apart, so it lasts."
+  },
+  {
+   "id": "s5",
+   "text": "And the fourth kind. A mesoscale convective complex, or M C C, is a giant round cluster of storms, often bigger than a whole state."
+  },
+  {
+   "id": "s6",
+   "text": "M C Cs usually grow overnight and last six hours or more, bringing heavy rain."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking a multicell is one big storm. It's many cells, each with its own life cycle, at different stages."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: calling every severe storm a supercell. The test is a rotating updraft, called a mesocyclone."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. A storm cell has only updrafts, with no rain falling yet. Which stage of the life cycle is it in?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Only updrafts and no rain means warm air is still rising and building the cloud."
+  },
+  {
+   "id": "ans2",
+   "text": "That's the cumulus stage, the first stage of the life cycle."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: cumulus, mature, dissipating. Single cells stand alone, multicells keep making new cells, supercells rotate, and M C Cs are giant clusters."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

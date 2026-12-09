@@ -1,0 +1,49 @@
+{
+ "title": "Two Thirds, Two Thirds, One Fourth: The One Ninth Risk",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Her brother has cystic fibrosis. So does her husband's sister. Neither of them has it. What about their baby?"
+  },
+  {
+   "id": "k1",
+   "text": "On both sides, all four parents are carriers. Being unaffected crosses out one box, so each is a carrier two thirds of the time."
+  },
+  {
+   "id": "k2",
+   "text": "Slice a square. Two thirds one way for her, and two thirds the other way for him."
+  },
+  {
+   "id": "k3",
+   "text": "Where they overlap, she and he are both carriers. That's four out of nine."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! Two carriers have an affected baby one time in four. So what's the total chance?",
+   "after": 4.0
+  },
+  {
+   "id": "ans",
+   "text": "Four out of nine, times one fourth. One ninth!"
+  },
+  {
+   "id": "twist",
+   "text": "But if their first baby is affected, both are carriers for sure. Then each baby's chance is one fourth."
+  },
+  {
+   "id": "recap",
+   "text": "Two thirds, times two thirds, times one fourth. And update when you learn more."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Gene Lab. The link is in the description!"
+  }
+ ]
+}

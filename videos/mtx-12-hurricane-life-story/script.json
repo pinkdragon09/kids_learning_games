@@ -1,0 +1,93 @@
+{
+ "title": "A Hurricane's Life Story: Invest to Major",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Every hurricane starts as a loose cluster of storms over warm water. How does it grow into a monster? Let's follow one from birth."
+  },
+  {
+   "id": "q",
+   "text": "Here are a storm's top winds over five days: thirty, forty five, seventy, ninety, and one hundred twenty five miles per hour."
+  },
+  {
+   "id": "q2",
+   "text": "Name its stage on each day. When does it get a name, and when does it become a major hurricane?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Learn the wind cutoffs for each stage. Then sort each day's wind into the right stage."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. A disturbance being watched is called an invest. Once it spins, it's a tropical depression, with winds up to thirty eight."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. At thirty nine miles per hour, it becomes a tropical storm and gets a name. At seventy four, it's a hurricane."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. At one hundred eleven miles per hour, it's a major hurricane. That's category three or higher on the Saffir Simpson scale."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. Day one, thirty miles per hour. That's under thirty nine, so it's a tropical depression."
+  },
+  {
+   "id": "s2",
+   "text": "Now, for step two, take days two and three: forty five and seventy. Both fall in the named tropical storm range."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. Day four, ninety. That's a hurricane. Day five, one hundred twenty five. That's over one hundred eleven, a major hurricane."
+  },
+  {
+   "id": "s4",
+   "text": "A grown hurricane has a calm eye, a ring of the strongest winds called the eyewall, and spiral rain bands curling in."
+  },
+  {
+   "id": "s5",
+   "text": "Strong wind shear tilts a hurricane and tears it apart. During El Niño, shear over the Atlantic is stronger, so fewer hurricanes form there."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: naming the storm too early. A depression gets a number. The name comes at thirty nine miles per hour."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: thinking the eye is the worst part. The eye is calm. The strongest winds are in the eyewall around it."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. A storm's winds jump from sixty five to one hundred fifteen miles per hour. What stage was it, and what is it now?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Sixty five is between thirty nine and seventy three, so it was a tropical storm."
+  },
+  {
+   "id": "ans2",
+   "text": "One hundred fifteen is over one hundred eleven, so now it's a major hurricane."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: invest, then depression. A name at thirty nine, a hurricane at seventy four, and major at one hundred eleven. Shear holds them back."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

@@ -1,0 +1,89 @@
+{
+ "title": "Hodograph Plus CAPE: Predict the Storm Type",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Now, the same fuel can build three very different storms. The wind's shape with height decides which one you get."
+  },
+  {
+   "id": "q",
+   "text": "Now, three towns, X, Y, and Z, all have about two thousand five hundred joules of CAPE. Each has a different hodograph."
+  },
+  {
+   "id": "q2",
+   "text": "Predict the storm type in each town: single cell, multicell, or supercell."
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. With plenty of fuel, measure the shear from the surface to six kilometers. Then match it to a storm type."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. Bulk shear is the straight line distance on the hodograph from the surface wind to the six kilometer wind."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. Weak shear makes single cells, which rain on their own updrafts and fade within an hour."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. Moderate shear organizes multicells and lines. Strong shear, about forty knots or more, supports supercells."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. Town X: the hodograph is short. The shear is only about eleven knots. Expect single cell storms."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. In town Y, the shear is about twenty nine knots. Expect multicells, with new cells growing along the gust front."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. Town Z: a long, curved hodograph, with more than sixty knots of shear. Expect supercells."
+  },
+  {
+   "id": "s4",
+   "text": "The curve matters too. A hodograph that bends clockwise helps the storm's right side rotate and keep going."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: reading only the top wind speed. Measure the distance between the surface and six kilometer points."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: forgetting the fuel. Even strong shear can't build a storm without enough rising energy."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Plenty of fuel, and a long, perfectly straight hodograph, with fifty knots of shear. What storms should you expect?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Fifty knots is plenty for supercells. A straight hodograph doesn't favor one side over the other."
+  },
+  {
+   "id": "ans2",
+   "text": "So expect supercells that split into pairs, one turning right and one turning left."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap: with enough CAPE, weak shear means single cells, moderate means multicells, strong means supercells. Curves favor right movers."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

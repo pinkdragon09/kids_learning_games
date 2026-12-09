@@ -1,0 +1,93 @@
+{
+ "title": "Heat Index, Drought and Floods: Too Hot, Too Wet",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Some of the deadliest weather comes without thunder or wind. Heat waves, droughts, and floods can sneak up quietly."
+  },
+  {
+   "id": "q",
+   "text": "On a summer afternoon, it's ninety four degrees Fahrenheit, with fifty five percent relative humidity. How hot does it feel, and how dangerous is it?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. On a heat index chart, find where the temperature row meets the humidity column. Then match it to a danger level."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. Your body cools off by sweating. Humid air slows that, so you feel hotter. The heat index measures that."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. A heat wave is a stretch of unusually hot days. A drought is a long stretch with too little rain."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. Flash floods rise within hours. River floods build over days. Urban floods happen where pavement can't soak up rain."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. Find the ninety four degree row on the chart."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. Slide across to fifty five percent humidity. The chart reads about one hundred six degrees."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. One hundred six is in the danger range, from one hundred three to one hundred twenty four. Heat exhaustion is likely."
+  },
+  {
+   "id": "s4",
+   "text": "Now, drought and heat feed each other. Dry soil can't cool the air, so heat builds. The nineteen thirties Dust Bowl is an example."
+  },
+  {
+   "id": "s5",
+   "text": "Too wet is the opposite problem. An atmospheric river is a long, narrow band of water vapor in the sky. It can rain for days."
+  },
+  {
+   "id": "s6",
+   "text": "In the Great Flood of nineteen ninety three, heavy rain kept the Mississippi and Missouri rivers flooded for months."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: reading the heat index as the air temperature. It's how hot it feels in shade. Full sun can feel even hotter."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: thinking a flash flood needs rain right where you are. Heavy rain upstream can send a flash flood down a dry stream bed."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. It's ninety degrees Fahrenheit with sixty percent humidity. What's the heat index, and which danger level is it?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "On the chart, ninety degrees and sixty percent humidity meet at about one hundred degrees."
+  },
+  {
+   "id": "ans2",
+   "text": "One hundred is in the extreme caution range, from ninety to one hundred three."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: humidity makes heat feel hotter, drought and heat feed each other, atmospheric rivers bring floods, and flash floods rise within hours."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "title": "Exactly Two of Four Kids: Count the Birth Orders",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Both parents are carriers, and they plan to have four children. What's the chance that exactly two of them have the recessive trait?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Find the chance of one particular birth order. Then count how many orders there are, and multiply."
+  },
+  {
+   "id": "k1",
+   "text": "Key concept one. Each child of two carriers is little a little a one fourth of the time. Three fourths of the time, it's not."
+  },
+  {
+   "id": "k2",
+   "text": "Key concept two. Each birth is independent, like a fresh coin flip. So for one exact order, we multiply the chances."
+  },
+  {
+   "id": "k3",
+   "text": "Key concept three. Exactly two can happen in different orders. Each order is a separate outcome, so we add them up."
+  },
+  {
+   "id": "s1",
+   "text": "Step one. Pick one order: affected, affected, unaffected, unaffected. That's one fourth, times one fourth, times three fourths, times three fourths."
+  },
+  {
+   "id": "s2",
+   "text": "That's nine over two hundred fifty six."
+  },
+  {
+   "id": "s3",
+   "text": "Step two. Count the orders with a tree. Each child branches into affected or not. Four children make sixteen paths."
+  },
+  {
+   "id": "s4",
+   "text": "Now light up the paths with exactly two affected. There are six of them."
+  },
+  {
+   "id": "s5",
+   "text": "Another way to count: choose which two of the four children are affected. Four times three, divided by two, is six."
+  },
+  {
+   "id": "s6",
+   "text": "Step three. Six orders, each nine over two hundred fifty six. That's fifty four over two hundred fifty six."
+  },
+  {
+   "id": "s7",
+   "text": "That simplifies to twenty seven over one hundred twenty eight. About twenty one percent."
+  },
+  {
+   "id": "m1",
+   "text": "The most common mistake: forgetting the six. Nine over two hundred fifty six is just one order, not the whole answer."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: using one half, not one fourth. Parents who are both carriers have a little a little a child one time out of four."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. Two carriers have three children. What's the chance that exactly one of them is little a little a?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "One order: one fourth, times three fourths, times three fourths. That's nine over sixty four."
+  },
+  {
+   "id": "ans2",
+   "text": "The affected child can be first, second, or third. Three orders. Three times nine over sixty four is twenty seven over sixty four."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: the chance of one order, times the number of orders. Draw the tree if you're not sure how many."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Gene Lab, our free interactive heredity tutorial. The link is in the description!"
+  }
+ ]
+}

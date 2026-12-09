@@ -1,0 +1,101 @@
+{
+ "title": "Inside the Replication Fork: Who Does What When DNA Copies",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Before a cell divides, it copies all of its DNA. Billions of letters, with almost no mistakes. Let's zoom into the replication fork."
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Meet the crew one at a time, in the order they work. Then follow the two new strands."
+  },
+  {
+   "id": "k1",
+   "text": "Key concept one. DNA's two strands run in opposite directions. We label the ends five prime and three prime."
+  },
+  {
+   "id": "k2",
+   "text": "Key concept two. DNA polymerase can only add new letters to a three prime end. So new DNA always grows five prime to three prime."
+  },
+  {
+   "id": "k3",
+   "text": "Key concept three. Polymerase can't start from nothing. It needs a short primer to build on."
+  },
+  {
+   "id": "s1",
+   "text": "Step one. Helicase unzips the double helix, making a fork. Ahead of it, an enzyme called topo-isomerase relieves the twisting."
+  },
+  {
+   "id": "s2",
+   "text": "Single strand binding proteins hold the open strands apart, so they don't snap back together."
+  },
+  {
+   "id": "s3",
+   "text": "Step two. Primase lays down a short RNA primer."
+  },
+  {
+   "id": "s3b",
+   "text": "Now DNA polymerase has a three prime end, and it can start adding letters."
+  },
+  {
+   "id": "s4",
+   "text": "Step three. On the leading strand, polymerase follows the fork and builds one long, continuous strand."
+  },
+  {
+   "id": "s5",
+   "text": "On the lagging strand, it has to work away from the fork. So it builds short pieces called Okazaki fragments."
+  },
+  {
+   "id": "s6",
+   "text": "Each fragment needs its own primer. Later, the RNA primers are replaced with DNA, and ligase seals the gaps."
+  },
+  {
+   "id": "s7",
+   "text": "Polymerase also proofreads. If it adds a wrong letter, it backs up, removes it, and tries again."
+  },
+  {
+   "id": "s8",
+   "text": "In the end, each new double helix has one old strand and one new strand. This is called semiconservative replication."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: mixing up reading and building. Polymerase reads the template three prime to five prime, but builds five prime to three prime."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: mixing up helicase and ligase. Helicase opens the helix. Ligase seals the gaps at the end."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. Which strand needs many primers, the leading strand or the lagging strand? And why?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "The lagging strand. It's built in short pieces, away from the fork."
+  },
+  {
+   "id": "ans2",
+   "text": "Every Okazaki fragment starts with its own primer, so the lagging strand needs many."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: helicase opens, primase primes, polymerase builds five prime to three prime, and ligase seals. Leading is smooth, lagging comes in pieces."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Gene Lab, our free interactive heredity tutorial. The link is in the description!"
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "title": "Why Storm Surge Is a Hurricane's Deadliest Danger",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "In hurricanes, water has taken more lives than wind. That water is the storm surge."
+  },
+  {
+   "id": "q",
+   "text": "A hurricane moving north comes ashore between two towns. Town A is right of the eye, on a shallow sea floor, at high tide."
+  },
+  {
+   "id": "q2",
+   "text": "Town B is to the left, where the sea floor drops off steeply, at low tide. Which town floods worse?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. List what builds a surge. Then check each town against the list."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. Storm surge is ocean water pushed ashore, mostly by wind. Low pressure in the eye lets the sea bulge up."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. Over a shallow, gently sloping sea floor, water can only go up and inland. A steep floor lets it sink back."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. Storm tide is the surge plus the normal tide. The same surge reaches higher at high tide."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. Wind. North of the equator, hurricane winds spin counterclockwise. For a storm moving north, the right side blows onshore. That's Town A."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. The sea floor. Town A's shallow shelf makes the surge taller. Town B's steep shelf lets the water drain away."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. The tide. Town A gets the surge on top of high tide. Town B gets it at low tide."
+  },
+  {
+   "id": "s4",
+   "text": "Angle and size are the same for both towns. A large storm, or one hitting the coast head on, pushes more water."
+  },
+  {
+   "id": "s5",
+   "text": "So Town A floods worse on every count. On the shallow Mississippi coast, Hurricane Katrina raised the water more than twenty feet."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: judging surge by category alone. A large, weaker storm over a shallow shelf can push more water than a small, strong one."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: thinking low pressure makes most of the surge. The wind does most of the work. Low pressure adds only a small bulge."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. One storm, same tide, two coasts. Coast X has a long, shallow shelf. Coast Y drops off steeply. Which surge is taller?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "On the shallow shelf, the water piles up with nowhere to go. On the steep coast, it can sink back."
+  },
+  {
+   "id": "ans2",
+   "text": "So Coast X gets the taller surge."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap: wind pushes the surge, low pressure adds a bulge, shallow shelves make it taller, and high tide lifts it more."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

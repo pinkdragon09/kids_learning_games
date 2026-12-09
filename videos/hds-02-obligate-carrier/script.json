@@ -1,0 +1,49 @@
+{
+ "title": "Affected Son, Healthy Dad: Look at Mom",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A boy has an X linked recessive disease. His mom and dad are both unaffected. Who passed it to him?"
+  },
+  {
+   "id": "k1",
+   "text": "A boy gets a Y from his dad. So his only X came from his mom."
+  },
+  {
+   "id": "k2",
+   "text": "Mom is unaffected. So she has one normal X, and one X carrying the allele."
+  },
+  {
+   "id": "k3",
+   "text": "She must be a carrier. We call her an obligate carrier."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! What's the chance that his sister is a carrier too?",
+   "after": 4.0
+  },
+  {
+   "id": "ans",
+   "text": "One half. She got Dad's normal X, and one of Mom's two X chromosomes."
+  },
+  {
+   "id": "bonus",
+   "text": "And her son? One half times one half. One fourth."
+  },
+  {
+   "id": "recap",
+   "text": "Affected son, unaffected dad? Look to his mother. She's the carrier."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Gene Lab. The link is in the description!"
+  }
+ ]
+}

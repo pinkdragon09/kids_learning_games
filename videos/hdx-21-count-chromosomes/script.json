@@ -1,0 +1,97 @@
+{
+ "title": "Count Chromosomes and Chromatids: Mitosis vs Meiosis",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A human cell has forty six chromosomes. After it copies its DNA, does it have ninety two? Let's learn to count like a pro."
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Follow one small cell through every step, and count two things: chromosomes and chromatids."
+  },
+  {
+   "id": "k1",
+   "text": "Key concept one. The counting rule. Count the centromeres. Two sister chromatids joined together still count as one chromosome."
+  },
+  {
+   "id": "k2",
+   "text": "Key concept two. In S phase, each chromosome copies itself. The chromatids double, but the chromosome count stays the same."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. Homologs are matching chromosomes, one from Mom and one from Dad. Sisters are identical copies joined at the centromere."
+  },
+  {
+   "id": "s1",
+   "text": "Step one. Here's a cell where two n equals four. Four chromosomes, in two matching pairs. Before S phase, that's four chromatids."
+  },
+  {
+   "id": "s2",
+   "text": "After S phase, each chromosome is an X shape. Still four chromosomes, but now eight chromatids."
+  },
+  {
+   "id": "s3",
+   "text": "Step two. Mitosis. The sisters pull apart. Each new cell gets four chromosomes. Two identical cells, both two n."
+  },
+  {
+   "id": "s4",
+   "text": "Step three. Meiosis one. First the homologs pair up and swap pieces, in prophase one. This is crossing over."
+  },
+  {
+   "id": "s5",
+   "text": "Then the homologs separate. Each cell gets two chromosomes, still X shaped. So two chromosomes and four chromatids."
+  },
+  {
+   "id": "s6",
+   "text": "Step four. Meiosis two. Now the sisters separate. Four cells, each with two chromosomes and two chromatids."
+  },
+  {
+   "id": "s7",
+   "text": "For humans: before S phase, forty six chromosomes and forty six chromatids. After S phase, forty six and ninety two."
+  },
+  {
+   "id": "s8",
+   "text": "After meiosis one, twenty three and forty six. After meiosis two, twenty three and twenty three."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: counting each chromatid as a chromosome. An X shape is one chromosome, with two chromatids."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: mixing up the two divisions. Meiosis one separates homologs. Meiosis two separates sisters, just like mitosis."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. How many chromatids are in a human cell at metaphase two of meiosis?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "After meiosis one, the cell has twenty three chromosomes. At metaphase two, they're still X shaped, lined up in the middle."
+  },
+  {
+   "id": "ans2",
+   "text": "Twenty three chromosomes, each with two chromatids. That's forty six chromatids."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: count centromeres for chromosomes. S phase doubles the chromatids. Meiosis one splits homologs, and meiosis two splits sisters."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Gene Lab, our free interactive heredity tutorial. The link is in the description!"
+  }
+ ]
+}

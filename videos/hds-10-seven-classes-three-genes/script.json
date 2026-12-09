@@ -1,0 +1,45 @@
+{
+ "title": "Seven Heights, How Many Genes?",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "The grandkids of a tall plant and a short plant come in seven heights. How many genes control height?"
+  },
+  {
+   "id": "s1",
+   "text": "Each capital allele adds one block of height. With n genes, a plant can have zero up to two n capitals."
+  },
+  {
+   "id": "s2",
+   "text": "That's two n plus one height classes."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! Two n plus one equals seven. What is n?",
+   "after": 4.0
+  },
+  {
+   "id": "ans",
+   "text": "Three genes!"
+  },
+  {
+   "id": "s3",
+   "text": "Check with the extremes. One fourth, three times over, is one sixty fourth."
+  },
+  {
+   "id": "recap",
+   "text": "Count the classes, subtract one, and divide by two."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Gene Lab. The link is in the description!"
+  }
+ ]
+}

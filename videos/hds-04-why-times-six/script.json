@@ -1,0 +1,45 @@
+{
+ "title": "Exactly Two of Four Kids: Why Times Six?",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Two carriers have four kids. What's the chance that exactly two have the recessive trait?"
+  },
+  {
+   "id": "s1",
+   "text": "One order, like yes, yes, no, no. One fourth, one fourth, three fourths, three fourths. Nine over two hundred fifty six."
+  },
+  {
+   "id": "s2",
+   "text": "But the two could be any two of the four kids."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! How many different orders have exactly two?",
+   "after": 4.0
+  },
+  {
+   "id": "ans",
+   "text": "Six! Here they are. Each one has the same chance, nine over two hundred fifty six."
+  },
+  {
+   "id": "s3",
+   "text": "So six times nine over two hundred fifty six. Twenty seven over one hundred twenty eight. About twenty one percent."
+  },
+  {
+   "id": "recap",
+   "text": "Exactly means count the orders. Don't forget the six!"
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Gene Lab. The link is in the description!"
+  }
+ ]
+}

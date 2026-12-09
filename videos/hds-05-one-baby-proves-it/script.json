@@ -1,0 +1,49 @@
+{
+ "title": "Testcross: One Baby Proves It",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A black guinea pig. Is it big B big B, or big B little b? You can't tell just by looking."
+  },
+  {
+   "id": "s1",
+   "text": "So do a testcross. Mate it with a white one, little b little b."
+  },
+  {
+   "id": "s2",
+   "text": "If it's big B big B, every baby gets a big B. They're all black."
+  },
+  {
+   "id": "s3",
+   "text": "If it's big B little b, about half the babies get a little b from it. They're white."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! The litter has one white baby. What is the black parent?",
+   "after": 4.0
+  },
+  {
+   "id": "ans",
+   "text": "Big B little b! That white baby got a little b from each parent."
+  },
+  {
+   "id": "s4",
+   "text": "But if all the babies are black? Probably big B big B. With a small litter, though, you could just be lucky."
+  },
+  {
+   "id": "recap",
+   "text": "One recessive baby proves the parent is a carrier."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Gene Lab. The link is in the description!"
+  }
+ ]
+}

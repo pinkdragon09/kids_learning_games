@@ -1,0 +1,49 @@
+{
+ "title": "The Chromatid Counting Trick",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Is an X shaped chromosome one chromosome, or two? This trick makes counting easy."
+  },
+  {
+   "id": "s1",
+   "text": "Count chromosomes by counting centromeres, the pinch points. An X shape has one centromere. So it's one chromosome."
+  },
+  {
+   "id": "s2",
+   "text": "Count chromatids by counting strands. An X is made of two sister chromatids."
+  },
+  {
+   "id": "s3",
+   "text": "So four X shapes means four chromosomes, and eight chromatids."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! A human cell after S phase has forty six X shapes. How many chromatids?",
+   "after": 4.0
+  },
+  {
+   "id": "ans",
+   "text": "Ninety two! Forty six chromosomes, each with two chromatids."
+  },
+  {
+   "id": "s4",
+   "text": "When the sisters split apart, each one becomes its own chromosome, with one chromatid."
+  },
+  {
+   "id": "recap",
+   "text": "Centromeres count chromosomes. Strands count chromatids."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Gene Lab. The link is in the description!"
+  }
+ ]
+}

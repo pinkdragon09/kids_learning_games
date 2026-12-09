@@ -1,0 +1,93 @@
+{
+ "title": "Inside a Supercell: Mesocyclone to Tornado",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Most thunderstorms never make a tornado. So what's special about the ones that do? Let's look inside a supercell."
+  },
+  {
+   "id": "q",
+   "text": "Now, a storm chaser photographs a supercell. Can you find the rotating updraft, the lowered cloud beneath it, and the downdraft that wraps around?"
+  },
+  {
+   "id": "q2",
+   "text": "Now, the tornado's damage shows winds of about one hundred fifty miles per hour. What is its rating?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Follow the air: up through the rotating updraft, then down the back of the storm. Then read the rating table."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. Wind shear means the wind changes speed or direction with height. It sets the air spinning, like a rolling log."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. A strong updraft tilts that spinning log upright. Now the updraft itself rotates. That's a mesocyclone."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. Since February two thousand seven, the United States rates tornadoes on the Enhanced Fujita, or E F, scale, using damage."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. The rotating updraft, a few miles wide, is the mesocyclone. On radar, the storm often shows a hook shape."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. Under the mesocyclone, part of the cloud base hangs lower. That's the wall cloud, where very moist air condenses sooner."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. Behind it, the rear flank downdraft sinks and wraps around the mesocyclone. It helps tighten the spin near the ground."
+  },
+  {
+   "id": "s4",
+   "text": "When that spin stretches and narrows all the way down to the ground, a tornado forms."
+  },
+  {
+   "id": "s5",
+   "text": "Now, step four. One hundred fifty miles per hour falls between one hundred thirty six and one hundred sixty five. That's E F three."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: rating a tornado by how it looks. Size and shape don't decide it. The rating comes from the damage."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: using the E F scale for old tornadoes. Tornadoes before two thousand seven keep their original F scale ratings."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. A tornado's damage shows winds of about one hundred five miles per hour. What is its E F rating?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "On the table, E F one covers eighty six to one hundred ten miles per hour. One hundred five fits."
+  },
+  {
+   "id": "ans2",
+   "text": "So it's an E F one tornado."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: shear makes spin, the updraft tilts it into a mesocyclone, the wall cloud hangs below, the downdraft wraps around, damage sets the rating."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

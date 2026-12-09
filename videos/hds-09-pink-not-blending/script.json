@@ -1,0 +1,45 @@
+{
+ "title": "Pink Flowers vs Roan Cows: Blend or Both?",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A red flower and a white flower make pink. A red cow and a white cow make roan. Is that the same thing?"
+  },
+  {
+   "id": "s1",
+   "text": "Pink is incomplete dominance. One red allele isn't enough for full red, so the flower is in between."
+  },
+  {
+   "id": "s2",
+   "text": "Roan is codominance. Zoom in, and every hair is pure red or pure white. Both show fully."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! Cross two pink snapdragons. What ratio of colors do you get?",
+   "after": 4.0
+  },
+  {
+   "id": "ans",
+   "text": "One red, two pink, one white. One to two to one."
+  },
+  {
+   "id": "s3",
+   "text": "Two roan cattle give the same kind of ratio: one red, two roan, one white."
+  },
+  {
+   "id": "recap",
+   "text": "In between is incomplete dominance. Both at once is codominance."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Gene Lab. The link is in the description!"
+  }
+ ]
+}

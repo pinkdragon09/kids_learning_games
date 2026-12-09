@@ -1,0 +1,49 @@
+{
+ "title": "Four Clues That Crack a Pedigree",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Four clues crack almost any pedigree. Ready?"
+  },
+  {
+   "id": "c1",
+   "text": "Clue one. Two unaffected parents with an affected child? The trait is recessive."
+  },
+  {
+   "id": "c2",
+   "text": "Clue two. An affected daughter with an unaffected father? It can't be X linked recessive. Her dad would have to be affected too."
+  },
+  {
+   "id": "c3",
+   "text": "Clue three. A father passes it to his son? It can't be X linked. A dad gives his son a Y."
+  },
+  {
+   "id": "c4",
+   "text": "Clue four. An affected father, and every daughter is affected, but no sons? Think X linked dominant."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! Two unaffected parents have an affected son. Which patterns can you rule out?",
+   "after": 4.0
+  },
+  {
+   "id": "ans",
+   "text": "Both dominant patterns. A dominant trait would show up in one of the parents."
+  },
+  {
+   "id": "recap",
+   "text": "Recessive hides. Dominant shows. And Dad's X goes only to his daughters."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Gene Lab. The link is in the description!"
+  }
+ ]
+}

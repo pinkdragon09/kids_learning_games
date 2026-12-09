@@ -1,0 +1,93 @@
+{
+ "title": "Who Measured That? Weather Observing Tools",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Now, every weather map is built from millions of measurements. Who, or what, collects all that data?"
+  },
+  {
+   "id": "q",
+   "text": "Now, match four measurements to the tools that made them. First, winds measured all the way up to about twenty miles high."
+  },
+  {
+   "id": "q2",
+   "text": "Second, wave heights far out at sea. Third, the pressure inside a hurricane's eye. And fourth, one minute temperature readings at an airport."
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Ask where each measurement was taken: high in the air, at sea, inside a storm, or at the ground."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. A radiosonde is a small instrument carried up by a weather balloon. It measures temperature, humidity, and wind as it climbs."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. The Automated Surface Observing System, or A S O S, sits mostly at airports. Mesonets add many more stations in between."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. Buoys measure the ocean and the air at sea. Aircraft, like the Hurricane Hunters, fly right into storms."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. Winds up to twenty miles high. A balloon climbs that high and reports the whole way. That's a radiosonde."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. Wave heights at sea come from a buoy, floating far from shore."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. Pressure in a hurricane's eye. Hurricane Hunter aircraft drop instruments, called dropsondes, right through the storm."
+  },
+  {
+   "id": "s4",
+   "text": "Now, step four. One minute readings at an airport come from A S O S."
+  },
+  {
+   "id": "s5",
+   "text": "Radiosondes are launched twice a day, at the same times all around the world, so forecasters can compare them."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking satellites measure everything. They watch from far above. Balloons, buoys, and stations measure the air directly."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: mixing up A S O S and mesonets. A S O S stations are mostly at airports. Mesonets fill in the gaps."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A forecaster wants temperatures every few miles across a state, to catch a narrow dryline. Which network fits best?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Airports are too far apart to catch a narrow boundary."
+  },
+  {
+   "id": "ans2",
+   "text": "A mesonet, with its many closely spaced stations, is the right tool."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap: radiosondes for the upper air, A S O S at airports, mesonets in between, buoys at sea, and aircraft inside storms."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

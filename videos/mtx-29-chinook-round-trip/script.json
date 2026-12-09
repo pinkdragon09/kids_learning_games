@@ -1,0 +1,93 @@
+{
+ "title": "The Chinook Effect: Why Air Warms Down the Mountain",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Now, in winter, a warm wind can rush down a mountain and melt deep snow quickly. Where does that warmth come from?"
+  },
+  {
+   "id": "q",
+   "text": "Now, here's the problem. Air at a windward town is twenty degrees Celsius, dew point twelve. Wind pushes it over a three kilometer ridge."
+  },
+  {
+   "id": "q2",
+   "text": "What is its temperature when it sinks back down to a lee town at the same height?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Follow the air in three legs: up in clear air, up in cloud, then down in clear air."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. Clear air rising or sinking changes ten degrees for every kilometer. That's the dry rate."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. Inside a cloud, condensation releases heat. So rising cloudy air cools only about six degrees per kilometer."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. To find the cloud base, multiply the gap between temperature and dew point by one hundred twenty five meters."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. The gap is eight degrees, so the cloud base is one kilometer up. Rising there dry, the air cools to ten degrees."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. From one to three kilometers, it's cloudy. Two kilometers times six is twelve degrees. The air reaches minus two at the top."
+  },
+  {
+   "id": "s3",
+   "text": "Rain falls out on the windward side, so the air has lost moisture."
+  },
+  {
+   "id": "s4",
+   "text": "Now, step three. Sinking three kilometers in clear air, it warms ten degrees per kilometer. That's thirty degrees, so it reaches twenty eight."
+  },
+  {
+   "id": "s5",
+   "text": "So the air ends eight degrees warmer than it started, and much drier. That's a chinook."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: using the moist rate on the way down. The rain is gone, so sinking air warms at the dry rate."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: using the dry rate inside the cloud. Cloudy air cools more slowly, because condensation adds heat."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Same ridge. The air starts at eighteen degrees, with a dew point of ten. What is it at the lee town?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Cloud base at one kilometer, at eight degrees. Up two more kilometers moist, it's minus four. Then down three kilometers dry."
+  },
+  {
+   "id": "ans2",
+   "text": "So it reaches twenty six degrees, again eight degrees warmer."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap: rise dry to the cloud base, rise moist to the top, sink dry to the bottom. The lee ends warmer and drier."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

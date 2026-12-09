@@ -1,0 +1,89 @@
+{
+ "title": "Is It a Tornado? Rotational Velocity on Radar",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Now, radar forecasters must decide in seconds whether a spin is strong enough for a tornado warning. One number helps a lot."
+  },
+  {
+   "id": "q",
+   "text": "Now, here are two couplets. Couplet one: inbound forty five knots, outbound fifty five, about one mile apart."
+  },
+  {
+   "id": "q2",
+   "text": "Couplet two: inbound thirty knots, outbound twenty, about three miles apart. Which is the bigger tornado threat?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Compute the rotational velocity of each couplet. Then check how tight it is."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. Rotational velocity is the average spin speed. Add the inbound and outbound speeds, ignoring signs, then divide by two."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. Ignoring signs matters. Inbound speeds are negative on radar, but they still count as spin."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. Strong spin packed into a small space is most dangerous. Around fifty knots, tight together, is a serious warning sign."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. Couplet one: forty five plus fifty five is one hundred. Divide by two. Fifty knots."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. Couplet two: thirty plus twenty is fifty. Divide by two. Twenty five knots."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. Couplet one is twice as strong, and packed into about one mile. Couplet two is weaker, and spread over three."
+  },
+  {
+   "id": "s4",
+   "text": "So couplet one is the bigger tornado threat. Forecasters would likely warn on it."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: adding the signed values. Minus forty five plus fifty five is only ten. That hides the spin."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: forgetting to divide by two. The sum is the total shear, not the spin speed."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A tight couplet shows sixty knots inbound and forty knots outbound. What is the rotational velocity?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Sixty plus forty is one hundred. Divide by two."
+  },
+  {
+   "id": "ans2",
+   "text": "That's fifty knots, in a tight couplet. A strong tornado warning sign."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap: add inbound and outbound speeds, ignoring the minus signs, divide by two, and remember that a tight, strong couplet is most dangerous."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

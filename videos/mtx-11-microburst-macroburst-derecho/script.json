@@ -1,0 +1,93 @@
+{
+ "title": "Microburst, Macroburst, Derecho: Falling Wind",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "After a storm, a whole patch of trees lies flat. Was it a tornado? The answer is written in which way the trees fell."
+  },
+  {
+   "id": "q",
+   "text": "A damage survey finds trees blown down in a starburst pattern, all pointing outward, in a patch two and a half kilometers across."
+  },
+  {
+   "id": "q2",
+   "text": "Was it a tornado or a downburst? And if it was a downburst, is it a microburst or a macroburst?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Check the pattern first: swirling in, or spreading out. Then compare the size with four kilometers."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. A downburst is a strong downdraft that hits the ground and spreads out. Rain cooled air is heavy, so it plunges."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. A microburst spreads less than four kilometers across and lasts only minutes. A macroburst is four kilometers or wider."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. The leading edge of a storm's cold outflow is a gust front. It can lift warm air into new storms."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. Read the pattern. Tornado damage swirls in toward a center. Downburst damage points straight outward, like a starburst."
+  },
+  {
+   "id": "s2",
+   "text": "Our trees point outward, so this was a downburst, not a tornado. Straight line winds did the damage."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step two. Measure. Two and a half kilometers is less than four, so it's a microburst."
+  },
+  {
+   "id": "s4",
+   "text": "Microbursts are dangerous for airplanes. A landing plane gets a headwind, then a downdraft, then a tailwind that steals its lift."
+  },
+  {
+   "id": "s5",
+   "text": "Now, step three. Zoom out. When a long line of storms sends downbursts racing for hundreds of miles, that's a derecho."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: calling all wind damage a tornado. Straight line winds can be just as strong. The damage pattern tells them apart."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: mixing up the units. Micro means under four kilometers, not under four miles."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. A downburst flattens a corn field in a patch six kilometers wide. Microburst or macroburst?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Six kilometers is wider than the four kilometer cutoff."
+  },
+  {
+   "id": "ans2",
+   "text": "So it's a macroburst."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: outward damage means a downburst. Under four kilometers is micro, larger is macro. A long line of downbursts, that's a derecho."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

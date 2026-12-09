@@ -1,0 +1,49 @@
+{
+ "title": "Read the Code: 47,XY,+21",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Forty seven, X Y, plus twenty one. What does this karyotype code mean?"
+  },
+  {
+   "id": "s1",
+   "text": "The first number is the total. Forty seven chromosomes, one more than the usual forty six."
+  },
+  {
+   "id": "s2",
+   "text": "Next come the sex chromosomes. X Y means male."
+  },
+  {
+   "id": "s3",
+   "text": "Last, any extra or missing chromosome. Plus twenty one means a third copy of chromosome twenty one."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! What condition comes from three copies of chromosome twenty one?",
+   "after": 4.0
+  },
+  {
+   "id": "ans",
+   "text": "Down syndrome, also called trisomy twenty one."
+  },
+  {
+   "id": "s4",
+   "text": "More codes. Forty five, X means a single X. Forty seven, X X Y means an extra X."
+  },
+  {
+   "id": "recap",
+   "text": "Total, then sex chromosomes, then the extra or missing one."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Gene Lab. The link is in the description!"
+  }
+ ]
+}

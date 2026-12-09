@@ -1,0 +1,89 @@
+{
+ "title": "Pink Flowers and Roan Cows: Incomplete Dominance vs Codominance",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Red snapdragons crossed with white ones give pink flowers. But red cattle crossed with white ones give red and white hairs. Why the difference?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Look closely at the heterozygote. Is it a blend, or does it show both traits?"
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. In incomplete dominance, the heterozygote is in between. Neither allele fully wins, so red and white make pink."
+  },
+  {
+   "id": "k2",
+   "text": "Key concept two. In codominance, the heterozygote shows both traits fully, side by side. Nothing blends."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. With either pattern, a heterozygote cross gives a one to two to one ratio of phenotypes, not three to one."
+  },
+  {
+   "id": "s1",
+   "text": "Step one. Snapdragons. Two red alleles make red. Two white alleles make white. One of each makes pink."
+  },
+  {
+   "id": "s2",
+   "text": "Cross pink with pink. The Punnett square gives one red, two pink, and one white."
+  },
+  {
+   "id": "s3",
+   "text": "So the ratio is one red, to two pink, to one white. Every genotype has its own color."
+  },
+  {
+   "id": "s4",
+   "text": "Step two. Roan cattle. One of each allele gives a roan coat. Look closely. Each hair is either fully red or fully white."
+  },
+  {
+   "id": "s5",
+   "text": "Both colors show up completely. That's codominance, not blending."
+  },
+  {
+   "id": "s6",
+   "text": "Blood type A B works the same way. Both the A and the B markers appear on the red blood cells."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: calling roan incomplete dominance because it looks pinkish from far away. Up close, each hair is pure red or white."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: expecting three to one. When the heterozygote looks different, you see one, two, one."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. Cross a pink snapdragon with a white one. What fraction of the offspring are pink?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Pink has one red allele and one white. White has two white alleles. So half the offspring get the red allele."
+  },
+  {
+   "id": "ans2",
+   "text": "That's one half pink, and one half white."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: incomplete dominance blends into an in between color. Codominance shows both fully. Both give one, two, one."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Gene Lab, our free interactive heredity tutorial. The link is in the description!"
+  }
+ ]
+}

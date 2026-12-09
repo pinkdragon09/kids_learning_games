@@ -1,0 +1,93 @@
+{
+ "title": "How Deep Will the Storm Surge Be?",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Now, storm surge causes much of the loss of life in hurricanes. So how deep will the water be at your house?"
+  },
+  {
+   "id": "q",
+   "text": "Now, here's the problem. A hurricane pushes a twelve foot surge, and it arrives at high tide, which adds two feet."
+  },
+  {
+   "id": "q2",
+   "text": "A house sits on ground five feet above normal sea level. How deep is the water at the house?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Add the surge and the tide to get the storm tide. Then subtract the ground height."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. Storm surge is the extra water pushed ashore by the storm's winds."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. The storm tide is the surge plus the normal tide. A high tide makes the flooding worse."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. For a storm moving north, the right side usually floods most. Its winds blow toward shore."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. High tide adds two feet."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. Twelve feet of surge plus two feet of tide is a fourteen foot storm tide."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. The ground is at five feet. Fourteen minus five is nine. The water is nine feet deep at the house."
+  },
+  {
+   "id": "s4",
+   "text": "That's deep enough to cover the first floor. Waves on top would add even more."
+  },
+  {
+   "id": "s5",
+   "text": "Now, which side floods most? On the storm's east side, winds blow onshore. So the east town floods worse."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: forgetting the tide. The same surge at high tide reaches higher than at low tide."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: using the surge height as the water depth. Subtract the ground height first."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. The same twelve foot surge hits at low tide, adding nothing. This house sits eight feet up. How deep is the water?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "The storm tide is twelve feet. Twelve minus eight is four."
+  },
+  {
+   "id": "ans2",
+   "text": "So the water is about four feet deep."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap: surge plus tide is the storm tide, subtract the ground height for the depth, and the right side floods most."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

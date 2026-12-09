@@ -1,0 +1,105 @@
+{
+ "title": "Work Backward: Find the Parents from the Babies",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A breeder shows you a litter, but not the parents. Can you figure out the parents' genotypes from the babies alone?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Turn the offspring counts into a ratio. Then match the ratio to the cross that makes it."
+  },
+  {
+   "id": "k1",
+   "text": "Key concept one. Big A little a times big A little a gives three dominant to one recessive."
+  },
+  {
+   "id": "k2",
+   "text": "Key concept two. Big A little a times little a little a gives one to one. Crossing with the recessive is a testcross."
+  },
+  {
+   "id": "k3",
+   "text": "Key concept three. For two genes, split the ratio into one gene at a time, and match each piece."
+  },
+  {
+   "id": "s1",
+   "text": "Step one. Seventy four tall plants and twenty six short. That's close to three to one. So both parents are big A little a."
+  },
+  {
+   "id": "s2",
+   "text": "Step two. A testcross gives forty nine tall and fifty one short. That's one to one. So the tall parent is big A little a."
+  },
+  {
+   "id": "s3",
+   "text": "In fact, one short baby is enough proof. That baby got a little a from each parent, including the tall one."
+  },
+  {
+   "id": "s4",
+   "text": "What if every baby is tall? Probably big A big A. But in a small litter, a carrier parent could just be lucky."
+  },
+  {
+   "id": "s5",
+   "text": "Step three. Two genes, with a one, one, one, one ratio. Split it. Each gene is one to one, so each gene is a testcross."
+  },
+  {
+   "id": "s6",
+   "text": "That fits big A little a, big B little b, crossed with little a little a, little b little b."
+  },
+  {
+   "id": "s7",
+   "text": "But it also fits big A little a, little b little b, crossed with little a little a, big B little b. Same ratio!"
+  },
+  {
+   "id": "s7b",
+   "text": "So from these babies alone, you can't tell which pair of parents it was."
+  },
+  {
+   "id": "s8",
+   "text": "And three, three, one, one? Split it. The first gene is three to one, and the second gene is one to one."
+  },
+  {
+   "id": "s9",
+   "text": "So the parents are big A little a, big B little b, crossed with big A little a, little b little b."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: expecting exact numbers. Real counts wobble. Seventy four to twenty six still means three to one."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: stopping at the first answer that fits. Always check whether another pair of parents gives the same ratio."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. A two gene cross gives nine, three, three, one. What were the parents?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Split it. Nine plus three is twelve, to three plus one is four. Three to one for each gene."
+  },
+  {
+   "id": "ans2",
+   "text": "Three to one means a carrier cross for both genes. So both parents are big A little a, big B little b."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: find the ratio, split it gene by gene, and match each piece. Three to one, one to one, or all dominant."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Gene Lab, our free interactive heredity tutorial. The link is in the description!"
+  }
+ ]
+}

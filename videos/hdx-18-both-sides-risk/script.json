@@ -1,0 +1,101 @@
+{
+ "title": "Both Sides of the Family: Why the Risk Is One Ninth",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A woman's brother has cystic fibrosis. Her husband's sister has it too. Neither of them has it. What's the chance their baby does?"
+  },
+  {
+   "id": "q",
+   "text": "Cystic fibrosis is autosomal recessive. Each affected sibling has unaffected parents, so both sets of parents, hers and his, are carriers, big A little a."
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Find each parent's chance of being a carrier. Then multiply by the chance that two carriers have an affected baby."
+  },
+  {
+   "id": "k1",
+   "text": "Key concept one. Two carriers have children in a one, two, one pattern: big A big A, big A little a, little a little a."
+  },
+  {
+   "id": "k2",
+   "text": "Key concept two. If someone is unaffected, cross out little a little a. Three boxes are left, and two are carriers. Two thirds."
+  },
+  {
+   "id": "k3",
+   "text": "Key concept three. An area model. A square holds every possibility. Each chance slices it, and the shaded part is the answer."
+  },
+  {
+   "id": "s1",
+   "text": "Step one. The woman is unaffected, and her parents are carriers. So her chance of being a carrier is two thirds."
+  },
+  {
+   "id": "s2",
+   "text": "Step two. Her husband's situation is exactly the same. Two thirds."
+  },
+  {
+   "id": "s3",
+   "text": "Step three. Where the slices overlap, both are carriers. Two thirds of two thirds is four out of nine."
+  },
+  {
+   "id": "s4",
+   "text": "Step four. Two carriers have an affected baby one time in four. Four out of nine, times one fourth, is one ninth."
+  },
+  {
+   "id": "s5",
+   "text": "So the risk is one ninth, about eleven percent."
+  },
+  {
+   "id": "s6",
+   "text": "Here's a twist. What if their first baby has cystic fibrosis? Now we know for sure that both parents are carriers."
+  },
+  {
+   "id": "s7",
+   "text": "The uncertainty collapses. Both two thirds become one. So the next baby's chance is one fourth, not one ninth."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: using one half for each parent's carrier chance. An unaffected child of two carriers is a carrier two thirds of the time."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: keeping one ninth after an affected baby is born. New information changes the odds."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. Same couple, before any children. What's the chance that their first baby is an unaffected carrier?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "If both parents are carriers, which is four out of nine, the baby is a carrier half the time. That's two out of nine."
+  },
+  {
+   "id": "ans2",
+   "text": "If exactly one is a carrier, another four out of nine, the baby is a carrier half the time. Another two out of nine."
+  },
+  {
+   "id": "ans3",
+   "text": "If neither is a carrier, the baby can't be one. So two out of nine, plus two out of nine, is four out of nine."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: unaffected with carrier parents means two thirds. Multiply both carrier chances, then one fourth. And update when you learn something new."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Gene Lab, our free interactive heredity tutorial. The link is in the description!"
+  }
+ ]
+}

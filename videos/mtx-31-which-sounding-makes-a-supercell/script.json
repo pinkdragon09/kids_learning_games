@@ -1,0 +1,93 @@
+{
+ "title": "Which Sounding Makes a Supercell?",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Now, forecasters can look at three morning soundings and say which town might see a supercell by sunset. Let's learn how."
+  },
+  {
+   "id": "q",
+   "text": "Now, here are three soundings, A, B, and C. All three have about three thousand joules per kilogram of CAPE."
+  },
+  {
+   "id": "q2",
+   "text": "A has a strong cap and strong shear. B, a weak cap and weak shear. C, a weak cap and strong shear. Which makes supercells?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Check three ingredients, one at a time. A supercell needs all three."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one is fuel, called Cape. Supercells usually need at least about a thousand joules per kilogram."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. The cap is a warm layer that blocks rising air. A weak cap can break. A strong one may hold."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three is shear. That's the change in wind from the ground to six kilometers. Supercells need about forty knots or more."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. Fuel: all three have plenty of CAPE. No sounding is ruled out yet."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. The cap: sounding A has a strong warm layer. Storms may never get started there, so A is out."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. Shear: B has only fifteen knots. Storms would form, but rain out quickly. So B gives ordinary storms."
+  },
+  {
+   "id": "s4",
+   "text": "Sounding C has fuel, a cap that can break, and fifty knots of shear. All three ingredients are there."
+  },
+  {
+   "id": "s5",
+   "text": "So sounding C is the supercell sounding."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: picking the sounding with the strongest shear. Without breaking the cap, there may be no storm at all."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: thinking big CAPE alone means supercells. Without shear, storms stay short lived."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Sounding D has about two thousand joules of fuel, no cap, and only ten knots of shear. Will it make supercells?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Fuel and no cap mean storms can form easily. But ten knots of shear is far too weak."
+  },
+  {
+   "id": "ans2",
+   "text": "So no supercells. Expect short lived, pop up storms instead."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap: check the fuel, check the cap, check the shear. Supercells need plenty of fuel, a cap that can break, and strong shear."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

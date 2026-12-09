@@ -1,0 +1,89 @@
+{
+ "title": "Reading Model Forecasts: Spaghetti Plots and the Cone",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Now, every forecast starts with a computer model. But two models, or even two runs of one model, can disagree. How do you read that?"
+  },
+  {
+   "id": "q",
+   "text": "Now, here are two spaghetti plots for a storm's track. In plot A, the lines stay close together. In plot B, they spread far apart."
+  },
+  {
+   "id": "q2",
+   "text": "Which forecast is more confident? And what does the hurricane cone really show?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Learn what an ensemble is. Then read how far apart its lines spread."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. A single model run gives one answer. But small errors in the starting data can grow into big forecast errors."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. An ensemble runs a model many times, each with slightly different starting data. Each line is one possible future."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. The hurricane cone shows where the storm's center will probably go. It's built from past forecast errors."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. In plot A, the lines stay close. The members agree, so the forecast is more confident."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. In plot B, the lines fan out. The members disagree, so the forecast is uncertain."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. The cone. It grows wider with time, because forecasts get less certain further ahead."
+  },
+  {
+   "id": "s4",
+   "text": "The center stays inside the cone about two thirds of the time. And the cone shows only the center, not the size of the storm."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking you're safe outside the cone. Wind, rain, and surge can reach far beyond it."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: trusting one model run, or one line in the spaghetti. Look at the whole group."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A town sits just outside the cone, about a hundred miles from the center line. Is it safe from the hurricane?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "The cone shows only the likely path of the center. The storm's wind and rain stretch far beyond it."
+  },
+  {
+   "id": "ans2",
+   "text": "So no, the town is not safe. It should still prepare."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap: ensembles run a model many times, tight spaghetti means confidence, wide means doubt, and the cone shows only the center's likely path."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

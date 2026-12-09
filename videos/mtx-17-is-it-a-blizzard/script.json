@@ -1,0 +1,105 @@
+{
+ "title": "Is It a Blizzard? Winter's Worst Storms",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Not every big snowstorm is a blizzard. A blizzard doesn't even need much new snow. It's all about wind and how far you can see."
+  },
+  {
+   "id": "q",
+   "text": "Here is an hourly weather log from a snowstorm. It lists the wind speed and the visibility, how far you can see, for each hour."
+  },
+  {
+   "id": "q2",
+   "text": "Did this town have a blizzard?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Check every hour against the two rules. Then look for at least three hours in a row that pass both."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. A blizzard means winds of thirty five miles per hour, with falling or blowing snow cutting visibility under a quarter mile."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. Those conditions must last three hours or more. The temperature and the amount of new snow don't matter."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. Winter's worst storms come in different kinds: nor'easters, lake effect snow, and ice storms."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. Noon to one. The wind is thirty six, but you can see half a mile. That fails the visibility rule."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. One to four. Winds of thirty seven, forty one, and thirty nine, with visibility of one eighth mile. All three hours pass."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. Four to five. Visibility is still low, but the wind drops to thirty three. That hour fails."
+  },
+  {
+   "id": "s4",
+   "text": "Three hours in a row pass both rules, from one to four. So yes, it was a blizzard."
+  },
+  {
+   "id": "s5",
+   "text": "A nor'easter is a strong storm along the East Coast, with winds from the northeast."
+  },
+  {
+   "id": "s5b",
+   "text": "In March of nineteen ninety three, a nor'easter called the Storm of the Century hit the whole East Coast."
+  },
+  {
+   "id": "s6",
+   "text": "Lake effect snow forms when cold air crosses a warmer lake. The longer the path over water, called the fetch, the more snow falls downwind."
+  },
+  {
+   "id": "s7",
+   "text": "An ice storm brings freezing rain that coats everything. A quarter inch of ice can snap branches and bring down power lines."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: calling any heavy snowstorm a blizzard. Two feet of snow with calm winds is not a blizzard. Wind and visibility decide."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: adding up hours that aren't together. The blizzard conditions must last three hours in a row."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. In another log, winds blow forty miles per hour or more for five hours, but you can always see half a mile. Blizzard?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "The wind passes every hour, but visibility never drops below a quarter mile."
+  },
+  {
+   "id": "ans2",
+   "text": "So it's not a blizzard. It's a very windy snowstorm."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: a blizzard needs winds of thirty five or more and visibility under a quarter mile, for three hours. Fetch powers lake effect snow."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

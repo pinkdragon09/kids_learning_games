@@ -1,0 +1,93 @@
+{
+ "title": "Read a Hodograph: Speed Shear vs Direction Shear",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Now, wind that changes with height can turn an ordinary storm into a spinning supercell. A hodograph shows that change in one picture."
+  },
+  {
+   "id": "q",
+   "text": "Now, here are four winds. At the surface, from the southeast at ten knots. At one kilometer, from the south at twenty."
+  },
+  {
+   "id": "q2",
+   "text": "At three kilometers, from the southwest at thirty five. At six kilometers, from the west at fifty. Plot them and read the shear."
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Plot each wind as a point. Connect the points in order of height, and read the shape."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. Each point is one wind. Its distance from the center is the speed. It sits toward where the wind is blowing."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. Speed shear means the wind gets faster with height. That makes the line longer."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. Directional shear means the wind turns with height. That makes the line curve."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. The surface wind blows from the southeast, so plot its point ten knots toward the northwest."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. Plot the others the same way: south at twenty, southwest at thirty five, and west at fifty."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. Connect the points in order. The line keeps getting longer, so there's speed shear."
+  },
+  {
+   "id": "s4",
+   "text": "And it bends clockwise as it goes up, so there's directional shear too. The wind turns, or veers, with height."
+  },
+  {
+   "id": "s5",
+   "text": "A long, curved hodograph like this favors supercells, with rotating updrafts."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: plotting the point toward where the wind comes from. Plot it toward where the wind is going."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: thinking a straight line means no shear. A long, straight line still has strong speed shear."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. At every height, the wind blows from the west, at ten, twenty, thirty, and forty knots. What kind of shear is it?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "All the points lie on one straight line, getting longer. The direction never changes."
+  },
+  {
+   "id": "ans2",
+   "text": "So it's speed shear only, with no directional shear."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap: each point is a wind, a longer line means speed shear, a curved line means directional shear, and long curves favor supercells."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

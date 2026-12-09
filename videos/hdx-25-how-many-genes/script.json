@@ -1,0 +1,89 @@
+{
+ "title": "How Many Genes? Count the Classes in an Additive Trait",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Cross a very tall plant with a very short one. Their grandkids come in seven different heights. How many genes control height?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Count the height classes, or find how rare the extremes are. Then work backward to the number of genes."
+  },
+  {
+   "id": "k1",
+   "text": "Key concept one. In an additive trait, each capital allele adds the same amount, like stacking blocks. There's no dominance."
+  },
+  {
+   "id": "k2",
+   "text": "Key concept two. With n genes, a plant can have zero up to two n capital alleles. That's two n plus one classes."
+  },
+  {
+   "id": "k3",
+   "text": "Key concept three. An extreme plant must be homozygous for every gene. Each gene gives one fourth, so multiply."
+  },
+  {
+   "id": "s1",
+   "text": "Step one. Start with one gene. Big A little a times big A little a gives zero, one, or two capitals. Three classes."
+  },
+  {
+   "id": "s2",
+   "text": "Step two. Add a second gene. Now zero to four capitals. Five classes, with the extremes at one sixteenth."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. Three genes. Each grandkid draws six alleles, like flipping six coins. Count the capitals."
+  },
+  {
+   "id": "s4",
+   "text": "Watch the histogram build up. Seven classes, from zero capitals to six. The middle is the most common."
+  },
+  {
+   "id": "s5",
+   "text": "The extremes are one fourth, times one fourth, times one fourth. One sixty fourth each."
+  },
+  {
+   "id": "s6",
+   "text": "So seven classes means two n plus one equals seven, which gives three genes."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking the number of classes equals the number of genes. Seven classes means three genes, not seven."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: using one half for each gene's extreme. To be little a little a, both alleles must be little a. That's one fourth."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. In a cross like this, the shortest plants are one in two hundred fifty six. How many genes, and how many classes?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "One fourth to what power is one over two hundred fifty six? Four times. So four genes."
+  },
+  {
+   "id": "ans2",
+   "text": "And two times four, plus one, is nine classes."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: classes equal two n plus one, and each extreme is one fourth to the n. Use either clue to find n."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Gene Lab, our free interactive heredity tutorial. The link is in the description!"
+  }
+ ]
+}

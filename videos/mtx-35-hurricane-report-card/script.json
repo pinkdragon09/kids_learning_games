@@ -1,0 +1,93 @@
+{
+ "title": "A Hurricane's Report Card: Categories and Rapid Growth",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Now, some hurricanes grow from a weak storm to a monster in just two days. A simple table can show exactly when that happens."
+  },
+  {
+   "id": "q",
+   "text": "Now, here's a report card for one storm. Each day lists its top winds and its central pressure, from Monday to landfall on Friday."
+  },
+  {
+   "id": "q2",
+   "text": "Find its category each day, the days it rapidly intensified, and its category at landfall."
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Match each wind speed to the Saffir Simpson scale. Then check each day's change."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. The Saffir Simpson scale rates hurricanes from category one to five, using sustained wind speed. Three and up is major."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. Rapid intensification means winds jump at least thirty five miles per hour in one day."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. As a hurricane strengthens, its central pressure usually drops."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. Monday at forty five, and Tuesday at seventy, are tropical storms. Wednesday at one hundred five is category two."
+  },
+  {
+   "id": "s2",
+   "text": "Thursday at one hundred forty is category four. Friday at one hundred twenty five is category three."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step two. Check the jumps. Tuesday to Wednesday is thirty five. Wednesday to Thursday is thirty five again. Both are rapid intensification."
+  },
+  {
+   "id": "s4",
+   "text": "Now, step three. The pressure fell from one thousand two millibars to nine hundred forty two as it strengthened."
+  },
+  {
+   "id": "s5",
+   "text": "So the storm made landfall as a major category three hurricane, after peaking at category four."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: using the peak to describe landfall. This storm weakened a little before it reached the coast."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: calling any big jump rapid. The change must be at least thirty five miles per hour within one day."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A storm goes from eighty five miles per hour on Saturday to one hundred fifteen on Sunday. Categories? Rapid intensification?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Eighty five is category one. One hundred fifteen is category three, a major hurricane."
+  },
+  {
+   "id": "ans2",
+   "text": "But the jump is thirty, short of thirty five. So it's not rapid intensification."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap: match each day's wind speed to the scale, mark jumps of thirty five or more, and use the landfall day for landfall."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

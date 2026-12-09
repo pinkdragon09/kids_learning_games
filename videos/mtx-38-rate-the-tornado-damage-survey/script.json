@@ -1,0 +1,89 @@
+{
+ "title": "Rate the Tornado: EF Scale From a Damage Survey",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Now, on April twenty seventh, two thousand eleven, over two hundred tornadoes touched down in one day, most across the South. How were they rated?"
+  },
+  {
+   "id": "q",
+   "text": "Now, a survey team walks a tornado's path. Four spots suggest winds of ninety five, one hundred thirty, one hundred seventy, and one hundred twenty."
+  },
+  {
+   "id": "q2",
+   "text": "What EF rating does the tornado get?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Find the strongest wind estimate along the whole path. Then look it up on the EF scale."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. Tornadoes get their rating after they pass, from a damage survey. Each damaged structure suggests a wind speed."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. The whole tornado gets the rating of its worst damage, not its average damage."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. The survey also records the path length, and the widest point of the damage."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. List the estimates: ninety five, one hundred thirty, one hundred seventy, and one hundred twenty miles per hour."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. The strongest is one hundred seventy, near the middle of the path."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. One hundred seventy falls between one hundred sixty six and two hundred. That's EF four."
+  },
+  {
+   "id": "s4",
+   "text": "Now, the tornado is rated EF four. Its path was eighteen miles long, and about half a mile wide at its widest."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: averaging the estimates. The average here is about one hundred twenty nine, which would wrongly say EF two."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: rating by the tornado's size. A wide tornado isn't always strong. Only damage sets the rating."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A survey finds estimates of eighty, one hundred five, and one hundred twelve miles per hour. What's the rating?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "The strongest estimate is one hundred twelve. EF two runs from one hundred eleven to one hundred thirty five."
+  },
+  {
+   "id": "ans2",
+   "text": "So the tornado is rated EF two, just barely."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap: survey the damage, take the strongest estimate, and look it up on the EF scale. The worst damage sets the rating."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

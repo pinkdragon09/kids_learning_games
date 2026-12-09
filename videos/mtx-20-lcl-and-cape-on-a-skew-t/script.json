@@ -1,0 +1,97 @@
+{
+ "title": "LCL, Cap and CAPE on a Skew-T Diagram",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Now, why do some hot, humid days explode with storms while others stay quiet? The answer hides on a Skew T diagram."
+  },
+  {
+   "id": "q",
+   "text": "Now, here's a morning sounding. At the ground, it's thirty two degrees Celsius, with a dew point of twenty two."
+  },
+  {
+   "id": "q2",
+   "text": "Find the lifting condensation level and the cap. Then measure the CAPE. Could storms be strong?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Lift a parcel and draw its path. Then compare it with the air around it, layer by layer."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. On a Skew T, the temperature lines tilt up to the right. That's why it's called skewed."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. The lifting condensation level, or L C L, is where a rising parcel first saturates. It marks the cloud base."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. CAPE is the energy a parcel gains while it's warmer than the air around it. It's the area between the lines."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. Lift the temperature along the dry adiabat, and the dew point along the mixing ratio. They meet near eight hundred seventy hectopascals."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. Above that, follow the moist adiabat. Just above it, the air warms with height. That warm layer is the cap."
+  },
+  {
+   "id": "s3",
+   "text": "Below the cap, the parcel is colder than the air around it. That's inhibition. Something has to push the air through."
+  },
+  {
+   "id": "s4",
+   "text": "Now, step three. Above the cap, the parcel turns warmer. That's the level of free convection. From here, it rises on its own."
+  },
+  {
+   "id": "s5",
+   "text": "Now, step four. Shade between the parcel and the air, up to where they cross. That's the CAPE: more than three thousand joules per kilogram."
+  },
+  {
+   "id": "s6",
+   "text": "That's a lot of energy. If a front or a dryline breaks the cap, storms can explode upward."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: shading the area below the cap as CAPE. There, the parcel is colder. That area is inhibition."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: thinking a large CAPE value always means storms. A strong cap can hold everything down all day."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. In area A, the parcel is colder than the air. In area B, it's warmer. Which area is the CAPE?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Now, CAPE is where the parcel is warmer than the air around it, so it gains energy and speeds up."
+  },
+  {
+   "id": "ans2",
+   "text": "That's area B. Area A is the inhibition."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap: the L C L is the cloud base, the cap holds storms back, and CAPE is the warm area above it."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

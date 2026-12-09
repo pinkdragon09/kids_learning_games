@@ -19,9 +19,12 @@
    Any part may carry show: k / hide: k (indices of the scene's items) to appear or vanish with an item.
    Table rows highlight with hi ids 'row1', 'row2', ...
    Genetics: person {at, sex:'m'|'f', st:'aff'|'car'|'un'|'unk', label?, g?} (pedigree symbol), chrom {at, h, w, color, two?, band?, ang?}.
+   beads {at, g:'Aa', r?} allele beads (capital purple, small orange, ? grey, Y grey bar), xout {at, s} red cross drawn in,
+   area {at, s, fx:[a,b], fy:[c,d], fill?, text?} a shaded piece of a unit square that grows in when shown;
+   wire/curve with grow: true draw themselves in. LESSON.portrait = true lays everything out for a 1080x1920 Short.
    LESSON.cta = {top, big, sub} replaces the Circuit Lab end card. */
 (function () {
-const TL = window.TIMELINE, LS = window.LESSON, W = 1920, H = 1080;
+const TL = window.TIMELINE, LS = window.LESSON, PORT = !!LS.portrait, W = PORT ? 1080 : 1920, H = PORT ? 1920 : 1080;
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
 const C = { bg: '#f6f5fb', bg2: '#ebe5f8', ink: '#1d1a2b', muted: '#5f5a70', accent: '#6b3fc4', soft: '#ece4fb', white: '#fff',
   gold: '#f2b705', good: '#1a7f4b', goodSoft: '#e1f3e8', bad: '#b3402e', badSoft: '#fbe5e1', elec: '#e0762a', wire: '#2a2440', blue: '#3b6fd8' };
@@ -63,7 +66,7 @@ const PAUSE_END = L.pause ? (TL.lines[TL.lines.findIndex(l => l.id === 'pause') 
 
 /* ---------- schematic parts ---------- */
 /* time-driven parts (flow, readout, lcurve, charges): elapsed time from item `start` (or the scene start), frozen at item `stop` */
-let DYN = { t: 0, s: null };
+let DYN = { t: 0, s: null }, GROW = 1;
 function elT(p) { const s = DYN.s; if (!s) return -1; const t0 = p.start != null ? s.times[p.start] : s.t0; if (t0 == null) return -1;
   let tt = DYN.t; if (p.stop != null && s.times[p.stop] != null) tt = Math.min(tt, s.times[p.stop]); return tt - t0; }
 function F(p) { const e = elT(p); if (p.f === 'up') return e <= 0 ? 0 : 1 - Math.exp(-e / p.tau); if (p.f === 'down') return e <= 0 ? 1 : Math.exp(-e / p.tau);
@@ -71,6 +74,13 @@ function F(p) { const e = elT(p); if (p.f === 'up') return e <= 0 ? 0 : 1 - Math
 function along(pts, d) { for (let i = 1; i < pts.length; i++) { const [x0, y0] = pts[i - 1], [x1, y1] = pts[i], l = Math.hypot(x1 - x0, y1 - y0); if (d <= l) return [x0 + (x1 - x0) * d / l, y0 + (y1 - y0) * d / l]; d -= l; } return pts[pts.length - 1]; }
 function plen(pts) { let L = 0; for (let i = 1; i < pts.length; i++) L += Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); return L; }
 const HI = '#f2b705';
+function part(pts, k) { if (k >= 1) return pts; const L = plen(pts) * k; const out = [pts[0]]; let d = 0;
+  for (let i = 1; i < pts.length; i++) { const l = Math.hypot(pts[i][0] - pts[i - 1][0], pts[i][1] - pts[i - 1][1]); if (d + l >= L) { out.push(along([pts[i - 1], pts[i]], L - d)); return out; } d += l; out.push(pts[i]); } return out; }
+const BEAD = { dom: '#6b3fc4', rec: '#e0762a', unk: '#b9b3c8', y: '#8a8598' };
+function bead(ch, r) { ctx.save(); ctx.shadowColor = 'rgba(30,10,60,.25)'; ctx.shadowBlur = r * .3; ctx.shadowOffsetY = r * .08;
+  const col = ch === '?' ? BEAD.unk : ch === 'Y' ? BEAD.y : ch === ch.toUpperCase() ? BEAD.dom : BEAD.rec;
+  ctx.beginPath(); if (ch === 'Y') rr(-r * .55, -r, r * 1.1, r * 2, r * .4); else ctx.arc(0, 0, r, 0, 7); ctx.fillStyle = col; ctx.fill(); ctx.restore();
+  ctx.lineWidth = r * .14; ctx.strokeStyle = C.white; ctx.stroke(); text(ch, 0, r * .06, r * 1.15, C.white, 900); }
 function lead(a, b, len) { const dx = b[0] - a[0], dy = b[1] - a[1], d = Math.hypot(dx, dy), ux = dx / d, uy = dy / d, m = [(a[0] + b[0]) / 2, (a[1] + b[1]) / 2], h = Math.min(len, d) / 2; return { p: [m[0] - ux * h, m[1] - uy * h], q: [m[0] + ux * h, m[1] + uy * h], ux, uy, m, d, ang: Math.atan2(dy, dx) }; }
 function partLabel(p, g, s) { if (!p.label) return; const off = p.labelOff || (Math.abs(g.uy) > .7 ? [46, 0] : [0, -44]); text(p.label, g.m[0] + off[0], g.m[1] + off[1], s, C.accent, 800, off[0] > 0 ? 'left' : off[0] < 0 ? 'right' : 'center'); }
 function drawPart(p, hi, S) {
@@ -80,7 +90,7 @@ function drawPart(p, hi, S) {
     body(len); ctx.restore(); partLabel(p, g, LS2); return g; };
   const glow = (x, y, r) => { if (hi > 0) withAlpha(hi * .5, () => { ctx.beginPath(); ctx.arc(x, y, r, 0, 7); ctx.fillStyle = HI; ctx.fill(); }); };
   switch (p.k) {
-    case 'wire': line(p.pts, p.w || 6, p.color || C.wire, p.dash); break;
+    case 'wire': line(p.grow ? part(p.pts, GROW) : p.pts, p.w || 6, p.color || C.wire, p.dash); break;
     case 'R': two(110, L => { ctx.strokeStyle = C.wire; ctx.lineWidth = 6; ctx.lineJoin = 'round'; ctx.beginPath(); ctx.moveTo(-L / 2, 0); for (let i = 0; i < 6; i++) ctx.lineTo(-L / 2 + (i + .5) * L / 6, i % 2 ? 18 : -18); ctx.lineTo(L / 2, 0); ctx.stroke(); }); break;
     case 'C': two(36, L => { line([[-L / 2, 0], [-8, 0]]); line([[8, 0], [L / 2, 0]]); line([[-8, -30], [-8, 30]], 7); line([[8, -30], [8, 30]], 7); }); break;
     case 'bat': two(44, L => { line([[-L / 2, 0], [-10, 0]]); line([[10, 0], [L / 2, 0]]); line([[-10, -36], [-10, 36]], 6); line([[10, -18], [10, 18]], 12); text('+', -30, -40, 28, C.bad, 900); }); break;
@@ -120,7 +130,17 @@ function drawPart(p, hi, S) {
       for (let i = 0; i < k; i++) { const x = p.x1 + (i + .5) * (p.x2 - p.x1) / n; text('+', x, p.yt, fs, C.bad, 900); text('−', x, p.yb, fs, C.blue, 900); } break; }
     case 'circle': { const [x, y] = p.at; glow(x, y, p.r + 14); ctx.beginPath(); ctx.arc(x, y, p.r, 0, 7); if (p.fill) { ctx.fillStyle = p.fill; ctx.fill(); } if (p.stroke !== false) { ctx.strokeStyle = p.stroke || C.wire; ctx.lineWidth = p.lw || 6; ctx.stroke(); } if (p.text) text(p.text, x, y + 2, (p.size || 30) / S, p.tc || C.ink, 900); break; }
     case 'ellipse': { const [x, y] = p.at; ctx.beginPath(); ctx.ellipse(x, y, p.rx, p.ry, 0, 0, 7); ctx.strokeStyle = p.stroke || C.bad; ctx.lineWidth = p.lw || 10; ctx.stroke(); break; }
-    case 'curve': line(p.pts, p.w || 6, p.color || C.accent, p.dash); break;
+    case 'curve': line(p.grow ? part(p.pts, GROW) : p.pts, p.w || 6, p.color || C.accent, p.dash); break;
+    case 'beads': { const [x, y] = p.at, r = p.r || 40, g = p.g, n = g.length, br = p.br || r * (n > 1 ? .4 : .5), sp = p.sp || r * .9;
+      [...g].forEach((ch, i) => at(x + (i - (n - 1) / 2) * sp, y, backOut(clamp((GROW - .6 * i / n) / .4)), () => bead(ch, br))); break; }
+    case 'xout': { const [x, y] = p.at, s = p.s || 60, k = GROW; ctx.strokeStyle = p.color || C.bad; ctx.lineWidth = p.w || s * .16; ctx.lineCap = 'round';
+      const a = clamp(k * 2), b = clamp(k * 2 - 1); ctx.beginPath(); ctx.moveTo(x - s / 2, y - s / 2); ctx.lineTo(x - s / 2 + s * a, y - s / 2 + s * a); ctx.stroke();
+      if (b > 0) { ctx.beginPath(); ctx.moveTo(x + s / 2, y - s / 2); ctx.lineTo(x + s / 2 - s * b, y - s / 2 + s * b); ctx.stroke(); } break; }
+    case 'area': { const [x, y] = p.at, s = p.s, k = easeInOut(GROW), fx = p.fx || [0, 1], fy = p.fy || [0, 1];
+      const x1 = fx[0] + (fx[1] - fx[0]) * (p.dir === 'y' ? 1 : k), y1 = fy[0] + (fy[1] - fy[0]) * (p.dir === 'x' ? 1 : k);
+      if (hi > 0) withAlpha(hi * .6, () => { ctx.fillStyle = HI; ctx.fillRect(x + fx[0] * s - 10, y + fy[0] * s - 10, (x1 - fx[0]) * s + 20, (y1 - fy[0]) * s + 20); });
+      ctx.fillStyle = p.fill || 'rgba(107,63,196,.35)'; ctx.fillRect(x + fx[0] * s, y + fy[0] * s, (x1 - fx[0]) * s, (y1 - fy[0]) * s);
+      if (p.text && k > .6) withAlpha((k - .6) / .4, () => text(p.text, x + (fx[0] + fx[1]) / 2 * s, y + (fy[0] + fy[1]) / 2 * s + 2, (p.size || 40) / S, p.tc || C.ink, 900)); break; }
     case 'poly': ctx.beginPath(); p.pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); ctx.fillStyle = p.color || C.accent; ctx.fill(); break;
     case 'rect': { const [x, y] = p.at; if (hi > 0) withAlpha(hi * .55, () => { rr(x - 12, y - 12, p.w + 24, p.h + 24, 18); ctx.fillStyle = HI; ctx.fill(); }); rr(x, y, p.w, p.h, p.r || 14); ctx.fillStyle = p.fill || C.white; ctx.fill(); if (p.stroke !== false) { ctx.strokeStyle = p.stroke || C.wire; ctx.lineWidth = 5; ctx.stroke(); } if (p.text) text(p.text, x + p.w / 2, y + p.h / 2 + 2, (p.size || 30) / S, p.tc || C.ink, 900); break; }
     case 'person': { const [x, y] = p.at, r = p.r || 40; glow(x, y, r + 20);
@@ -160,7 +180,8 @@ function diagram(s, t, box) {
     if ((p.show != null && s.times[p.show] == null)) return;
     const showT = p.show != null ? s.times[p.show] : -1e9, hideT = p.hide != null && s.times[p.hide] != null ? s.times[p.hide] : 1e9;
     const a = Math.min(prog(t, showT - .05, .4), 1 - prog(t, hideT - .05, .35)); if (a <= 0) return;
-    withAlpha(a, () => drawPart(p, p.id ? hiOf(p.id) : 0, S));
+    GROW = p.show != null ? prog(t, showT, p.dur || .7) : 1;
+    withAlpha(a, () => drawPart(p, p.id ? hiOf(p.id) : 0, S)); GROW = 1;
   });
   (s.items || []).forEach((it, i) => (it.notes || []).forEach(([x, y, str, col]) => at(x, y, pop(t, s.times[i] + .15, .45), () => {
     const fs = 30 / S, w = tw(str, fs, 900) + 26 / S; rr(-w / 2, -fs * .8, w, fs * 1.6, fs * .5); ctx.fillStyle = col || C.good; ctx.fill(); text(str, 0, 2 / S, fs, C.white, 900); })));
@@ -173,7 +194,7 @@ const KIND = { eq: { c: C.ink, w: 800 }, bullet: { c: C.ink, w: 700 }, answer: {
 function items(s, t, box) {
   const its = s.items || []; if (!its.length) return;
   const shown = s.times.filter(x => t >= x - .05).length; if (!shown) return;
-  let size = box === FULL ? (its.length > 4 ? 52 : 60) : its.length > 7 ? 38 : its.length > 5 ? 42 : 48; let gap = size * .55;
+  let size = PORT ? (box === FULLP ? 58 : 50) : box === FULL ? (its.length > 4 ? 52 : 60) : its.length > 7 ? 38 : its.length > 5 ? 42 : 48; let gap = size * .55;
   const blocks = its.map(it => wrap(it.text, size, box.w - 110, (KIND[it.kind || 'eq'] || KIND.eq).w));
   let tot = blocks.reduce((a, b) => a + b.length * size * 1.22 + gap * 1.4, 0);
   while (tot > box.h - 40 && size > 26) { size -= 2; gap = size * .45; tot = blocks.reduce((a, b) => a + b.length * size * 1.22 + size * .5 + gap, 0); }
@@ -199,20 +220,29 @@ function background(t) {
   for (let i = 0; i < 16; i++) { const x = (i * 263 + 90) % W, y = (i * 191 + 60 + t * 10 * (1 + i % 3)) % H; ctx.beginPath(); ctx.arc(x, y, 10 + (i % 4) * 8, 0, 7); ctx.fillStyle = 'rgba(107,63,196,.05)'; ctx.fill(); }
 }
 function header(t, s) {
+  if (PORT) return headerP(t, s);
   ctx.fillStyle = C.accent; ctx.fillRect(0, 0, W * clamp(t / TL.duration), 8);
   pill(LS.tag, 60 + tw(LS.tag, 24) / 2 + 17, 58, 24, C.soft, C.accent);
   let sz = 50; while (tw(LS.title, sz, 900) > 1150) sz -= 2; text(LS.title, W - 60, 60, sz, C.ink, 900, 'right');
   if (s && s.section) { const a = prog(t, s.t0 - .1, .4); withAlpha(a, () => { const w = tw(s.section, 26) + 44; rr(60, 104, w, 46, 23); ctx.fillStyle = s.section === 'COMMON MISTAKE' ? C.bad : s.section === 'YOUR TURN' ? C.gold : C.accent; ctx.fill(); text(s.section, 60 + w / 2, 128, 26, s.section === 'YOUR TURN' ? C.ink : C.white, 900); }); }
   if (s && s.head) withAlpha(prog(t, s.t0, .4), () => text(s.head, 60 + (s.section ? tw(s.section, 26) + 70 : 0), 128, 34, C.ink, 800, 'left'));
 }
-const CAPS = TL.lines.map(l => { const words = l.text.split(/\s+/), nW = l.words.length; const times = words.map((_, k) => nW ? l.words[Math.min(nW - 1, Math.floor(k * nW / words.length))].t : l.start); const chunks = []; let cur = []; words.forEach((w, k) => { cur.push(k); if (cur.length >= 11 || (/[.!?,]$/.test(w) && cur.length >= 4) || k === words.length - 1) { chunks.push(cur); cur = []; } }); return { l, words, times, chunks }; });
+function headerP(t, s) {
+  ctx.fillStyle = C.accent; ctx.fillRect(0, 0, W * clamp(t / TL.duration), 10);
+  pill(LS.tag, W / 2, 82, 26, C.soft, C.accent);
+  let sz = 66; while (tw(LS.title, sz, 900) > 980 && sz > 54) sz -= 2;
+  const tl = tw(LS.title, sz, 900) > 980 ? wrap(LS.title, sz, 980, 900) : [LS.title]; tl.forEach((ln, i) => text(ln, W / 2, 170 + i * sz * 1.1 - (tl.length - 1) * sz * .3, sz, C.ink, 900));
+  if (s && s.section) { const a = prog(t, s.t0 - .1, .4); withAlpha(a, () => { const w = tw(s.section, 30) + 50; rr(W / 2 - w / 2, 285, w, 54, 27); ctx.fillStyle = s.section === 'COMMON MISTAKE' ? C.bad : s.section === 'YOUR TURN' ? C.gold : C.accent; ctx.fill(); text(s.section, W / 2, 313, 30, s.section === 'YOUR TURN' ? C.ink : C.white, 900); }); }
+  if (s && s.head) withAlpha(prog(t, s.t0, .4), () => { let hs = 42; while (tw(s.head, hs, 800) > 980 && hs > 30) hs -= 2; text(s.head, W / 2, 378, hs, C.ink, 800); });
+}
+const CAPS = TL.lines.map(l => { const words = l.text.split(/\s+/), nW = l.words.length; const times = words.map((_, k) => nW ? l.words[Math.min(nW - 1, Math.floor(k * nW / words.length))].t : l.start); const chunks = []; let cur = []; words.forEach((w, k) => { cur.push(k); if (cur.length >= (PORT ? 6 : 11) || (/[.!?,]$/.test(w) && cur.length >= (PORT ? 3 : 4)) || k === words.length - 1) { chunks.push(cur); cur = []; } }); return { l, words, times, chunks }; });
 function captions(t) {
   const cap = CAPS.find((c, i) => t >= c.l.start - .15 && t < (CAPS[i + 1] ? CAPS[i + 1].l.start - .15 : TL.duration)); if (!cap || t > cap.l.end + .5) return;
   let ci = 0; cap.chunks.forEach((ch, i) => { if (t >= cap.times[ch[0]] - .05) ci = i; });
   const ch = cap.chunks[ci], a = Math.min(prog(t, cap.l.start - .15, .2), 1 - prog(t, cap.l.end + .25, .25)), full = ch.map(k => cap.words[k]).join(' ');
-  let fs = 44; while (tw(full, fs) > 1680 && fs > 30) fs -= 2;
-  withAlpha(a, () => { const w = tw(full, fs) + 80; ctx.save(); ctx.shadowColor = 'rgba(40,20,80,.12)'; ctx.shadowBlur = 24; rr(W / 2 - w / 2, 968, w, 84, 30); ctx.fillStyle = 'rgba(255,255,255,.96)'; ctx.fill(); ctx.restore();
-    let x = W / 2 - tw(full, fs) / 2; ch.forEach(k => { text(cap.words[k], x, 1012, fs, t >= cap.times[k] - .02 ? C.accent : C.ink, 800, 'left'); x += tw(cap.words[k] + ' ', fs); }); });
+  let fs = PORT ? 54 : 44; while (tw(full, fs) > (PORT ? 960 : 1680) && fs > 30) fs -= 2; const cy = PORT ? 1660 : 1012, ch2 = PORT ? 100 : 84;
+  withAlpha(a, () => { const w = tw(full, fs) + 80; ctx.save(); ctx.shadowColor = 'rgba(40,20,80,.12)'; ctx.shadowBlur = 24; rr(W / 2 - w / 2, cy - ch2 / 2, w, ch2, 30); ctx.fillStyle = 'rgba(255,255,255,.96)'; ctx.fill(); ctx.restore();
+    let x = W / 2 - tw(full, fs) / 2; ch.forEach(k => { text(cap.words[k], x, cy, fs, t >= cap.times[k] - .02 ? C.accent : C.ink, 800, 'left'); x += tw(cap.words[k] + ' ', fs); }); });
 }
 function countdown(t, s, cx, cy) {
   if (!s.pause || !L.pause) return; const a0 = E('pause') + .2, a1 = PAUSE_END - .2;
@@ -226,6 +256,12 @@ function countdown(t, s, cx, cy) {
 }
 function cta(t) {
   const a = prog(t, tCta - .1, .5); if (a <= 0) return;
+  if (PORT) return withAlpha(a, () => { ctx.fillStyle = 'rgba(246,245,251,.92)'; ctx.fillRect(0, 260, W, 1320);
+    at(W / 2, 900, lerp(.92, 1, easeOut(prog(t, tCta - .1, .5))), () => { card(-460, -440, 920, 880, 56); const K = LS.cta;
+      text(K.top, 0, -300, 56, C.ink, 900); let bs = 110; while (tw(K.big, bs, 900) > 820) bs -= 4; text(K.big, 0, -170, bs, C.accent, 900);
+      wrap(K.sub, 38, 800).forEach((ln, i) => text(ln, 0, -40 + i * 50, 38, C.muted, 700));
+      const b = 1 + .04 * Math.sin(t * 6); at(0, 170, b, () => pill('▶  Link in description', 0, 0, 46, C.accent, C.white, 50, 110));
+      text('Full tutorial on the channel', 0, 330, 34, C.muted, 700); }); });
   withAlpha(a, () => { ctx.fillStyle = 'rgba(246,245,251,.9)'; ctx.fillRect(0, 160, W, 790);
     at(W / 2, 560, lerp(.92, 1, easeOut(prog(t, tCta - .1, .5))), () => { card(-640, -320, 1280, 640, 50);
       const K = LS.cta || { top: 'Practice more Circuit Lab', big: 'CIRCUIT LAB CHALLENGE', sub: '44 Shorts + free interactive games · no sign-up' };
@@ -237,9 +273,14 @@ function cta(t) {
 }
 
 /* ---------- frame ---------- */
+const DIAGP = { x: 50, y: 410, w: 980, h: 700 }, ITEMSP = { x: 80, y: 1135, w: 920, h: 450 }, FULLP = { x: 90, y: 430, w: 900, h: 1120 };
 const LEFT = { x: 60, y: 175, w: 900, h: 770 }, RIGHT = { x: 1000, y: 185, w: 860, h: 760 }, TOP = { x: 60, y: 170, w: 1800, h: 440 }, BELOW = { x: 120, y: 630, w: 1680, h: 320 }, FULL = { x: 160, y: 200, w: 1600, h: 740 };
 function scene(s, t) {
   const a = win(t, s.t0 - .2, s.t1 + .05, .35, .3); if (a <= 0) return;
+  if (PORT) return withAlpha(a, () => {
+    if (s.diagram) { card(DIAGP.x, DIAGP.y, DIAGP.w, DIAGP.h); diagram(s, t, DIAGP); items(s, t, ITEMSP); } else items(s, t, FULLP);
+    const pa = s.pauseAt || [W / 2, 1600]; if (L.pause && t >= E('pause') + .8) countdown(t, s, pa[0], pa[1]);
+  });
   withAlpha(a, () => {
     if (s.diagram && s.wide) { card(TOP.x, TOP.y, TOP.w, TOP.h); diagram(s, t, TOP); items(s, t, BELOW); }
     else if (s.diagram) { card(LEFT.x, LEFT.y, LEFT.w, LEFT.h); diagram(s, t, LEFT); items(s, t, RIGHT); }

@@ -1,0 +1,89 @@
+{
+ "title": "Snow on the Roof: Will It Hold?",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Now, every winter, heavy snow collapses some roofs. Engineers and forecasters can estimate the danger with a little math."
+  },
+  {
+   "id": "q",
+   "text": "Now, here's the problem. Thirty inches of wet, heavy snow covers a roof. The snow is twenty percent water."
+  },
+  {
+   "id": "q2",
+   "text": "The roof is rated for thirty pounds per square foot. Will it hold?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Find how much water the snow holds. Then weigh that water."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. Fresh, fluffy snow is only about ten percent water. Wet, heavy snow can be twenty to thirty percent."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. A foot of water over one square foot weighs about sixty two pounds."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. Freezing rain coats everything in ice. A quarter inch can bring an ice storm warning in many areas."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. Thirty inches is two and a half feet of snow."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. Twenty percent of two and a half feet is half a foot of water."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. Half a foot of water weighs about thirty one pounds per square foot."
+  },
+  {
+   "id": "s4",
+   "text": "That's more than the roof's thirty pound rating. The roof is at risk. The snow should be cleared safely."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: judging by depth alone. Thirty inches of fluffy snow weighs far less than thirty inches of wet snow."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: forgetting that rain on top makes it worse. Snow soaks up rain like a sponge, adding weight."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Eighteen inches of fresh, fluffy snow, ten percent water, covers the same roof. Will it hold?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Eighteen inches is a foot and a half. Ten percent of that is about point one five feet of water."
+  },
+  {
+   "id": "ans2",
+   "text": "That's only about nine pounds per square foot. The roof holds easily."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap: convert depth to feet, multiply by the water fraction, then multiply by sixty two pounds. Compare with the roof rating."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

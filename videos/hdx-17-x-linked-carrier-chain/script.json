@@ -1,0 +1,97 @@
+{
+ "title": "X-Linked Carrier Chain: Who Carries It, and the Risk Down the Line",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A boy has hemophilia, but his parents don't. His sister is planning a family. How worried should she be? Let's follow the risk."
+  },
+  {
+   "id": "q",
+   "text": "The disease is hemophilia, which is X linked recessive. In generation two, the affected boy is person one. His sister is person three."
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Find who must be a carrier. Then follow the X down, one generation at a time, multiplying the chances."
+  },
+  {
+   "id": "k1",
+   "text": "Key concept one. A boy gets his only X from his mom. His Y comes from his dad."
+  },
+  {
+   "id": "k2",
+   "text": "Key concept two. A female with one recessive allele is a carrier. She's unaffected, but she can pass it on."
+  },
+  {
+   "id": "k3",
+   "text": "Key concept three. Each child gets one of Mom's two X chromosomes, at random. That's a one half chance either way."
+  },
+  {
+   "id": "s1",
+   "text": "Step one. The boy's X came from his mom, because Dad gave him a Y."
+  },
+  {
+   "id": "s1b",
+   "text": "Mom is unaffected, so she has one normal X and one hemophilia X. She must be a carrier. We call her an obligate carrier."
+  },
+  {
+   "id": "s2",
+   "text": "Step two. His sister got one of Mom's two X chromosomes. So she is a carrier with a chance of one half."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. If she's a carrier, her son has a one half chance of getting it. One half times one half is one fourth."
+  },
+  {
+   "id": "s4",
+   "text": "Her daughter is a carrier with the same chance. One half times one half, one fourth."
+  },
+  {
+   "id": "s5",
+   "text": "Step four. And that daughter's son? One fourth times one half is one eighth."
+  },
+  {
+   "id": "s6",
+   "text": "See the pattern? Each link down the chain cuts the risk in half."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: blaming the father. A father gives his son a Y, never an X. So he never passes it to his sons."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: forgetting the sister might not be a carrier at all. Always multiply by her chance of being a carrier first."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. A man with hemophilia has a daughter. She marries an unaffected man. What's the chance that her son is affected?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Her dad gave her his only X, and it carries hemophilia. So she is an obligate carrier, for sure."
+  },
+  {
+   "id": "ans2",
+   "text": "So her son's chance is just one half. There's no extra fraction, because we already know she's a carrier."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: boys get their X from Mom. Find the obligate carriers, then cut the risk in half at each link."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Gene Lab, our free interactive heredity tutorial. The link is in the description!"
+  }
+ ]
+}

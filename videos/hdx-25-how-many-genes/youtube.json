@@ -1,0 +1,20 @@
+{
+  "title": "How Many Genes? Count the Classes in an Additive Tra… | SciOly 2027 Div B Heredity: State & National",
+  "description": "Science Olympiad 2027 Division B, Heredity. Level: STATE & NATIONAL only (not tested at Regional tournaments).\nAdditive polygenic traits: two n plus one classes, extremes at one fourth to the n, and working back to the number of genes.\n\nCHAPTERS\n0:00 The challenge\n0:13 Key concepts\n0:35 Worked solution\n1:13 Common mistakes\n1:28 Your turn (pause and try)\n1:50 Recap\n\nThe challenge, the overall strategy, the key concepts, an animated worked solution, common mistakes, and a new problem to try yourself.\n\n🧬 Practice in Gene Lab, a free interactive heredity tutorial (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/science-olympiad/heredity/\n\n💻 Gene Lab on GitHub:\nhttps://github.com/pinkdragon09/kids_learning_games/tree/main/science-olympiad/heredity\n\nOriginal practice problem. Not affiliated with or endorsed by Science Olympiad, Inc.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#Genetics #Heredity #ScienceOlympiad #Biology",
+  "tags": [
+    "polygenic inheritance",
+    "additive alleles",
+    "quantitative traits",
+    "number of genes",
+    "histogram",
+    "F2 classes",
+    "genetics",
+    "heredity",
+    "Science Olympiad",
+    "Division B",
+    "step by step",
+    "Gene Lab"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

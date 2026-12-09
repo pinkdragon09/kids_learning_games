@@ -1,0 +1,45 @@
+{
+ "title": "Tiny Island Drift: Ten Beads, Pure Luck",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Ten beads on a tiny island. Half purple, half orange. No selection at all. Watch what happens."
+  },
+  {
+   "id": "s1",
+   "text": "Each generation, we draw ten new beads at random from the old ones."
+  },
+  {
+   "id": "s2",
+   "text": "Just by luck, the numbers wander. Four purple. Then six. Then eight."
+  },
+  {
+   "id": "s3",
+   "text": "A few generations later, orange is gone forever. Purple is fixed."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! Would this happen as fast with ten thousand beads?",
+   "after": 4.0
+  },
+  {
+   "id": "ans",
+   "text": "No! In a big population, luck averages out. Drift is strongest in small populations."
+  },
+  {
+   "id": "recap",
+   "text": "Tiny populations drift fast. That's genetic drift."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Gene Lab. The link is in the description!"
+  }
+ ]
+}

@@ -1,0 +1,113 @@
+{
+ "title": "Why Allele Frequencies Change: Drift, Bottlenecks, Founders, Gene Flow, Selection",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "In a big, calm population, allele frequencies stay the same for generations. So what makes them change? Let's shake some bead jars."
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Treat a population like a jar of beads. Draw beads to fill each new generation's jar. Then change one rule."
+  },
+  {
+   "id": "k1",
+   "text": "Key concept one. Say orange beads are little a. Then q is the fraction of orange beads. Half orange means q is one half."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. Frequencies stay put if the population is huge, mates at random, and has no selection, mutation or migration."
+  },
+  {
+   "id": "k3",
+   "text": "Key concept three. Break any one of those rules, and the frequencies can change. That's evolution."
+  },
+  {
+   "id": "s1",
+   "text": "Step one. Genetic drift. In a tiny jar of ten beads, random draws wander. Here, orange takes over after a few generations."
+  },
+  {
+   "id": "s2",
+   "text": "In a bigger jar, the same luck moves the frequency much less. Drift is strongest in small populations."
+  },
+  {
+   "id": "s3",
+   "text": "Step two. A bottleneck. The population crashes, and only a few survive, by chance. The survivors may not match the old jar."
+  },
+  {
+   "id": "s4",
+   "text": "Step three. The founder effect. A few individuals leave and start a new colony. The new jar starts with only their alleles."
+  },
+  {
+   "id": "s5",
+   "text": "Step four. Migration, or gene flow. Beads move in from another jar, and the two jars become more alike."
+  },
+  {
+   "id": "s6",
+   "text": "Step five. Selection. Some genotypes leave more offspring than others."
+  },
+  {
+   "id": "s6b",
+   "text": "Say big A big A and big A little a have four offspring each, but little a little a has only two."
+  },
+  {
+   "id": "s7",
+   "text": "So their relative fitness is one, one, and one half. Start with twenty five, fifty, and twenty five individuals."
+  },
+  {
+   "id": "s8",
+   "text": "After selection, the little a little a group shrinks to twelve and a half. The others stay the same."
+  },
+  {
+   "id": "s9",
+   "text": "The new q is half the carriers, plus all of little a little a, divided by everyone left."
+  },
+  {
+   "id": "s10",
+   "text": "That's thirty seven and a half, over eighty seven and a half. Three sevenths. It started at one half."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking drift has a direction. Drift is random luck. Selection is what favors certain alleles."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: counting individuals instead of alleles. Each carrier holds just one little a."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. Name the mechanism. First, a few people settle an empty island. Second, a disease wipes out most of a herd."
+  },
+  {
+   "id": "try2",
+   "text": "Third, pollen blows in from a field in the next valley."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "The people who settle the island show the founder effect. The disease is a bottleneck."
+  },
+  {
+   "id": "ans2",
+   "text": "And the pollen from the next valley is migration, also called gene flow."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: drift is luck, strongest when small. Bottlenecks and founders are small samples. Migration mixes, and selection favors the fittest."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Gene Lab, our free interactive heredity tutorial. The link is in the description!"
+  }
+ ]
+}

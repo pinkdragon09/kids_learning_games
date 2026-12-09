@@ -1,0 +1,89 @@
+{
+ "title": "Two 100-Year Floods? The Odds Over Many Years",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Now, a family buys a house in a hundred year floodplain, with a thirty year mortgage. Should they worry? Let's find the real odds."
+  },
+  {
+   "id": "q",
+   "text": "Now, here's the problem. A hundred year flood has a one percent chance each year."
+  },
+  {
+   "id": "q2",
+   "text": "What is the chance of at least one flood that big during a thirty year mortgage?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. First find the chance of no flood at all. Then subtract that from one."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. If the chance of a flood in one year is one percent, the chance of no flood is ninety nine percent."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. Years are independent. So the chance of no flood for many years is ninety nine percent, multiplied again and again."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. The chance of at least one flood is one, minus the chance of none."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. No flood in one year: zero point nine nine."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. No flood in thirty years: zero point nine nine, raised to the thirtieth power. That's about zero point seven four."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. At least one flood: one minus zero point seven four is zero point two six. That's about one in four."
+  },
+  {
+   "id": "s4",
+   "text": "Even over a full century, the chance is only about sixty three percent. A hundred year flood is never guaranteed."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: multiplying one percent by thirty, to get thirty percent. That overcounts years with more than one flood."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: thinking a second hundred year flood can't come soon after the first. Each year is a fresh one percent chance."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A ten year flood has a ten percent chance each year. What is the chance of at least one in five years?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "No flood each year is zero point nine. Over five years, that's about zero point five nine."
+  },
+  {
+   "id": "ans2",
+   "text": "So the chance of at least one is about forty one percent."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap: find the yearly chance of none, raise it to the number of years, and subtract from one."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

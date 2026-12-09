@@ -1,0 +1,101 @@
+{
+ "title": "Draw the Pedigree: Turn a Family Story into a Chart",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Here's a family story. Two healthy parents have three children, and only their daughter has a rare trait. Can you draw it as a pedigree?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. First draw the people, then connect them, then label them. Only then do we ask how the trait is passed down."
+  },
+  {
+   "id": "k1",
+   "text": "Key concept one. Symbols. A square is a male, and a circle is a female. A filled shape means the person is affected."
+  },
+  {
+   "id": "k2",
+   "text": "Key concept two. Lines. A marriage line joins a couple. Their children hang below it from a sibling line."
+  },
+  {
+   "id": "k3",
+   "text": "Key concept three. Labels. Each generation gets a Roman numeral, starting at the top. People are numbered from left to right."
+  },
+  {
+   "id": "s1",
+   "text": "Step one. Draw generation one. Dad is a square and Mom is a circle. Both are healthy, so we leave them empty, and join them."
+  },
+  {
+   "id": "s2",
+   "text": "Step two. Drop a line down from the marriage line, then draw a sibling line across. The oldest child goes on the left."
+  },
+  {
+   "id": "s3",
+   "text": "Our story says a son, then the affected daughter, then another son. So a square, a filled circle, and a square."
+  },
+  {
+   "id": "s4",
+   "text": "Step three. Label everything. Mom and Dad are generation one, people one and two. The children are generation two, people one, two and three."
+  },
+  {
+   "id": "s5",
+   "text": "The daughter is the person we noticed first, so she gets a small arrow. She is called the proband."
+  },
+  {
+   "id": "s6",
+   "text": "Step four. Now read it. Two unaffected parents have an affected child. A dominant trait would show in a parent, so it's recessive."
+  },
+  {
+   "id": "s7",
+   "text": "Could it be X linked recessive? Then the daughter's father would be affected too. He isn't. So it's autosomal recessive."
+  },
+  {
+   "id": "s8",
+   "text": "Now fill in the beads. The daughter is little a little a. So Mom and Dad must each be big A little a."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: restarting the numbers for each couple. Number everyone in a generation from left to right, including people who married in."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: calling a trait dominant just because it shows up. Check the parents first."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. An affected father and an unaffected mother have three daughters and two sons. Every daughter is affected. No son is. Name the pattern."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Here's the pedigree. A filled square married to an empty circle. Below them, three filled circles and two empty squares."
+  },
+  {
+   "id": "ans2",
+   "text": "A father gives his X to every daughter and never to a son. So this points to X linked dominant."
+  },
+  {
+   "id": "ans3",
+   "text": "Autosomal dominant could match by luck in a small family. But all daughters and no sons is the classic X linked dominant clue."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: squares and circles, fill in the affected, marriage and sibling lines, numerals down, numbers across. Then read the clues."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Gene Lab, our free interactive heredity tutorial. The link is in the description!"
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "title": "Visible, Infrared or Water Vapor Satellite?",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Now, weather satellites watch storms all day and all night. But each kind of image shows something different."
+  },
+  {
+   "id": "q",
+   "text": "Now, it's three in the morning, and storms are firing over the Plains. Which satellite image shows them: visible, infrared, or water vapor?"
+  },
+  {
+   "id": "q2",
+   "text": "And how can you spot the strongest storm?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Ask what each image measures. Then ask which one works in the dark."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. Visible images show sunlight bouncing off clouds. Thick clouds look bright. At night, visible images go dark."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. Infrared images measure temperature. Cold cloud tops are high, so they mark the tallest storms. It works day and night."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. Water vapor images show moisture high in the sky. Dark areas are dry air, and bright areas are moist."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. At three in the morning, there's no sunlight, so the visible image is dark."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. The infrared image still works. The coldest cloud tops, shown in the brightest colors, are the tallest storms."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. A small spot even colder than the anvil around it is an overshooting top. A very strong updraft punched through."
+  },
+  {
+   "id": "s4",
+   "text": "The water vapor image works at night too. It shows a dry band wrapping in, but not the storm tops as sharply."
+  },
+  {
+   "id": "s5",
+   "text": "So the answer is infrared. In daytime, the visible image adds detail, like the texture of a hurricane's eye."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking bright colors on infrared mean warm. On infrared, the bright colors show cold, high cloud tops."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: reading water vapor as rain. It shows moisture high in the air, not rain at the ground."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. On a water vapor image, a long dark band curls into a storm. What does the dark band show?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Dark on a water vapor image means little moisture high in the sky."
+  },
+  {
+   "id": "ans2",
+   "text": "So the band is dry air, wrapping into the storm."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap: visible needs sunlight, infrared shows cold, high tops day and night, and water vapor shows moist and dry air aloft."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

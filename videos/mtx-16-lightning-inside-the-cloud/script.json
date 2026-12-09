@@ -1,0 +1,93 @@
+{
+ "title": "Lightning From the Inside: How Storms Build Charge",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A lightning bolt is hotter than the surface of the sun. But how does a cloud build up that much electric charge?"
+  },
+  {
+   "id": "q",
+   "text": "A storm cloud has three charge regions. Where do positive and negative charges collect? And what lightning can strike far from the rain?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Follow the collisions inside the cloud. Then match each charge region to the lightning it makes."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. In the middle of the cloud, soft hail called graupel bumps into tiny ice crystals, with supercooled water around them."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. Each bump moves charge. The light crystals turn positive and ride the updraft to the top. The heavier graupel turns negative."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. Lightning is a giant spark between opposite charges: inside one cloud, from cloud to cloud, or from cloud to ground."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. The top of the cloud and its anvil collect positive charge. The middle holds the main negative charge."
+  },
+  {
+   "id": "s2",
+   "text": "A smaller positive pocket often sits near the cloud base."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step two. Most lightning stays inside the cloud. That's intracloud lightning."
+  },
+  {
+   "id": "s4",
+   "text": "Now, step three. Most cloud to ground strikes bring negative charge down from the middle of the cloud."
+  },
+  {
+   "id": "s5",
+   "text": "A strike from the positive anvil is positive lightning. It's stronger, lasts longer, and can hit miles from the rain. A bolt from the blue."
+  },
+  {
+   "id": "s6",
+   "text": "Sensors across the country pick up each strike's radio burst. Comparing the signals pinpoints where it hit, within seconds."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: waiting for rain before going inside. Lightning can strike miles ahead of a storm. When thunder roars, go indoors."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: going back out too soon. The National Weather Service says to wait thirty minutes after the last thunder."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. A bolt strikes from the top of the anvil, far from the rain. What charge does it carry, and what type is it?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "The anvil holds positive charge, carried up by the light ice crystals."
+  },
+  {
+   "id": "ans2",
+   "text": "So it's positive cloud to ground lightning, the bolt from the blue."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: graupel and ice crystals trade charge. Positive on top, negative in the middle. Most strikes stay inside. When thunder roars, go indoors."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

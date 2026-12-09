@@ -1,0 +1,89 @@
+{
+ "title": "The 100-Year Storm: Read an IDF Curve",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Now, a town has a hundred year storm, and then another just three years later. Is that impossible? Not at all."
+  },
+  {
+   "id": "q",
+   "text": "Now, a storm drops one and a half inches of rain in thirty minutes. Use the I D F chart. What is its return period?"
+  },
+  {
+   "id": "q2",
+   "text": "And what's the chance of a storm that big in any one year?"
+  },
+  {
+   "id": "strat1",
+   "text": "Here is our strategy. Turn the rain into an intensity, in inches per hour. Then find where that point lands on the chart."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. I D F stands for intensity, duration, and frequency. Each curve shows how hard it rains for one return period."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. A short burst can rain harder than a long storm. So the curves slope down as the duration gets longer."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. A ten year return period means a one in ten chance each year. A hundred year storm: one percent."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. One and a half inches in half an hour is three inches per hour."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. Find thirty minutes along the bottom, and three inches per hour up the side."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. The point lands on the ten year curve. So it's a ten year storm."
+  },
+  {
+   "id": "s4",
+   "text": "Now, step four. A ten year storm has a one in ten chance, or ten percent, in any given year."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking a hundred year storm comes once a century. It's a one percent chance every year, even two years in a row."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: reading total rain on the side axis. The chart uses intensity, in inches per hour."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Three inches of rain fall in one hour. What is the return period, and the chance in any year?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Three inches in one hour is three inches per hour. At one hour, that point sits on the hundred year curve."
+  },
+  {
+   "id": "ans2",
+   "text": "So it's a hundred year storm, with a one percent chance in any year."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap: turn rain into intensity, find the point on the chart, read its curve. Yearly chance is one over the return period."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}

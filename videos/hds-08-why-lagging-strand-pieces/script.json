@@ -1,0 +1,49 @@
+{
+ "title": "Why Is the Lagging Strand Built in Pieces?",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "When DNA copies itself, one new strand is smooth, and the other is built in pieces. Why?"
+  },
+  {
+   "id": "s1",
+   "text": "DNA polymerase can only build in one direction, five prime to three prime."
+  },
+  {
+   "id": "s2",
+   "text": "The two old strands run in opposite directions. So the two new strands must too."
+  },
+  {
+   "id": "s3",
+   "text": "The leading strand grows toward the fork, so it can follow the zipper as it opens."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! The other strand has to grow away from the fork. What does that force it to do?",
+   "after": 4.0
+  },
+  {
+   "id": "ans",
+   "text": "Build in short pieces, called Okazaki fragments, each starting from a new primer."
+  },
+  {
+   "id": "s4",
+   "text": "Then ligase stitches the pieces together into one strand."
+  },
+  {
+   "id": "recap",
+   "text": "One direction only. Toward the fork is smooth. Away from the fork comes in pieces."
+  },
+  {
+   "id": "cta",
+   "text": "Want more practice? Try Gene Lab. The link is in the description!"
+  }
+ ]
+}

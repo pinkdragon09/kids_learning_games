@@ -1,0 +1,97 @@
+{
+ "title": "Read a Stüve Diagram: Lift a Parcel, Find the Cloud",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Now, meteorologists draw the whole sky on one chart. It looks like a tangle of lines, but every line tells you something."
+  },
+  {
+   "id": "q",
+   "text": "Now, here's the problem. At the ground, the temperature is twenty six degrees Celsius, and the dew point is fourteen."
+  },
+  {
+   "id": "q2",
+   "text": "Lift that air. At what pressure does a cloud form? And once it's a cloud, does it keep rising?"
+  },
+  {
+   "id": "strat1",
+   "text": "Now, here is our strategy. Learn the four kinds of lines. Then lift the air along the right lines until two paths meet."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. On a Stüve diagram, pressure runs up the side and drops as you go higher. Temperature runs across the bottom."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. Dry adiabats show how clear air cools as it rises. Moist adiabats show how cloudy air cools, more slowly."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. Mixing ratio lines show how much water vapor the air holds. Rising air keeps its mixing ratio until a cloud forms."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. Start at the temperature, twenty six degrees, and follow the dry adiabat upward."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. Start at the dew point, fourteen degrees, and follow the mixing ratio line upward."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. The two paths meet near eight hundred forty hectopascals. There, the air saturates. That's the cloud base."
+  },
+  {
+   "id": "s4",
+   "text": "Now, step four. Above the cloud base, the parcel follows a moist adiabat, cooling more slowly."
+  },
+  {
+   "id": "s5",
+   "text": "At five hundred hectopascals, the parcel is about minus twelve degrees. The air around it is minus eighteen. The warmer parcel keeps rising."
+  },
+  {
+   "id": "s6",
+   "text": "Air that keeps rising on its own is unstable. Expect tall clouds, and maybe thunderstorms."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: following the dry adiabat up from the dew point. The dew point always follows the mixing ratio line."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: using the dry adiabat inside the cloud. Once the air is saturated, switch to the moist adiabat."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. The temperature is twenty degrees, and the dew point is sixteen. At about what pressure is the cloud base?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Follow the dry adiabat up from twenty, and the mixing ratio line up from sixteen. They meet quickly."
+  },
+  {
+   "id": "ans2",
+   "text": "So the cloud base is near nine hundred forty hectopascals, much lower, because the air is so humid."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap: temperature follows the dry adiabat, dew point follows the mixing ratio line, they meet at cloud base, then go moist."
+  },
+  {
+   "id": "cta",
+   "text": "Now, are you ready to practice? Play Storm Spotter Academy, our free weather training game. The link is in the description!"
+  }
+ ]
+}
