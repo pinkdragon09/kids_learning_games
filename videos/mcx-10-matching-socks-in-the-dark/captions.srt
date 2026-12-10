@@ -1,0 +1,271 @@
+1
+00:00:00,600 --> 00:00:02,860
+It's dark, and you grab two socks
+
+2
+00:00:02,860 --> 00:00:03,480
+from a drawer.
+
+3
+00:00:03,840 --> 00:00:05,120
+What are the chances they match?
+
+4
+00:00:05,961 --> 00:00:07,761
+The drawer has four red socks and
+
+5
+00:00:07,761 --> 00:00:08,461
+six blue socks.
+
+6
+00:00:08,801 --> 00:00:10,001
+Let's count our way to the answer.
+
+7
+00:00:10,736 --> 00:00:12,336
+A drawer holds four red and six
+
+8
+00:00:12,336 --> 00:00:12,896
+blue socks.
+
+9
+00:00:13,256 --> 00:00:14,136
+Two are drawn at random.
+
+10
+00:00:14,496 --> 00:00:16,076
+What's the probability they're the same color?
+
+11
+00:00:16,805 --> 00:00:18,385
+Our tool is count pairs.
+
+12
+00:00:18,825 --> 00:00:19,825
+Count the matching pairs,
+
+13
+00:00:20,105 --> 00:00:21,325
+count all possible pairs,
+
+14
+00:00:21,625 --> 00:00:21,985
+and divide.
+
+15
+00:00:22,714 --> 00:00:24,214
+First, key idea one.
+
+16
+00:00:24,574 --> 00:00:25,854
+The order you grab the socks doesn't
+
+17
+00:00:25,854 --> 00:00:26,934
+matter. A pair is just a group
+
+18
+00:00:26,934 --> 00:00:27,254
+of two.
+
+19
+00:00:27,942 --> 00:00:29,542
+Next, key idea two.
+
+20
+00:00:29,982 --> 00:00:31,162
+To count pairs from a group,
+
+21
+00:00:31,302 --> 00:00:32,982
+multiply the size by one less,
+
+22
+00:00:33,242 --> 00:00:34,282
+then divide by two.
+
+23
+00:00:34,980 --> 00:00:36,140
+Then, key idea three.
+
+24
+00:00:36,480 --> 00:00:38,440
+Matching means both red or both blue.
+
+25
+00:00:38,800 --> 00:00:39,580
+Add those two counts.
+
+26
+00:00:40,408 --> 00:00:41,188
+Okay, step one.
+
+27
+00:00:41,528 --> 00:00:43,028
+Red pairs: four times three,
+
+28
+00:00:43,028 --> 00:00:44,428
+divided by two, is six.
+
+29
+00:00:45,432 --> 00:00:47,112
+Blue pairs: six times five,
+
+30
+00:00:47,112 --> 00:00:48,672
+divided by two, is fifteen.
+
+31
+00:00:49,550 --> 00:00:51,509
+So there are twenty one matching pairs.
+
+32
+00:00:52,009 --> 00:00:52,993
+Next, step two.
+
+33
+00:00:52,993 --> 00:00:54,654
+All pairs: ten times nine,
+
+34
+00:00:54,654 --> 00:00:56,561
+divided by two, is forty five.
+
+35
+00:00:57,061 --> 00:00:58,015
+Then, step three.
+
+36
+00:00:58,015 --> 00:01:00,134
+Twenty one out of forty five simplifies
+
+37
+00:01:00,134 --> 00:01:01,458
+to seven out of fifteen.
+
+38
+00:01:01,958 --> 00:01:02,698
+Check it another way.
+
+39
+00:01:02,858 --> 00:01:04,918
+Both red has probability two fifteenths,
+
+40
+00:01:04,918 --> 00:01:06,338
+and both blue has one third.
+
+41
+00:01:06,618 --> 00:01:08,318
+Together, seven fifteenths.
+
+42
+00:01:08,946 --> 00:01:10,706
+A common mistake: forgetting that the first
+
+43
+00:01:10,706 --> 00:01:11,346
+sock is gone.
+
+44
+00:01:11,766 --> 00:01:13,686
+The second draw has only nine socks left.
+
+45
+00:01:14,411 --> 00:01:16,491
+Another trap: counting ordered pairs on top
+
+46
+00:01:16,491 --> 00:01:17,851
+but unordered pairs on the bottom.
+
+47
+00:01:18,071 --> 00:01:19,131
+Use the same kind for both.
+
+48
+00:01:19,854 --> 00:01:20,614
+Now, your turn.
+
+49
+00:01:20,934 --> 00:01:22,574
+A drawer holds three red and five
+
+50
+00:01:22,574 --> 00:01:23,154
+blue socks.
+
+51
+00:01:23,614 --> 00:01:24,134
+Draw two.
+
+52
+00:01:24,534 --> 00:01:25,754
+What's the probability they match?
+
+53
+00:01:26,598 --> 00:01:28,538
+Pause the video now and try it yourself!
+
+54
+00:01:33,868 --> 00:01:34,868
+Okay, red pairs are three,
+
+55
+00:01:34,868 --> 00:01:35,848
+and blue pairs are ten.
+
+56
+00:01:36,108 --> 00:01:37,228
+That's thirteen matching pairs.
+
+57
+00:01:38,042 --> 00:01:39,914
+All pairs: eight times seven over two,
+
+58
+00:01:39,914 --> 00:01:40,586
+twenty eight.
+
+59
+00:01:40,586 --> 00:01:42,410
+So the probability is thirteen out of
+
+60
+00:01:42,410 --> 00:01:43,082
+twenty eight.
+
+61
+00:01:43,582 --> 00:01:44,202
+Let's recap.
+
+62
+00:01:44,582 --> 00:01:45,522
+Count the matching pairs,
+
+63
+00:01:45,742 --> 00:01:47,082
+count all pairs, and divide.
+
+64
+00:01:47,602 --> 00:01:48,102
+Then simplify.
+
+65
+00:01:48,965 --> 00:01:50,305
+Now, want the one minute version?
+
+66
+00:01:50,725 --> 00:01:52,185
+Watch the matching Short on our channel,
+
+67
+00:01:52,185 --> 00:01:54,065
+and practice free in Algebra Arcade.
+
+68
+00:01:54,205 --> 00:01:55,105
+The link is in the description!

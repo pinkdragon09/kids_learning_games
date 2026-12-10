@@ -18,7 +18,7 @@ ROOT = pathlib.Path(__file__).resolve().parent.parent
 CTA = "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Algebra Arcade. The link is in the description!"
 CTA_S = "Want the full step by step tutorial? It's on our channel, and Algebra Arcade is linked in the description!"
 CTA_S2 = "The full tutorial, with a new problem to try, is on our channel. Algebra Arcade is linked in the description!"
-CTA_S3 = "For every step explained, watch the full tutorial on our channel. And practice free in Algebra Arcade, linked below!"
+CTA_S3 = "Watch the full tutorial on our channel to see every step. And practice free in Algebra Arcade, linked below!"
 AA = ("➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\n"
       "https://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\n")
 FIRST = "Competition math (MATHCOUNTS-style Sprint Round practice, grades 6 to 8)."
@@ -568,7 +568,7 @@ video(id="mcx-07", slug="at-least-one-7-count-the-opposite", title="At Least One
          ("q", "How many four digit numbers have at least one digit equal to seven?"),
          ("strat", "Our tool is count the opposite. Count the numbers with no seven at all, then subtract from the total."),
          ("k1", "First, key idea one. At least one is the opposite of none. Together they make up every number."),
-         ("k2", "Next, key idea two. There are nine thousand four digit numbers, from one thousand to nine thousand nine hundred ninety nine."),
+         ("k2", "Next, key idea two. There are nine thousand numbers with four digits, from one thousand to nine thousand nine hundred ninety nine."),
          ("k3", "Then, key idea three. Counting numbers with no seven is easy. Just count the choices for each digit."),
          ("s1", "Okay, step one. The first digit can't be zero or seven. That leaves eight choices."),
          ("s2", "Each of the other three digits can be anything but seven. That's nine choices each."),
@@ -580,7 +580,7 @@ video(id="mcx-07", slug="at-least-one-7-count-the-opposite", title="At Least One
          ("m2", "Another trap: counting one seven in each spot and adding. Numbers with two sevens get counted twice."),
          ("try", "Now, your turn. How many three digit numbers have at least one digit equal to five?"),
          ("pause", PAUSE),
-         ("ans1", "Okay, there are nine hundred three digit numbers. With no five, it's eight times nine times nine, six hundred forty eight."),
+         ("ans1", "Okay, there are nine hundred numbers with three digits. With no five, it's eight times nine times nine, six hundred forty eight."),
          ("ans2", "So, nine hundred minus six hundred forty eight is two hundred fifty two."),
          ("recap", "Let's recap. For at least one, count the opposite. Count the numbers with none, then subtract from the total."),
          ("cta", CTA)],
@@ -606,7 +606,7 @@ video(id="mcs-07", slug="at-least-one-7-count-the-opposite", short=True, pair="m
   tags=["counting", "complementary counting", "digits"],
   lines=[("hook", "How many four digit numbers have at least one digit equal to seven?"),
          ("plan", "Plan: count the opposite."),
-         ("s1", "There are nine thousand four digit numbers in all."),
+         ("s1", "In all, there are nine thousand numbers with four digits."),
          ("s2", "So count the numbers with no seven at all, digit by digit."),
          ("s3", "Careful. The first digit can't be zero."),
          ("pause", "Pause now! How many have a seven?"),
@@ -737,7 +737,7 @@ video(id="mcx-09", slug="two-dice-a-prime-sum", title="Two Dice, a Prime Sum", s
   tags=["probability", "dice", "prime numbers", "outcome table", "counting", "common fraction"],
   lines=[("hook", "Roll two dice and add them. What's the chance the sum is a prime number?"),
          ("hook_2", "It sounds like a guess. But a simple table turns it into counting."),
-         ("q", "Two fair six sided dice are rolled. What is the probability that the sum is prime? Give a common fraction."),
+         ("q", "Here's the question. You roll two ordinary dice, each with six sides. What is the probability that the sum is prime? Give a common fraction."),
          ("strat", "Our tool is make a six by six table. Every roll gets its own cell, and every cell is equally likely."),
          ("k1", "First, key idea one. Two dice give six times six, or thirty six, equally likely outcomes."),
          ("k2", "Next, key idea two. The possible sums run from two to twelve. The primes among them are two, three, five, seven, and eleven."),
@@ -753,7 +753,7 @@ video(id="mcx-09", slug="two-dice-a-prime-sum", title="Two Dice, a Prime Sum", s
          ("try", "Now, your turn. Roll two dice and multiply. What's the probability that the product is even?"),
          ("pause", PAUSE),
          ("ans1", "Okay, a product is odd only when both dice are odd. That's three times three, or nine cells."),
-         ("ans2", "So, the probability is one minus nine thirty sixths, which is three fourths."),
+         ("ans2", "So, the probability is one minus nine out of thirty six, which is three fourths."),
          ("recap", "Let's recap. Make the table, shade the favorable cells, count them, and divide by thirty six."),
          ("cta", CTA)],
   scenes=[dict(from_="hook", section="THE CHALLENGE", diagram=sheet("SPRINT · PROBLEM 9", P09, HOOK09),
@@ -778,7 +778,7 @@ video(id="mcs-09", slug="two-dice-a-prime-sum", short=True, pair="mcx-09", title
          ("s2", "The prime sums are two, three, five, seven, and eleven."),
          ("s3", "So count the cells with a prime sum."),
          ("pause", "Pause now! What's the probability?"),
-         ("answer", "It's five twelfths! Fifteen of the thirty six cells have a prime sum."),
+         ("answer", "It's five out of twelve! Fifteen of the thirty six cells have a prime sum."),
          ("cta", CTA_S)],
   scenes=[dict(from_="hook", section="CAN YOU SOLVE IT?", diagram=sheetS("SPRINT · PROBLEM 9", P09, HOOK09),
                items=[it("hook", "Two dice: P(sum is prime)?", "bullet"), it("plan", "Make a 6×6 table", "good")]),
@@ -813,14 +813,14 @@ video(id="mcx-10", slug="matching-socks-in-the-dark", title="Matching Socks in t
          ("s2", "Blue pairs: six times five, divided by two, is fifteen."),
          ("s3", "So there are twenty one matching pairs."),
          ("s4", "Next, step two. All pairs: ten times nine, divided by two, is forty five."),
-         ("s5", "Then, step three. Twenty one out of forty five simplifies to seven fifteenths."),
+         ("s5", "Then, step three. Twenty one out of forty five simplifies to seven out of fifteen."),
          ("why", "Check it another way. Both red has probability two fifteenths, and both blue has one third. Together, seven fifteenths."),
          ("m1", "A common mistake: forgetting that the first sock is gone. The second draw has only nine socks left."),
          ("m2", "Another trap: counting ordered pairs on top but unordered pairs on the bottom. Use the same kind for both."),
          ("try", "Now, your turn. A drawer holds three red and five blue socks. Draw two. What's the probability they match?"),
          ("pause", PAUSE),
          ("ans1", "Okay, red pairs are three, and blue pairs are ten. That's thirteen matching pairs."),
-         ("ans2", "All pairs: eight times seven over two, twenty eight. So the probability is thirteen twenty eighths."),
+         ("ans2", "All pairs: eight times seven over two, twenty eight. So the probability is thirteen out of twenty eight."),
          ("recap", "Let's recap. Count the matching pairs, count all pairs, and divide. Then simplify."),
          ("cta", CTA)],
   scenes=[dict(from_="hook", section="THE CHALLENGE", diagram=sheet("SPRINT · PROBLEM 10", P10, HOOK10),
@@ -847,7 +847,7 @@ video(id="mcs-10", slug="matching-socks-in-the-dark", short=True, pair="mcx-10",
          ("s1", "All pairs: ten times nine over two, which is forty five."),
          ("s2", "So count the matching pairs: both red, or both blue."),
          ("pause", "Pause now! What's the probability, simplified?"),
-         ("answer", "It's seven fifteenths! Six red pairs plus fifteen blue pairs is twenty one, out of forty five."),
+         ("answer", "It's seven out of fifteen! Six red pairs plus fifteen blue pairs is twenty one, out of forty five."),
          ("cta", CTA_S2)],
   scenes=[dict(from_="hook", section="CAN YOU SOLVE IT?", diagram=sheetS("SPRINT · PROBLEM 10", P10, HOOK10),
                items=[it("hook", "4 red · 6 blue · grab 2: P(match)?", "bullet"), it("plan", "Count pairs", "good")]),
@@ -913,13 +913,13 @@ video(id="mcs-11", slug="two-hoses-and-a-drain", short=True, pair="mcx-11", titl
   topic="how long two hoses and a drain take to fill a pool",
   blurb="Rates add: A fills 1/6 per hour, B fills 1/3, the drain empties 1/4.\n2/12 + 4/12 − 3/12 = 3/12 = 1/4 pool per hour, so 4 hours.\n\n",
   tags=["work problems", "rates", "fractions"],
-  lines=[("hook", "Hose A fills a pool in six hours, hose B in three. A drain empties it in four. All open: how long?"),
+  lines=[("hook", "Here's a puzzle. Hose A fills a pool in six hours. Hose B takes three. A drain empties it in four. All open, how long?"),
          ("plan", "Plan: add the rates."),
          ("s1", "Hose A fills one sixth of the pool per hour, and hose B fills one third."),
          ("s2", "The drain takes away one fourth per hour."),
          ("s3", "So add the hoses, and subtract the drain."),
          ("pause", "Pause now! How many hours?"),
-         ("answer", "It's four hours! Two plus four minus three twelfths is one fourth of the pool each hour."),
+         ("answer", "It's four hours! Together, they fill one fourth of the pool each hour."),
          ("cta", CTA_S3)],
   scenes=[dict(from_="hook", section="CAN YOU SOLVE IT?", diagram=sheetS("SPRINT · PROBLEM 11", P11S, HOOK11),
                items=[it("hook", "A: 6 h · B: 3 h · drain: 4 h → how long?", "bullet"), it("plan", "Add the rates", "good")]),
@@ -1233,6 +1233,368 @@ video(id="mcs-15", slug="polygon-detective-angles-to-diagonals", short=True, pai
                mline(540, "12 × 9 ÷ 2 = 54", 4, GOOD, 38, 500)]),
                items=[it("s1", "Exterior: 30°"), it("s2", "Exteriors add to 360° → sides"), it("s3", "Diagonals per corner · no double count"), it("pause", "Pause: how many diagonals?", "bullet"),
                       it("answer", "54!", "answer")])])
+
+# =====================================================================
+# Set 2 · Batch 4 · Number theory (16-20)
+# =====================================================================
+SUP = str.maketrans("0123456789", "⁰¹²³⁴⁵⁶⁷⁸⁹")
+
+# ---------- 16  zeros at the end of 2027! ----------
+def zeros(n):
+    f = math.factorial(n); s = str(f); return len(s) - len(s.rstrip("0"))
+def fives(n, p=5):
+    t, q = 0, p
+    while q <= n: t += n // q; q *= p
+    return t
+check((zeros(2027), zeros(125)), (505, 31)); check((fives(2027), fives(125)), (505, 31))
+check([2027 // p for p in (5, 25, 125, 625)], [405, 81, 16, 3]); check([125 // p for p in (5, 25, 125)], [25, 5, 1]); check(5 ** 5 > 2027, True)
+P16 = ["How many zeros are at the end of 2027!", "(2027 factorial = 2027 × 2026 × … × 2 × 1)?"]
+T16 = ["How many zeros are at the end of 125!", "(125 factorial)?"]
+def fives16(N, pows, rows, vals, y0=260, dy=80):
+    out = []
+    for i, p in enumerate(pows):
+        y = y0 + i * dy
+        out += [mline(y, f"{N} ÷ {p}", rows[i], INK, 36, 80), lab(560, y, f"→ {N // p}", 36, ACC, "left", show=vals[i])]
+    return out
+HOOK16 = [lab(450, 300, "2027! = 2027 × 2026 × … × 2 × 1", 34, INK), lab(450, 430, "…000000", 70, MUTED), lab(450, 560, "how many zeros?", 56, BAD)]
+
+video(id="mcx-16", slug="zeros-at-the-end-of-2027-factorial", title="Zeros at the End of 2027!: Count the Fives", short_id="mcs-16", tool="Count the fives",
+  topic="counting trailing zeros of a factorial by counting factors of 5 (divide by 5, 25, 125, … and add)",
+  tags=["number theory", "factorial", "trailing zeros", "prime factors", "Legendre's formula", "counting"],
+  lines=[("hook", "Here's a monster. Two thousand twenty seven factorial ends in a long string of zeros. How many zeros are there?"),
+         ("hook_2", "You'll never multiply it out. But you can count the zeros in under a minute."),
+         ("q", "How many zeros end two thousand twenty seven factorial, the product of all whole numbers from one to two thousand twenty seven?"),
+         ("strat", "Our tool is count the fives. Every zero at the end comes from a ten, and every ten needs a five."),
+         ("k1", "First, key idea one. Each trailing zero comes from a factor of ten, which is two times five."),
+         ("k2", "Next, key idea two. Factors of two are everywhere, but fives are rarer. So the fives decide."),
+         ("k3", "Then, key idea three. Some numbers hold more than one five. Twenty five holds two, and one hundred twenty five holds three."),
+         ("s1", "Okay, step one. Every multiple of five gives one five. Two thousand twenty seven divided by five is four hundred five, rounding down."),
+         ("s2", "Multiples of twenty five give a second five. Dividing by twenty five gives eighty one."),
+         ("s3", "Next, step two. Multiples of one hundred twenty five give a third five. That's sixteen more."),
+         ("s4", "And multiples of six hundred twenty five give a fourth. That's three more."),
+         ("s5", "Then, step three. Add them up. Four hundred five plus eighty one plus sixteen plus three is five hundred five."),
+         ("why", "Why stop there? The next power, three thousand one hundred twenty five, is bigger than two thousand twenty seven."),
+         ("m1", "A common mistake: dividing by five only once. That misses the extra fives in numbers like twenty five and fifty."),
+         ("m2", "Another trap: counting the twos. There are far more twos than fives, so the fives run out first."),
+         ("try", "Now, your turn. How many zeros are at the end of one hundred twenty five factorial?"),
+         ("pause", PAUSE),
+         ("ans1", "Okay, divide by five, twenty five, and one hundred twenty five. That gives twenty five, five, and one."),
+         ("ans2", "So, one hundred twenty five factorial ends in thirty one zeros."),
+         ("recap", "Let's recap. Zeros come from fives. Divide by five, twenty five, one hundred twenty five, and so on, then add."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", diagram=sheet("SPRINT · PROBLEM 16", P16, HOOK16),
+               items=[it("hook", "2027! ends in a string of zeros: how many?", "bullet"), it("q", "2027! = 2027 × 2026 × … × 1", "note"), it("strat", "Tool: count the fives", "good")]),
+          dict(from_="k1", section="KEY IDEA", head="Zeros come from fives", diagram=sheet("SPRINT · PROBLEM 16", P16, [mline(270, "10 = 2 × 5", 0, INK, 44),
+               mline(360, "2s: plenty · 5s: fewer", 1, ACC, 36), mline(460, "25 = 5 × 5 → two 5s", 2, GOOD, 36), mline(530, "125 = 5 × 5 × 5 → three 5s", 2, GOOD, 36)]),
+               items=[it("k1", "Each zero = a 10 = 2 × 5", "bullet"), it("k2", "2s are everywhere · 5s decide", "bullet"), it("k3", "25 holds two 5s · 125 holds three", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="Divide by 5, 25, 125, 625", diagram=sheet("SPRINT · PROBLEM 16", P16, [*fives16(2027, (5, 25, 125, 625), (0, 1, 2, 3), (0, 1, 2, 3)),
+               mline(610, "405 + 81 + 16 + 3 = 505", 4, GOOD, 40)]),
+               items=[it("s1", "2027 ÷ 5 → 405 (round down)"), it("s2", "÷ 25 → 81"), it("s3", "÷ 125 → 16"), it("s4", "÷ 625 → 3"), it("s5", "405 + 81 + 16 + 3 = 505", "good"),
+                      it("why", "Next power 3125 > 2027 → stop", "note")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ Divide by 5 once → misses the extra 5s in 25, 50, …", "warn"), it("m2", "✗ Count the 2s → there are far more 2s than 5s", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=sheet("YOUR TURN", T16, [*fives16(125, (5, 25, 125), (1, 1, 1), (1, 1, 1)), mline(520, "25 + 5 + 1 = 31", 2, GOOD, 42)]),
+               items=[it("try", "Zeros at the end of 125!?", "bullet"), it("ans1", "÷ 5, 25, 125 → 25, 5, 1"), it("ans2", "31 zeros", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "Zeros = 5s · divide by 5, 25, 125, … · add", "good")])])
+
+video(id="mcs-16", slug="zeros-at-the-end-of-2027-factorial", short=True, pair="mcx-16", title="Zeros at the End of 2027!", tool="Count the fives",
+  topic="how many zeros are at the end of 2027 factorial",
+  blurb="Each zero needs a 2 × 5, and 5s are scarcer. Count them: 2027 ÷ 5 = 405, ÷ 25 = 81, ÷ 125 = 16, ÷ 625 = 3.\n405 + 81 + 16 + 3 = 505 zeros.\n\n",
+  tags=["factorial", "trailing zeros", "number theory"],
+  lines=[("hook", "How many zeros are at the end of two thousand twenty seven factorial?"),
+         ("plan", "Plan: count the fives."),
+         ("s1", "Every zero needs a ten, and every ten needs a five."),
+         ("s2", "Multiples of five give one five each. That's four hundred five."),
+         ("s3", "But multiples of twenty five, one hundred twenty five, and six hundred twenty five give extra fives."),
+         ("pause", "Pause now! How many zeros?"),
+         ("answer", "It's five hundred five! Four hundred five, plus eighty one, plus sixteen, plus three."),
+         ("cta", CTA_S)],
+  scenes=[dict(from_="hook", section="CAN YOU SOLVE IT?", diagram=sheetS("SPRINT · PROBLEM 16", P16, HOOK16),
+               items=[it("hook", "Zeros at the end of 2027!?", "bullet"), it("plan", "Count the fives", "good")]),
+          dict(from_="s1", section="COUNT THE FIVES", pause=True, diagram=sheetS("SPRINT · PROBLEM 16", P16, [mline(220, "10 = 2 × 5", 0, MUTED, 36),
+               *fives16(2027, (5, 25, 125, 625), (1, 2, 2, 2), (1, 4, 4, 4), 310), mline(650, "405 + 81 + 16 + 3 = 505", 4, GOOD, 40)]),
+               items=[it("s1", "Each zero needs a 5"), it("s2", "2027 ÷ 5 → 405"), it("s3", "Extra 5s: ÷ 25, ÷ 125, ÷ 625"), it("pause", "Pause: how many zeros?", "bullet"), it("answer", "505!", "answer")])])
+
+# ---------- 17  square divisors ----------
+def divs(n): return [d for d in range(1, n + 1) if n % d == 0]
+def is_sq(d): return math.isqrt(d) ** 2 == d
+check((sum(1 for d in divs(3600) if is_sq(d)), sum(1 for d in divs(720) if is_sq(d)), len(divs(3600))), (12, 6, 45))
+check((2 ** 4 * 3 ** 2 * 5 ** 2, 2 ** 4 * 3 ** 2 * 5), (3600, 720))
+P17 = ["How many positive divisors of 3600", "are perfect squares?"]
+T17 = ["How many positive divisors of 720", "are perfect squares?"]
+def exps17(rows, show=None, ring=None, y0=360, dy=100):
+    """rows = [(prime, max exponent)]; ring = show index (or per-row tuple) that rings the even exponents and strikes the odd ones."""
+    out = []
+    for r, (b, m) in enumerate(rows):
+        y = y0 + r * dy; rg = ring[r] if isinstance(ring, tuple) else ring
+        out.append(mline(y, f"{b}:", show, INK, 40, 90))
+        for e in range(m + 1):
+            x = 250 + e * 105
+            out.append(circ(x, y, 36, "#ffffff", str(e), stroke=ACC, lw=4, size=32, show=show))
+            if rg is None: continue
+            if e % 2 == 0: out.append(circ(x, y, 46, None, stroke=GOOD, lw=6, show=rg))
+            else: out += [circ(x, y, 36, "#e4e0ea", str(e), stroke=GREY, lw=4, size=32, show=rg)]
+        if rg is not None: out.append(lab(820, y, f"{m // 2 + 1}", 40, GOOD, show=rg))
+    return out
+HOOK17 = [lab(450, 290, "3600 has 45 divisors", 40, MUTED), lab(450, 380, "1, 4, 9, 16, …?", 44, ACC), lab(450, 540, "how many squares?", 56, BAD)]
+
+video(id="mcx-17", slug="square-divisors-halve-the-exponents", title="Square Divisors: Halve the Exponents", short_id="mcs-17", tool="Even exponents",
+  topic="counting perfect-square divisors from the prime factorization (each exponent must be even, including zero)",
+  tags=["number theory", "divisors", "perfect squares", "prime factorization", "exponents", "counting"],
+  lines=[("hook", "The number three thousand six hundred has forty five divisors. How many of them are perfect squares?"),
+         ("hook_2", "Listing all forty five would be slow. The prime factorization makes it quick."),
+         ("q", "How many positive divisors of three thousand six hundred are perfect squares?"),
+         ("strat", "Our tool is even exponents. A number is a perfect square exactly when every prime exponent is even."),
+         ("k1", "First, key idea one. Factor it. Three thousand six hundred is two to the fourth, times three squared, times five squared."),
+         ("k2", "Next, key idea two. Any divisor uses each prime with an exponent from zero up to the exponent in three thousand six hundred."),
+         ("k3", "Then, key idea three. A perfect square has only even exponents. Like thirty six, which is two squared times three squared."),
+         ("s1", "Okay, step one. For the prime two, the even choices are zero, two, and four. That's three choices."),
+         ("s2", "For three, the even choices are zero and two. That's two choices."),
+         ("s3", "And for five, also zero and two. Two more choices."),
+         ("s4", "Next, step two. Multiply the choices. Three times two times two is twelve square divisors."),
+         ("why", "Check a few. One, four, nine, sixteen, twenty five, thirty six, and so on, up to three thousand six hundred itself."),
+         ("m1", "A common mistake: counting all forty five divisors. Only the ones with even exponents are squares."),
+         ("m2", "Another trap: forgetting the exponent zero. Zero is even, and it means leaving that prime out entirely."),
+         ("try", "Now, your turn. How many positive divisors of seven hundred twenty are perfect squares?"),
+         ("pause", PAUSE),
+         ("ans1", "Okay, seven hundred twenty is two to the fourth, times three squared, times five. Five has only the exponent zero."),
+         ("ans2", "So, three times two times one is six square divisors."),
+         ("recap", "Let's recap. Factor the number, count the even exponent choices for each prime, and multiply."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", diagram=sheet("SPRINT · PROBLEM 17", P17, HOOK17),
+               items=[it("hook", "3600 has 45 divisors: how many are squares?", "bullet"), it("hook_2", "Factor it instead of listing", "note"), it("strat", "Tool: even exponents", "good")]),
+          dict(from_="k1", section="KEY IDEA", head="Squares have even exponents", diagram=sheet("SPRINT · PROBLEM 17", P17, [mline(250, "3600 = 2⁴ × 3² × 5²", 0, INK, 44),
+               *exps17([(2, 4), (3, 2), (5, 2)], 1, None), mline(690, "36 = 2² × 3² → square", 2, GOOD, 36)]),
+               items=[it("k1", "3600 = 2⁴ × 3² × 5²", "bullet"), it("k2", "Divisor: each exponent from 0 up to the max", "bullet"), it("k3", "Square ⇔ every exponent even", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="Count the even choices", diagram=sheet("SPRINT · PROBLEM 17", P17, [mline(250, "3600 = 2⁴ × 3² × 5²", None, INK, 44),
+               *exps17([(2, 4), (3, 2), (5, 2)], None, (0, 1, 2)), mline(690, "3 × 2 × 2 = 12", 3, GOOD, 44)]),
+               items=[it("s1", "2: exponents 0, 2, 4 → 3 choices"), it("s2", "3: 0, 2 → 2 choices"), it("s3", "5: 0, 2 → 2 choices"), it("s4", "3 × 2 × 2 = 12", "good"),
+                      it("why", "1, 4, 9, 16, 25, 36, … 3600 ✓", "note")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ All 45 divisors → only even exponents", "warn"), it("m2", "✗ Skip exponent 0 → 0 is even", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=sheet("YOUR TURN", T17, [mline(250, "720 = 2⁴ × 3² × 5", 1, INK, 44),
+               *exps17([(2, 4), (3, 2), (5, 1)], 1, 1), mline(690, "3 × 2 × 1 = 6", 2, GOOD, 44)]),
+               items=[it("try", "Square divisors of 720?", "bullet"), it("ans1", "720 = 2⁴ × 3² × 5 → 5 only gets 0"), it("ans2", "3 × 2 × 1 = 6", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "Factor · count even exponent choices · multiply", "good")])])
+
+video(id="mcs-17", slug="square-divisors-halve-the-exponents", short=True, pair="mcx-17", title="Square Divisors", tool="Even exponents",
+  topic="how many divisors of 3600 are perfect squares",
+  blurb="3600 = 2⁴ × 3² × 5². A square divisor needs even exponents (0 counts):\n2 → 0, 2, 4 (3 choices); 3 → 0, 2; 5 → 0, 2. 3 × 2 × 2 = 12.\n\n",
+  tags=["divisors", "perfect squares", "prime factorization"],
+  lines=[("hook", "How many positive divisors of three thousand six hundred are perfect squares?"),
+         ("plan", "Plan: use even exponents."),
+         ("s1", "First, three thousand six hundred is two to the fourth, times three squared, times five squared."),
+         ("s2", "A square divisor needs every exponent even, and zero counts."),
+         ("s3", "So count the even choices for each prime, then multiply."),
+         ("pause", "Pause now! How many square divisors?"),
+         ("answer", "It's twelve! Three choices for two, and two each for three and five."),
+         ("cta", CTA_S2)],
+  scenes=[dict(from_="hook", section="CAN YOU SOLVE IT?", diagram=sheetS("SPRINT · PROBLEM 17", P17, HOOK17),
+               items=[it("hook", "Square divisors of 3600?", "bullet"), it("plan", "Even exponents", "good")]),
+          dict(from_="s1", section="EVEN EXPONENTS", pause=True, diagram=sheetS("SPRINT · PROBLEM 17", P17, [mline(250, "3600 = 2⁴ × 3² × 5²", 0, INK, 44),
+               *exps17([(2, 4), (3, 2), (5, 2)], 0, 4), mline(690, "3 × 2 × 2 = 12", 4, GOOD, 44)]),
+               items=[it("s1", "3600 = 2⁴ × 3² × 5²"), it("s2", "Square: every exponent even (0 counts)"), it("s3", "Count the choices · multiply"), it("pause", "Pause: how many?", "bullet"),
+                      it("answer", "12!", "answer")])])
+
+# ---------- 18  remainder of 2^100 / 7 ----------
+check((pow(2, 100, 7), pow(3, 100, 7), len(str(2 ** 100))), (2, 4, 31)); check([pow(2, k, 7) for k in range(1, 4)], [2, 4, 1]); check([pow(3, k, 7) for k in range(1, 7)], [3, 2, 6, 4, 5, 1])
+check((divmod(100, 3), divmod(100, 6)), ((33, 1), (16, 4)))
+P18 = ["What is the remainder when 2¹⁰⁰", "is divided by 7?"]
+T18 = ["What is the remainder when 3¹⁰⁰", "is divided by 7?"]
+def cyc18(base, vals, show=None, mark=None, mark_i=0, y=330, x0=160, gap=120):
+    out = []
+    for k, v in enumerate(vals):
+        x = x0 + k * gap
+        out += [lab(x, y - 70, f"{base}{str(k + 1).translate(SUP)}", 28, MUTED, show=show), circ(x, y, 40, "#ffffff", str(v), stroke=ACC, lw=4, size=36, show=show)]
+        if mark is not None and k == mark_i: out.append(circ(x, y, 40, "#fff4cc", str(v), stroke=ACC, lw=4, size=36, show=mark))
+    if mark is not None: out.append(circ(x0 + mark_i * gap, y, 50, None, stroke=GOOD, lw=7, show=mark))
+    out.append(lab(x0 + len(vals) * gap - 30, y, "↺", 44, MUTED, show=show))
+    return out
+HOOK18 = [lab(450, 300, "2¹⁰⁰ = 1,267,650,600,…", 40, MUTED), lab(450, 380, "(31 digits)", 30, MUTED), lab(450, 540, "÷ 7 → remainder ?", 56, BAD)]
+
+video(id="mcx-18", slug="remainder-of-2-to-the-100-divided-by-7", title="Remainder of 2¹⁰⁰ ÷ 7: Find the Cycle", short_id="mcs-18", tool="Find the cycle",
+  topic="remainders of powers repeat in a cycle; using the exponent's remainder to find 2^100 mod 7",
+  tags=["number theory", "remainders", "modular arithmetic", "exponents", "cycles", "powers"],
+  lines=[("hook", "Take two to the hundredth power. It has thirty one digits. Divide it by seven. What's the remainder?"),
+         ("hook_2", "Long division is out of the question. But remainders repeat, just like units digits."),
+         ("q", "What is the remainder when two to the hundredth power is divided by seven?"),
+         ("strat", "Our tool is find the cycle. Remainders of powers repeat, so only the exponent's place in the cycle matters."),
+         ("k1", "First, key idea one. To get the next remainder, double the last one, then take the remainder again."),
+         ("k2", "Next, key idea two. Two, four, eight. And eight divided by seven leaves one. So the remainders go two, four, one."),
+         ("k3", "Then, key idea three. After one, the pattern starts over. The cycle has length three."),
+         ("s1", "Okay, step one. Divide the exponent by the cycle length. One hundred divided by three is thirty three, remainder one."),
+         ("s2", "So two to the hundredth lands on the first spot of the cycle."),
+         ("s3", "Next, step two. The first spot is two. So the remainder is two."),
+         ("why", "Why does this work? Two cubed is eight, which is one more than seven. So every three steps, we're back to one."),
+         ("m1", "A common mistake: giving the exponent's remainder as the answer. A remainder of one points to the first spot, which is two."),
+         ("m2", "Another trap: starting the cycle at two to the zero. Start counting at two to the first."),
+         ("try", "Now, your turn. What is the remainder when three to the hundredth power is divided by seven?"),
+         ("pause", PAUSE),
+         ("ans1", "Okay, powers of three leave three, two, six, four, five, one. That cycle has length six."),
+         ("ans2", "So, one hundred is six times sixteen, plus four. The fourth spot is four."),
+         ("recap", "Let's recap. List remainders until they repeat, divide the exponent by the cycle length, and let the remainder pick the spot."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", diagram=sheet("SPRINT · PROBLEM 18", P18, HOOK18),
+               items=[it("hook", "2¹⁰⁰ has 31 digits: remainder ÷ 7?", "bullet"), it("hook_2", "Remainders repeat", "note"), it("strat", "Tool: find the cycle", "good")]),
+          dict(from_="k1", section="KEY IDEA", head="Remainders cycle", diagram=sheet("SPRINT · PROBLEM 18", P18, [mline(250, "double, then take the remainder", 0, MUTED, 32),
+               *cyc18(2, [2, 4, 1], 1, None, 0, 400), mline(560, "8 = 7 + 1 → back to 1", 1, ACC, 36), mline(640, "cycle length 3", 2, GOOD, 40)]),
+               items=[it("k1", "Next remainder: double, then reduce", "bullet"), it("k2", "2, 4, 8 → 1: remainders 2, 4, 1", "bullet"), it("k3", "Cycle length 3", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="Use the exponent's remainder", diagram=sheet("SPRINT · PROBLEM 18", P18, [*cyc18(2, [2, 4, 1], None, 1, 0, 330),
+               mline(490, "100 = 3 × 33 + 1 → 1st spot", 0, INK, 36), mline(580, "remainder: 2", 2, GOOD, 44)]),
+               items=[it("s1", "100 ÷ 3 = 33 R 1"), it("s2", "→ 1st spot of the cycle"), it("s3", "2¹⁰⁰ ÷ 7 leaves 2", "good"), it("why", "2³ = 8 = 7 + 1 → every 3 steps back to 1", "note")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ Answer 1 (the exponent's remainder) → it picks the spot: 2", "warn"), it("m2", "✗ Start at 2⁰ → start at 2¹", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=sheet("YOUR TURN", T18, [*cyc18(3, [3, 2, 6, 4, 5, 1], 1, 2, 3, 330, 110, 115),
+               mline(490, "100 = 6 × 16 + 4 → 4th spot", 2, INK, 36), mline(580, "remainder: 4", 2, GOOD, 44)]),
+               items=[it("try", "Remainder of 3¹⁰⁰ ÷ 7?", "bullet"), it("ans1", "3, 2, 6, 4, 5, 1 · cycle length 6"), it("ans2", "100 = 6 × 16 + 4 → 4", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "List remainders until they repeat · exponent ÷ cycle length · remainder picks the spot", "good")])])
+
+video(id="mcs-18", slug="remainder-of-2-to-the-100-divided-by-7", short=True, pair="mcx-18", title="Remainder of 2¹⁰⁰ ÷ 7", tool="Find the cycle",
+  topic="the remainder when 2^100 is divided by 7",
+  blurb="Powers of 2 leave remainders 2, 4, 1 when divided by 7, then repeat (cycle length 3).\n100 = 3 × 33 + 1 → 1st spot → remainder 2.\n\n",
+  tags=["remainders", "modular arithmetic", "exponents"],
+  lines=[("hook", "What is the remainder when two to the hundredth power is divided by seven?"),
+         ("plan", "Plan: find the cycle."),
+         ("s1", "Powers of two leave remainders two, four, one, then repeat."),
+         ("s2", "So the cycle has length three."),
+         ("s3", "Then divide the exponent, one hundred, by three, and let the remainder pick the spot."),
+         ("pause", "Pause now! What's the remainder?"),
+         ("answer", "It's two! One hundred leaves a remainder of one, so take the first spot."),
+         ("cta", CTA_S3)],
+  scenes=[dict(from_="hook", section="CAN YOU SOLVE IT?", diagram=sheetS("SPRINT · PROBLEM 18", P18, HOOK18),
+               items=[it("hook", "Remainder of 2¹⁰⁰ ÷ 7?", "bullet"), it("plan", "Find the cycle", "good")]),
+          dict(from_="s1", section="FIND THE CYCLE", pause=True, diagram=sheetS("SPRINT · PROBLEM 18", P18, [*cyc18(2, [2, 4, 1], 0, 4, 0, 330),
+               mline(470, "cycle length 3", 1, ACC, 38), mline(550, "100 ÷ 3 → remainder ?", 2, BAD, 38), mline(640, "R 1 → 1st spot → 2", 4, GOOD, 40)]),
+               items=[it("s1", "Remainders: 2, 4, 1, repeat"), it("s2", "Cycle length 3"), it("s3", "100 ÷ 3 → remainder picks the spot"), it("pause", "Pause: the remainder?", "bullet"),
+                      it("answer", "2!", "answer")])])
+
+# ---------- 19  multiples of 3 or 5 ----------
+check(sum(n for n in range(1, 100) if n % 3 == 0 or n % 5 == 0), 2318); check(sum(n for n in range(1, 101) if n % 4 == 0 or n % 6 == 0), 1684)
+check((3 * 33 * 34 // 2, 5 * 19 * 20 // 2, 15 * 6 * 7 // 2), (1683, 950, 315)); check((4 * 25 * 26 // 2, 6 * 16 * 17 // 2, 12 * 8 * 9 // 2), (1300, 816, 432))
+check(33 * 34 // 2, 561); check(19 * 20 // 2, 190); check(6 * 7 // 2, 21)
+P19 = ["What is the sum of all positive integers less than", "100 that are multiples of 3 or 5?"]
+T19 = ["What is the sum of all integers from 1 to 100", "that are multiples of 4 or 6?"]
+def venn19(la, lb, va, vb, vab, show=None, sa=None, sb=None, sab=None, y=440):
+    return [circ(330, y, 180, "rgba(74,127,224,.18)", stroke=BLUE, lw=4, show=show), circ(570, y, 180, "rgba(224,90,79,.18)", stroke=RED, lw=4, show=show),
+            lab(250, y - 205, la, 26, BLUE, show=show), lab(650, y - 205, lb, 26, RED, show=show),
+            lab(240, y, va, 36, BLUE, show=sa), lab(660, y, vb, 36, RED, show=sb), lab(450, y, vab, 30, ACC, show=sab)]
+HOOK19 = [lab(450, 290, "3 + 5 + 6 + 9 + 10 + 12 + 15 + …", 38, INK), lab(450, 380, "… + 99", 38, INK), lab(450, 540, "total = ?", 64, BAD)]
+
+video(id="mcx-19", slug="multiples-of-3-or-5-dont-count-twice", title="Multiples of 3 or 5: Don't Count Twice", short_id="mcs-19", tool="Inclusion-exclusion",
+  topic="summing multiples with the formula 1 + 2 + … + n = n(n + 1)/2 and inclusion-exclusion to remove the double-counted multiples of 15",
+  tags=["number theory", "inclusion-exclusion", "arithmetic series", "sum of multiples", "counting", "series"],
+  lines=[("hook", "Add up every number below one hundred that's a multiple of three or five. What's the total?"),
+         ("hook_2", "Adding them one by one invites mistakes. There's a cleaner way, with one twist."),
+         ("q", "What is the sum of all positive integers less than one hundred that are multiples of three or five?"),
+         ("strat", "Our tool is inclusion exclusion. Add both lists, then subtract what got counted twice."),
+         ("k1", "First, key idea one. The sum of one through n is n times n plus one, over two."),
+         ("k2", "Next, key idea two. Multiples of three are three times one, three times two, and so on. So factor out the three."),
+         ("k3", "Then, key idea three. Multiples of fifteen are in both lists. They get added twice, so subtract them once."),
+         ("s1", "Okay, step one. The multiples of three below one hundred go up to ninety nine, which is three times thirty three."),
+         ("s2", "The sum one through thirty three is five hundred sixty one. Times three, that's one thousand six hundred eighty three."),
+         ("s3", "Next, step two. Multiples of five go up to ninety five. Five times one hundred ninety is nine hundred fifty."),
+         ("s4", "Then, step three. Multiples of fifteen go up to ninety. Fifteen times twenty one is three hundred fifteen."),
+         ("s5", "So the total is one thousand six hundred eighty three, plus nine hundred fifty, minus three hundred fifteen. That's two thousand three hundred eighteen."),
+         ("why", "Why subtract? Numbers like fifteen and thirty are multiples of both, so they showed up in both lists."),
+         ("m1", "A common mistake: including one hundred. The problem says less than one hundred, so stop at ninety nine and ninety five."),
+         ("m2", "Another trap: subtracting the overlap twice. It was counted twice, so remove it once."),
+         ("try", "Now, your turn. Find the sum of the multiples of four or six from one to one hundred."),
+         ("pause", PAUSE),
+         ("ans1", "Okay, fours sum to one thousand three hundred. Sixes sum to eight hundred sixteen. The overlap is multiples of twelve, four hundred thirty two."),
+         ("ans2", "So, one thousand three hundred plus eight hundred sixteen, minus four hundred thirty two, is one thousand six hundred eighty four."),
+         ("recap", "Let's recap. Sum each list by factoring out the multiple, add the lists, and subtract the overlap once."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", diagram=sheet("SPRINT · PROBLEM 19", P19, HOOK19),
+               items=[it("hook", "Sum of multiples of 3 or 5 below 100?", "bullet"), it("hook_2", "Cleaner than adding one by one", "note"), it("strat", "Tool: inclusion-exclusion", "good")]),
+          dict(from_="k1", section="KEY IDEA", head="Factor out, then add", diagram=sheet("SPRINT · PROBLEM 19", P19, [mline(260, "1 + 2 + … + n = n(n + 1) ÷ 2", 0, INK, 38),
+               mline(350, "3 + 6 + … + 99 = 3 × (1 + … + 33)", 1, ACC, 34), mline(450, "15, 30, 45, … are in both lists", 2, BAD, 34)]),
+               items=[it("k1", "1 + … + n = n(n + 1) ÷ 2", "bullet"), it("k2", "Factor out the 3", "bullet"), it("k3", "Multiples of 15: counted twice → subtract once", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="Add both, subtract the overlap", diagram=sheet("SPRINT · PROBLEM 19", P19, [*venn19("multiples of 3", "multiples of 5", "1683", "950", "315", None, 1, 2, 3),
+               mline(700, "1683 + 950 − 315 = 2318", 4, GOOD, 40)]),
+               items=[it("s1", "Multiples of 3: up to 99 = 3 × 33"), it("s2", "3 × 561 = 1683"), it("s3", "Multiples of 5: 5 × 190 = 950"), it("s4", "Multiples of 15: 15 × 21 = 315"),
+                      it("s5", "1683 + 950 − 315 = 2318", "good"), it("why", "15, 30, … were in both lists", "note")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ Include 100 → less than 100: stop at 99 and 95", "warn"), it("m2", "✗ Subtract the overlap twice → once", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=sheet("YOUR TURN", T19, [*venn19("multiples of 4", "multiples of 6", "1300", "816", "432", None, 1, 1, 1),
+               mline(700, "1300 + 816 − 432 = 1684", 2, GOOD, 40)]),
+               items=[it("try", "Sum of multiples of 4 or 6, from 1 to 100?", "bullet"), it("ans1", "4s: 1300 · 6s: 816 · overlap (12s): 432"), it("ans2", "1684", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "Factor out · sum each list · add · subtract the overlap once", "good")])])
+
+video(id="mcs-19", slug="multiples-of-3-or-5-dont-count-twice", short=True, pair="mcx-19", title="Multiples of 3 or 5", tool="Inclusion-exclusion",
+  topic="the sum of all positive integers below 100 that are multiples of 3 or 5",
+  blurb="Multiples of 3: 3 × (1 + … + 33) = 1683. Multiples of 5: 5 × (1 + … + 19) = 950.\nMultiples of 15 were counted twice: 15 × (1 + … + 6) = 315. 1683 + 950 − 315 = 2318.\n\n",
+  tags=["inclusion-exclusion", "arithmetic series", "number theory"],
+  lines=[("hook", "What's the sum of all positive integers below one hundred that are multiples of three or five?"),
+         ("plan", "Plan: inclusion exclusion."),
+         ("s1", "Multiples of three add to one thousand six hundred eighty three."),
+         ("s2", "Multiples of five add to nine hundred fifty."),
+         ("s3", "But multiples of fifteen were counted twice. So find their sum and subtract it."),
+         ("pause", "Pause now! What's the total?"),
+         ("answer", "It's two thousand three hundred eighteen! The fifteens add to three hundred fifteen."),
+         ("cta", CTA_S)],
+  scenes=[dict(from_="hook", section="CAN YOU SOLVE IT?", diagram=sheetS("SPRINT · PROBLEM 19", P19, HOOK19),
+               items=[it("hook", "Multiples of 3 or 5 below 100: sum?", "bullet"), it("plan", "Inclusion-exclusion", "good")]),
+          dict(from_="s1", section="DON'T COUNT TWICE", pause=True, diagram=sheetS("SPRINT · PROBLEM 19", P19, [*venn19("multiples of 3", "multiples of 5", "1683", "950", "?", None, 0, 1, 2),
+               mline(700, "1683 + 950 − 315 = 2318", 4, GOOD, 40)]),
+               items=[it("s1", "3s: 1683"), it("s2", "5s: 950"), it("s3", "15s counted twice → subtract"), it("pause", "Pause: the total?", "bullet"), it("answer", "2318!", "answer")])])
+
+# ---------- 20  product is 16 times the sum ----------
+def consec(k): return [n for n in range(1, 200) if n * (n + 1) * (n + 2) == k * 3 * (n + 1)]
+check((consec(16), consec(8)), ([6], [4])); check((6 + 7 + 8, 4 + 5 + 6, 6 * 7 * 8, 16 * 21), (21, 15, 336, 336))
+P20 = ["The product of three consecutive positive", "integers is 16 times their sum.", "What is their sum?"]
+T20 = ["The product of three consecutive positive", "integers is 8 times their sum. What is their sum?"]
+HOOK20 = [lab(450, 300, "□ × □ × □ = 16 × (□ + □ + □)", 40, INK), lab(450, 400, "three in a row", 32, MUTED), lab(450, 560, "sum = ?", 64, BAD)]
+
+video(id="mcx-20", slug="three-in-a-row-product-is-16-times-the-sum", title="Three in a Row: Product Is 16 Times the Sum", short_id="mcs-20", tool="Factor and cancel",
+  topic="consecutive integers algebra: writing the sum as 3(n + 1) and cancelling the common factor",
+  tags=["algebra", "consecutive integers", "factoring", "equations", "word problems", "number theory"],
+  lines=[("hook", "Pick three numbers in a row. Their product is sixteen times their sum. What's the sum?"),
+         ("hook_2", "Guessing might work eventually. But a little algebra gets there in three lines."),
+         ("q", "The product of three consecutive positive integers is sixteen times their sum. What is their sum?"),
+         ("strat", "Our tool is factor and cancel. Write the sum in factored form, and a common factor cancels."),
+         ("k1", "First, key idea one. Call the numbers n, n plus one, and n plus two."),
+         ("k2", "Next, key idea two. Their sum is three n plus three, which factors as three times n plus one."),
+         ("k3", "Then, key idea three. The middle number appears on both sides, so we can divide it out."),
+         ("s1", "Okay, step one. The product is n times n plus one times n plus two. That equals sixteen times three times n plus one."),
+         ("s2", "Next, step two. Cancel n plus one from both sides. Now n times n plus two equals forty eight."),
+         ("s3", "Since six times eight is forty eight, n is six. The numbers are six, seven, and eight."),
+         ("s4", "Then, step three. Their sum is six plus seven plus eight, which is twenty one."),
+         ("why", "Check it. Six times seven times eight is three hundred thirty six, and sixteen times twenty one is also three hundred thirty six."),
+         ("m1", "A common mistake: answering six. The question asks for the sum, not the smallest number."),
+         ("m2", "Another trap: expanding everything into a cubic. Cancel the common factor first, and it stays simple."),
+         ("try", "Now, your turn. Three consecutive positive integers have a product equal to eight times their sum. What's their sum?"),
+         ("pause", PAUSE),
+         ("ans1", "Okay, cancel n plus one again. Now n times n plus two is twenty four, so n is four."),
+         ("ans2", "So, the numbers are four, five, and six, and their sum is fifteen."),
+         ("recap", "Let's recap. Name the numbers, factor the sum, cancel what's shared, and answer the question that was asked."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", diagram=sheet("SPRINT · PROBLEM 20", P20, HOOK20),
+               items=[it("hook", "Product = 16 × sum: what's the sum?", "bullet"), it("hook_2", "Three lines of algebra", "note"), it("strat", "Tool: factor and cancel", "good")]),
+          dict(from_="k1", section="KEY IDEA", head="Factor the sum", diagram=sheet("SPRINT · PROBLEM 20", P20, [mline(270, "n, n + 1, n + 2", 0, INK, 44),
+               mline(370, "sum = 3n + 3 = 3(n + 1)", 1, ACC, 40), mline(470, "(n + 1) on both sides → cancel", 2, GOOD, 36)]),
+               items=[it("k1", "n, n + 1, n + 2", "bullet"), it("k2", "Sum = 3(n + 1)", "bullet"), it("k3", "Cancel the shared n + 1", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="Cancel, then solve", diagram=sheet("SPRINT · PROBLEM 20", P20, [mline(250, "n(n + 1)(n + 2) = 16 × 3(n + 1)", 0, INK, 34),
+               mline(340, "÷ (n + 1):  n(n + 2) = 48", 1, ACC, 38), mline(430, "6 × 8 = 48 → n = 6", 2, INK, 38), mline(510, "6, 7, 8", 2, MUTED, 40), mline(610, "sum = 21", 3, GOOD, 48)]),
+               items=[it("s1", "n(n + 1)(n + 2) = 48(n + 1)"), it("s2", "Cancel → n(n + 2) = 48"), it("s3", "n = 6 → 6, 7, 8"), it("s4", "Sum = 21", "good"), it("why", "6 × 7 × 8 = 336 = 16 × 21 ✓", "note")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ Answer 6 → the question asks for the sum", "warn"), it("m2", "✗ Expand into a cubic → cancel first", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=sheet("YOUR TURN", T20, [mline(270, "n(n + 2) = 24", 1, ACC, 42), mline(360, "n = 4 → 4, 5, 6", 1, INK, 40), mline(470, "sum = 15", 2, GOOD, 48)]),
+               items=[it("try", "Product = 8 × sum: the sum?", "bullet"), it("ans1", "n(n + 2) = 24 → n = 4"), it("ans2", "4 + 5 + 6 = 15", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "Name the numbers · sum = 3(n + 1) · cancel · answer what's asked", "good")])])
+
+video(id="mcs-20", slug="three-in-a-row-product-is-16-times-the-sum", short=True, pair="mcx-20", title="Three in a Row", tool="Factor and cancel",
+  topic="three consecutive integers whose product is 16 times their sum",
+  blurb="Call them n, n + 1, n + 2. The sum is 3(n + 1), so n(n + 1)(n + 2) = 48(n + 1).\nCancel: n(n + 2) = 48, n = 6. The numbers are 6, 7, 8 and the sum is 21.\n\n",
+  tags=["algebra", "consecutive integers", "factoring"],
+  lines=[("hook", "The product of three consecutive positive integers is sixteen times their sum. What's their sum?"),
+         ("plan", "Plan: factor and cancel."),
+         ("s1", "Call them n, n plus one, and n plus two. Their sum is three times n plus one."),
+         ("s2", "So the product equals forty eight times n plus one."),
+         ("s3", "Cancel n plus one from both sides, and solve for n."),
+         ("pause", "Pause now! What's the sum?"),
+         ("answer", "It's twenty one! n times n plus two is forty eight, so the numbers are six, seven, and eight."),
+         ("cta", CTA_S2)],
+  scenes=[dict(from_="hook", section="CAN YOU SOLVE IT?", diagram=sheetS("SPRINT · PROBLEM 20", P20, HOOK20),
+               items=[it("hook", "Product = 16 × sum: the sum?", "bullet"), it("plan", "Factor and cancel", "good")]),
+          dict(from_="s1", section="FACTOR AND CANCEL", pause=True, diagram=sheetS("SPRINT · PROBLEM 20", P20, [mline(240, "n, n + 1, n + 2", 0, INK, 40),
+               mline(320, "sum = 3(n + 1)", 0, ACC, 38), mline(400, "product = 48(n + 1)", 1, INK, 38), mline(480, "n(n + 2) = ?", 2, BAD, 38),
+               mline(570, "n(n + 2) = 48 → n = 6", 4, INK, 36), mline(650, "6 + 7 + 8 = 21", 4, GOOD, 44)]),
+               items=[it("s1", "Sum = 3(n + 1)"), it("s2", "Product = 48(n + 1)"), it("s3", "Cancel (n + 1), solve"), it("pause", "Pause: the sum?", "bullet"), it("answer", "21!", "answer")])])
 
 # ---------- writer ----------
 HEAD_P = HEAD.replace("aspect-ratio: 16 / 9", "aspect-ratio: 9 / 16").replace('width="1920" height="1080"', 'width="1080" height="1920"') \

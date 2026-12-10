@@ -1,0 +1,97 @@
+{
+ "title": "Climbing Digits: Strictly Increasing Numbers",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Some numbers climb, like one four seven. Each digit is bigger than the one before. How many three digit numbers climb like that?"
+  },
+  {
+   "id": "hook_2",
+   "text": "Listing them all would take a while. With the right tool, you never write a single list."
+  },
+  {
+   "id": "q",
+   "text": "How many three digit numbers have strictly increasing digits? For example, one four seven."
+  },
+  {
+   "id": "strat",
+   "text": "Our tool is choose, then order. First choose which digits to use. Then count how many ways they can be ordered."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key idea one. Zero can't be used. In a climbing number it would have to come first, and a number can't start with zero."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key idea two. Any three different digits can be put in increasing order in exactly one way."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key idea three. So counting the numbers is the same as counting the ways to choose three digits."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. We choose three digits from one through nine. That's nine digits to choose from."
+  },
+  {
+   "id": "s2",
+   "text": "If order mattered, there would be nine times eight times seven choices. That's five hundred four."
+  },
+  {
+   "id": "s3",
+   "text": "But each group of three gets counted six times, once for every order."
+  },
+  {
+   "id": "s4",
+   "text": "Now, step two. Divide by six. Five hundred and four, divided by six, is eighty four."
+  },
+  {
+   "id": "s5",
+   "text": "So there are eighty four three digit numbers with strictly increasing digits."
+  },
+  {
+   "id": "why",
+   "text": "Check a small case. From one, two, three, four, choose three. That's four groups, and four climbing numbers. It matches."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: stopping at nine times eight times seven. That counts every order, but only one order climbs."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: including zero. A number like zero one two isn't a three digit number."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. How many three digit numbers have strictly decreasing digits, like seven three zero?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Now, zero is allowed this time, because it can only go last. So choose three digits from all ten."
+  },
+  {
+   "id": "ans2",
+   "text": "So, ten times nine times eight, divided by six, is one hundred twenty."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap. When only one order works, just choose the digits. Count ordered choices, then divide by the number of orders."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Algebra Arcade. The link is in the description!"
+  }
+ ]
+}

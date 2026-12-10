@@ -1,0 +1,17 @@
+{
+  "title": "Grid Paths with a Puddle | MATHCOUNTS-style Sprint Problem #Shorts",
+  "description": "Competition math (MATHCOUNTS-style Sprint Round practice, grades 6 to 8).\nThe problem: corner-to-corner paths on a 4 × 4 grid that avoid the center point. Tool: count the opposite, then multiply.\n\nEvery path is 4 rights and 4 ups: choose 4 of 8 moves = 70 paths.\nThrough the center: 6 ways in × 6 ways out = 36. 70 − 36 = 34.\n\nFull step-by-step tutorial on the channel: \"Grid Paths with a Puddle\"\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nOriginal practice problem. Not affiliated with or endorsed by the MATHCOUNTS Foundation.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#MATHCOUNTS #CompetitionMath #MathShorts #Shorts",
+  "tags": [
+    "counting",
+    "lattice paths",
+    "combinations",
+    "competition math",
+    "MATHCOUNTS style",
+    "Sprint Round",
+    "middle school math",
+    "math problem",
+    "Shorts"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

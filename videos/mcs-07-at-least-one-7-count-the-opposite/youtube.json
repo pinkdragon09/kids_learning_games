@@ -1,0 +1,17 @@
+{
+  "title": "At Least One 7 | MATHCOUNTS-style Sprint Problem #Shorts",
+  "description": "Competition math (MATHCOUNTS-style Sprint Round practice, grades 6 to 8).\nThe problem: how many 4-digit numbers have at least one digit 7. Tool: count the opposite.\n\nAll 4-digit numbers: 9000. With no 7: 8 × 9 × 9 × 9 = 5832 (the first digit can't be 0 or 7).\n9000 − 5832 = 3168.\n\nFull step-by-step tutorial on the channel: \"At Least One 7: Count the Opposite\"\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nOriginal practice problem. Not affiliated with or endorsed by the MATHCOUNTS Foundation.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#MATHCOUNTS #CompetitionMath #MathShorts #Shorts",
+  "tags": [
+    "counting",
+    "complementary counting",
+    "digits",
+    "competition math",
+    "MATHCOUNTS style",
+    "Sprint Round",
+    "middle school math",
+    "math problem",
+    "Shorts"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

@@ -1,0 +1,41 @@
+{
+ "title": "Grid Paths with a Puddle",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Corner to corner on a four by four grid, moving only right or up. How many paths avoid the puddle in the center?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: count all paths, then subtract the wet ones."
+  },
+  {
+   "id": "s1",
+   "text": "Every path is four rights and four ups. Choosing four of eight moves gives seventy paths."
+  },
+  {
+   "id": "s2",
+   "text": "So count the wet paths. Each one goes into the center, then back out."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! How many paths stay dry?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "It's thirty four! Six ways in, times six ways out, is thirty six wet paths."
+  },
+  {
+   "id": "cta",
+   "text": "Watch the full tutorial on our channel to see every step. And practice free in Algebra Arcade, linked below!"
+  }
+ ]
+}

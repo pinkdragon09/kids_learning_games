@@ -1,0 +1,67 @@
+1
+00:00:00,600 --> 00:00:02,240
+A drawer has four red socks and
+
+2
+00:00:02,240 --> 00:00:03,020
+six blue socks.
+
+3
+00:00:03,360 --> 00:00:04,280
+Grab two in the dark.
+
+4
+00:00:04,460 --> 00:00:05,300
+What's the chance they match?
+
+5
+00:00:06,035 --> 00:00:07,655
+Plan: count pairs.
+
+6
+00:00:08,446 --> 00:00:10,475
+All pairs: ten times nine over two,
+
+7
+00:00:10,475 --> 00:00:11,659
+which is forty five.
+
+8
+00:00:12,109 --> 00:00:13,309
+So count the matching pairs:
+
+9
+00:00:13,529 --> 00:00:14,729
+both red, or both blue.
+
+10
+00:00:15,409 --> 00:00:16,089
+Pause now!
+
+11
+00:00:16,389 --> 00:00:17,689
+What's the probability, simplified?
+
+12
+00:00:22,189 --> 00:00:23,586
+It's seven out of fifteen!
+
+13
+00:00:23,586 --> 00:00:25,552
+Six red pairs plus fifteen blue pairs
+
+14
+00:00:25,552 --> 00:00:27,311
+is twenty one, out of forty five.
+
+15
+00:00:27,761 --> 00:00:29,161
+The full tutorial, with a new problem
+
+16
+00:00:29,161 --> 00:00:30,381
+to try, is on our channel.
+
+17
+00:00:30,781 --> 00:00:32,361
+Algebra Arcade is linked in the description!

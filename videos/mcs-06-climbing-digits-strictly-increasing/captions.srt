@@ -1,0 +1,79 @@
+1
+00:00:00,600 --> 00:00:01,387
+Here's a puzzle.
+
+2
+00:00:01,387 --> 00:00:03,377
+How many three digit numbers have strictly
+
+3
+00:00:03,377 --> 00:00:05,229
+increasing digits, like one four seven?
+
+4
+00:00:05,679 --> 00:00:06,799
+Plan: choose the digits,
+
+5
+00:00:07,079 --> 00:00:07,639
+then order them.
+
+6
+00:00:08,244 --> 00:00:09,404
+Zero can't be used,
+
+7
+00:00:09,404 --> 00:00:10,904
+because it would have to come first.
+
+8
+00:00:11,682 --> 00:00:13,622
+So choose three digits from one through nine.
+
+9
+00:00:14,303 --> 00:00:15,883
+Each group of three climbs in exactly
+
+10
+00:00:15,883 --> 00:00:16,623
+one order.
+
+11
+00:00:17,338 --> 00:00:18,377
+So count the groups.
+
+12
+00:00:18,618 --> 00:00:19,758
+Nine times eight times seven,
+
+13
+00:00:19,758 --> 00:00:20,838
+divided by six.
+
+14
+00:00:21,639 --> 00:00:22,239
+Pause now!
+
+15
+00:00:22,499 --> 00:00:23,239
+How many numbers?
+
+16
+00:00:27,564 --> 00:00:28,649
+It's eighty four!
+
+17
+00:00:28,649 --> 00:00:30,699
+Five hundred four divided by six.
+
+18
+00:00:31,149 --> 00:00:32,489
+Want the full step by step tutorial?
+
+19
+00:00:32,889 --> 00:00:33,769
+It's on our channel,
+
+20
+00:00:33,769 --> 00:00:35,849
+and Algebra Arcade is linked in the description!

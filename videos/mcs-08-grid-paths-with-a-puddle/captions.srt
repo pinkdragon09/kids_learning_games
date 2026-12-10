@@ -1,0 +1,83 @@
+1
+00:00:00,600 --> 00:00:02,014
+Corner to corner on a four by
+
+2
+00:00:02,014 --> 00:00:03,710
+four grid, moving only right or up.
+
+3
+00:00:03,710 --> 00:00:05,360
+How many paths avoid the puddle in
+
+4
+00:00:05,360 --> 00:00:05,925
+the center?
+
+5
+00:00:06,375 --> 00:00:07,935
+Plan: count all paths,
+
+6
+00:00:08,315 --> 00:00:09,575
+then subtract the wet ones.
+
+7
+00:00:10,349 --> 00:00:11,969
+Every path is four rights and four
+
+8
+00:00:11,969 --> 00:00:14,009
+ups. Choosing four of eight moves gives
+
+9
+00:00:14,009 --> 00:00:14,649
+seventy paths.
+
+10
+00:00:15,457 --> 00:00:16,657
+So count the wet paths.
+
+11
+00:00:16,837 --> 00:00:17,917
+Each one goes into the center,
+
+12
+00:00:18,217 --> 00:00:18,737
+then back out.
+
+13
+00:00:19,355 --> 00:00:19,855
+Pause now!
+
+14
+00:00:20,195 --> 00:00:21,475
+How many paths stay dry?
+
+15
+00:00:25,745 --> 00:00:26,907
+It's thirty four!
+
+16
+00:00:26,907 --> 00:00:29,037
+Six ways in, times six ways out,
+
+17
+00:00:29,037 --> 00:00:30,650
+is thirty six wet paths.
+
+18
+00:00:31,100 --> 00:00:32,740
+Watch the full tutorial on our channel
+
+19
+00:00:32,740 --> 00:00:33,580
+to see every step.
+
+20
+00:00:33,840 --> 00:00:35,580
+And practice free in Algebra Arcade,
+
+21
+00:00:35,700 --> 00:00:36,080
+linked below!

@@ -1,0 +1,17 @@
+{
+  "title": "Matching Socks in the Dark | MATHCOUNTS-style Sprint Problem #Shorts",
+  "description": "Competition math (MATHCOUNTS-style Sprint Round practice, grades 6 to 8).\nThe problem: the probability that two socks drawn from 4 red and 6 blue match. Tool: count pairs.\n\nRed pairs: 4 × 3 ÷ 2 = 6. Blue pairs: 6 × 5 ÷ 2 = 15. All pairs: 10 × 9 ÷ 2 = 45.\n(6 + 15) ÷ 45 = 21/45 = 7/15.\n\nFull step-by-step tutorial on the channel: \"Matching Socks in the Dark\"\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nOriginal practice problem. Not affiliated with or endorsed by the MATHCOUNTS Foundation.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#MATHCOUNTS #CompetitionMath #MathShorts #Shorts",
+  "tags": [
+    "probability",
+    "combinations",
+    "socks problem",
+    "competition math",
+    "MATHCOUNTS style",
+    "Sprint Round",
+    "middle school math",
+    "math problem",
+    "Shorts"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

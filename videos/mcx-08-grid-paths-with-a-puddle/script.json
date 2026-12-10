@@ -1,0 +1,97 @@
+{
+ "title": "Grid Paths with a Puddle",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "You walk from one corner of a city grid to the opposite corner, only moving right or up. But there's a puddle in the middle."
+  },
+  {
+   "id": "hook_2",
+   "text": "How many paths avoid the puddle? Drawing them all would be a nightmare."
+  },
+  {
+   "id": "q",
+   "text": "On a four by four grid of blocks, how many shortest paths from corner to corner avoid the center point?"
+  },
+  {
+   "id": "strat",
+   "text": "Our tool is count the opposite, then multiply. Count all paths, then subtract the paths that hit the puddle."
+  },
+  {
+   "id": "k1",
+   "text": "First, key idea one. Every shortest path uses four rights and four ups, in some order. That's eight moves."
+  },
+  {
+   "id": "k2",
+   "text": "Next, key idea two. So a path is just a choice of which four of the eight moves go right."
+  },
+  {
+   "id": "k3",
+   "text": "Then, key idea three. To pass through a point, multiply the ways to reach it by the ways to leave it."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Choose four of eight moves. Eight times seven times six times five, divided by twenty four, is seventy."
+  },
+  {
+   "id": "s2",
+   "text": "Next, step two. To reach the center, you need two rights and two ups. That's six ways."
+  },
+  {
+   "id": "s3",
+   "text": "And from the center to the corner, there are six more ways. So six times six is thirty six paths through the puddle."
+  },
+  {
+   "id": "s4",
+   "text": "Then, step three. Seventy minus thirty six is thirty four paths that stay dry."
+  },
+  {
+   "id": "why",
+   "text": "Check it another way. Write the number of paths at each point, adding from below and left, with zero at the puddle."
+  },
+  {
+   "id": "s5",
+   "text": "The top corner gets thirty four. Both methods agree."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: adding the two halves instead of multiplying. Each first half pairs with every second half."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: subtracting just one path through the puddle. Every path through it must go, all thirty six."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. On a three by three grid, how many paths avoid the point one block right and one block up from the start?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, all paths choose three of six moves, twenty ways. Through that point, two ways in, times six ways out, is twelve."
+  },
+  {
+   "id": "ans2",
+   "text": "So, twenty minus twelve leaves eight paths."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. Count all paths by choosing moves. Multiply in and out to count paths through the bad point, then subtract."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Algebra Arcade. The link is in the description!"
+  }
+ ]
+}

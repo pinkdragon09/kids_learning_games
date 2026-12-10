@@ -1,0 +1,17 @@
+{
+  "title": "Two Dice, a Prime Sum | MATHCOUNTS-style Sprint Problem #Shorts",
+  "description": "Competition math (MATHCOUNTS-style Sprint Round practice, grades 6 to 8).\nThe problem: the probability that the sum of two dice is prime. Tool: make a 6×6 table.\n\n36 equally likely rolls. Prime sums: 2, 3, 5, 7, 11, which happen 1 + 2 + 4 + 6 + 2 = 15 ways.\n15/36 = 5/12. (9 is not prime!)\n\nFull step-by-step tutorial on the channel: \"Two Dice, a Prime Sum\"\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nOriginal practice problem. Not affiliated with or endorsed by the MATHCOUNTS Foundation.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#MATHCOUNTS #CompetitionMath #MathShorts #Shorts",
+  "tags": [
+    "probability",
+    "dice",
+    "prime numbers",
+    "competition math",
+    "MATHCOUNTS style",
+    "Sprint Round",
+    "middle school math",
+    "math problem",
+    "Shorts"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

@@ -1,0 +1,45 @@
+{
+ "title": "Two Dice, a Prime Sum",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Roll two dice and add. What's the probability the sum is prime?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: make a six by six table."
+  },
+  {
+   "id": "s1",
+   "text": "There are thirty six equally likely rolls."
+  },
+  {
+   "id": "s2",
+   "text": "The prime sums are two, three, five, seven, and eleven."
+  },
+  {
+   "id": "s3",
+   "text": "So count the cells with a prime sum."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! What's the probability?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "It's five out of twelve! Fifteen of the thirty six cells have a prime sum."
+  },
+  {
+   "id": "cta",
+   "text": "Want the full step by step tutorial? It's on our channel, and Algebra Arcade is linked in the description!"
+  }
+ ]
+}

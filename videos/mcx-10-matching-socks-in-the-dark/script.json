@@ -1,0 +1,97 @@
+{
+ "title": "Matching Socks in the Dark",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "It's dark, and you grab two socks from a drawer. What are the chances they match?"
+  },
+  {
+   "id": "hook_2",
+   "text": "The drawer has four red socks and six blue socks. Let's count our way to the answer."
+  },
+  {
+   "id": "q",
+   "text": "A drawer holds four red and six blue socks. Two are drawn at random. What's the probability they're the same color?"
+  },
+  {
+   "id": "strat",
+   "text": "Our tool is count pairs. Count the matching pairs, count all possible pairs, and divide."
+  },
+  {
+   "id": "k1",
+   "text": "First, key idea one. The order you grab the socks doesn't matter. A pair is just a group of two."
+  },
+  {
+   "id": "k2",
+   "text": "Next, key idea two. To count pairs from a group, multiply the size by one less, then divide by two."
+  },
+  {
+   "id": "k3",
+   "text": "Then, key idea three. Matching means both red or both blue. Add those two counts."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Red pairs: four times three, divided by two, is six."
+  },
+  {
+   "id": "s2",
+   "text": "Blue pairs: six times five, divided by two, is fifteen."
+  },
+  {
+   "id": "s3",
+   "text": "So there are twenty one matching pairs."
+  },
+  {
+   "id": "s4",
+   "text": "Next, step two. All pairs: ten times nine, divided by two, is forty five."
+  },
+  {
+   "id": "s5",
+   "text": "Then, step three. Twenty one out of forty five simplifies to seven out of fifteen."
+  },
+  {
+   "id": "why",
+   "text": "Check it another way. Both red has probability two fifteenths, and both blue has one third. Together, seven fifteenths."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: forgetting that the first sock is gone. The second draw has only nine socks left."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: counting ordered pairs on top but unordered pairs on the bottom. Use the same kind for both."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A drawer holds three red and five blue socks. Draw two. What's the probability they match?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, red pairs are three, and blue pairs are ten. That's thirteen matching pairs."
+  },
+  {
+   "id": "ans2",
+   "text": "All pairs: eight times seven over two, twenty eight. So the probability is thirteen out of twenty eight."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. Count the matching pairs, count all pairs, and divide. Then simplify."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Algebra Arcade. The link is in the description!"
+  }
+ ]
+}

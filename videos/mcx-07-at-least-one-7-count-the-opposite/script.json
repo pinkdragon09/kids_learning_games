@@ -1,0 +1,97 @@
+{
+ "title": "At Least One 7: Count the Opposite",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "How many four digit numbers have at least one seven in them? Counting them directly is a mess."
+  },
+  {
+   "id": "hook_2",
+   "text": "You'd need one seven, two sevens, three sevens, in every spot. There's a much faster way."
+  },
+  {
+   "id": "q",
+   "text": "How many four digit numbers have at least one digit equal to seven?"
+  },
+  {
+   "id": "strat",
+   "text": "Our tool is count the opposite. Count the numbers with no seven at all, then subtract from the total."
+  },
+  {
+   "id": "k1",
+   "text": "First, key idea one. At least one is the opposite of none. Together they make up every number."
+  },
+  {
+   "id": "k2",
+   "text": "Next, key idea two. There are nine thousand numbers with four digits, from one thousand to nine thousand nine hundred ninety nine."
+  },
+  {
+   "id": "k3",
+   "text": "Then, key idea three. Counting numbers with no seven is easy. Just count the choices for each digit."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. The first digit can't be zero or seven. That leaves eight choices."
+  },
+  {
+   "id": "s2",
+   "text": "Each of the other three digits can be anything but seven. That's nine choices each."
+  },
+  {
+   "id": "s3",
+   "text": "Next, step two. Eight times nine times nine times nine is five thousand eight hundred thirty two numbers with no seven."
+  },
+  {
+   "id": "s4",
+   "text": "Then, step three. Subtract from the total. Nine thousand minus five thousand eight hundred thirty two."
+  },
+  {
+   "id": "s5",
+   "text": "That's three thousand one hundred sixty eight numbers with at least one seven."
+  },
+  {
+   "id": "why",
+   "text": "Why subtract? Every four digit number either has a seven or doesn't. So the two counts add up to nine thousand."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: giving the first digit nine choices. It can't be zero or seven, so only eight digits are left."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: counting one seven in each spot and adding. Numbers with two sevens get counted twice."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. How many three digit numbers have at least one digit equal to five?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, there are nine hundred numbers with three digits. With no five, it's eight times nine times nine, six hundred forty eight."
+  },
+  {
+   "id": "ans2",
+   "text": "So, nine hundred minus six hundred forty eight is two hundred fifty two."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. For at least one, count the opposite. Count the numbers with none, then subtract from the total."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Algebra Arcade. The link is in the description!"
+  }
+ ]
+}

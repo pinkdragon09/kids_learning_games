@@ -1,0 +1,279 @@
+1
+00:00:00,600 --> 00:00:02,393
+Some numbers climb, like one four seven.
+
+2
+00:00:02,393 --> 00:00:03,879
+Each digit is bigger than the one
+
+3
+00:00:03,879 --> 00:00:05,759
+before. How many three digit numbers climb
+
+4
+00:00:05,759 --> 00:00:06,240
+like that?
+
+5
+00:00:06,740 --> 00:00:08,280
+Listing them all would take a while.
+
+6
+00:00:08,480 --> 00:00:09,240
+With the right tool,
+
+7
+00:00:09,480 --> 00:00:10,760
+you never write a single list.
+
+8
+00:00:11,425 --> 00:00:13,425
+How many three digit numbers have strictly
+
+9
+00:00:13,425 --> 00:00:14,325
+increasing digits?
+
+10
+00:00:15,065 --> 00:00:16,845
+For example, one four seven.
+
+11
+00:00:17,374 --> 00:00:18,374
+Our tool is choose,
+
+12
+00:00:18,374 --> 00:00:18,954
+then order.
+
+13
+00:00:19,194 --> 00:00:20,814
+First choose which digits to use.
+
+14
+00:00:20,994 --> 00:00:22,414
+Then count how many ways they can
+
+15
+00:00:22,414 --> 00:00:22,754
+be ordered.
+
+16
+00:00:23,503 --> 00:00:24,483
+Now, key idea one.
+
+17
+00:00:24,923 --> 00:00:26,043
+Zero can't be used.
+
+18
+00:00:26,383 --> 00:00:27,403
+In a climbing number it would have
+
+19
+00:00:27,403 --> 00:00:29,063
+to come first, and a number can't
+
+20
+00:00:29,063 --> 00:00:29,603
+start with zero.
+
+21
+00:00:30,364 --> 00:00:31,344
+Now, key idea two.
+
+22
+00:00:31,844 --> 00:00:33,324
+Any three different digits can be put
+
+23
+00:00:33,324 --> 00:00:35,224
+in increasing order in exactly one way.
+
+24
+00:00:35,964 --> 00:00:36,924
+Now, key idea three.
+
+25
+00:00:37,324 --> 00:00:38,784
+So counting the numbers is the same
+
+26
+00:00:38,784 --> 00:00:40,464
+as counting the ways to choose three digits.
+
+27
+00:00:41,320 --> 00:00:42,460
+Now, step one.
+
+28
+00:00:42,780 --> 00:00:44,320
+We choose three digits from one through
+
+29
+00:00:44,320 --> 00:00:46,120
+nine. That's nine digits to choose from.
+
+30
+00:00:46,826 --> 00:00:48,555
+If order mattered, there would be nine
+
+31
+00:00:48,555 --> 00:00:50,018
+times eight times seven choices.
+
+32
+00:00:50,018 --> 00:00:51,171
+That's five hundred four.
+
+33
+00:00:51,671 --> 00:00:53,111
+But each group of three gets counted
+
+34
+00:00:53,111 --> 00:00:54,911
+six times, once for every order.
+
+35
+00:00:55,554 --> 00:00:56,361
+Now, step two.
+
+36
+00:00:56,361 --> 00:00:57,168
+Divide by six.
+
+37
+00:00:57,168 --> 00:00:58,405
+Five hundred and four,
+
+38
+00:00:58,405 --> 00:01:00,126
+divided by six, is eighty four.
+
+39
+00:01:00,626 --> 00:01:02,733
+So there are eighty four three digit
+
+40
+00:01:02,733 --> 00:01:05,068
+numbers with strictly increasing digits.
+
+41
+00:01:05,568 --> 00:01:06,468
+Check a small case.
+
+42
+00:01:06,468 --> 00:01:07,708
+From one, two, three,
+
+43
+00:01:07,728 --> 00:01:08,588
+four, choose three.
+
+44
+00:01:08,908 --> 00:01:11,168
+That's four groups, and four climbing numbers.
+
+45
+00:01:11,348 --> 00:01:11,768
+It matches.
+
+46
+00:01:12,720 --> 00:01:14,520
+A common mistake: stopping at nine times
+
+47
+00:01:14,520 --> 00:01:15,380
+eight times seven.
+
+48
+00:01:15,680 --> 00:01:16,700
+That counts every order,
+
+49
+00:01:16,840 --> 00:01:17,880
+but only one order climbs.
+
+50
+00:01:18,848 --> 00:01:20,528
+Another trap: including zero.
+
+51
+00:01:21,068 --> 00:01:22,768
+A number like zero one two isn't
+
+52
+00:01:22,768 --> 00:01:23,608
+a three digit number.
+
+53
+00:01:24,414 --> 00:01:25,200
+Now, your turn.
+
+54
+00:01:25,200 --> 00:01:27,312
+How many three digit numbers have strictly
+
+55
+00:01:27,312 --> 00:01:29,375
+decreasing digits, like seven three zero?
+
+56
+00:01:29,875 --> 00:01:31,815
+Pause the video now and try it yourself!
+
+57
+00:01:37,146 --> 00:01:38,846
+Now, zero is allowed this time,
+
+58
+00:01:38,846 --> 00:01:40,166
+because it can only go last.
+
+59
+00:01:40,526 --> 00:01:41,906
+So choose three digits from all ten.
+
+60
+00:01:42,611 --> 00:01:44,635
+So, ten times nine times eight,
+
+61
+00:01:44,635 --> 00:01:47,102
+divided by six, is one hundred twenty.
+
+62
+00:01:47,602 --> 00:01:48,422
+Now, to recap.
+
+63
+00:01:48,762 --> 00:01:49,982
+When only one order works,
+
+64
+00:01:50,122 --> 00:01:51,002
+just choose the digits.
+
+65
+00:01:51,462 --> 00:01:53,602
+Count ordered choices, then divide by the
+
+66
+00:01:53,602 --> 00:01:54,242
+number of orders.
+
+67
+00:01:55,182 --> 00:01:56,522
+Now, want the one minute version?
+
+68
+00:01:56,942 --> 00:01:58,402
+Watch the matching Short on our channel,
+
+69
+00:01:58,402 --> 00:02:00,282
+and practice free in Algebra Arcade.
+
+70
+00:02:00,422 --> 00:02:01,322
+The link is in the description!

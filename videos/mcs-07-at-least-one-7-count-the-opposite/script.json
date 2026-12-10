@@ -1,0 +1,45 @@
+{
+ "title": "At Least One 7",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "How many four digit numbers have at least one digit equal to seven?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: count the opposite."
+  },
+  {
+   "id": "s1",
+   "text": "In all, there are nine thousand numbers with four digits."
+  },
+  {
+   "id": "s2",
+   "text": "So count the numbers with no seven at all, digit by digit."
+  },
+  {
+   "id": "s3",
+   "text": "Careful. The first digit can't be zero."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! How many have a seven?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "It's three thousand one hundred sixty eight! With no seven, it's eight times nine cubed, five thousand eight hundred thirty two."
+  },
+  {
+   "id": "cta",
+   "text": "The full tutorial, with a new problem to try, is on our channel. Algebra Arcade is linked in the description!"
+  }
+ ]
+}

@@ -1,0 +1,59 @@
+1
+00:00:00,600 --> 00:00:01,860
+Roll two dice and add.
+
+2
+00:00:01,860 --> 00:00:03,760
+What's the probability the sum is prime?
+
+3
+00:00:04,480 --> 00:00:06,660
+Plan: make a six by six table.
+
+4
+00:00:07,398 --> 00:00:09,936
+There are thirty six equally likely rolls.
+
+5
+00:00:10,386 --> 00:00:11,746
+The prime sums are two,
+
+6
+00:00:11,806 --> 00:00:13,426
+three, five, seven, and eleven.
+
+7
+00:00:14,154 --> 00:00:15,834
+So count the cells with a prime sum.
+
+8
+00:00:16,484 --> 00:00:17,424
+Pause now!
+
+9
+00:00:17,664 --> 00:00:18,424
+What's the probability?
+
+10
+00:00:22,857 --> 00:00:24,146
+It's five out of twelve!
+
+11
+00:00:24,146 --> 00:00:26,055
+Fifteen of the thirty six cells have
+
+12
+00:00:26,055 --> 00:00:26,725
+a prime sum.
+
+13
+00:00:27,175 --> 00:00:28,515
+Want the full step by step tutorial?
+
+14
+00:00:28,915 --> 00:00:29,795
+It's on our channel,
+
+15
+00:00:29,795 --> 00:00:31,875
+and Algebra Arcade is linked in the description!

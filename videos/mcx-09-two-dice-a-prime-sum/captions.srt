@@ -1,0 +1,279 @@
+1
+00:00:00,600 --> 00:00:01,800
+Roll two dice and add them.
+
+2
+00:00:02,180 --> 00:00:03,340
+What's the chance the sum is a
+
+3
+00:00:03,340 --> 00:00:03,820
+prime number?
+
+4
+00:00:04,572 --> 00:00:05,312
+It sounds like a guess.
+
+5
+00:00:05,572 --> 00:00:07,152
+But a simple table turns it into counting.
+
+6
+00:00:07,869 --> 00:00:08,709
+Here's the question.
+
+7
+00:00:09,009 --> 00:00:10,249
+You roll two ordinary dice,
+
+8
+00:00:10,249 --> 00:00:11,289
+each with six sides.
+
+9
+00:00:11,729 --> 00:00:13,209
+What is the probability that the sum
+
+10
+00:00:13,209 --> 00:00:13,649
+is prime?
+
+11
+00:00:13,969 --> 00:00:14,729
+Give a common fraction.
+
+12
+00:00:15,580 --> 00:00:17,400
+Our tool is make a six by
+
+13
+00:00:17,400 --> 00:00:17,940
+six table.
+
+14
+00:00:18,060 --> 00:00:19,340
+Every roll gets its own cell,
+
+15
+00:00:19,340 --> 00:00:20,860
+and every cell is equally likely.
+
+16
+00:00:21,663 --> 00:00:22,765
+First, key idea one.
+
+17
+00:00:22,765 --> 00:00:24,286
+Two dice give six times six,
+
+18
+00:00:24,286 --> 00:00:26,384
+or thirty six, equally likely outcomes.
+
+19
+00:00:26,884 --> 00:00:28,284
+Next, key idea two.
+
+20
+00:00:28,704 --> 00:00:30,604
+The possible sums run from two to
+
+21
+00:00:30,604 --> 00:00:32,804
+twelve. The primes among them are two,
+
+22
+00:00:32,904 --> 00:00:34,564
+three, five, seven, and eleven.
+
+23
+00:00:35,350 --> 00:00:36,610
+Then, key idea three.
+
+24
+00:00:37,010 --> 00:00:39,790
+Probability is favorable cells over all cells.
+
+25
+00:00:40,290 --> 00:00:40,830
+Then simplify.
+
+26
+00:00:41,613 --> 00:00:42,373
+Okay, step one.
+
+27
+00:00:42,533 --> 00:00:43,733
+Fill each cell with its sum,
+
+28
+00:00:43,733 --> 00:00:44,733
+and shade the primes.
+
+29
+00:00:45,492 --> 00:00:46,712
+A sum of two happens once.
+
+30
+00:00:47,012 --> 00:00:47,692
+Three happens twice.
+
+31
+00:00:48,152 --> 00:00:49,252
+Five happens four times.
+
+32
+00:00:49,992 --> 00:00:51,452
+And seven happens six times,
+
+33
+00:00:51,592 --> 00:00:52,432
+the most of any sum.
+
+34
+00:00:52,712 --> 00:00:53,632
+Eleven happens twice.
+
+35
+00:00:54,486 --> 00:00:55,766
+Next, step two.
+
+36
+00:00:56,086 --> 00:00:56,706
+Add them up.
+
+37
+00:00:56,986 --> 00:00:58,686
+One plus two plus four plus six
+
+38
+00:00:58,686 --> 00:00:59,886
+plus two is fifteen cells.
+
+39
+00:01:00,708 --> 00:01:01,718
+Then, step three.
+
+40
+00:01:01,718 --> 00:01:03,963
+Fifteen out of thirty six simplifies to
+
+41
+00:01:03,963 --> 00:01:04,805
+five twelfths.
+
+42
+00:01:05,305 --> 00:01:05,965
+Why a table?
+
+43
+00:01:06,225 --> 00:01:07,505
+It keeps three plus four and four
+
+44
+00:01:07,505 --> 00:01:08,545
+plus three as separate cells,
+
+45
+00:01:08,545 --> 00:01:09,985
+so every cell is equally likely.
+
+46
+00:01:10,769 --> 00:01:12,789
+A common mistake: counting nine as prime.
+
+47
+00:01:13,029 --> 00:01:13,969
+Nine is three times three,
+
+48
+00:01:13,969 --> 00:01:14,729
+so it's not prime.
+
+49
+00:01:15,461 --> 00:01:17,421
+Another trap: treating the eleven sums as
+
+50
+00:01:17,421 --> 00:01:18,081
+equally likely.
+
+51
+00:01:18,521 --> 00:01:19,881
+A sum of seven is six times
+
+52
+00:01:19,881 --> 00:01:21,121
+as likely as a sum of two.
+
+53
+00:01:21,806 --> 00:01:22,646
+Now, your turn.
+
+54
+00:01:22,906 --> 00:01:24,026
+Roll two dice and multiply.
+
+55
+00:01:24,426 --> 00:01:26,306
+What's the probability that the product is even?
+
+56
+00:01:27,106 --> 00:01:29,046
+Pause the video now and try it yourself!
+
+57
+00:01:34,376 --> 00:01:35,976
+Okay, a product is odd only when
+
+58
+00:01:35,976 --> 00:01:36,976
+both dice are odd.
+
+59
+00:01:37,196 --> 00:01:38,156
+That's three times three,
+
+60
+00:01:38,156 --> 00:01:39,116
+or nine cells.
+
+61
+00:01:39,948 --> 00:01:41,861
+So, the probability is one minus nine
+
+62
+00:01:41,861 --> 00:01:42,817
+out of thirty six,
+
+63
+00:01:42,817 --> 00:01:44,025
+which is three fourths.
+
+64
+00:01:44,525 --> 00:01:45,313
+Let's recap.
+
+65
+00:01:45,313 --> 00:01:47,918
+Make the table, shade the favorable cells,
+
+66
+00:01:47,918 --> 00:01:50,220
+count them, and divide by thirty six.
+
+67
+00:01:50,720 --> 00:01:52,060
+Now, want the one minute version?
+
+68
+00:01:52,480 --> 00:01:53,940
+Watch the matching Short on our channel,
+
+69
+00:01:53,940 --> 00:01:55,820
+and practice free in Algebra Arcade.
+
+70
+00:01:55,960 --> 00:01:56,860
+The link is in the description!

@@ -1,0 +1,49 @@
+{
+ "title": "Climbing Digits",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Here's a puzzle. How many three digit numbers have strictly increasing digits, like one four seven?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: choose the digits, then order them."
+  },
+  {
+   "id": "s1",
+   "text": "Zero can't be used, because it would have to come first."
+  },
+  {
+   "id": "s2",
+   "text": "So choose three digits from one through nine."
+  },
+  {
+   "id": "s3",
+   "text": "Each group of three climbs in exactly one order."
+  },
+  {
+   "id": "s4",
+   "text": "So count the groups. Nine times eight times seven, divided by six."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! How many numbers?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "It's eighty four! Five hundred four divided by six."
+  },
+  {
+   "id": "cta",
+   "text": "Want the full step by step tutorial? It's on our channel, and Algebra Arcade is linked in the description!"
+  }
+ ]
+}
