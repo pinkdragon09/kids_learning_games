@@ -22,7 +22,8 @@
    beads {at, g:'Aa', r?} allele beads (capital purple, small orange, ? grey, Y grey bar), xout {at, s} red cross drawn in,
    area {at, s, fx:[a,b], fy:[c,d], fill?, text?} a shaded piece of a unit square that grows in when shown;
    wire/curve with grow: true draw themselves in. LESSON.portrait = true lays everything out for a 1080x1920 Short.
-   LESSON.cta = {top, big, sub} replaces the Circuit Lab end card. */
+   LESSON.cta = {top, big, sub} replaces the Circuit Lab end card. LESSON.cover = true shows the first scene from t = 0.
+   LESSON.badge = 'TOOL: …' draws a gold corner pill under the title (landscape only). */
 (function () {
 const TL = window.TIMELINE, LS = window.LESSON, PORT = !!LS.portrait, W = PORT ? 1080 : 1920, H = PORT ? 1920 : 1080;
 const cv = document.getElementById('c'), ctx = cv.getContext('2d');
@@ -224,15 +225,16 @@ function header(t, s) {
   ctx.fillStyle = C.accent; ctx.fillRect(0, 0, W * clamp(t / TL.duration), 8);
   pill(LS.tag, 60 + tw(LS.tag, 24) / 2 + 17, 58, 24, C.soft, C.accent);
   let sz = 50; while (tw(LS.title, sz, 900) > 1150) sz -= 2; text(LS.title, W - 60, 60, sz, C.ink, 900, 'right');
-  if (s && s.section) { const a = prog(t, s.t0 - .1, .4); withAlpha(a, () => { const w = tw(s.section, 26) + 44; rr(60, 104, w, 46, 23); ctx.fillStyle = s.section === 'COMMON MISTAKE' ? C.bad : s.section === 'YOUR TURN' ? C.gold : C.accent; ctx.fill(); text(s.section, 60 + w / 2, 128, 26, s.section === 'YOUR TURN' ? C.ink : C.white, 900); }); }
+  if (s && s.section) { const a = LS.cover && s === SC[0] && t < s.t0 ? 1 : prog(t, s.t0 - .1, .4); withAlpha(a, () => { const w = tw(s.section, 26) + 44; rr(60, 104, w, 46, 23); ctx.fillStyle = s.section === 'COMMON MISTAKE' ? C.bad : s.section === 'YOUR TURN' ? C.gold : C.accent; ctx.fill(); text(s.section, 60 + w / 2, 128, 26, s.section === 'YOUR TURN' ? C.ink : C.white, 900); }); }
   if (s && s.head) withAlpha(prog(t, s.t0, .4), () => text(s.head, 60 + (s.section ? tw(s.section, 26) + 70 : 0), 128, 34, C.ink, 800, 'left'));
+  if (LS.badge) pill(LS.badge, W - 60 - tw(LS.badge, 24) / 2 - 17, 128, 24, C.gold, C.ink);
 }
 function headerP(t, s) {
   ctx.fillStyle = C.accent; ctx.fillRect(0, 0, W * clamp(t / TL.duration), 10);
   pill(LS.tag, W / 2, 82, 26, C.soft, C.accent);
   let sz = 66; while (tw(LS.title, sz, 900) > 980 && sz > 54) sz -= 2;
   const tl = tw(LS.title, sz, 900) > 980 ? wrap(LS.title, sz, 980, 900) : [LS.title]; tl.forEach((ln, i) => text(ln, W / 2, 170 + i * sz * 1.1 - (tl.length - 1) * sz * .3, sz, C.ink, 900));
-  if (s && s.section) { const a = prog(t, s.t0 - .1, .4); withAlpha(a, () => { const w = tw(s.section, 30) + 50; rr(W / 2 - w / 2, 285, w, 54, 27); ctx.fillStyle = s.section === 'COMMON MISTAKE' ? C.bad : s.section === 'YOUR TURN' ? C.gold : C.accent; ctx.fill(); text(s.section, W / 2, 313, 30, s.section === 'YOUR TURN' ? C.ink : C.white, 900); }); }
+  if (s && s.section) { const a = LS.cover && s === SC[0] && t < s.t0 ? 1 : prog(t, s.t0 - .1, .4); withAlpha(a, () => { const w = tw(s.section, 30) + 50; rr(W / 2 - w / 2, 285, w, 54, 27); ctx.fillStyle = s.section === 'COMMON MISTAKE' ? C.bad : s.section === 'YOUR TURN' ? C.gold : C.accent; ctx.fill(); text(s.section, W / 2, 313, 30, s.section === 'YOUR TURN' ? C.ink : C.white, 900); }); }
   if (s && s.head) withAlpha(prog(t, s.t0, .4), () => { let hs = 42; while (tw(s.head, hs, 800) > 980 && hs > 30) hs -= 2; text(s.head, W / 2, 378, hs, C.ink, 800); });
 }
 const CAPS = TL.lines.map(l => { const words = l.text.split(/\s+/), nW = l.words.length; const times = words.map((_, k) => nW ? l.words[Math.min(nW - 1, Math.floor(k * nW / words.length))].t : l.start); const chunks = []; let cur = []; words.forEach((w, k) => { cur.push(k); if (cur.length >= (PORT ? 6 : 11) || (/[.!?,]$/.test(w) && cur.length >= (PORT ? 3 : 4)) || k === words.length - 1) { chunks.push(cur); cur = []; } }); return { l, words, times, chunks }; });
@@ -276,7 +278,7 @@ function cta(t) {
 const DIAGP = { x: 50, y: 410, w: 980, h: 700 }, ITEMSP = { x: 80, y: 1135, w: 920, h: 450 }, FULLP = { x: 90, y: 430, w: 900, h: 1120 };
 const LEFT = { x: 60, y: 175, w: 900, h: 770 }, RIGHT = { x: 1000, y: 185, w: 860, h: 760 }, TOP = { x: 60, y: 170, w: 1800, h: 440 }, BELOW = { x: 120, y: 630, w: 1680, h: 320 }, FULL = { x: 160, y: 200, w: 1600, h: 740 };
 function scene(s, t) {
-  const a = win(t, s.t0 - .2, s.t1 + .05, .35, .3); if (a <= 0) return;
+  const a = LS.cover && s === SC[0] && t < s.t0 ? 1 : win(t, s.t0 - .2, s.t1 + .05, .35, .3); if (a <= 0) return;   // cover: first scene already on screen at t = 0 (Short preview frame)
   if (PORT) return withAlpha(a, () => {
     if (s.diagram) { card(DIAGP.x, DIAGP.y, DIAGP.w, DIAGP.h); diagram(s, t, DIAGP); items(s, t, ITEMSP); } else items(s, t, FULLP);
     const pa = s.pauseAt || [W / 2, 1600]; if (L.pause && t >= E('pause') + .8) countdown(t, s, pa[0], pa[1]);
@@ -291,7 +293,7 @@ function scene(s, t) {
 window.renderAt = t => {
   ctx.setTransform(1, 0, 0, 1, 0, 0); ctx.globalAlpha = 1; background(t);
   const s = SC.filter(x => t >= x.t0 - .2).pop() || SC[0];
-  SC.forEach(x => { if (t >= x.t0 - .25 && t < x.t1 + .1) scene(x, t); });
+  SC.forEach(x => { if ((LS.cover && x === SC[0] && t < x.t0) || (t >= x.t0 - .25 && t < x.t1 + .1)) scene(x, t); });
   header(t, s); cta(t); captions(t);
 };
 window.frameJPEG = q => cv.toDataURL('image/jpeg', q || .92);
