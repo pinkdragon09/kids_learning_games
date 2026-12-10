@@ -1,0 +1,105 @@
+{
+ "title": "Lung Volume Puzzle: Find FRC, VC and TLC",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Your lungs never empty completely. So how much air can they really hold? Let's solve a lung volume puzzle."
+  },
+  {
+   "id": "q",
+   "text": "A spirometer test shows a tidal volume of five hundred milliliters, an inspiratory reserve of three thousand, and an expiratory reserve of eleven hundred."
+  },
+  {
+   "id": "q2",
+   "text": "The residual volume is twelve hundred. Find the functional residual capacity, the vital capacity, and the total lung capacity."
+  },
+  {
+   "id": "strat",
+   "text": "Here is our strategy. Volumes are single slices of a breath. Capacities are sums of two or more volumes. So we just add slices."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. Tidal volume is one quiet breath. The reserves are the extra air you can force in, or force out."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. Residual volume is the air that stays in your lungs, even after you blow out as hard as you can."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. Each capacity is a sum. Inspiratory capacity is tidal volume plus inspiratory reserve."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. Stack the four volumes. Residual on the bottom, then expiratory reserve, tidal volume, and inspiratory reserve on top."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. Inspiratory capacity is five hundred plus three thousand. That's thirty five hundred milliliters."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. Functional residual capacity is the air left after a quiet breath out. Eleven hundred plus twelve hundred is twenty three hundred."
+  },
+  {
+   "id": "s4",
+   "text": "Now, step four. Vital capacity is all the air you can move. Three thousand plus five hundred plus eleven hundred is forty six hundred."
+  },
+  {
+   "id": "s5",
+   "text": "Now, step five. Total lung capacity adds the residual volume. Forty six hundred plus twelve hundred is fifty eight hundred milliliters."
+  },
+  {
+   "id": "s6",
+   "text": "Here's the twist. A spirometer only measures air that moves in and out. It can't see the residual volume."
+  },
+  {
+   "id": "s7",
+   "text": "So functional residual capacity and total lung capacity both need a different test, because they include residual volume."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: adding residual volume into vital capacity. Vital capacity is only the air you can actually move."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: mixing up volumes and capacities. A volume is one slice. A capacity is always a sum of slices."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Vital capacity is forty eight hundred, tidal volume five hundred, and inspiratory reserve thirty one hundred. Find the expiratory reserve."
+  },
+  {
+   "id": "try2",
+   "text": "Then, with a residual volume of twelve hundred, find the total lung capacity."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Now, the expiratory reserve is forty eight hundred, minus five hundred, minus thirty one hundred. That's twelve hundred milliliters."
+  },
+  {
+   "id": "ans2",
+   "text": "And the total lung capacity is forty eight hundred plus twelve hundred, which is six thousand milliliters."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: stack the four volumes, then add slices. Capacities that include residual volume can't come from a spirometer alone."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Body Lab. The link is in the description!"
+  }
+ ]
+}

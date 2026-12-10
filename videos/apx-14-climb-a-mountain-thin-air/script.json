@@ -1,0 +1,101 @@
+{
+ "title": "Climb a Mountain: Why Thin Air Makes You Pant",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "On a high mountain, you pant even when walking slowly. But the air is still twenty one percent oxygen. So what changed?"
+  },
+  {
+   "id": "q",
+   "text": "Here's the problem. Air pressure is seven hundred sixty millimeters of mercury at sea level, and half that high up. Find each oxygen pressure."
+  },
+  {
+   "id": "q2",
+   "text": "Then explain how the body responds, over minutes, days and weeks."
+  },
+  {
+   "id": "strat",
+   "text": "Here is our strategy. Oxygen pressure is the oxygen fraction times the total pressure. Then follow the body's chain of responses."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. Oxygen is about twenty one percent of the air at every altitude. What drops is the total air pressure."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. The partial pressure of oxygen, P O two, is what pushes oxygen from your lungs into your blood."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. Breathing harder blows off carbon dioxide. Less carbon dioxide makes the blood more alkaline."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. At sea level, point two one times seven hundred and sixty is about one hundred sixty millimeters of mercury."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. High up, point two one times three hundred eighty is about eighty. The P O two is cut in half."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. Within minutes, the low P O two makes you breathe faster and deeper."
+  },
+  {
+   "id": "s4",
+   "text": "Now, step four. The extra breathing blows off carbon dioxide, and the blood turns slightly alkaline. That's called respiratory alkalosis."
+  },
+  {
+   "id": "s5",
+   "text": "Now, step five. Over a few days, the kidneys excrete bicarbonate, bringing the blood pH back toward normal."
+  },
+  {
+   "id": "s6",
+   "text": "Now, step six. The kidneys also release a hormone called E P O. Over weeks, it raises the red blood cell count."
+  },
+  {
+   "id": "s7",
+   "text": "More red blood cells carry more oxygen. That's why climbers spend weeks getting used to the altitude."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: saying mountain air has a smaller oxygen percent. The percent is the same. The pressure is lower."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: mixing up the timing. Breathing changes take minutes, the kidneys take days, and new red blood cells take weeks."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Put these in order, from minutes to weeks. More red blood cells. Kidneys excrete bicarbonate. Faster breathing. Blood turns alkaline."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "First comes faster breathing, within minutes. That quickly makes the blood alkaline."
+  },
+  {
+   "id": "ans2",
+   "text": "Next, the kidneys excrete bicarbonate over days. Last come more red blood cells, over weeks."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap. The oxygen percent stays the same, but pressure and P O two fall. Breathe more, alkalosis, kidneys adjust, more red cells."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Body Lab. The link is in the description!"
+  }
+ ]
+}

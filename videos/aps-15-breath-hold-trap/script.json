@@ -1,0 +1,49 @@
+{
+ "title": "The Breath-Hold Trap",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A swimmer breathes fast and deep before an underwater swim, to hold their breath longer. Why is that dangerous?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: find what really triggers the urge to breathe."
+  },
+  {
+   "id": "s1",
+   "text": "During a breath hold, carbon dioxide builds up, and the fluid around the brain turns more acidic."
+  },
+  {
+   "id": "s2",
+   "text": "Sensors in the medulla detect it. That's the urge to breathe."
+  },
+  {
+   "id": "s3",
+   "text": "Hyperventilating first blows off carbon dioxide, so the alarm comes much later."
+  },
+  {
+   "id": "s4",
+   "text": "But oxygen keeps falling the whole time."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! What can happen before the urge to breathe arrives?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "Oxygen can run out first, and the swimmer blacks out underwater, with no warning!"
+  },
+  {
+   "id": "cta",
+   "text": "Want the full step by step tutorial? It's on our channel, and Body Lab is linked in the description!"
+  }
+ ]
+}

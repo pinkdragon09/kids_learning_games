@@ -1,0 +1,299 @@
+1
+00:00:00,600 --> 00:00:01,660
+A kid inhales a peanut.
+
+2
+00:00:02,120 --> 00:00:03,560
+It slips past the voice box and
+
+3
+00:00:03,560 --> 00:00:04,000
+gets stuck.
+
+4
+00:00:04,340 --> 00:00:05,640
+Which lung do doctors check first,
+
+5
+00:00:05,640 --> 00:00:06,200
+and why?
+
+6
+00:00:06,892 --> 00:00:08,252
+First, put these in order,
+
+7
+00:00:08,252 --> 00:00:09,592
+starting from the nose:
+
+8
+00:00:09,712 --> 00:00:11,632
+bronchioles, larynx, alveoli, trachea,
+
+9
+00:00:11,672 --> 00:00:12,592
+pharynx, bronchi.
+
+10
+00:00:12,592 --> 00:00:14,132
+Then predict where the peanut lodges.
+
+11
+00:00:14,846 --> 00:00:15,766
+Here is our strategy.
+
+12
+00:00:16,466 --> 00:00:17,866
+Follow the air from big tubes to
+
+13
+00:00:17,866 --> 00:00:18,446
+tiny ones.
+
+14
+00:00:19,026 --> 00:00:20,546
+Then compare the shapes of the two
+
+15
+00:00:20,546 --> 00:00:21,226
+main bronchi.
+
+16
+00:00:21,962 --> 00:00:23,042
+Now, key concept one.
+
+17
+00:00:23,462 --> 00:00:25,462
+The nose warms, moistens and filters the
+
+18
+00:00:25,462 --> 00:00:27,102
+air. The pharynx is the throat,
+
+19
+00:00:27,102 --> 00:00:28,082
+shared by food and air.
+
+20
+00:00:28,785 --> 00:00:30,345
+Now, key concept two.
+
+21
+00:00:30,865 --> 00:00:32,145
+The larynx is the voice box.
+
+22
+00:00:32,585 --> 00:00:34,405
+The epiglottis guards it when you swallow.
+
+23
+00:00:34,745 --> 00:00:36,605
+Cartilage rings hold the trachea open.
+
+24
+00:00:37,354 --> 00:00:38,688
+Now, key concept three.
+
+25
+00:00:38,688 --> 00:00:41,023
+The trachea splits into two main bronchi,
+
+26
+00:00:41,023 --> 00:00:43,524
+then smaller bronchioles, ending in tiny air
+
+27
+00:00:43,524 --> 00:00:44,691
+sacs called alveoli.
+
+28
+00:00:45,191 --> 00:00:46,151
+Now, step one.
+
+29
+00:00:46,351 --> 00:00:48,611
+Nose, then pharynx, then larynx,
+
+30
+00:00:48,751 --> 00:00:49,271
+then trachea.
+
+31
+00:00:49,895 --> 00:00:51,335
+Now, step two.
+
+32
+00:00:51,595 --> 00:00:54,475
+Trachea, then bronchi, then bronchioles,
+
+33
+00:00:54,835 --> 00:00:56,035
+and finally the alveoli,
+
+34
+00:00:56,315 --> 00:00:57,395
+where gas exchange happens.
+
+35
+00:00:58,262 --> 00:00:59,042
+Now, step three.
+
+36
+00:00:59,242 --> 00:01:00,382
+Compare the main bronchi.
+
+37
+00:01:00,842 --> 00:01:01,742
+The right one is wider,
+
+38
+00:01:02,102 --> 00:01:03,102
+shorter, and more vertical,
+
+39
+00:01:03,322 --> 00:01:04,102
+almost straight down.
+
+40
+00:01:04,822 --> 00:01:06,682
+The left one is narrower and longer,
+
+41
+00:01:07,042 --> 00:01:08,602
+and it angles off more sharply,
+
+42
+00:01:08,602 --> 00:01:09,522
+to pass the heart.
+
+43
+00:01:10,245 --> 00:01:11,205
+Now, step four.
+
+44
+00:01:11,545 --> 00:01:13,185
+A falling object takes the widest,
+
+45
+00:01:13,265 --> 00:01:13,885
+straightest path.
+
+46
+00:01:14,105 --> 00:01:15,585
+So the peanut usually lodges in the
+
+47
+00:01:15,585 --> 00:01:16,545
+right main bronchus.
+
+48
+00:01:17,155 --> 00:01:18,638
+Careful with directions.
+
+49
+00:01:18,638 --> 00:01:20,122
+On a diagram facing you,
+
+50
+00:01:20,122 --> 00:01:22,614
+the patient's right side is on your left.
+
+51
+00:01:23,114 --> 00:01:24,834
+A common mistake: putting the larynx after
+
+52
+00:01:24,834 --> 00:01:25,434
+the trachea.
+
+53
+00:01:25,734 --> 00:01:27,174
+The voice box sits on top of
+
+54
+00:01:27,174 --> 00:01:27,734
+the trachea.
+
+55
+00:01:28,334 --> 00:01:30,434
+Another one: reading a facing diagram as
+
+56
+00:01:30,434 --> 00:01:31,034
+if it were you.
+
+57
+00:01:31,314 --> 00:01:33,014
+Always use the patient's right and left.
+
+58
+00:01:33,787 --> 00:01:34,247
+Your turn.
+
+59
+00:01:34,467 --> 00:01:35,847
+Which lung has three lobes?
+
+60
+00:01:35,847 --> 00:01:37,567
+And why does the other lung have
+
+61
+00:01:37,567 --> 00:01:38,067
+only two?
+
+62
+00:01:38,766 --> 00:01:40,706
+Pause the video now and try it yourself!
+
+63
+00:01:46,036 --> 00:01:47,796
+The right lung has three lobes,
+
+64
+00:01:48,116 --> 00:01:49,996
+the upper, middle and lower lobes.
+
+65
+00:01:50,700 --> 00:01:52,540
+The left lung has only two lobes,
+
+66
+00:01:52,540 --> 00:01:54,020
+because the heart takes up room on
+
+67
+00:01:54,020 --> 00:01:54,600
+the left side.
+
+68
+00:01:55,354 --> 00:01:56,994
+To recap: nose, pharynx,
+
+69
+00:01:57,134 --> 00:01:59,294
+larynx, trachea, bronchi, bronchioles,
+
+70
+00:01:59,394 --> 00:02:01,574
+alveoli. The right bronchus is wider and
+
+71
+00:02:01,574 --> 00:02:03,034
+straighter, so objects fall in there.
+
+72
+00:02:03,697 --> 00:02:05,097
+Now, want the one minute version?
+
+73
+00:02:05,537 --> 00:02:06,937
+Watch the matching Short on our channel,
+
+74
+00:02:06,937 --> 00:02:08,537
+and practice free in Body Lab.
+
+75
+00:02:08,897 --> 00:02:09,717
+The link is in the description!

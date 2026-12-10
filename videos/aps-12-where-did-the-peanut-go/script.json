@@ -1,0 +1,49 @@
+{
+ "title": "Where Did the Peanut Go?",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A kid inhales a peanut. Which main bronchus does it usually fall into, the right or the left?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: follow the airway, then compare the two bronchi."
+  },
+  {
+   "id": "s1",
+   "text": "Air goes nose, pharynx, larynx, trachea. Then the trachea splits into two main bronchi."
+  },
+  {
+   "id": "s2",
+   "text": "One bronchus is wider and shorter."
+  },
+  {
+   "id": "s3",
+   "text": "And it's more vertical, almost straight down."
+  },
+  {
+   "id": "s4",
+   "text": "The other one angles away, to make room for the heart."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! Which side is the wide one, right or left?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "The right main bronchus! It's the widest, straightest path down."
+  },
+  {
+   "id": "cta",
+   "text": "Want the full step by step tutorial? It's on our channel, and Body Lab is linked in the description!"
+  }
+ ]
+}

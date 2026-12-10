@@ -1,0 +1,93 @@
+{
+ "title": "Breathing Pattern Detective",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Five patients are breathing in five different ways. Can you name each pattern, using just a few clues?"
+  },
+  {
+   "id": "q",
+   "text": "For each patient you get the breathing rate, the depth, the activity, and the blood carbon dioxide. Name all five patterns."
+  },
+  {
+   "id": "strat",
+   "text": "Here is our strategy. Check the rate and depth first. Then compare the carbon dioxide level with what the body needs."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. Eupnea is normal, quiet breathing. Tachypnea means fast breathing. Apnea means breathing stops for a while."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. Hyperpnea is deeper breathing that matches a higher demand, like exercise. Carbon dioxide stays normal."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. Hyperventilation is breathing more than the body needs. It blows off carbon dioxide, so the level drops."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. Patient A rests, breathing about twelve times a minute, with normal depth and normal carbon dioxide. That's eupnea."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. Patient B breathes fast and shallow, with normal carbon dioxide. Fast is the key clue. That's tachypnea."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. Patient C is running and breathing deeply. Carbon dioxide is normal, because breathing matches demand. That's hyperpnea."
+  },
+  {
+   "id": "s4",
+   "text": "Now, step four. Patient D sits still, but breathes fast and deep. Carbon dioxide is low, so breathing exceeds demand. That's hyperventilation."
+  },
+  {
+   "id": "s5",
+   "text": "Now, step five. Patient E stops breathing for fifteen seconds during sleep. That's apnea."
+  },
+  {
+   "id": "s6",
+   "text": "Notice the trick. Patients C and D both breathe hard. Only the carbon dioxide level tells them apart."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: calling exercise breathing hyperventilation. If carbon dioxide stays normal, it's hyperpnea."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: judging by the rate alone. Always ask whether the breathing matches the body's demand."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. A nervous student breathes fast before a test, with tingling fingers and low carbon dioxide. Which pattern is it?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "The student is sitting still, so demand is low. Yet carbon dioxide is low, so breathing is more than the body needs."
+  },
+  {
+   "id": "ans2",
+   "text": "That's hyperventilation."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: rate and depth first, then carbon dioxide against demand. Matching demand is hyperpnea. Exceeding demand is hyperventilation."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Body Lab. The link is in the description!"
+  }
+ ]
+}

@@ -1,0 +1,49 @@
+{
+ "title": "Climb a Mountain: Thin Air",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "The air is twenty one percent oxygen, at sea level and on a high mountain. So why do climbers pant?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: oxygen pressure is the oxygen fraction times the total air pressure."
+  },
+  {
+   "id": "s1",
+   "text": "At sea level, the total pressure is seven hundred sixty millimeters of mercury."
+  },
+  {
+   "id": "s2",
+   "text": "Point two one times seven hundred and sixty is about one hundred sixty."
+  },
+  {
+   "id": "s3",
+   "text": "High up, the total pressure is only about three hundred eighty."
+  },
+  {
+   "id": "s4",
+   "text": "Same twenty one percent, but half the total pressure."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! What's the oxygen pressure high up?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "Now, the oxygen pressure is about eighty millimeters of mercury, half of sea level! Less pressure pushes less oxygen in."
+  },
+  {
+   "id": "cta",
+   "text": "Want the full step by step tutorial? It's on our channel, and Body Lab is linked in the description!"
+  }
+ ]
+}

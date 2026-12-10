@@ -1,0 +1,97 @@
+{
+ "title": "The Breath-Hold Trap: CO₂, Not O₂, Makes You Breathe",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Hold your breath. The urge to breathe gets stronger and stronger. But is it really low oxygen that you're feeling?"
+  },
+  {
+   "id": "q",
+   "text": "Which signal drives your urge to breathe? And why is it dangerous for a swimmer to hyperventilate before an underwater breath hold?"
+  },
+  {
+   "id": "strat",
+   "text": "Here is our strategy. Follow the carbon dioxide from the blood to the brain. Then see what hyperventilating does to it."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. The medulla sets the basic breathing rhythm. The pons fine tunes it."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. Carbon dioxide crosses into the fluid around the brain and forms acid, so the pH falls."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. Central chemoreceptors in the medulla sense that pH drop and speed up breathing. Low oxygen is a weaker signal."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. During a breath hold, your cells keep making carbon dioxide. It builds up in the blood."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. The extra carbon dioxide lowers the pH of the fluid around the brain."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. The chemoreceptors fire, and the urge to breathe becomes hard to ignore. Carbon dioxide is the alarm."
+  },
+  {
+   "id": "s4",
+   "text": "Now, step four. A swimmer who hyperventilates first blows off carbon dioxide. The alarm now starts from a much lower level."
+  },
+  {
+   "id": "s5",
+   "text": "So carbon dioxide takes much longer to reach the alarm point."
+  },
+  {
+   "id": "s6",
+   "text": "But oxygen can run too low before the urge arrives. So the swimmer can black out underwater, with no warning."
+  },
+  {
+   "id": "s7",
+   "text": "That's called shallow water blackout. So never hyperventilate before swimming underwater."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking low oxygen is the main trigger. In healthy people, rising carbon dioxide is the strongest signal."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: thinking hyperventilating stores extra oxygen. Your blood is already nearly full of oxygen. It mostly removes carbon dioxide."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Which drives breathing more strongly, low oxygen or high carbon dioxide? And what happens to blood pH during a breath hold?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "High carbon dioxide is the stronger driver of breathing."
+  },
+  {
+   "id": "ans2",
+   "text": "During a breath hold, carbon dioxide builds up and forms acid, so the blood pH falls."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: carbon dioxide rises, pH falls, and the medulla speeds up breathing. Hyperventilating hides the alarm, so oxygen can run out first."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Body Lab. The link is in the description!"
+  }
+ ]
+}

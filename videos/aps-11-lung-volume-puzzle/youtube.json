@@ -1,0 +1,18 @@
+{
+  "title": "Lung Volume Puzzle | SciOly 2027 Div B Anatomy: Regional #Shorts",
+  "description": "Science Olympiad 2027 Division B, Anatomy & Physiology. Level: REGIONAL (required at Regional, State and National tournaments).\nVital capacity and total lung capacity from four lung volumes.\n\nTV 500 mL, IRV 3000 mL, ERV 1100 mL, RV 1200 mL. Find VC and TLC.\nVC = IRV + TV + ERV = 4600 mL. TLC = VC + RV = 5800 mL.\nA spirometer can't measure RV, so it can't give TLC.\n\nFull step-by-step tutorial on the channel: \"Lung Volume Puzzle: Find FRC, VC and TLC\"\n\n🫁 Practice in Body Lab, a free animated anatomy tutorial (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/science-olympiad/anatomy-and-physiology/\n\nOriginal practice problem. Not affiliated with or endorsed by Science Olympiad, Inc.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#Anatomy #Physiology #ScienceOlympiad #Shorts",
+  "tags": [
+    "lung volumes",
+    "vital capacity",
+    "total lung capacity",
+    "residual volume",
+    "spirometer",
+    "anatomy",
+    "physiology",
+    "Science Olympiad",
+    "Body Lab",
+    "Shorts"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

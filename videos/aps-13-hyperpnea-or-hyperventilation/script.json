@@ -1,0 +1,49 @@
+{
+ "title": "Breathing Pattern Detective",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Two people breathe fast and deep. One is running. One is sitting still. Same breathing, but different names. Why?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: compare the carbon dioxide level with what the body needs."
+  },
+  {
+   "id": "s1",
+   "text": "The runner's muscles make lots of carbon dioxide. Deep breathing just keeps up, so carbon dioxide stays normal."
+  },
+  {
+   "id": "s2",
+   "text": "Breathing that matches demand is called hyperpnea."
+  },
+  {
+   "id": "s3",
+   "text": "The sitter needs very little air, but breathes hard anyway."
+  },
+  {
+   "id": "s4",
+   "text": "That blows off carbon dioxide, so the level drops."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! What is the sitter's breathing pattern called?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "It's hyperventilation! Breathing more than the body needs, so carbon dioxide drops."
+  },
+  {
+   "id": "cta",
+   "text": "Want the full step by step tutorial? It's on our channel, and Body Lab is linked in the description!"
+  }
+ ]
+}

@@ -1,0 +1,299 @@
+1
+00:00:00,600 --> 00:00:02,580
+Five patients are breathing in five different
+
+2
+00:00:02,580 --> 00:00:04,420
+ways. Can you name each pattern,
+
+3
+00:00:04,420 --> 00:00:05,560
+using just a few clues?
+
+4
+00:00:06,392 --> 00:00:07,652
+For each patient you get the breathing
+
+5
+00:00:07,652 --> 00:00:09,072
+rate, the depth, the activity,
+
+6
+00:00:09,412 --> 00:00:10,432
+and the blood carbon dioxide.
+
+7
+00:00:10,812 --> 00:00:11,752
+Name all five patterns.
+
+8
+00:00:12,528 --> 00:00:13,748
+Here is our strategy.
+
+9
+00:00:14,208 --> 00:00:15,328
+Check the rate and depth first.
+
+10
+00:00:15,808 --> 00:00:17,548
+Then compare the carbon dioxide level with
+
+11
+00:00:17,548 --> 00:00:18,308
+what the body needs.
+
+12
+00:00:19,109 --> 00:00:20,209
+Now, key concept one.
+
+13
+00:00:20,409 --> 00:00:22,389
+Eupnea is normal, quiet breathing.
+
+14
+00:00:22,609 --> 00:00:24,029
+Tachypnea means fast breathing.
+
+15
+00:00:24,249 --> 00:00:26,269
+Apnea means breathing stops for a while.
+
+16
+00:00:27,139 --> 00:00:28,099
+Now, key concept two.
+
+17
+00:00:28,239 --> 00:00:30,079
+Hyperpnea is deeper breathing that matches a
+
+18
+00:00:30,079 --> 00:00:31,419
+higher demand, like exercise.
+
+19
+00:00:31,759 --> 00:00:32,979
+Carbon dioxide stays normal.
+
+20
+00:00:33,713 --> 00:00:34,987
+Now, key concept three.
+
+21
+00:00:34,987 --> 00:00:37,589
+Hyperventilation is breathing more than the body
+
+22
+00:00:37,589 --> 00:00:39,501
+needs. It blows off carbon dioxide,
+
+23
+00:00:39,501 --> 00:00:40,563
+so the level drops.
+
+24
+00:00:41,063 --> 00:00:42,003
+Now, step one.
+
+25
+00:00:42,163 --> 00:00:44,303
+Patient A rests, breathing about twelve times
+
+26
+00:00:44,303 --> 00:00:46,283
+a minute, with normal depth and normal
+
+27
+00:00:46,283 --> 00:00:47,063
+carbon dioxide.
+
+28
+00:00:47,323 --> 00:00:47,903
+That's eupnea.
+
+29
+00:00:48,634 --> 00:00:49,714
+Now, step two.
+
+30
+00:00:49,894 --> 00:00:51,554
+Patient B breathes fast and shallow,
+
+31
+00:00:51,554 --> 00:00:53,154
+with normal carbon dioxide.
+
+32
+00:00:53,474 --> 00:00:54,714
+Fast is the key clue.
+
+33
+00:00:55,014 --> 00:00:55,794
+That's tachypnea.
+
+34
+00:00:56,553 --> 00:00:57,389
+Now, step three.
+
+35
+00:00:57,389 --> 00:00:59,504
+Patient C is running and breathing deeply.
+
+36
+00:00:59,504 --> 00:01:00,783
+Carbon dioxide is normal,
+
+37
+00:01:00,783 --> 00:01:02,456
+because breathing matches demand.
+
+38
+00:01:02,456 --> 00:01:03,341
+That's hyperpnea.
+
+39
+00:01:03,841 --> 00:01:04,501
+Now, step four.
+
+40
+00:01:04,881 --> 00:01:05,901
+Patient D sits still,
+
+41
+00:01:05,901 --> 00:01:07,101
+but breathes fast and deep.
+
+42
+00:01:07,281 --> 00:01:08,301
+Carbon dioxide is low,
+
+43
+00:01:08,481 --> 00:01:09,681
+so breathing exceeds demand.
+
+44
+00:01:10,041 --> 00:01:10,861
+That's hyperventilation.
+
+45
+00:01:11,590 --> 00:01:13,110
+Now, step five.
+
+46
+00:01:13,410 --> 00:01:15,770
+Patient E stops breathing for fifteen seconds
+
+47
+00:01:15,770 --> 00:01:16,450
+during sleep.
+
+48
+00:01:16,730 --> 00:01:17,310
+That's apnea.
+
+49
+00:01:17,994 --> 00:01:18,594
+Notice the trick.
+
+50
+00:01:18,914 --> 00:01:20,814
+Patients C and D both breathe hard.
+
+51
+00:01:21,354 --> 00:01:23,414
+Only the carbon dioxide level tells them apart.
+
+52
+00:01:24,136 --> 00:01:27,016
+A common mistake: calling exercise breathing hyperventilation.
+
+53
+00:01:27,496 --> 00:01:28,836
+If carbon dioxide stays normal,
+
+54
+00:01:29,116 --> 00:01:29,716
+it's hyperpnea.
+
+55
+00:01:30,462 --> 00:01:32,322
+Another one: judging by the rate alone.
+
+56
+00:01:32,622 --> 00:01:34,562
+Always ask whether the breathing matches the
+
+57
+00:01:34,562 --> 00:01:35,022
+body's demand.
+
+58
+00:01:35,886 --> 00:01:36,546
+Your turn.
+
+59
+00:01:36,846 --> 00:01:38,466
+A nervous student breathes fast before a
+
+60
+00:01:38,466 --> 00:01:40,406
+test, with tingling fingers and low carbon
+
+61
+00:01:40,406 --> 00:01:42,006
+dioxide. Which pattern is it?
+
+62
+00:01:42,642 --> 00:01:44,582
+Pause the video now and try it yourself!
+
+63
+00:01:49,913 --> 00:01:50,933
+The student is sitting still,
+
+64
+00:01:51,113 --> 00:01:51,873
+so demand is low.
+
+65
+00:01:52,133 --> 00:01:53,253
+Yet carbon dioxide is low,
+
+66
+00:01:53,393 --> 00:01:55,073
+so breathing is more than the body needs.
+
+67
+00:01:55,822 --> 00:01:56,802
+That's hyperventilation.
+
+68
+00:01:57,547 --> 00:01:59,007
+To recap: rate and depth first,
+
+69
+00:01:59,327 --> 00:02:00,887
+then carbon dioxide against demand.
+
+70
+00:02:01,247 --> 00:02:02,907
+Matching demand is hyperpnea.
+
+71
+00:02:03,187 --> 00:02:04,967
+Exceeding demand is hyperventilation.
+
+72
+00:02:05,721 --> 00:02:07,121
+Now, want the one minute version?
+
+73
+00:02:07,561 --> 00:02:08,961
+Watch the matching Short on our channel,
+
+74
+00:02:08,961 --> 00:02:10,561
+and practice free in Body Lab.
+
+75
+00:02:10,921 --> 00:02:11,741
+The link is in the description!

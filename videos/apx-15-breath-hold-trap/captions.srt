@@ -1,0 +1,287 @@
+1
+00:00:00,600 --> 00:00:01,100
+Hold your breath.
+
+2
+00:00:01,360 --> 00:00:03,020
+The urge to breathe gets stronger and
+
+3
+00:00:03,020 --> 00:00:04,800
+stronger. But is it really low oxygen
+
+4
+00:00:04,800 --> 00:00:05,400
+that you're feeling?
+
+5
+00:00:06,223 --> 00:00:08,037
+Which signal drives your urge to breathe?
+
+6
+00:00:08,037 --> 00:00:09,333
+And why is it dangerous for a
+
+7
+00:00:09,333 --> 00:00:11,924
+swimmer to hyperventilate before an underwater breath hold?
+
+8
+00:00:12,424 --> 00:00:13,724
+Here is our strategy.
+
+9
+00:00:13,984 --> 00:00:15,704
+Follow the carbon dioxide from the blood
+
+10
+00:00:15,704 --> 00:00:16,484
+to the brain.
+
+11
+00:00:16,924 --> 00:00:18,944
+Then see what hyperventilating does to it.
+
+12
+00:00:19,558 --> 00:00:20,538
+Now, key concept one.
+
+13
+00:00:20,958 --> 00:00:22,578
+The medulla sets the basic breathing rhythm.
+
+14
+00:00:22,778 --> 00:00:23,918
+The pons fine tunes it.
+
+15
+00:00:24,617 --> 00:00:26,177
+Now, key concept two.
+
+16
+00:00:26,677 --> 00:00:28,697
+Carbon dioxide crosses into the fluid around
+
+17
+00:00:28,697 --> 00:00:30,117
+the brain and forms acid,
+
+18
+00:00:30,417 --> 00:00:31,337
+so the pH falls.
+
+19
+00:00:32,170 --> 00:00:33,390
+Now, key concept three.
+
+20
+00:00:33,730 --> 00:00:35,910
+Central chemoreceptors in the medulla sense that
+
+21
+00:00:35,910 --> 00:00:37,570
+pH drop and speed up breathing.
+
+22
+00:00:37,850 --> 00:00:39,410
+Low oxygen is a weaker signal.
+
+23
+00:00:40,178 --> 00:00:41,118
+Now, step one.
+
+24
+00:00:41,318 --> 00:00:42,078
+During a breath hold,
+
+25
+00:00:42,178 --> 00:00:43,898
+your cells keep making carbon dioxide.
+
+26
+00:00:44,318 --> 00:00:45,258
+It builds up in the blood.
+
+27
+00:00:45,918 --> 00:00:46,898
+Now, step two.
+
+28
+00:00:47,398 --> 00:00:49,238
+The extra carbon dioxide lowers the pH
+
+29
+00:00:49,238 --> 00:00:50,378
+of the fluid around the brain.
+
+30
+00:00:51,089 --> 00:00:52,044
+Now, step three.
+
+31
+00:00:52,044 --> 00:00:54,348
+The chemoreceptors fire, and the urge to
+
+32
+00:00:54,348 --> 00:00:56,146
+breathe becomes hard to ignore.
+
+33
+00:00:56,146 --> 00:00:57,776
+Carbon dioxide is the alarm.
+
+34
+00:00:58,276 --> 00:00:59,236
+Now, step four.
+
+35
+00:00:59,556 --> 00:01:01,696
+A swimmer who hyperventilates first blows off
+
+36
+00:01:01,696 --> 00:01:02,376
+carbon dioxide.
+
+37
+00:01:02,856 --> 00:01:04,216
+The alarm now starts from a much
+
+38
+00:01:04,216 --> 00:01:04,736
+lower level.
+
+39
+00:01:05,458 --> 00:01:07,338
+So carbon dioxide takes much longer to
+
+40
+00:01:07,338 --> 00:01:08,138
+reach the alarm point.
+
+41
+00:01:08,830 --> 00:01:10,350
+But oxygen can run too low before
+
+42
+00:01:10,350 --> 00:01:11,050
+the urge arrives.
+
+43
+00:01:11,370 --> 00:01:12,730
+So the swimmer can black out underwater,
+
+44
+00:01:12,730 --> 00:01:13,410
+with no warning.
+
+45
+00:01:14,134 --> 00:01:15,574
+That's called shallow water blackout.
+
+46
+00:01:15,714 --> 00:01:17,594
+So never hyperventilate before swimming underwater.
+
+47
+00:01:18,474 --> 00:01:20,594
+A common mistake: thinking low oxygen is
+
+48
+00:01:20,594 --> 00:01:21,114
+the main trigger.
+
+49
+00:01:21,574 --> 00:01:23,654
+In healthy people, rising carbon dioxide is
+
+50
+00:01:23,654 --> 00:01:24,454
+the strongest signal.
+
+51
+00:01:25,141 --> 00:01:28,141
+Another one: thinking hyperventilating stores extra oxygen.
+
+52
+00:01:28,541 --> 00:01:30,261
+Your blood is already nearly full of
+
+53
+00:01:30,261 --> 00:01:32,081
+oxygen. It mostly removes carbon dioxide.
+
+54
+00:01:33,102 --> 00:01:33,702
+Now, your turn.
+
+55
+00:01:33,822 --> 00:01:35,222
+Which drives breathing more strongly,
+
+56
+00:01:35,582 --> 00:01:37,322
+low oxygen or high carbon dioxide?
+
+57
+00:01:37,762 --> 00:01:39,422
+And what happens to blood pH during
+
+58
+00:01:39,422 --> 00:01:40,002
+a breath hold?
+
+59
+00:01:40,638 --> 00:01:42,578
+Pause the video now and try it yourself!
+
+60
+00:01:47,908 --> 00:01:50,088
+High carbon dioxide is the stronger driver
+
+61
+00:01:50,088 --> 00:01:50,488
+of breathing.
+
+62
+00:01:51,259 --> 00:01:52,039
+During a breath hold,
+
+63
+00:01:52,218 --> 00:01:54,399
+carbon dioxide builds up and forms acid,
+
+64
+00:01:54,578 --> 00:01:55,699
+so the blood pH falls.
+
+65
+00:01:56,507 --> 00:01:58,267
+To recap: carbon dioxide rises,
+
+66
+00:01:58,467 --> 00:02:00,147
+pH falls, and the medulla speeds up
+
+67
+00:02:00,147 --> 00:02:02,387
+breathing. Hyperventilating hides the alarm,
+
+68
+00:02:02,387 --> 00:02:03,767
+so oxygen can run out first.
+
+69
+00:02:04,620 --> 00:02:06,020
+Now, want the one minute version?
+
+70
+00:02:06,460 --> 00:02:07,860
+Watch the matching Short on our channel,
+
+71
+00:02:07,860 --> 00:02:09,460
+and practice free in Body Lab.
+
+72
+00:02:09,820 --> 00:02:10,640
+The link is in the description!

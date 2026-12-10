@@ -1,0 +1,49 @@
+{
+ "title": "Lung Volume Puzzle",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Tidal volume five hundred, inspiratory reserve three thousand, expiratory reserve eleven hundred, residual twelve hundred. Find the vital capacity and total lung capacity."
+  },
+  {
+   "id": "plan",
+   "text": "Plan: stack the four volumes, then add slices."
+  },
+  {
+   "id": "s1",
+   "text": "Vital capacity is all the air you can move. Inspiratory reserve, tidal volume, and expiratory reserve."
+  },
+  {
+   "id": "s2",
+   "text": "So, three thousand plus five hundred plus eleven hundred."
+  },
+  {
+   "id": "s3",
+   "text": "Total lung capacity also adds the air that never leaves, the residual volume."
+  },
+  {
+   "id": "s4",
+   "text": "And a spirometer can't measure residual volume, because that air never moves."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! What are the vital capacity and the total lung capacity?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "Now, the vital capacity is forty six hundred milliliters. Add twelve hundred, and the total lung capacity is fifty eight hundred."
+  },
+  {
+   "id": "cta",
+   "text": "Want the full step by step tutorial? It's on our channel, and Body Lab is linked in the description!"
+  }
+ ]
+}

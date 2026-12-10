@@ -1,0 +1,339 @@
+1
+00:00:00,600 --> 00:00:01,548
+On a high mountain,
+
+2
+00:00:01,548 --> 00:00:03,206
+you pant even when walking slowly.
+
+3
+00:00:03,206 --> 00:00:04,722
+But the air is still twenty one
+
+4
+00:00:04,722 --> 00:00:05,480
+percent oxygen.
+
+5
+00:00:05,480 --> 00:00:06,286
+So what changed?
+
+6
+00:00:06,786 --> 00:00:07,979
+Here's the problem.
+
+7
+00:00:07,979 --> 00:00:10,843
+Air pressure is seven hundred sixty millimeters
+
+8
+00:00:10,843 --> 00:00:12,334
+of mercury at sea level,
+
+9
+00:00:12,334 --> 00:00:13,706
+and half that high up.
+
+10
+00:00:13,706 --> 00:00:15,317
+Find each oxygen pressure.
+
+11
+00:00:15,817 --> 00:00:17,437
+Then explain how the body responds,
+
+12
+00:00:17,437 --> 00:00:19,657
+over minutes, days and weeks.
+
+13
+00:00:20,523 --> 00:00:21,523
+Here is our strategy.
+
+14
+00:00:21,803 --> 00:00:24,263
+Oxygen pressure is the oxygen fraction times
+
+15
+00:00:24,263 --> 00:00:25,003
+the total pressure.
+
+16
+00:00:25,303 --> 00:00:26,803
+Then follow the body's chain of responses.
+
+17
+00:00:27,663 --> 00:00:29,057
+Now, key concept one.
+
+18
+00:00:29,057 --> 00:00:31,464
+Oxygen is about twenty one percent of
+
+19
+00:00:31,464 --> 00:00:33,174
+the air at every altitude.
+
+20
+00:00:33,174 --> 00:00:35,581
+What drops is the total air pressure.
+
+21
+00:00:36,081 --> 00:00:37,318
+Now, key concept two.
+
+22
+00:00:37,318 --> 00:00:39,117
+The partial pressure of oxygen,
+
+23
+00:00:39,117 --> 00:00:40,860
+P O two, is what pushes oxygen
+
+24
+00:00:40,860 --> 00:00:42,715
+from your lungs into your blood.
+
+25
+00:00:43,215 --> 00:00:44,395
+Now, key concept three.
+
+26
+00:00:44,875 --> 00:00:46,635
+Breathing harder blows off carbon dioxide.
+
+27
+00:00:47,035 --> 00:00:49,175
+Less carbon dioxide makes the blood more alkaline.
+
+28
+00:00:49,835 --> 00:00:50,591
+Now, step one.
+
+29
+00:00:50,591 --> 00:00:52,304
+At sea level, point two one times
+
+30
+00:00:52,304 --> 00:00:54,168
+seven hundred and sixty is about one
+
+31
+00:00:54,168 --> 00:00:56,083
+hundred sixty millimeters of mercury.
+
+32
+00:00:56,583 --> 00:00:57,336
+Now, step two.
+
+33
+00:00:57,336 --> 00:00:59,093
+High up, point two one times three
+
+34
+00:00:59,093 --> 00:01:00,700
+hundred eighty is about eighty.
+
+35
+00:01:00,700 --> 00:01:02,106
+The P O two is cut in half.
+
+36
+00:01:02,606 --> 00:01:03,632
+Now, step three.
+
+37
+00:01:03,632 --> 00:01:05,563
+Within minutes, the low P O two
+
+38
+00:01:05,563 --> 00:01:07,796
+makes you breathe faster and deeper.
+
+39
+00:01:08,296 --> 00:01:09,256
+Now, step four.
+
+40
+00:01:09,416 --> 00:01:11,196
+The extra breathing blows off carbon dioxide,
+
+41
+00:01:11,196 --> 00:01:13,016
+and the blood turns slightly alkaline.
+
+42
+00:01:13,236 --> 00:01:14,716
+That's called respiratory alkalosis.
+
+43
+00:01:15,556 --> 00:01:16,516
+Now, step five.
+
+44
+00:01:16,816 --> 00:01:17,596
+Over a few days,
+
+45
+00:01:17,796 --> 00:01:19,196
+the kidneys excrete bicarbonate,
+
+46
+00:01:19,296 --> 00:01:20,916
+bringing the blood pH back toward normal.
+
+47
+00:01:21,668 --> 00:01:22,585
+Now, step six.
+
+48
+00:01:22,585 --> 00:01:25,154
+The kidneys also release a hormone called
+
+49
+00:01:25,154 --> 00:01:25,582
+E P O.
+
+50
+00:01:25,582 --> 00:01:27,783
+Over weeks, it raises the red blood
+
+51
+00:01:27,783 --> 00:01:28,517
+cell count.
+
+52
+00:01:29,017 --> 00:01:31,417
+More red blood cells carry more oxygen.
+
+53
+00:01:31,757 --> 00:01:33,637
+That's why climbers spend weeks getting used
+
+54
+00:01:33,637 --> 00:01:34,197
+to the altitude.
+
+55
+00:01:35,082 --> 00:01:37,122
+A common mistake: saying mountain air has
+
+56
+00:01:37,122 --> 00:01:38,422
+a smaller oxygen percent.
+
+57
+00:01:38,782 --> 00:01:39,742
+The percent is the same.
+
+58
+00:01:39,862 --> 00:01:40,582
+The pressure is lower.
+
+59
+00:01:41,302 --> 00:01:42,742
+Another one: mixing up the timing.
+
+60
+00:01:43,062 --> 00:01:44,342
+Breathing changes take minutes,
+
+61
+00:01:44,542 --> 00:01:45,522
+the kidneys take days,
+
+62
+00:01:45,782 --> 00:01:47,202
+and new red blood cells take weeks.
+
+63
+00:01:48,045 --> 00:01:48,801
+Now, your turn.
+
+64
+00:01:48,801 --> 00:01:49,747
+Put these in order,
+
+65
+00:01:49,747 --> 00:01:50,835
+from minutes to weeks.
+
+66
+00:01:50,835 --> 00:01:51,875
+More red blood cells.
+
+67
+00:01:51,875 --> 00:01:53,246
+Kidneys excrete bicarbonate.
+
+68
+00:01:53,246 --> 00:01:54,097
+Faster breathing.
+
+69
+00:01:54,097 --> 00:01:55,137
+Blood turns alkaline.
+
+70
+00:01:55,637 --> 00:01:57,577
+Pause the video now and try it yourself!
+
+71
+00:02:02,907 --> 00:02:04,227
+First comes faster breathing,
+
+72
+00:02:04,227 --> 00:02:05,047
+within minutes.
+
+73
+00:02:05,467 --> 00:02:06,847
+That quickly makes the blood alkaline.
+
+74
+00:02:07,500 --> 00:02:10,180
+Next, the kidneys excrete bicarbonate over days.
+
+75
+00:02:10,440 --> 00:02:11,960
+Last come more red blood cells,
+
+76
+00:02:11,960 --> 00:02:12,640
+over weeks.
+
+77
+00:02:13,483 --> 00:02:14,359
+Now, to recap.
+
+78
+00:02:14,359 --> 00:02:16,402
+The oxygen percent stays the same,
+
+79
+00:02:16,402 --> 00:02:18,212
+but pressure and P O two fall.
+
+80
+00:02:18,212 --> 00:02:20,605
+Breathe more, alkalosis, kidneys adjust,
+
+81
+00:02:20,605 --> 00:02:21,539
+more red cells.
+
+82
+00:02:22,039 --> 00:02:23,439
+Now, want the one minute version?
+
+83
+00:02:23,879 --> 00:02:25,279
+Watch the matching Short on our channel,
+
+84
+00:02:25,279 --> 00:02:26,879
+and practice free in Body Lab.
+
+85
+00:02:27,239 --> 00:02:28,059
+The link is in the description!

@@ -1,0 +1,83 @@
+1
+00:00:00,600 --> 00:00:02,723
+The air is twenty one percent oxygen,
+
+2
+00:00:02,723 --> 00:00:04,232
+at sea level and on a high
+
+3
+00:00:04,232 --> 00:00:06,187
+mountain. So why do climbers pant?
+
+4
+00:00:06,637 --> 00:00:09,477
+Plan: oxygen pressure is the oxygen fraction
+
+5
+00:00:09,477 --> 00:00:10,977
+times the total air pressure.
+
+6
+00:00:11,713 --> 00:00:13,336
+At sea level, the total pressure is
+
+7
+00:00:13,336 --> 00:00:15,319
+seven hundred sixty millimeters of mercury.
+
+8
+00:00:15,769 --> 00:00:17,309
+Point two one times seven hundred and
+
+9
+00:00:17,309 --> 00:00:18,686
+sixty is about one hundred sixty.
+
+10
+00:00:19,136 --> 00:00:20,708
+High up, the total pressure is only
+
+11
+00:00:20,708 --> 00:00:21,931
+about three hundred eighty.
+
+12
+00:00:22,381 --> 00:00:23,648
+Same twenty one percent,
+
+13
+00:00:23,648 --> 00:00:25,118
+but half the total pressure.
+
+14
+00:00:25,568 --> 00:00:26,248
+Pause now!
+
+15
+00:00:26,528 --> 00:00:28,028
+What's the oxygen pressure high up?
+
+16
+00:00:32,136 --> 00:00:34,496
+Now, the oxygen pressure is about eighty
+
+17
+00:00:34,496 --> 00:00:36,916
+millimeters of mercury, half of sea level!
+
+18
+00:00:37,176 --> 00:00:39,016
+Less pressure pushes less oxygen in.
+
+19
+00:00:39,689 --> 00:00:41,358
+Want the full step by step tutorial?
+
+20
+00:00:41,358 --> 00:00:42,306
+It's on our channel,
+
+21
+00:00:42,306 --> 00:00:44,246
+and Body Lab is linked in the description!

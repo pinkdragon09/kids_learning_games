@@ -1,0 +1,107 @@
+1
+00:00:00,600 --> 00:00:01,935
+Tidal volume five hundred,
+
+2
+00:00:01,935 --> 00:00:03,716
+inspiratory reserve three thousand,
+
+3
+00:00:03,716 --> 00:00:05,446
+expiratory reserve eleven hundred,
+
+4
+00:00:05,446 --> 00:00:06,683
+residual twelve hundred.
+
+5
+00:00:06,683 --> 00:00:09,106
+Find the vital capacity and total lung capacity.
+
+6
+00:00:09,556 --> 00:00:11,316
+Plan: stack the four volumes,
+
+7
+00:00:11,456 --> 00:00:12,156
+then add slices.
+
+8
+00:00:12,967 --> 00:00:14,927
+Vital capacity is all the air you
+
+9
+00:00:14,927 --> 00:00:15,407
+can move.
+
+10
+00:00:15,807 --> 00:00:17,867
+Inspiratory reserve, tidal volume,
+
+11
+00:00:18,267 --> 00:00:19,267
+and expiratory reserve.
+
+12
+00:00:20,011 --> 00:00:22,253
+So, three thousand plus five hundred plus
+
+13
+00:00:22,253 --> 00:00:23,107
+eleven hundred.
+
+14
+00:00:23,557 --> 00:00:25,577
+Total lung capacity also adds the air
+
+15
+00:00:25,577 --> 00:00:27,337
+that never leaves, the residual volume.
+
+16
+00:00:27,960 --> 00:00:30,540
+And a spirometer can't measure residual volume,
+
+17
+00:00:30,540 --> 00:00:31,920
+because that air never moves.
+
+18
+00:00:32,738 --> 00:00:33,398
+Pause now!
+
+19
+00:00:33,878 --> 00:00:35,458
+What are the vital capacity and the
+
+20
+00:00:35,458 --> 00:00:36,278
+total lung capacity?
+
+21
+00:00:40,658 --> 00:00:42,414
+Now, the vital capacity is forty six
+
+22
+00:00:42,414 --> 00:00:43,410
+hundred milliliters.
+
+23
+00:00:43,410 --> 00:00:45,261
+Add twelve hundred, and the total lung
+
+24
+00:00:45,261 --> 00:00:46,827
+capacity is fifty eight hundred.
+
+25
+00:00:47,277 --> 00:00:48,946
+Want the full step by step tutorial?
+
+26
+00:00:48,946 --> 00:00:49,893
+It's on our channel,
+
+27
+00:00:49,893 --> 00:00:51,833
+and Body Lab is linked in the description!

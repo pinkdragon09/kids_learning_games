@@ -1,0 +1,93 @@
+{
+ "title": "Where Did the Peanut Go? Follow the Airway",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A kid inhales a peanut. It slips past the voice box and gets stuck. Which lung do doctors check first, and why?"
+  },
+  {
+   "id": "q",
+   "text": "First, put these in order, starting from the nose: bronchioles, larynx, alveoli, trachea, pharynx, bronchi. Then predict where the peanut lodges."
+  },
+  {
+   "id": "strat",
+   "text": "Here is our strategy. Follow the air from big tubes to tiny ones. Then compare the shapes of the two main bronchi."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. The nose warms, moistens and filters the air. The pharynx is the throat, shared by food and air."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. The larynx is the voice box. The epiglottis guards it when you swallow. Cartilage rings hold the trachea open."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. The trachea splits into two main bronchi, then smaller bronchioles, ending in tiny air sacs called alveoli."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. Nose, then pharynx, then larynx, then trachea."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. Trachea, then bronchi, then bronchioles, and finally the alveoli, where gas exchange happens."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. Compare the main bronchi. The right one is wider, shorter, and more vertical, almost straight down."
+  },
+  {
+   "id": "s4",
+   "text": "The left one is narrower and longer, and it angles off more sharply, to pass the heart."
+  },
+  {
+   "id": "s5",
+   "text": "Now, step four. A falling object takes the widest, straightest path. So the peanut usually lodges in the right main bronchus."
+  },
+  {
+   "id": "s6",
+   "text": "Careful with directions. On a diagram facing you, the patient's right side is on your left."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: putting the larynx after the trachea. The voice box sits on top of the trachea."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: reading a facing diagram as if it were you. Always use the patient's right and left."
+  },
+  {
+   "id": "try",
+   "text": "Your turn. Which lung has three lobes? And why does the other lung have only two?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "The right lung has three lobes, the upper, middle and lower lobes."
+  },
+  {
+   "id": "ans2",
+   "text": "The left lung has only two lobes, because the heart takes up room on the left side."
+  },
+  {
+   "id": "recap",
+   "text": "To recap: nose, pharynx, larynx, trachea, bronchi, bronchioles, alveoli. The right bronchus is wider and straighter, so objects fall in there."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Body Lab. The link is in the description!"
+  }
+ ]
+}
