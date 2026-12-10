@@ -1,0 +1,71 @@
+1
+00:00:00,600 --> 00:00:02,240
+What is the remainder when two to
+
+2
+00:00:02,240 --> 00:00:04,140
+the hundredth power is divided by seven?
+
+3
+00:00:04,870 --> 00:00:06,310
+Plan: find the cycle.
+
+4
+00:00:07,165 --> 00:00:08,925
+Powers of two leave remainders two,
+
+5
+00:00:09,085 --> 00:00:10,565
+four, one, then repeat.
+
+6
+00:00:11,318 --> 00:00:13,378
+So the cycle has length three.
+
+7
+00:00:14,166 --> 00:00:15,597
+Then divide the exponent,
+
+8
+00:00:15,597 --> 00:00:16,863
+one hundred, by three,
+
+9
+00:00:16,863 --> 00:00:18,900
+and let the remainder pick the spot.
+
+10
+00:00:19,350 --> 00:00:19,870
+Pause now!
+
+11
+00:00:20,310 --> 00:00:20,890
+What's the remainder?
+
+12
+00:00:25,201 --> 00:00:25,721
+It's two!
+
+13
+00:00:25,981 --> 00:00:27,321
+One hundred leaves a remainder of one,
+
+14
+00:00:27,501 --> 00:00:28,401
+so take the first spot.
+
+15
+00:00:29,006 --> 00:00:30,346
+Watch the full tutorial on our channel
+
+16
+00:00:30,346 --> 00:00:31,226
+to see every step.
+
+17
+00:00:31,606 --> 00:00:33,266
+And practice free in Algebra Arcade,
+
+18
+00:00:33,266 --> 00:00:33,846
+linked below!

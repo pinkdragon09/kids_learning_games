@@ -1,0 +1,67 @@
+1
+00:00:00,600 --> 00:00:02,567
+What's the sum of all positive integers
+
+2
+00:00:02,567 --> 00:00:04,534
+below one hundred that are multiples of
+
+3
+00:00:04,534 --> 00:00:05,272
+three or five?
+
+4
+00:00:05,722 --> 00:00:07,322
+Plan: inclusion exclusion.
+
+5
+00:00:08,133 --> 00:00:09,859
+Multiples of three add to one thousand
+
+6
+00:00:09,859 --> 00:00:11,010
+six hundred eighty three.
+
+7
+00:00:11,460 --> 00:00:13,135
+Multiples of five add to nine hundred
+
+8
+00:00:13,135 --> 00:00:13,620
+and fifty.
+
+9
+00:00:14,070 --> 00:00:15,790
+But multiples of fifteen were counted twice.
+
+10
+00:00:16,250 --> 00:00:17,950
+So find their sum and subtract it.
+
+11
+00:00:18,516 --> 00:00:19,076
+Pause now!
+
+12
+00:00:19,356 --> 00:00:19,876
+What's the total?
+
+13
+00:00:24,165 --> 00:00:26,374
+It's two thousand three hundred eighteen!
+
+14
+00:00:26,374 --> 00:00:28,636
+The fifteens add to three hundred fifteen.
+
+15
+00:00:29,086 --> 00:00:30,426
+Want the full step by step tutorial?
+
+16
+00:00:30,826 --> 00:00:31,706
+It's on our channel,
+
+17
+00:00:31,706 --> 00:00:33,786
+and Algebra Arcade is linked in the description!

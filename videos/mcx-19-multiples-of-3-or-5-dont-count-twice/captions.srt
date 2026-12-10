@@ -1,0 +1,287 @@
+1
+00:00:00,600 --> 00:00:02,550
+Add up every number below one hundred
+
+2
+00:00:02,550 --> 00:00:04,397
+that's a multiple of three or five.
+
+3
+00:00:04,397 --> 00:00:05,321
+What's the total?
+
+4
+00:00:05,821 --> 00:00:07,661
+Adding them one by one invites mistakes.
+
+5
+00:00:08,061 --> 00:00:08,821
+There's a cleaner way,
+
+6
+00:00:08,821 --> 00:00:09,541
+with one twist.
+
+7
+00:00:10,378 --> 00:00:11,941
+What is the sum of all positive
+
+8
+00:00:11,941 --> 00:00:13,895
+integers less than one hundred that are
+
+9
+00:00:13,895 --> 00:00:15,263
+multiples of three or five?
+
+10
+00:00:15,763 --> 00:00:17,323
+Our tool is inclusion exclusion.
+
+11
+00:00:17,823 --> 00:00:19,983
+Add both lists, then subtract what got
+
+12
+00:00:19,983 --> 00:00:20,503
+counted twice.
+
+13
+00:00:21,362 --> 00:00:22,342
+First, key idea one.
+
+14
+00:00:22,582 --> 00:00:23,742
+The sum of one through n is
+
+15
+00:00:23,742 --> 00:00:24,862
+n times n plus one,
+
+16
+00:00:24,862 --> 00:00:25,322
+over two.
+
+17
+00:00:25,949 --> 00:00:27,168
+Next, key idea two.
+
+18
+00:00:27,649 --> 00:00:29,869
+Multiples of three are three times one,
+
+19
+00:00:30,229 --> 00:00:31,949
+three times two, and so on.
+
+20
+00:00:32,449 --> 00:00:33,329
+So factor out the three.
+
+21
+00:00:34,037 --> 00:00:35,057
+Then, key idea three.
+
+22
+00:00:35,257 --> 00:00:36,897
+Multiples of fifteen are in both lists.
+
+23
+00:00:37,237 --> 00:00:37,957
+They get added twice,
+
+24
+00:00:38,237 --> 00:00:39,137
+so subtract them once.
+
+25
+00:00:39,918 --> 00:00:40,620
+Okay, step one.
+
+26
+00:00:40,620 --> 00:00:42,421
+The multiples of three below one hundred
+
+27
+00:00:42,421 --> 00:00:43,386
+go up to ninety nine,
+
+28
+00:00:43,386 --> 00:00:44,923
+which is three times thirty three.
+
+29
+00:00:45,423 --> 00:00:46,737
+So the sum from one to thirty
+
+30
+00:00:46,737 --> 00:00:48,358
+three is five hundred and sixty one.
+
+31
+00:00:48,358 --> 00:00:50,330
+Times three, that's one thousand six hundred
+
+32
+00:00:50,330 --> 00:00:50,943
+eighty three.
+
+33
+00:00:51,443 --> 00:00:52,305
+Next, step two.
+
+34
+00:00:52,305 --> 00:00:54,136
+Multiples of five go up to ninety
+
+35
+00:00:54,136 --> 00:00:56,290
+five. Five times one hundred and ninety
+
+36
+00:00:56,290 --> 00:00:57,744
+is nine hundred and fifty.
+
+37
+00:00:58,244 --> 00:00:59,113
+Then, step three.
+
+38
+00:00:59,113 --> 00:01:00,947
+Multiples of fifteen go up to ninety.
+
+39
+00:01:00,947 --> 00:01:03,409
+Fifteen times twenty one is three hundred fifteen.
+
+40
+00:01:03,909 --> 00:01:05,181
+So the total is one thousand six
+
+41
+00:01:05,181 --> 00:01:06,993
+hundred eighty three, plus nine hundred fifty,
+
+42
+00:01:06,993 --> 00:01:08,111
+minus three hundred fifteen.
+
+43
+00:01:08,111 --> 00:01:09,807
+That's two thousand three hundred eighteen.
+
+44
+00:01:10,307 --> 00:01:11,191
+Why subtract?
+
+45
+00:01:11,191 --> 00:01:14,096
+Numbers like fifteen and thirty are multiples
+
+46
+00:01:14,096 --> 00:01:15,990
+of both, so they showed up in
+
+47
+00:01:15,990 --> 00:01:16,748
+both lists.
+
+48
+00:01:17,248 --> 00:01:19,052
+A common mistake: including one hundred.
+
+49
+00:01:19,052 --> 00:01:20,813
+The problem says less than one hundred,
+
+50
+00:01:20,813 --> 00:01:22,573
+so stop at ninety nine and ninety five.
+
+51
+00:01:23,073 --> 00:01:25,447
+Another trap: subtracting the overlap twice.
+
+52
+00:01:25,447 --> 00:01:26,608
+It was counted twice,
+
+53
+00:01:26,608 --> 00:01:27,610
+so remove it once.
+
+54
+00:01:28,110 --> 00:01:28,848
+Now, your turn.
+
+55
+00:01:28,848 --> 00:01:30,371
+Find the sum of the multiples of
+
+56
+00:01:30,371 --> 00:01:32,079
+four or six from one to one hundred.
+
+57
+00:01:32,579 --> 00:01:34,519
+Pause the video now and try it yourself!
+
+58
+00:01:39,850 --> 00:01:41,612
+Okay, the fours add to one thousand
+
+59
+00:01:41,612 --> 00:01:43,669
+three hundred, the sixes to eight hundred
+
+60
+00:01:43,669 --> 00:01:45,627
+and sixteen, and multiples of twelve to
+
+61
+00:01:45,627 --> 00:01:46,851
+four hundred thirty two.
+
+62
+00:01:47,351 --> 00:01:49,068
+So, one thousand three hundred plus eight
+
+63
+00:01:49,068 --> 00:01:50,989
+hundred and sixteen, minus four hundred thirty
+
+64
+00:01:50,989 --> 00:01:52,869
+two, is one thousand six hundred eighty four.
+
+65
+00:01:53,369 --> 00:01:54,009
+Let's recap.
+
+66
+00:01:54,529 --> 00:01:55,949
+Sum each list by factoring out the
+
+67
+00:01:55,949 --> 00:01:57,069
+multiple, add the lists,
+
+68
+00:01:57,229 --> 00:01:58,429
+and subtract the overlap once.
+
+69
+00:01:59,260 --> 00:02:00,600
+Now, want the one minute version?
+
+70
+00:02:01,020 --> 00:02:02,480
+Watch the matching Short on our channel,
+
+71
+00:02:02,480 --> 00:02:04,360
+and practice free in Algebra Arcade.
+
+72
+00:02:04,500 --> 00:02:05,400
+The link is in the description!

@@ -1,0 +1,89 @@
+{
+ "title": "Remainder of 2¹⁰⁰ ÷ 7: Find the Cycle",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Take two to the hundredth power. It has thirty one digits. Divide it by seven. What's the remainder?"
+  },
+  {
+   "id": "hook_2",
+   "text": "Long division is out of the question. But remainders repeat, just like units digits."
+  },
+  {
+   "id": "q",
+   "text": "What is the remainder when two to the hundredth power is divided by seven?"
+  },
+  {
+   "id": "strat",
+   "text": "Our tool is find the cycle. Remainders of powers repeat, so only the exponent's place in the cycle matters."
+  },
+  {
+   "id": "k1",
+   "text": "First, key idea one. To get the next remainder, double the last one, then take the remainder again."
+  },
+  {
+   "id": "k2",
+   "text": "Next, key idea two. Two, four, eight. And eight divided by seven leaves one. So the remainders go two, four, one."
+  },
+  {
+   "id": "k3",
+   "text": "Then, key idea three. After one, the pattern starts over. The cycle has length three."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Divide the exponent by the cycle length. One hundred divided by three is thirty three, remainder one."
+  },
+  {
+   "id": "s2",
+   "text": "So two to the hundredth lands on the first spot of the cycle."
+  },
+  {
+   "id": "s3",
+   "text": "Next, step two. The first spot is two. So the remainder is two."
+  },
+  {
+   "id": "why",
+   "text": "Why does this work? Two cubed is eight, which is one more than seven. So every three steps, we're back to one."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: giving the exponent's remainder as the answer. A remainder of one points to the first spot, which is two."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: starting the cycle at two to the zero. Start counting at two to the first."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. What is the remainder when three to the hundredth power is divided by seven?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, powers of three leave three, two, six, four, five, one. That cycle has length six."
+  },
+  {
+   "id": "ans2",
+   "text": "So, one hundred is six times sixteen, plus four. The fourth spot is four."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. List remainders until they repeat, divide the exponent by the cycle length, and let the remainder pick the spot."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Algebra Arcade. The link is in the description!"
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "title": "Square Divisors: Halve the Exponents",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "The number three thousand six hundred has forty five divisors. How many of them are perfect squares?"
+  },
+  {
+   "id": "hook_2",
+   "text": "Listing all forty five would be slow. The prime factorization makes it quick."
+  },
+  {
+   "id": "q",
+   "text": "How many positive divisors of three thousand six hundred are perfect squares?"
+  },
+  {
+   "id": "strat",
+   "text": "Our tool is even exponents. A number is a perfect square exactly when every prime exponent is even."
+  },
+  {
+   "id": "k1",
+   "text": "First, key idea one. Factor it. Three thousand six hundred is two to the fourth, times three squared, times five squared."
+  },
+  {
+   "id": "k2",
+   "text": "Next, key idea two. Any divisor uses each prime with an exponent from zero up to the exponent in three thousand six hundred."
+  },
+  {
+   "id": "k3",
+   "text": "Then, key idea three. A perfect square has only even exponents. Like thirty six, which is two squared times three squared."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. For the prime two, the even choices are zero, two, and four. That's three choices."
+  },
+  {
+   "id": "s2",
+   "text": "For three, the even choices are zero and two. That's two choices."
+  },
+  {
+   "id": "s3",
+   "text": "And for five, also zero and two. Two more choices."
+  },
+  {
+   "id": "s4",
+   "text": "Next, step two. Multiply the choices. Three times two times two is twelve square divisors."
+  },
+  {
+   "id": "why",
+   "text": "Let's check a few. One, four, nine, sixteen, twenty five, thirty six, and so on, up to three thousand six hundred itself."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: counting all forty five divisors. Only the ones with even exponents are squares."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: forgetting the exponent zero. Zero is even, and it means leaving that prime out entirely."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. How many positive divisors of seven hundred twenty are perfect squares?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, seven hundred twenty is two to the fourth, times three squared, times five. Five has only the exponent zero."
+  },
+  {
+   "id": "ans2",
+   "text": "So, three times two times one is six square divisors."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. Factor the number, count the even exponent choices for each prime, and multiply."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Algebra Arcade. The link is in the description!"
+  }
+ ]
+}

@@ -1,0 +1,251 @@
+1
+00:00:00,600 --> 00:00:02,260
+Take two to the hundredth power.
+
+2
+00:00:02,260 --> 00:00:03,568
+It has thirty one digits.
+
+3
+00:00:03,568 --> 00:00:04,574
+Divide it by seven.
+
+4
+00:00:04,574 --> 00:00:05,681
+What's the remainder?
+
+5
+00:00:06,181 --> 00:00:07,761
+Long division is out of the question.
+
+6
+00:00:08,121 --> 00:00:09,981
+But remainders repeat, just like units digits.
+
+7
+00:00:10,812 --> 00:00:12,452
+What is the remainder when two to
+
+8
+00:00:12,452 --> 00:00:14,352
+the hundredth power is divided by seven?
+
+9
+00:00:15,131 --> 00:00:16,651
+Our tool is find the cycle.
+
+10
+00:00:17,031 --> 00:00:18,251
+Remainders of powers repeat,
+
+11
+00:00:18,411 --> 00:00:19,831
+so only the exponent's place in the
+
+12
+00:00:19,831 --> 00:00:20,331
+cycle matters.
+
+13
+00:00:21,164 --> 00:00:22,224
+First, key idea one.
+
+14
+00:00:22,564 --> 00:00:23,464
+To get the next remainder,
+
+15
+00:00:23,704 --> 00:00:24,504
+double the last one,
+
+16
+00:00:24,624 --> 00:00:25,604
+then take the remainder again.
+
+17
+00:00:26,304 --> 00:00:27,844
+Next, key idea two.
+
+18
+00:00:28,124 --> 00:00:29,424
+Two, four, eight.
+
+19
+00:00:29,824 --> 00:00:31,564
+And eight divided by seven leaves one.
+
+20
+00:00:31,824 --> 00:00:33,024
+So the remainders go two,
+
+21
+00:00:33,124 --> 00:00:33,844
+four, one.
+
+22
+00:00:34,562 --> 00:00:35,822
+Then, key idea three.
+
+23
+00:00:36,222 --> 00:00:37,822
+After one, the pattern starts over.
+
+24
+00:00:38,082 --> 00:00:39,242
+The cycle has length three.
+
+25
+00:00:40,062 --> 00:00:40,850
+Okay, step one.
+
+26
+00:00:40,850 --> 00:00:42,870
+Divide the exponent by the cycle length.
+
+27
+00:00:42,870 --> 00:00:44,791
+One hundred divided by three is thirty
+
+28
+00:00:44,791 --> 00:00:45,875
+three, remainder one.
+
+29
+00:00:46,375 --> 00:00:47,835
+So two to the hundredth lands on
+
+30
+00:00:47,835 --> 00:00:48,795
+the first spot of the cycle.
+
+31
+00:00:49,573 --> 00:00:50,873
+Next, step two.
+
+32
+00:00:51,273 --> 00:00:52,813
+The first spot is two.
+
+33
+00:00:53,013 --> 00:00:54,113
+So the remainder is two.
+
+34
+00:00:54,800 --> 00:00:55,600
+Why does this work?
+
+35
+00:00:55,900 --> 00:00:56,800
+Two cubed is eight,
+
+36
+00:00:56,980 --> 00:00:58,380
+which is one more than seven.
+
+37
+00:00:58,760 --> 00:00:59,680
+So every three steps,
+
+38
+00:00:59,820 --> 00:01:00,600
+we're back to one.
+
+39
+00:01:01,243 --> 00:01:03,283
+A common mistake: giving the exponent's remainder
+
+40
+00:01:03,283 --> 00:01:03,983
+as the answer.
+
+41
+00:01:04,183 --> 00:01:05,543
+A remainder of one points to the
+
+42
+00:01:05,543 --> 00:01:06,603
+first spot, which is two.
+
+43
+00:01:07,268 --> 00:01:09,248
+Another trap: starting the cycle at two
+
+44
+00:01:09,248 --> 00:01:09,768
+to the zero.
+
+45
+00:01:10,228 --> 00:01:11,428
+Start counting at two to the first.
+
+46
+00:01:12,281 --> 00:01:13,101
+Now, your turn.
+
+47
+00:01:13,721 --> 00:01:15,161
+What is the remainder when three to
+
+48
+00:01:15,161 --> 00:01:16,841
+the hundredth power is divided by seven?
+
+49
+00:01:17,616 --> 00:01:19,556
+Pause the video now and try it yourself!
+
+50
+00:01:24,886 --> 00:01:26,466
+Okay, powers of three leave three,
+
+51
+00:01:26,586 --> 00:01:28,046
+two, six, four, five,
+
+52
+00:01:28,126 --> 00:01:30,286
+one. That cycle has length six.
+
+53
+00:01:31,138 --> 00:01:33,705
+So, one hundred is six times sixteen,
+
+54
+00:01:33,705 --> 00:01:34,447
+plus four.
+
+55
+00:01:34,447 --> 00:01:36,136
+The fourth spot is four.
+
+56
+00:01:36,636 --> 00:01:37,116
+Let's recap.
+
+57
+00:01:37,456 --> 00:01:39,016
+List remainders until they repeat,
+
+58
+00:01:39,356 --> 00:01:40,936
+divide the exponent by the cycle length,
+
+59
+00:01:40,936 --> 00:01:42,296
+and let the remainder pick the spot.
+
+60
+00:01:42,977 --> 00:01:44,317
+Now, want the one minute version?
+
+61
+00:01:44,737 --> 00:01:46,197
+Watch the matching Short on our channel,
+
+62
+00:01:46,197 --> 00:01:48,077
+and practice free in Algebra Arcade.
+
+63
+00:01:48,217 --> 00:01:49,117
+The link is in the description!

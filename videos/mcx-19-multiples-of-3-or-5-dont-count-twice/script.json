@@ -1,0 +1,97 @@
+{
+ "title": "Multiples of 3 or 5: Don't Count Twice",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Add up every number below one hundred that's a multiple of three or five. What's the total?"
+  },
+  {
+   "id": "hook_2",
+   "text": "Adding them one by one invites mistakes. There's a cleaner way, with one twist."
+  },
+  {
+   "id": "q",
+   "text": "What is the sum of all positive integers less than one hundred that are multiples of three or five?"
+  },
+  {
+   "id": "strat",
+   "text": "Our tool is inclusion exclusion. Add both lists, then subtract what got counted twice."
+  },
+  {
+   "id": "k1",
+   "text": "First, key idea one. The sum of one through n is n times n plus one, over two."
+  },
+  {
+   "id": "k2",
+   "text": "Next, key idea two. Multiples of three are three times one, three times two, and so on. So factor out the three."
+  },
+  {
+   "id": "k3",
+   "text": "Then, key idea three. Multiples of fifteen are in both lists. They get added twice, so subtract them once."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. The multiples of three below one hundred go up to ninety nine, which is three times thirty three."
+  },
+  {
+   "id": "s2",
+   "text": "So the sum from one to thirty three is five hundred and sixty one. Times three, that's one thousand six hundred eighty three."
+  },
+  {
+   "id": "s3",
+   "text": "Next, step two. Multiples of five go up to ninety five. Five times one hundred and ninety is nine hundred and fifty."
+  },
+  {
+   "id": "s4",
+   "text": "Then, step three. Multiples of fifteen go up to ninety. Fifteen times twenty one is three hundred fifteen."
+  },
+  {
+   "id": "s5",
+   "text": "So the total is one thousand six hundred eighty three, plus nine hundred fifty, minus three hundred fifteen. That's two thousand three hundred eighteen."
+  },
+  {
+   "id": "why",
+   "text": "Why subtract? Numbers like fifteen and thirty are multiples of both, so they showed up in both lists."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: including one hundred. The problem says less than one hundred, so stop at ninety nine and ninety five."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: subtracting the overlap twice. It was counted twice, so remove it once."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Find the sum of the multiples of four or six from one to one hundred."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, the fours add to one thousand three hundred, the sixes to eight hundred and sixteen, and multiples of twelve to four hundred thirty two."
+  },
+  {
+   "id": "ans2",
+   "text": "So, one thousand three hundred plus eight hundred and sixteen, minus four hundred thirty two, is one thousand six hundred eighty four."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. Sum each list by factoring out the multiple, add the lists, and subtract the overlap once."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Algebra Arcade. The link is in the description!"
+  }
+ ]
+}

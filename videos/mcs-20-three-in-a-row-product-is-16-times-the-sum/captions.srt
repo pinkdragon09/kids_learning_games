@@ -1,0 +1,79 @@
+1
+00:00:00,600 --> 00:00:02,800
+The product of three consecutive positive integers
+
+2
+00:00:02,800 --> 00:00:04,320
+is sixteen times their sum.
+
+3
+00:00:04,520 --> 00:00:05,120
+What's their sum?
+
+4
+00:00:05,730 --> 00:00:07,090
+Plan: factor and cancel.
+
+5
+00:00:07,755 --> 00:00:09,475
+Call them n, n plus one,
+
+6
+00:00:09,655 --> 00:00:10,355
+and n plus two.
+
+7
+00:00:10,675 --> 00:00:12,495
+Their sum is three times n plus one.
+
+8
+00:00:13,089 --> 00:00:15,214
+So the product equals forty eight times
+
+9
+00:00:15,214 --> 00:00:15,851
+n plus one.
+
+10
+00:00:16,301 --> 00:00:17,881
+Cancel n plus one from both sides,
+
+11
+00:00:17,881 --> 00:00:18,941
+and solve for n.
+
+12
+00:00:19,532 --> 00:00:20,152
+Pause now!
+
+13
+00:00:20,492 --> 00:00:21,052
+What's the sum?
+
+14
+00:00:25,298 --> 00:00:26,322
+It's twenty one!
+
+15
+00:00:26,322 --> 00:00:28,009
+n times n plus two is forty
+
+16
+00:00:28,009 --> 00:00:29,876
+eight, so the numbers are six,
+
+17
+00:00:29,876 --> 00:00:30,960
+seven, and eight.
+
+18
+00:00:31,410 --> 00:00:32,810
+The full tutorial, with a new problem
+
+19
+00:00:32,810 --> 00:00:34,030
+to try, is on our channel.
+
+20
+00:00:34,430 --> 00:00:36,010
+Algebra Arcade is linked in the description!

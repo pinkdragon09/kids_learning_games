@@ -1,0 +1,45 @@
+{
+ "title": "Square Divisors",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "How many positive divisors of three thousand six hundred are perfect squares?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: use even exponents."
+  },
+  {
+   "id": "s1",
+   "text": "First, three thousand six hundred is two to the fourth, times three squared, times five squared."
+  },
+  {
+   "id": "s2",
+   "text": "A square divisor needs every exponent even, and zero counts."
+  },
+  {
+   "id": "s3",
+   "text": "So count the even choices for each prime, then multiply."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! How many square divisors?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "It's twelve! Three choices for two, and two each for three and five."
+  },
+  {
+   "id": "cta",
+   "text": "The full tutorial, with a new problem to try, is on our channel. Algebra Arcade is linked in the description!"
+  }
+ ]
+}

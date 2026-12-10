@@ -1,0 +1,17 @@
+{
+  "title": "Three in a Row | MATHCOUNTS-style Sprint Problem #Shorts",
+  "description": "Competition math (MATHCOUNTS-style Sprint Round practice, grades 6 to 8).\nThe problem: three consecutive integers whose product is 16 times their sum. Tool: factor and cancel.\n\nCall them n, n + 1, n + 2. The sum is 3(n + 1), so n(n + 1)(n + 2) = 48(n + 1).\nCancel: n(n + 2) = 48, n = 6. The numbers are 6, 7, 8 and the sum is 21.\n\nFull step-by-step tutorial on the channel: \"Three in a Row: Product Is 16 Times the Sum\"\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nOriginal practice problem. Not affiliated with or endorsed by the MATHCOUNTS Foundation.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#MATHCOUNTS #CompetitionMath #MathShorts #Shorts",
+  "tags": [
+    "algebra",
+    "consecutive integers",
+    "factoring",
+    "competition math",
+    "MATHCOUNTS style",
+    "Sprint Round",
+    "middle school math",
+    "math problem",
+    "Shorts"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

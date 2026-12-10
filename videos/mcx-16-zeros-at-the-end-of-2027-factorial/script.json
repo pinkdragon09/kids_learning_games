@@ -1,0 +1,97 @@
+{
+ "title": "Zeros at the End of 2027!: Count the Fives",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Here's a monster. Two thousand twenty seven factorial ends in a long string of zeros. How many zeros are there?"
+  },
+  {
+   "id": "hook_2",
+   "text": "You'll never multiply it out. But you can count the zeros in under a minute."
+  },
+  {
+   "id": "q",
+   "text": "How many zeros end two thousand twenty seven factorial, the product of all whole numbers from one to two thousand twenty seven?"
+  },
+  {
+   "id": "strat",
+   "text": "Our tool is count the fives. Every zero at the end comes from a ten, and every ten needs a five."
+  },
+  {
+   "id": "k1",
+   "text": "First, key idea one. Each trailing zero comes from a factor of ten, which is two times five."
+  },
+  {
+   "id": "k2",
+   "text": "Next, key idea two. Factors of two are everywhere, but fives are rarer. So the fives decide."
+  },
+  {
+   "id": "k3",
+   "text": "Then, key idea three. Some numbers hold more than one five. Twenty five holds two, and one hundred twenty five holds three."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Every multiple of five gives one five. Two thousand twenty seven divided by five is four hundred five, rounding down."
+  },
+  {
+   "id": "s2",
+   "text": "Multiples of twenty five give a second five. Dividing by twenty five gives eighty one."
+  },
+  {
+   "id": "s3",
+   "text": "Next, step two. Multiples of one hundred twenty five give a third five. That's sixteen more."
+  },
+  {
+   "id": "s4",
+   "text": "Then multiples of six hundred and twenty five give a fourth five. That's three more."
+  },
+  {
+   "id": "s5",
+   "text": "Then, step three. Add them up. Four hundred five plus eighty one plus sixteen plus three is five hundred five."
+  },
+  {
+   "id": "why",
+   "text": "Why stop there? The next power, three thousand one hundred twenty five, is bigger than two thousand twenty seven."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: dividing by five only once. That misses the extra fives in numbers like twenty five and fifty."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: counting the twos. There are far more twos than fives, so the fives run out first."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. How many zeros are at the end of one hundred twenty five factorial?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, divide by five, twenty five, and one hundred twenty five. That gives twenty five, five, and one."
+  },
+  {
+   "id": "ans2",
+   "text": "So, one hundred twenty five factorial ends in thirty one zeros."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. Zeros come from fives. Divide by five, twenty five, one hundred twenty five, and so on, then add."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Algebra Arcade. The link is in the description!"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Zeros at the End of 2027! | MATHCOUNTS-style Sprint Problem #Shorts",
+  "description": "Competition math (MATHCOUNTS-style Sprint Round practice, grades 6 to 8).\nThe problem: how many zeros are at the end of 2027 factorial. Tool: count the fives.\n\nEach zero needs a 2 × 5, and 5s are scarcer. Count them: 2027 ÷ 5 = 405, ÷ 25 = 81, ÷ 125 = 16, ÷ 625 = 3.\n405 + 81 + 16 + 3 = 505 zeros.\n\nFull step-by-step tutorial on the channel: \"Zeros at the End of 2027!: Count the Fives\"\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nOriginal practice problem. Not affiliated with or endorsed by the MATHCOUNTS Foundation.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#MATHCOUNTS #CompetitionMath #MathShorts #Shorts",
+  "tags": [
+    "factorial",
+    "trailing zeros",
+    "number theory",
+    "competition math",
+    "MATHCOUNTS style",
+    "Sprint Round",
+    "middle school math",
+    "math problem",
+    "Shorts"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

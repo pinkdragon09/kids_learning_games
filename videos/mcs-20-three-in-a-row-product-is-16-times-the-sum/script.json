@@ -1,0 +1,45 @@
+{
+ "title": "Three in a Row",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "The product of three consecutive positive integers is sixteen times their sum. What's their sum?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: factor and cancel."
+  },
+  {
+   "id": "s1",
+   "text": "Call them n, n plus one, and n plus two. Their sum is three times n plus one."
+  },
+  {
+   "id": "s2",
+   "text": "So the product equals forty eight times n plus one."
+  },
+  {
+   "id": "s3",
+   "text": "Cancel n plus one from both sides, and solve for n."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! What's the sum?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "It's twenty one! n times n plus two is forty eight, so the numbers are six, seven, and eight."
+  },
+  {
+   "id": "cta",
+   "text": "The full tutorial, with a new problem to try, is on our channel. Algebra Arcade is linked in the description!"
+  }
+ ]
+}

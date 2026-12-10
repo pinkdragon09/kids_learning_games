@@ -1,0 +1,17 @@
+{
+  "title": "Multiples of 3 or 5 | MATHCOUNTS-style Sprint Problem #Shorts",
+  "description": "Competition math (MATHCOUNTS-style Sprint Round practice, grades 6 to 8).\nThe problem: the sum of all positive integers below 100 that are multiples of 3 or 5. Tool: inclusion-exclusion.\n\nMultiples of 3: 3 × (1 + … + 33) = 1683. Multiples of 5: 5 × (1 + … + 19) = 950.\nMultiples of 15 were counted twice: 15 × (1 + … + 6) = 315. 1683 + 950 − 315 = 2318.\n\nFull step-by-step tutorial on the channel: \"Multiples of 3 or 5: Don't Count Twice\"\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nOriginal practice problem. Not affiliated with or endorsed by the MATHCOUNTS Foundation.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#MATHCOUNTS #CompetitionMath #MathShorts #Shorts",
+  "tags": [
+    "inclusion-exclusion",
+    "arithmetic series",
+    "number theory",
+    "competition math",
+    "MATHCOUNTS style",
+    "Sprint Round",
+    "middle school math",
+    "math problem",
+    "Shorts"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

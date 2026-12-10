@@ -1,0 +1,71 @@
+1
+00:00:00,600 --> 00:00:02,070
+How many zeros are at the end
+
+2
+00:00:02,070 --> 00:00:04,030
+of two thousand twenty seven factorial?
+
+3
+00:00:04,480 --> 00:00:05,880
+Plan: count the fives.
+
+4
+00:00:06,557 --> 00:00:07,717
+Every zero needs a ten,
+
+5
+00:00:07,997 --> 00:00:09,057
+and every ten needs a five.
+
+6
+00:00:09,813 --> 00:00:11,893
+Multiples of five give one five each.
+
+7
+00:00:12,153 --> 00:00:12,913
+That's four hundred five.
+
+8
+00:00:13,648 --> 00:00:15,068
+But multiples of twenty five,
+
+9
+00:00:15,068 --> 00:00:16,252
+one hundred twenty five,
+
+10
+00:00:16,252 --> 00:00:18,429
+and six hundred twenty five give extra fives.
+
+11
+00:00:18,879 --> 00:00:19,399
+Pause now!
+
+12
+00:00:20,039 --> 00:00:20,639
+How many zeros?
+
+13
+00:00:25,046 --> 00:00:26,214
+It's five hundred five!
+
+14
+00:00:26,214 --> 00:00:27,966
+Four hundred five, plus eighty one,
+
+15
+00:00:27,966 --> 00:00:29,232
+plus sixteen, plus three.
+
+16
+00:00:29,682 --> 00:00:31,022
+Want the full step by step tutorial?
+
+17
+00:00:31,422 --> 00:00:32,302
+It's on our channel,
+
+18
+00:00:32,302 --> 00:00:34,382
+and Algebra Arcade is linked in the description!

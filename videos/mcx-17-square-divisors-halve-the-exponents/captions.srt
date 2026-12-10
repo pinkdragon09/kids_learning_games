@@ -1,0 +1,263 @@
+1
+00:00:00,600 --> 00:00:02,609
+The number three thousand six hundred has
+
+2
+00:00:02,609 --> 00:00:03,613
+forty five divisors.
+
+3
+00:00:03,613 --> 00:00:05,430
+How many of them are perfect squares?
+
+4
+00:00:05,930 --> 00:00:07,717
+Listing all forty five would be slow.
+
+5
+00:00:07,717 --> 00:00:09,599
+The prime factorization makes it quick.
+
+6
+00:00:10,099 --> 00:00:12,301
+How many positive divisors of three thousand
+
+7
+00:00:12,301 --> 00:00:13,916
+six hundred are perfect squares?
+
+8
+00:00:14,416 --> 00:00:16,076
+Our tool is even exponents.
+
+9
+00:00:16,456 --> 00:00:18,216
+A number is a perfect square exactly
+
+10
+00:00:18,216 --> 00:00:20,076
+when every prime exponent is even.
+
+11
+00:00:20,787 --> 00:00:21,820
+First, key idea one.
+
+12
+00:00:21,820 --> 00:00:22,361
+Factor it.
+
+13
+00:00:22,361 --> 00:00:24,181
+Three thousand six hundred is two to
+
+14
+00:00:24,181 --> 00:00:25,804
+the fourth, times three squared,
+
+15
+00:00:25,804 --> 00:00:26,788
+times five squared.
+
+16
+00:00:27,288 --> 00:00:28,491
+Next, key idea two.
+
+17
+00:00:28,491 --> 00:00:30,655
+Any divisor uses each prime with an
+
+18
+00:00:30,655 --> 00:00:32,940
+exponent from zero up to the exponent
+
+19
+00:00:32,940 --> 00:00:34,804
+in three thousand six hundred.
+
+20
+00:00:35,304 --> 00:00:36,520
+Then, key idea three.
+
+21
+00:00:36,520 --> 00:00:38,843
+A perfect square has only even exponents.
+
+22
+00:00:38,843 --> 00:00:40,944
+Like thirty six, which is two squared
+
+23
+00:00:40,944 --> 00:00:42,105
+times three squared.
+
+24
+00:00:42,605 --> 00:00:43,385
+Okay, step one.
+
+25
+00:00:43,725 --> 00:00:44,625
+For the prime two,
+
+26
+00:00:44,805 --> 00:00:46,165
+the even choices are zero,
+
+27
+00:00:46,325 --> 00:00:47,085
+two, and four.
+
+28
+00:00:47,425 --> 00:00:48,265
+That's three choices.
+
+29
+00:00:49,164 --> 00:00:50,984
+For three, the even choices are zero
+
+30
+00:00:50,984 --> 00:00:51,364
+and two.
+
+31
+00:00:51,524 --> 00:00:52,204
+That's two choices.
+
+32
+00:00:53,104 --> 00:00:54,924
+And for five, also zero and two.
+
+33
+00:00:55,244 --> 00:00:55,884
+Two more choices.
+
+34
+00:00:56,790 --> 00:00:57,730
+Next, step two.
+
+35
+00:00:57,970 --> 00:00:59,030
+Multiply the choices.
+
+36
+00:00:59,510 --> 00:01:01,710
+Three times two times two is twelve
+
+37
+00:01:01,710 --> 00:01:02,650
+square divisors.
+
+38
+00:01:03,438 --> 00:01:04,078
+Let's check a few.
+
+39
+00:01:04,298 --> 00:01:05,478
+One, four, nine, sixteen,
+
+40
+00:01:05,698 --> 00:01:06,638
+twenty five, thirty six,
+
+41
+00:01:06,818 --> 00:01:07,938
+and so on, up to three thousand
+
+42
+00:01:07,938 --> 00:01:08,798
+six hundred itself.
+
+43
+00:01:09,563 --> 00:01:11,607
+A common mistake: counting all forty five
+
+44
+00:01:11,607 --> 00:01:13,749
+divisors. Only the ones with even exponents
+
+45
+00:01:13,749 --> 00:01:14,382
+are squares.
+
+46
+00:01:14,882 --> 00:01:17,566
+Another trap: forgetting the exponent zero.
+
+47
+00:01:17,566 --> 00:01:19,702
+Zero is even, and it means leaving
+
+48
+00:01:19,702 --> 00:01:21,227
+that prime out entirely.
+
+49
+00:01:21,727 --> 00:01:22,471
+Now, your turn.
+
+50
+00:01:22,471 --> 00:01:24,517
+How many positive divisors of seven hundred
+
+51
+00:01:24,517 --> 00:01:25,819
+twenty are perfect squares?
+
+52
+00:01:26,319 --> 00:01:28,259
+Pause the video now and try it yourself!
+
+53
+00:01:33,589 --> 00:01:35,391
+Okay, seven hundred twenty is two to
+
+54
+00:01:35,391 --> 00:01:36,998
+the fourth, times three squared,
+
+55
+00:01:36,998 --> 00:01:37,582
+times five.
+
+56
+00:01:37,582 --> 00:01:39,189
+Five has only the exponent zero.
+
+57
+00:01:39,689 --> 00:01:42,629
+So, three times two times one is
+
+58
+00:01:42,629 --> 00:01:43,749
+six square divisors.
+
+59
+00:01:44,550 --> 00:01:45,190
+Let's recap.
+
+60
+00:01:45,530 --> 00:01:48,010
+Factor the number, count the even exponent
+
+61
+00:01:48,010 --> 00:01:49,430
+choices for each prime,
+
+62
+00:01:49,770 --> 00:01:50,290
+and multiply.
+
+63
+00:01:51,131 --> 00:01:52,471
+Now, want the one minute version?
+
+64
+00:01:52,891 --> 00:01:54,351
+Watch the matching Short on our channel,
+
+65
+00:01:54,351 --> 00:01:56,231
+and practice free in Algebra Arcade.
+
+66
+00:01:56,371 --> 00:01:57,271
+The link is in the description!

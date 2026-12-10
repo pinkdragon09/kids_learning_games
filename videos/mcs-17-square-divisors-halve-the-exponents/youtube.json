@@ -1,0 +1,17 @@
+{
+  "title": "Square Divisors | MATHCOUNTS-style Sprint Problem #Shorts",
+  "description": "Competition math (MATHCOUNTS-style Sprint Round practice, grades 6 to 8).\nThe problem: how many divisors of 3600 are perfect squares. Tool: even exponents.\n\n3600 = 2⁴ × 3² × 5². A square divisor needs even exponents (0 counts):\n2 → 0, 2, 4 (3 choices); 3 → 0, 2; 5 → 0, 2. 3 × 2 × 2 = 12.\n\nFull step-by-step tutorial on the channel: \"Square Divisors: Halve the Exponents\"\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nOriginal practice problem. Not affiliated with or endorsed by the MATHCOUNTS Foundation.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#MATHCOUNTS #CompetitionMath #MathShorts #Shorts",
+  "tags": [
+    "divisors",
+    "perfect squares",
+    "prime factorization",
+    "competition math",
+    "MATHCOUNTS style",
+    "Sprint Round",
+    "middle school math",
+    "math problem",
+    "Shorts"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

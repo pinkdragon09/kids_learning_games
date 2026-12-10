@@ -1,0 +1,45 @@
+{
+ "title": "Remainder of 2¹⁰⁰ ÷ 7",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "What is the remainder when two to the hundredth power is divided by seven?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: find the cycle."
+  },
+  {
+   "id": "s1",
+   "text": "Powers of two leave remainders two, four, one, then repeat."
+  },
+  {
+   "id": "s2",
+   "text": "So the cycle has length three."
+  },
+  {
+   "id": "s3",
+   "text": "Then divide the exponent, one hundred, by three, and let the remainder pick the spot."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! What's the remainder?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "It's two! One hundred leaves a remainder of one, so take the first spot."
+  },
+  {
+   "id": "cta",
+   "text": "Watch the full tutorial on our channel to see every step. And practice free in Algebra Arcade, linked below!"
+  }
+ ]
+}

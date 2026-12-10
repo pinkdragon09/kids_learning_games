@@ -1,0 +1,45 @@
+{
+ "title": "Zeros at the End of 2027!",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "How many zeros are at the end of two thousand twenty seven factorial?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: count the fives."
+  },
+  {
+   "id": "s1",
+   "text": "Every zero needs a ten, and every ten needs a five."
+  },
+  {
+   "id": "s2",
+   "text": "Multiples of five give one five each. That's four hundred five."
+  },
+  {
+   "id": "s3",
+   "text": "But multiples of twenty five, one hundred twenty five, and six hundred twenty five give extra fives."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! How many zeros?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "It's five hundred five! Four hundred five, plus eighty one, plus sixteen, plus three."
+  },
+  {
+   "id": "cta",
+   "text": "Want the full step by step tutorial? It's on our channel, and Algebra Arcade is linked in the description!"
+  }
+ ]
+}

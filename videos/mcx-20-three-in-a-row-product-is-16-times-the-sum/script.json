@@ -1,0 +1,93 @@
+{
+ "title": "Three in a Row: Product Is 16 Times the Sum",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Pick three numbers in a row. Their product is sixteen times their sum. What's the sum?"
+  },
+  {
+   "id": "hook_2",
+   "text": "Guessing might work eventually. But a little algebra gets there in three lines."
+  },
+  {
+   "id": "q",
+   "text": "The product of three consecutive positive integers is sixteen times their sum. What is their sum?"
+  },
+  {
+   "id": "strat",
+   "text": "Our tool is factor and cancel. Write the sum in factored form, and a common factor cancels."
+  },
+  {
+   "id": "k1",
+   "text": "First, key idea one. Call the numbers n, n plus one, and n plus two."
+  },
+  {
+   "id": "k2",
+   "text": "Next, key idea two. Their sum is three n plus three, which factors as three times n plus one."
+  },
+  {
+   "id": "k3",
+   "text": "Then, key idea three. The middle number appears on both sides, so we can divide it out."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. The product is n times n plus one times n plus two. That equals sixteen times three times n plus one."
+  },
+  {
+   "id": "s2",
+   "text": "Next, step two. Cancel n plus one from both sides. Now n times n plus two equals forty eight."
+  },
+  {
+   "id": "s3",
+   "text": "Since six times eight is forty eight, n is six. The numbers are six, seven, and eight."
+  },
+  {
+   "id": "s4",
+   "text": "Then, step three. Their sum is six plus seven plus eight, which is twenty one."
+  },
+  {
+   "id": "why",
+   "text": "Let's check it. Six times seven times eight is three hundred thirty six, and sixteen times twenty one is also three hundred thirty six."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: answering six. The question asks for the sum, not the smallest number."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: expanding everything into a cubic. Cancel the common factor first, and it stays simple."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Three consecutive positive integers have a product equal to eight times their sum. What's their sum?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, cancel n plus one again. Now n times n plus two is twenty four, so n is four."
+  },
+  {
+   "id": "ans2",
+   "text": "So, the numbers are four, five, and six, and their sum is fifteen."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. Name the numbers, factor the sum, cancel what's shared, and answer the question that was asked."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Algebra Arcade. The link is in the description!"
+  }
+ ]
+}
