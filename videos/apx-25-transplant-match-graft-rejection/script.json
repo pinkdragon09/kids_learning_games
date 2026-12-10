@@ -1,0 +1,101 @@
+{
+ "title": "Transplant Match: Graft Types and Rejection",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A transplant can save a life. But the immune system may attack the new organ. Who's the safest donor, and how fast can rejection strike?"
+  },
+  {
+   "id": "q",
+   "text": "Classify four grafts: your own skin, an identical twin's kidney, a stranger's kidney, and a pig heart valve. Then match three rejection timelines."
+  },
+  {
+   "id": "strat",
+   "text": "Here is our strategy. Compare the donor's genes with the patient's. The more different the donor, the bigger the rejection risk."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. Your immune system recognizes self by marker proteins on your cells, called H L A. Foreign markers trigger an attack."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. Blood type antigens matter too. Antibodies against the wrong A B O type can attack an organ right away."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. Rejection can be fast or slow, depending on whether antibodies, T cells, or slow scarring cause it."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. Your own skin, moved to a new spot, is an autograft. It's self, so there's no rejection."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. A kidney from an identical twin is an isograft. The genes match, so rejection is very unlikely."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. A kidney from a different person is an allograft. Same species, but different markers, so rejection is a risk."
+  },
+  {
+   "id": "s4",
+   "text": "Now, step four. A pig heart valve is a xenograft, from another species."
+  },
+  {
+   "id": "s5",
+   "text": "Now, step five. Hyperacute rejection strikes within minutes to hours, from antibodies the patient already had."
+  },
+  {
+   "id": "s6",
+   "text": "Acute rejection comes over days to weeks, driven by T cells and antibodies."
+  },
+  {
+   "id": "s7",
+   "text": "And chronic rejection slowly narrows the vessels and scars the organ, over months to years."
+  },
+  {
+   "id": "s8",
+   "text": "To prevent rejection, doctors match blood type and H L A, run a crossmatch test, and then give immune suppressing drugs."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: calling an identical twin's organ an allograft. Identical twins share genes, so it's an isograft."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: mixing up the fast types. Hyperacute means antibodies already there, in minutes to hours. Acute takes days to weeks."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A patient gets a heart valve from a pig. Which graft type? And a kidney fails minutes after surgery. Which rejection type?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "A pig valve comes from another species, so it's a xenograft."
+  },
+  {
+   "id": "ans2",
+   "text": "Failure within minutes means antibodies were already waiting. That's hyperacute rejection."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap. Auto, iso, allo, xeno, from self to another species. Hyperacute takes minutes, acute takes weeks, chronic takes years."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Body Lab. The link is in the description!"
+  }
+ ]
+}

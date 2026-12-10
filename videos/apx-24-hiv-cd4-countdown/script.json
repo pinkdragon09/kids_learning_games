@@ -1,0 +1,93 @@
+{
+ "title": "HIV and the CD4 Countdown",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "H I V slowly destroys the cells that run your immune system. Can we predict when the infection becomes AIDS? Let's count down."
+  },
+  {
+   "id": "q",
+   "text": "A model patient starts with nine hundred C D four cells per cubic millimeter, and loses fifty each year. When will it reach two hundred?"
+  },
+  {
+   "id": "strat",
+   "text": "Here is our strategy. Find how many cells must be lost to reach the AIDS line. Then divide by the loss per year."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. C D four helper T cells coordinate the immune system. They activate B cells and killer T cells."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. H I V infects and destroys C D four helper T cells. It also infects macrophages and dendritic cells."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. AIDS is defined as a C D four count under two hundred, or having an AIDS defining illness."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. From nine hundred down to two hundred is a drop of seven hundred cells."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. At fifty cells a year, seven hundred divided by fifty is fourteen years."
+  },
+  {
+   "id": "s3",
+   "text": "So in this simple model, the count crosses the AIDS line after fourteen years."
+  },
+  {
+   "id": "s4",
+   "text": "Now, step three. Why do new infections appear? With few helper T cells, B cells and killer T cells aren't activated well."
+  },
+  {
+   "id": "s5",
+   "text": "So germs that a healthy immune system easily controls can cause serious illness. These are called opportunistic infections."
+  },
+  {
+   "id": "s6",
+   "text": "Real patients vary a lot. The straight line is just a model, to practice the reasoning."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: dividing nine hundred by fifty. Count only the drop down to two hundred, not all the way to zero."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: thinking H I V and AIDS mean the same thing. H I V is the virus. AIDS is the late stage."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A model patient starts at six hundred fifty C D four cells, losing seventy five yearly. How many years to two hundred?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "From six hundred fifty down to two hundred is a drop of four hundred fifty."
+  },
+  {
+   "id": "ans2",
+   "text": "Four hundred fifty divided by seventy five is six years."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap. H I V destroys C D four helper cells. AIDS means under two hundred. Divide the drop by the yearly loss."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Body Lab. The link is in the description!"
+  }
+ ]
+}

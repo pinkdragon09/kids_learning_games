@@ -1,0 +1,49 @@
+{
+ "title": "Poison Ivy: Which Hypersensitivity?",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Picture this. Poison ivy touches your skin. Two days later, an itchy rash appears. Which type of hypersensitivity is it?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: check the timing, then the culprit."
+  },
+  {
+   "id": "s1",
+   "text": "Type one is allergy, in minutes, from I g E and mast cells."
+  },
+  {
+   "id": "s2",
+   "text": "Then, types two and three are antibody attacks, on cells, or as clumps."
+  },
+  {
+   "id": "s3",
+   "text": "And type four is delayed. T cells take days to arrive."
+  },
+  {
+   "id": "s4",
+   "text": "This rash showed up two days later, and no antibodies were needed."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! Which type is it?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "Type four, delayed hypersensitivity! T cells cause the poison ivy rash."
+  },
+  {
+   "id": "cta",
+   "text": "Want the full step by step tutorial? It's on our channel, and Body Lab is linked in the description!"
+  }
+ ]
+}

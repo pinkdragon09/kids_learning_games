@@ -1,0 +1,75 @@
+1
+00:00:00,600 --> 00:00:02,023
+A model H I V patient has
+
+2
+00:00:02,023 --> 00:00:03,609
+nine hundred C D four cells,
+
+3
+00:00:03,609 --> 00:00:04,922
+and loses fifty a year.
+
+4
+00:00:04,922 --> 00:00:06,673
+When will it reach two hundred?
+
+5
+00:00:07,123 --> 00:00:08,883
+Plan: find the drop,
+
+6
+00:00:09,163 --> 00:00:10,603
+then divide by the yearly loss.
+
+7
+00:00:11,443 --> 00:00:12,881
+AIDS means a C D four count
+
+8
+00:00:12,881 --> 00:00:13,857
+under two hundred.
+
+9
+00:00:14,307 --> 00:00:16,417
+From nine hundred down to two hundred
+
+10
+00:00:16,417 --> 00:00:17,971
+is a drop of seven hundred.
+
+11
+00:00:18,421 --> 00:00:20,341
+The patient loses fifty cells each year.
+
+12
+00:00:21,028 --> 00:00:23,163
+Careful: don't divide nine hundred.
+
+13
+00:00:23,163 --> 00:00:24,467
+Divide only the drop.
+
+14
+00:00:24,917 --> 00:00:25,417
+Pause now!
+
+15
+00:00:25,837 --> 00:00:26,497
+How many years?
+
+16
+00:00:30,894 --> 00:00:33,672
+Seven hundred divided by fifty is fourteen years!
+
+17
+00:00:34,122 --> 00:00:35,791
+Want the full step by step tutorial?
+
+18
+00:00:35,791 --> 00:00:36,739
+It's on our channel,
+
+19
+00:00:36,739 --> 00:00:38,679
+and Body Lab is linked in the description!

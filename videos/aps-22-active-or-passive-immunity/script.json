@@ -1,0 +1,49 @@
+{
+ "title": "Active or Passive Immunity?",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A vaccine is a shot. A shot of ready made antibodies is also a shot. So why is one active, and the other passive?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: ask who made the antibodies."
+  },
+  {
+   "id": "s1",
+   "text": "A vaccine trains your own immune system."
+  },
+  {
+   "id": "s2",
+   "text": "Your body makes its own antibodies, and memory cells."
+  },
+  {
+   "id": "s3",
+   "text": "A shot of ready made antibodies just borrows someone else's."
+  },
+  {
+   "id": "s4",
+   "text": "They work right away, but no memory is made."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! Which one is active, and which one lasts longer?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "The vaccine is active, and it lasts, thanks to memory cells. Borrowed antibodies are passive, and they fade."
+  },
+  {
+   "id": "cta",
+   "text": "Want the full step by step tutorial? It's on our channel, and Body Lab is linked in the description!"
+  }
+ ]
+}

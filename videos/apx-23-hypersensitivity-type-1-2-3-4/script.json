@@ -1,0 +1,93 @@
+{
+ "title": "Hypersensitivity: Type I, II, III or IV?",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Hives in minutes. A rash two days later. Joint pain from clumps of antibodies. All are hypersensitivity. But which type is which?"
+  },
+  {
+   "id": "q",
+   "text": "Classify four cases: peanut hives within minutes, myasthenia gravis, serum sickness, and a poison ivy rash that appears two days later."
+  },
+  {
+   "id": "strat",
+   "text": "Here is our strategy. First check the timing. Then ask what does the damage: I g E, antibodies on cells, antibody clumps, or T cells."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. Type one is immediate. I g E coats mast cells. On a repeat exposure, they release histamine."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. In type two, antibodies bind the body's own cells or receptors. In type three, antibodies form clumps called immune complexes."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. Type four is delayed. T cells, not antibodies, cause the damage, usually two to three days later."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. Peanut hives within minutes. Fast, with histamine from mast cells. That's type one."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. Myasthenia gravis. Antibodies block the receptors muscles use to receive nerve signals. That's type two."
+  },
+  {
+   "id": "s3",
+   "text": "So muscles weaken with use, because the nerve signals can't get through."
+  },
+  {
+   "id": "s4",
+   "text": "Now, step three. Serum sickness. Antibody clumps lodge in vessels and joints, causing fever, rash and joint pain. That's type three."
+  },
+  {
+   "id": "s5",
+   "text": "Now, step four. Poison ivy. The rash appears two to three days after contact, driven by T cells. That's type four."
+  },
+  {
+   "id": "s6",
+   "text": "A memory trick is the word ACID. Allergic is one, cytotoxic is two, immune complex is three, and delayed is four."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: calling every rash a type one allergy. If it appears days later, from T cells, it's type four."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: mixing up types two and three. Type two antibodies stick to cells. Type three antibodies form floating clumps."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A student gets an itchy rash under a nickel earring, two days after putting it on. Which type of hypersensitivity is it?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "The rash is delayed by two days, and it's a contact rash. T cells cause it, not antibodies."
+  },
+  {
+   "id": "ans2",
+   "text": "So it's type four, delayed hypersensitivity, just like poison ivy."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap. Type one, I g E and mast cells, in minutes. Two, antibodies on cells. Three, immune complexes. Four, T cells, days later."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Body Lab. The link is in the description!"
+  }
+ ]
+}

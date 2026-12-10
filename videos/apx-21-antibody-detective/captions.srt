@@ -1,0 +1,323 @@
+1
+00:00:00,600 --> 00:00:03,300
+Five antibody classes, and five clue cards.
+
+2
+00:00:03,900 --> 00:00:05,380
+Can you match each clue to the
+
+3
+00:00:05,380 --> 00:00:06,320
+right antibody class?
+
+4
+00:00:07,179 --> 00:00:08,239
+Card one is made first.
+
+5
+00:00:08,579 --> 00:00:09,899
+Card two crosses the placenta.
+
+6
+00:00:10,179 --> 00:00:11,199
+Card three is in milk.
+
+7
+00:00:11,419 --> 00:00:12,819
+Card four arms mast cells.
+
+8
+00:00:13,079 --> 00:00:14,259
+Card five is a receptor.
+
+9
+00:00:15,046 --> 00:00:16,276
+Here is our strategy.
+
+10
+00:00:16,276 --> 00:00:18,570
+Learn one signature fact for each class.
+
+11
+00:00:18,570 --> 00:00:20,695
+Then look for that fact in each clue.
+
+12
+00:00:21,195 --> 00:00:22,495
+Now, key concept one.
+
+13
+00:00:22,975 --> 00:00:25,215
+Antibodies, also called immunoglobulins,
+
+14
+00:00:25,315 --> 00:00:27,055
+are Y shaped proteins made by plasma
+
+15
+00:00:27,055 --> 00:00:29,415
+cells. Each binds a specific antigen.
+
+16
+00:00:30,135 --> 00:00:31,259
+Now, key concept two.
+
+17
+00:00:31,259 --> 00:00:32,484
+There are five classes.
+
+18
+00:00:32,484 --> 00:00:33,557
+Their names are I g,
+
+19
+00:00:33,557 --> 00:00:34,323
+plus a letter.
+
+20
+00:00:34,323 --> 00:00:34,936
+G, A, M, D,
+
+21
+00:00:34,936 --> 00:00:35,242
+or E.
+
+22
+00:00:35,742 --> 00:00:37,289
+Now, key concept three.
+
+23
+00:00:37,289 --> 00:00:38,256
+Shapes differ.
+
+24
+00:00:38,256 --> 00:00:39,609
+I g G is a single Y.
+
+25
+00:00:39,609 --> 00:00:41,414
+I g A often comes in pairs.
+
+26
+00:00:41,414 --> 00:00:42,574
+I g M joins five.
+
+27
+00:00:43,074 --> 00:00:43,962
+Now, step one.
+
+28
+00:00:43,962 --> 00:00:45,265
+Card one, made first,
+
+29
+00:00:45,265 --> 00:00:46,805
+and activates complement.
+
+30
+00:00:46,805 --> 00:00:47,634
+That's I g M,
+
+31
+00:00:47,634 --> 00:00:50,003
+the first responder in a new infection.
+
+32
+00:00:50,503 --> 00:00:51,316
+Now, step two.
+
+33
+00:00:51,316 --> 00:00:53,051
+Card two, crosses the placenta.
+
+34
+00:00:53,051 --> 00:00:54,352
+Only I g G can do that.
+
+35
+00:00:54,352 --> 00:00:56,792
+It's also the most common antibody in blood.
+
+36
+00:00:57,292 --> 00:00:58,377
+Now, step three.
+
+37
+00:00:58,377 --> 00:01:00,101
+Card three, found in milk,
+
+38
+00:01:00,101 --> 00:01:01,696
+tears, saliva and mucus.
+
+39
+00:01:01,696 --> 00:01:02,590
+That's I g A,
+
+40
+00:01:02,590 --> 00:01:04,441
+guarding the body's linings.
+
+41
+00:01:04,941 --> 00:01:05,837
+Now, step four.
+
+42
+00:01:05,837 --> 00:01:07,405
+Card four, arms mast cells.
+
+43
+00:01:07,405 --> 00:01:08,189
+That's I g E,
+
+44
+00:01:08,189 --> 00:01:11,492
+behind allergies, and the defense against parasitic worms.
+
+45
+00:01:11,992 --> 00:01:13,143
+Now, step five.
+
+46
+00:01:13,143 --> 00:01:15,374
+Card five, a receptor on new B
+
+47
+00:01:15,374 --> 00:01:17,101
+cells, alongside I g M.
+
+48
+00:01:17,101 --> 00:01:18,109
+That's I g D.
+
+49
+00:01:18,609 --> 00:01:19,269
+A memory trick.
+
+50
+00:01:19,569 --> 00:01:20,309
+M is made first.
+
+51
+00:01:20,729 --> 00:01:21,869
+G goes to the growing baby.
+
+52
+00:01:22,189 --> 00:01:23,209
+A guards the linings.
+
+53
+00:01:23,629 --> 00:01:24,729
+And E means allergy.
+
+54
+00:01:25,439 --> 00:01:27,474
+A common mistake: saying I g A
+
+55
+00:01:27,474 --> 00:01:28,919
+crosses the placenta.
+
+56
+00:01:28,919 --> 00:01:30,625
+I g A reaches the baby in
+
+57
+00:01:30,625 --> 00:01:31,479
+breast milk.
+
+58
+00:01:31,479 --> 00:01:32,792
+Only I g G crosses.
+
+59
+00:01:33,292 --> 00:01:35,289
+Another one: thinking I g G comes
+
+60
+00:01:35,289 --> 00:01:36,876
+first. In a new infection,
+
+61
+00:01:36,876 --> 00:01:37,992
+I g M comes first,
+
+62
+00:01:37,992 --> 00:01:39,578
+and then I g G takes over.
+
+63
+00:01:40,078 --> 00:01:41,058
+Now, your turn.
+
+64
+00:01:41,398 --> 00:01:42,918
+A newborn baby is protected by its
+
+65
+00:01:42,918 --> 00:01:43,718
+mother's antibodies.
+
+66
+00:01:44,258 --> 00:01:45,778
+Which class came across the placenta,
+
+67
+00:01:45,778 --> 00:01:47,038
+and which comes in breast milk?
+
+68
+00:01:47,710 --> 00:01:49,650
+Pause the video now and try it yourself!
+
+69
+00:01:54,980 --> 00:01:56,635
+Before birth, I g G crossed the
+
+70
+00:01:56,635 --> 00:01:58,704
+placenta. It's the only class that can.
+
+71
+00:01:59,204 --> 00:02:01,117
+After birth, breast milk delivers I g
+
+72
+00:02:01,117 --> 00:02:02,828
+A, which protects the baby's gut.
+
+73
+00:02:03,328 --> 00:02:04,088
+Now, to recap.
+
+74
+00:02:04,468 --> 00:02:06,588
+M comes first, G crosses the placenta,
+
+75
+00:02:07,068 --> 00:02:08,148
+A is in milk and mucus,
+
+76
+00:02:08,308 --> 00:02:09,148
+E arms mast cells,
+
+77
+00:02:09,448 --> 00:02:10,228
+D is a receptor.
+
+78
+00:02:10,972 --> 00:02:12,372
+Now, want the one minute version?
+
+79
+00:02:12,812 --> 00:02:14,212
+Watch the matching Short on our channel,
+
+80
+00:02:14,212 --> 00:02:15,812
+and practice free in Body Lab.
+
+81
+00:02:16,172 --> 00:02:16,992
+The link is in the description!

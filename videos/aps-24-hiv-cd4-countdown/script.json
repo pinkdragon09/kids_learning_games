@@ -1,0 +1,49 @@
+{
+ "title": "HIV and the CD4 Countdown",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A model H I V patient has nine hundred C D four cells, and loses fifty a year. When will it reach two hundred?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: find the drop, then divide by the yearly loss."
+  },
+  {
+   "id": "s1",
+   "text": "AIDS means a C D four count under two hundred."
+  },
+  {
+   "id": "s2",
+   "text": "From nine hundred down to two hundred is a drop of seven hundred."
+  },
+  {
+   "id": "s3",
+   "text": "The patient loses fifty cells each year."
+  },
+  {
+   "id": "s4",
+   "text": "Careful: don't divide nine hundred. Divide only the drop."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! How many years?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "Seven hundred divided by fifty is fourteen years!"
+  },
+  {
+   "id": "cta",
+   "text": "Want the full step by step tutorial? It's on our channel, and Body Lab is linked in the description!"
+  }
+ ]
+}

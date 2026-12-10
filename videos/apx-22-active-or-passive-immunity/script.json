@@ -1,0 +1,89 @@
+{
+ "title": "Active or Passive? Four Ways to Be Immune",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Catching chickenpox, getting a vaccine, and drinking breast milk all give immunity. But they're not the same kind. Can you sort them?"
+  },
+  {
+   "id": "q",
+   "text": "Classify four cases: catching chickenpox, a vaccine, antibodies passing to a baby from mom, and a shot of ready made antibodies."
+  },
+  {
+   "id": "strat",
+   "text": "Here is our strategy. Ask two questions. Did your own body make the antibodies? And did it happen naturally, or from a shot?"
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. Active immunity means your own immune system makes antibodies and memory cells. It takes time, but it lasts."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. Passive immunity means you receive ready made antibodies. They work right away, but fade within weeks to months."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. Natural means it happens in everyday life. Artificial means it comes from a medical shot."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. Catching chickenpox. Your body makes its own antibodies, after a real infection. That's natural active immunity."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. A vaccine. Your body makes its own antibodies, but the trigger came from a shot. That's artificial active immunity."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. Antibodies crossing the placenta, or arriving in breast milk. Ready made, from mom. That's natural passive immunity."
+  },
+  {
+   "id": "s4",
+   "text": "Now, step four. A shot of ready made antibodies, called immune globulin. That's artificial passive immunity."
+  },
+  {
+   "id": "s5",
+   "text": "Only the two active kinds make memory cells. That's why they last, and why a repeat exposure gets a faster, bigger response."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: calling a vaccine passive, because it's a shot. A vaccine makes your own body respond, so it's active."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: thinking passive immunity lasts. Borrowed antibodies break down, and no memory cells are made."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A person gets a shot of immune globulin. Which kind of immunity is that? Is it fast? Does it last?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Ready made antibodies from a shot is artificial passive immunity."
+  },
+  {
+   "id": "ans2",
+   "text": "It works fast, right away. But it doesn't last, because no memory cells are made."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap. Own antibodies means active, borrowed means passive. Everyday life is natural, a shot is artificial. Only active makes memory."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Body Lab. The link is in the description!"
+  }
+ ]
+}

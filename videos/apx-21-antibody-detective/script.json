@@ -1,0 +1,93 @@
+{
+ "title": "Antibody Detective: Which Ig Is It?",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Five antibody classes, and five clue cards. Can you match each clue to the right antibody class?"
+  },
+  {
+   "id": "q",
+   "text": "Card one is made first. Card two crosses the placenta. Card three is in milk. Card four arms mast cells. Card five is a receptor."
+  },
+  {
+   "id": "strat",
+   "text": "Here is our strategy. Learn one signature fact for each class. Then look for that fact in each clue."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. Antibodies, also called immunoglobulins, are Y shaped proteins made by plasma cells. Each binds a specific antigen."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. There are five classes. Their names are I g, plus a letter. G, A, M, D, or E."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. Shapes differ. I g G is a single Y. I g A often comes in pairs. I g M joins five."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. Card one, made first, and activates complement. That's I g M, the first responder in a new infection."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. Card two, crosses the placenta. Only I g G can do that. It's also the most common antibody in blood."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. Card three, found in milk, tears, saliva and mucus. That's I g A, guarding the body's linings."
+  },
+  {
+   "id": "s4",
+   "text": "Now, step four. Card four, arms mast cells. That's I g E, behind allergies, and the defense against parasitic worms."
+  },
+  {
+   "id": "s5",
+   "text": "Now, step five. Card five, a receptor on new B cells, alongside I g M. That's I g D."
+  },
+  {
+   "id": "s6",
+   "text": "A memory trick. M is made first. G goes to the growing baby. A guards the linings. And E means allergy."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: saying I g A crosses the placenta. I g A reaches the baby in breast milk. Only I g G crosses."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: thinking I g G comes first. In a new infection, I g M comes first, and then I g G takes over."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A newborn baby is protected by its mother's antibodies. Which class came across the placenta, and which comes in breast milk?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Before birth, I g G crossed the placenta. It's the only class that can."
+  },
+  {
+   "id": "ans2",
+   "text": "After birth, breast milk delivers I g A, which protects the baby's gut."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap. M comes first, G crosses the placenta, A is in milk and mucus, E arms mast cells, D is a receptor."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Body Lab. The link is in the description!"
+  }
+ ]
+}

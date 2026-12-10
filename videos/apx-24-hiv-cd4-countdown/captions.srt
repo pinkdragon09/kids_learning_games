@@ -1,0 +1,279 @@
+1
+00:00:00,600 --> 00:00:02,245
+H I V slowly destroys the cells
+
+2
+00:00:02,245 --> 00:00:03,735
+that run your immune system.
+
+3
+00:00:03,735 --> 00:00:05,894
+Can we predict when the infection becomes
+
+4
+00:00:05,894 --> 00:00:07,127
+AIDS? Let's count down.
+
+5
+00:00:07,627 --> 00:00:09,696
+A model patient starts with nine hundred
+
+6
+00:00:09,696 --> 00:00:11,563
+C D four cells per cubic millimeter,
+
+7
+00:00:11,563 --> 00:00:12,926
+and loses fifty each year.
+
+8
+00:00:12,926 --> 00:00:14,541
+When will it reach two hundred?
+
+9
+00:00:15,041 --> 00:00:16,254
+Here is our strategy.
+
+10
+00:00:16,254 --> 00:00:18,072
+Find how many cells must be lost
+
+11
+00:00:18,072 --> 00:00:19,395
+to reach the AIDS line.
+
+12
+00:00:19,395 --> 00:00:21,269
+Then divide by the loss per year.
+
+13
+00:00:21,769 --> 00:00:23,082
+Now, key concept one.
+
+14
+00:00:23,082 --> 00:00:25,171
+C D four helper T cells coordinate
+
+15
+00:00:25,171 --> 00:00:26,305
+the immune system.
+
+16
+00:00:26,305 --> 00:00:28,811
+They activate B cells and killer T cells.
+
+17
+00:00:29,311 --> 00:00:30,553
+Now, key concept two.
+
+18
+00:00:30,553 --> 00:00:32,191
+H I V infects and destroys C
+
+19
+00:00:32,191 --> 00:00:33,489
+D four helper T cells.
+
+20
+00:00:33,489 --> 00:00:36,256
+It also infects macrophages and dendritic cells.
+
+21
+00:00:36,756 --> 00:00:38,059
+Now, key concept three.
+
+22
+00:00:38,059 --> 00:00:39,416
+AIDS is defined as a C D
+
+23
+00:00:39,416 --> 00:00:41,045
+four count under two hundred,
+
+24
+00:00:41,045 --> 00:00:43,000
+or having an AIDS defining illness.
+
+25
+00:00:43,500 --> 00:00:44,441
+Now, step one.
+
+26
+00:00:44,441 --> 00:00:46,826
+From nine hundred down to two hundred
+
+27
+00:00:46,826 --> 00:00:48,959
+is a drop of seven hundred cells.
+
+28
+00:00:49,459 --> 00:00:50,448
+Now, step two.
+
+29
+00:00:50,448 --> 00:00:51,964
+At fifty cells a year,
+
+30
+00:00:51,964 --> 00:00:55,261
+seven hundred divided by fifty is fourteen years.
+
+31
+00:00:55,761 --> 00:00:56,801
+So in this simple model,
+
+32
+00:00:57,161 --> 00:00:58,941
+the count crosses the AIDS line after
+
+33
+00:00:58,941 --> 00:00:59,621
+fourteen years.
+
+34
+00:01:00,390 --> 00:01:01,390
+Now, step three.
+
+35
+00:01:01,570 --> 00:01:02,810
+Why do new infections appear?
+
+36
+00:01:03,370 --> 00:01:04,530
+With few helper T cells,
+
+37
+00:01:04,730 --> 00:01:06,450
+B cells and killer T cells aren't
+
+38
+00:01:06,450 --> 00:01:07,110
+activated well.
+
+39
+00:01:07,816 --> 00:01:09,705
+So germs that a healthy immune system
+
+40
+00:01:09,705 --> 00:01:11,842
+easily controls can cause serious illness.
+
+41
+00:01:11,842 --> 00:01:13,979
+These are called opportunistic infections.
+
+42
+00:01:14,479 --> 00:01:15,859
+Real patients vary a lot.
+
+43
+00:01:16,299 --> 00:01:17,739
+The straight line is just a model,
+
+44
+00:01:17,739 --> 00:01:18,939
+to practice the reasoning.
+
+45
+00:01:19,756 --> 00:01:21,850
+A common mistake: dividing nine hundred by
+
+46
+00:01:21,850 --> 00:01:23,554
+fifty. Count only the drop down to
+
+47
+00:01:23,554 --> 00:01:25,404
+two hundred, not all the way to zero.
+
+48
+00:01:25,904 --> 00:01:27,837
+Another one: thinking H I V and
+
+49
+00:01:27,837 --> 00:01:29,407
+AIDS mean the same thing.
+
+50
+00:01:29,407 --> 00:01:30,615
+H I V is the virus.
+
+51
+00:01:30,615 --> 00:01:32,065
+AIDS is the late stage.
+
+52
+00:01:32,565 --> 00:01:33,528
+Now, your turn.
+
+53
+00:01:33,528 --> 00:01:35,817
+A model patient starts at six hundred
+
+54
+00:01:35,817 --> 00:01:37,141
+fifty C D four cells,
+
+55
+00:01:37,141 --> 00:01:38,827
+losing seventy five yearly.
+
+56
+00:01:38,827 --> 00:01:40,694
+How many years to two hundred?
+
+57
+00:01:41,194 --> 00:01:43,134
+Pause the video now and try it yourself!
+
+58
+00:01:48,464 --> 00:01:49,971
+From six hundred fifty down to two
+
+59
+00:01:49,971 --> 00:01:51,736
+hundred is a drop of four hundred fifty.
+
+60
+00:01:52,236 --> 00:01:54,370
+Four hundred fifty divided by seventy five
+
+61
+00:01:54,370 --> 00:01:55,065
+is six years.
+
+62
+00:01:55,565 --> 00:01:56,365
+Now, to recap.
+
+63
+00:01:56,365 --> 00:01:57,646
+H I V destroys C D four
+
+64
+00:01:57,646 --> 00:01:58,393
+helper cells.
+
+65
+00:01:58,393 --> 00:01:59,994
+AIDS means under two hundred.
+
+66
+00:01:59,994 --> 00:02:01,915
+Divide the drop by the yearly loss.
+
+67
+00:02:02,415 --> 00:02:03,815
+Now, want the one minute version?
+
+68
+00:02:04,255 --> 00:02:05,655
+Watch the matching Short on our channel,
+
+69
+00:02:05,655 --> 00:02:07,255
+and practice free in Body Lab.
+
+70
+00:02:07,615 --> 00:02:08,435
+The link is in the description!

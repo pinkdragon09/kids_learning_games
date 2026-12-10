@@ -1,0 +1,327 @@
+1
+00:00:00,600 --> 00:00:02,080
+A transplant can save a life.
+
+2
+00:00:02,360 --> 00:00:03,960
+But the immune system may attack the
+
+3
+00:00:03,960 --> 00:00:04,400
+new organ.
+
+4
+00:00:04,780 --> 00:00:05,760
+Who's the safest donor,
+
+5
+00:00:05,980 --> 00:00:07,420
+and how fast can rejection strike?
+
+6
+00:00:08,171 --> 00:00:10,231
+Classify four grafts: your own skin,
+
+7
+00:00:10,611 --> 00:00:11,631
+an identical twin's kidney,
+
+8
+00:00:12,171 --> 00:00:13,831
+a stranger's kidney, and a pig heart
+
+9
+00:00:13,831 --> 00:00:16,271
+valve. Then match three rejection timelines.
+
+10
+00:00:17,228 --> 00:00:18,488
+Here is our strategy.
+
+11
+00:00:18,868 --> 00:00:20,908
+Compare the donor's genes with the patient's.
+
+12
+00:00:21,108 --> 00:00:22,108
+The more different the donor,
+
+13
+00:00:22,468 --> 00:00:23,688
+the bigger the rejection risk.
+
+14
+00:00:24,378 --> 00:00:25,611
+Now, key concept one.
+
+15
+00:00:25,611 --> 00:00:28,132
+Your immune system recognizes self by marker
+
+16
+00:00:28,132 --> 00:00:29,477
+proteins on your cells,
+
+17
+00:00:29,477 --> 00:00:30,262
+called H L A.
+
+18
+00:00:30,262 --> 00:00:32,223
+Foreign markers trigger an attack.
+
+19
+00:00:32,723 --> 00:00:34,088
+Now, key concept two.
+
+20
+00:00:34,088 --> 00:00:36,074
+Blood type antigens matter too.
+
+21
+00:00:36,074 --> 00:00:38,245
+Antibodies against the wrong A B O
+
+22
+00:00:38,245 --> 00:00:40,541
+type can attack an organ right away.
+
+23
+00:00:41,041 --> 00:00:42,341
+Now, key concept three.
+
+24
+00:00:42,341 --> 00:00:44,021
+Rejection can be fast or slow,
+
+25
+00:00:44,021 --> 00:00:45,809
+depending on whether antibodies,
+
+26
+00:00:45,809 --> 00:00:47,760
+T cells, or slow scarring cause it.
+
+27
+00:00:48,260 --> 00:00:49,069
+Now, step one.
+
+28
+00:00:49,069 --> 00:00:50,687
+Your own skin, moved to a new
+
+29
+00:00:50,687 --> 00:00:51,927
+spot, is an autograft.
+
+30
+00:00:51,927 --> 00:00:53,868
+It's self, so there's no rejection.
+
+31
+00:00:54,368 --> 00:00:55,288
+Now, step two.
+
+32
+00:00:55,488 --> 00:00:57,028
+A kidney from an identical twin is
+
+33
+00:00:57,028 --> 00:00:57,728
+an isograft.
+
+34
+00:00:57,828 --> 00:00:59,888
+The genes match, so rejection is very unlikely.
+
+35
+00:01:00,741 --> 00:01:01,781
+Now, step three.
+
+36
+00:01:02,121 --> 00:01:03,681
+A kidney from a different person is
+
+37
+00:01:03,681 --> 00:01:04,381
+an allograft.
+
+38
+00:01:04,541 --> 00:01:06,241
+Same species, but different markers,
+
+39
+00:01:06,541 --> 00:01:07,621
+so rejection is a risk.
+
+40
+00:01:08,329 --> 00:01:09,189
+Now, step four.
+
+41
+00:01:09,569 --> 00:01:11,109
+A pig heart valve is a xenograft,
+
+42
+00:01:11,109 --> 00:01:11,969
+from another species.
+
+43
+00:01:12,873 --> 00:01:13,713
+Now, step five.
+
+44
+00:01:13,893 --> 00:01:16,373
+Hyperacute rejection strikes within minutes to hours,
+
+45
+00:01:16,793 --> 00:01:18,433
+from antibodies the patient already had.
+
+46
+00:01:19,085 --> 00:01:21,385
+Acute rejection comes over days to weeks,
+
+47
+00:01:21,585 --> 00:01:23,045
+driven by T cells and antibodies.
+
+48
+00:01:24,065 --> 00:01:26,145
+And chronic rejection slowly narrows the vessels
+
+49
+00:01:26,145 --> 00:01:27,145
+and scars the organ,
+
+50
+00:01:27,145 --> 00:01:28,485
+over months to years.
+
+51
+00:01:29,312 --> 00:01:31,817
+To prevent rejection, doctors match blood type
+
+52
+00:01:31,817 --> 00:01:32,403
+and H L A,
+
+53
+00:01:32,403 --> 00:01:33,629
+run a crossmatch test,
+
+54
+00:01:33,629 --> 00:01:35,761
+and then give immune suppressing drugs.
+
+55
+00:01:36,261 --> 00:01:38,201
+A common mistake: calling an identical twin's
+
+56
+00:01:38,201 --> 00:01:39,201
+organ an allograft.
+
+57
+00:01:39,581 --> 00:01:40,841
+Identical twins share genes,
+
+58
+00:01:40,841 --> 00:01:41,921
+so it's an isograft.
+
+59
+00:01:42,461 --> 00:01:44,718
+Another one: mixing up the fast types.
+
+60
+00:01:44,718 --> 00:01:47,207
+Hyperacute means antibodies already there,
+
+61
+00:01:47,207 --> 00:01:48,422
+in minutes to hours.
+
+62
+00:01:48,422 --> 00:01:49,985
+Acute takes days to weeks.
+
+63
+00:01:50,485 --> 00:01:51,625
+Now, your turn.
+
+64
+00:01:51,885 --> 00:01:52,905
+A patient gets a heart valve from
+
+65
+00:01:52,905 --> 00:01:53,225
+a pig.
+
+66
+00:01:53,785 --> 00:01:54,485
+Which graft type?
+
+67
+00:01:54,485 --> 00:01:56,225
+And a kidney fails minutes after surgery.
+
+68
+00:01:56,685 --> 00:01:57,665
+Which rejection type?
+
+69
+00:01:58,396 --> 00:02:00,336
+Pause the video now and try it yourself!
+
+70
+00:02:05,667 --> 00:02:07,447
+A pig valve comes from another species,
+
+71
+00:02:07,847 --> 00:02:09,067
+so it's a xenograft.
+
+72
+00:02:09,770 --> 00:02:12,030
+Failure within minutes means antibodies were already
+
+73
+00:02:12,030 --> 00:02:13,790
+waiting. That's hyperacute rejection.
+
+74
+00:02:14,694 --> 00:02:15,374
+Now, to recap.
+
+75
+00:02:15,574 --> 00:02:17,254
+Auto, iso, allo, xeno,
+
+76
+00:02:17,394 --> 00:02:18,414
+from self to another species.
+
+77
+00:02:18,734 --> 00:02:20,674
+Hyperacute takes minutes, acute takes weeks,
+
+78
+00:02:20,974 --> 00:02:21,654
+chronic takes years.
+
+79
+00:02:22,366 --> 00:02:23,766
+Now, want the one minute version?
+
+80
+00:02:24,206 --> 00:02:25,606
+Watch the matching Short on our channel,
+
+81
+00:02:25,606 --> 00:02:27,206
+and practice free in Body Lab.
+
+82
+00:02:27,566 --> 00:02:28,386
+The link is in the description!

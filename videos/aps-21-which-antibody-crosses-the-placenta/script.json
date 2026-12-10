@@ -1,0 +1,49 @@
+{
+ "title": "Which Antibody Crosses the Placenta?",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A baby is born already protected by antibodies from mom. Which antibody class crossed the placenta?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: match the clue to each class's signature job."
+  },
+  {
+   "id": "s1",
+   "text": "First, I g M. It's made first, in a new infection."
+  },
+  {
+   "id": "s2",
+   "text": "Next, I g A. It guards mucus, and comes in breast milk."
+  },
+  {
+   "id": "s3",
+   "text": "Then, I g E. It arms mast cells in allergies."
+  },
+  {
+   "id": "s4",
+   "text": "And one class makes up most of the antibody in your blood."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! Which class crosses the placenta?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "I g G! It's the only antibody class that crosses the placenta."
+  },
+  {
+   "id": "cta",
+   "text": "Want the full step by step tutorial? It's on our channel, and Body Lab is linked in the description!"
+  }
+ ]
+}

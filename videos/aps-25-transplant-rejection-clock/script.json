@@ -1,0 +1,49 @@
+{
+ "title": "Transplant Rejection Clock",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A transplanted kidney fails within minutes of surgery. Which kind of rejection is that?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: match the speed of rejection to its cause."
+  },
+  {
+   "id": "s1",
+   "text": "Chronic rejection is slow. Vessels narrow and scar, over months to years."
+  },
+  {
+   "id": "s2",
+   "text": "Acute rejection takes days to weeks, as T cells attack."
+  },
+  {
+   "id": "s3",
+   "text": "The fastest kind needs no time to build up a response."
+  },
+  {
+   "id": "s4",
+   "text": "Antibodies the patient already had attack right away."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! What is this rejection called?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "Hyperacute rejection! It strikes within minutes to hours."
+  },
+  {
+   "id": "cta",
+   "text": "Want the full step by step tutorial? It's on our channel, and Body Lab is linked in the description!"
+  }
+ ]
+}

@@ -1,0 +1,331 @@
+1
+00:00:00,600 --> 00:00:01,580
+Hives in minutes.
+
+2
+00:00:01,900 --> 00:00:02,820
+A rash two days later.
+
+3
+00:00:03,120 --> 00:00:04,740
+Joint pain from clumps of antibodies.
+
+4
+00:00:04,980 --> 00:00:06,040
+All are hypersensitivity.
+
+5
+00:00:06,440 --> 00:00:07,260
+But which type is which?
+
+6
+00:00:08,082 --> 00:00:10,802
+Classify four cases: peanut hives within minutes,
+
+7
+00:00:11,282 --> 00:00:13,262
+myasthenia gravis, serum sickness,
+
+8
+00:00:13,782 --> 00:00:15,282
+and a poison ivy rash that appears
+
+9
+00:00:15,282 --> 00:00:15,962
+two days later.
+
+10
+00:00:16,670 --> 00:00:17,896
+Here is our strategy.
+
+11
+00:00:17,896 --> 00:00:19,234
+First check the timing.
+
+12
+00:00:19,234 --> 00:00:20,962
+Then ask what does the damage:
+
+13
+00:00:20,962 --> 00:00:22,523
+I g E, antibodies on cells,
+
+14
+00:00:22,523 --> 00:00:24,140
+antibody clumps, or T cells.
+
+15
+00:00:24,640 --> 00:00:25,771
+Now, key concept one.
+
+16
+00:00:25,771 --> 00:00:26,954
+Type one is immediate.
+
+17
+00:00:26,954 --> 00:00:28,188
+I g E coats mast cells.
+
+18
+00:00:28,188 --> 00:00:29,319
+On a repeat exposure,
+
+19
+00:00:29,319 --> 00:00:30,553
+they release histamine.
+
+20
+00:00:31,053 --> 00:00:32,233
+Now, key concept two.
+
+21
+00:00:32,693 --> 00:00:34,713
+In type two, antibodies bind the body's
+
+22
+00:00:34,713 --> 00:00:35,873
+own cells or receptors.
+
+23
+00:00:36,393 --> 00:00:38,453
+In type three, antibodies form clumps called
+
+24
+00:00:38,453 --> 00:00:39,093
+immune complexes.
+
+25
+00:00:40,039 --> 00:00:41,339
+Now, key concept three.
+
+26
+00:00:41,699 --> 00:00:42,839
+Type four is delayed.
+
+27
+00:00:43,219 --> 00:00:44,619
+T cells, not antibodies,
+
+28
+00:00:44,799 --> 00:00:46,419
+cause the damage, usually two to three
+
+29
+00:00:46,419 --> 00:00:46,819
+days later.
+
+30
+00:00:47,586 --> 00:00:48,386
+Now, step one.
+
+31
+00:00:48,586 --> 00:00:49,586
+Peanut hives within minutes.
+
+32
+00:00:49,846 --> 00:00:51,686
+Fast, with histamine from mast cells.
+
+33
+00:00:51,886 --> 00:00:52,406
+That's type one.
+
+34
+00:00:53,087 --> 00:00:54,087
+Now, step two.
+
+35
+00:00:54,447 --> 00:00:55,447
+Myasthenia gravis.
+
+36
+00:00:55,727 --> 00:00:57,827
+Antibodies block the receptors muscles use to
+
+37
+00:00:57,827 --> 00:00:58,827
+receive nerve signals.
+
+38
+00:00:59,147 --> 00:00:59,727
+That's type two.
+
+39
+00:01:00,397 --> 00:01:02,057
+So muscles weaken with use,
+
+40
+00:01:02,057 --> 00:01:04,497
+because the nerve signals can't get through.
+
+41
+00:01:05,223 --> 00:01:06,283
+Now, step three.
+
+42
+00:01:06,683 --> 00:01:07,363
+Serum sickness.
+
+43
+00:01:07,883 --> 00:01:09,783
+Antibody clumps lodge in vessels and joints,
+
+44
+00:01:10,003 --> 00:01:11,643
+causing fever, rash and joint pain.
+
+45
+00:01:11,863 --> 00:01:12,323
+That's type three.
+
+46
+00:01:13,012 --> 00:01:13,936
+Now, step four.
+
+47
+00:01:13,936 --> 00:01:14,629
+Poison ivy.
+
+48
+00:01:14,629 --> 00:01:16,651
+The rash appears two to three days
+
+49
+00:01:16,651 --> 00:01:18,614
+after contact, driven by T cells.
+
+50
+00:01:18,614 --> 00:01:19,654
+That's type four.
+
+51
+00:01:20,154 --> 00:01:21,974
+A memory trick is the word ACID.
+
+52
+00:01:21,974 --> 00:01:23,905
+Allergic is one, cytotoxic is two,
+
+53
+00:01:23,905 --> 00:01:25,284
+immune complex is three,
+
+54
+00:01:25,284 --> 00:01:26,442
+and delayed is four.
+
+55
+00:01:26,942 --> 00:01:28,802
+A common mistake: calling every rash a
+
+56
+00:01:28,802 --> 00:01:29,482
+type one allergy.
+
+57
+00:01:29,642 --> 00:01:30,582
+If it appears days later,
+
+58
+00:01:30,582 --> 00:01:31,862
+from T cells, it's type four.
+
+59
+00:01:32,496 --> 00:01:34,516
+Another one: mixing up types two and
+
+60
+00:01:34,516 --> 00:01:36,956
+three. Type two antibodies stick to cells.
+
+61
+00:01:37,196 --> 00:01:39,336
+Type three antibodies form floating clumps.
+
+62
+00:01:40,046 --> 00:01:41,146
+Now, your turn.
+
+63
+00:01:41,486 --> 00:01:43,066
+A student gets an itchy rash under
+
+64
+00:01:43,066 --> 00:01:44,826
+a nickel earring, two days after putting
+
+65
+00:01:44,826 --> 00:01:45,166
+it on.
+
+66
+00:01:45,486 --> 00:01:47,246
+Which type of hypersensitivity is it?
+
+67
+00:01:47,889 --> 00:01:49,829
+Pause the video now and try it yourself!
+
+68
+00:01:55,160 --> 00:01:56,700
+The rash is delayed by two days,
+
+69
+00:01:56,700 --> 00:01:58,000
+and it's a contact rash.
+
+70
+00:01:58,320 --> 00:01:59,300
+T cells cause it,
+
+71
+00:01:59,440 --> 00:01:59,920
+not antibodies.
+
+72
+00:02:00,977 --> 00:02:01,817
+So it's type four,
+
+73
+00:02:01,817 --> 00:02:04,457
+delayed hypersensitivity, just like poison ivy.
+
+74
+00:02:05,083 --> 00:02:06,112
+Now, to recap.
+
+75
+00:02:06,112 --> 00:02:07,828
+Type one, I g E and mast
+
+76
+00:02:07,828 --> 00:02:09,131
+cells, in minutes.
+
+77
+00:02:09,131 --> 00:02:10,915
+Two, antibodies on cells.
+
+78
+00:02:10,915 --> 00:02:12,630
+Three, immune complexes.
+
+79
+00:02:12,630 --> 00:02:14,483
+Four, T cells, days later.
+
+80
+00:02:14,983 --> 00:02:16,383
+Now, want the one minute version?
+
+81
+00:02:16,823 --> 00:02:18,223
+Watch the matching Short on our channel,
+
+82
+00:02:18,223 --> 00:02:19,823
+and practice free in Body Lab.
+
+83
+00:02:20,183 --> 00:02:21,003
+The link is in the description!

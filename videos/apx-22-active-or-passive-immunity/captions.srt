@@ -1,0 +1,299 @@
+1
+00:00:00,600 --> 00:00:02,455
+Catching chickenpox, getting a vaccine,
+
+2
+00:00:02,455 --> 00:00:04,496
+and drinking breast milk all give immunity.
+
+3
+00:00:04,496 --> 00:00:05,934
+But they're not the same kind.
+
+4
+00:00:05,934 --> 00:00:06,815
+Can you sort them?
+
+5
+00:00:07,315 --> 00:00:09,892
+Classify four cases: catching chickenpox,
+
+6
+00:00:09,892 --> 00:00:12,346
+a vaccine, antibodies passing to a baby
+
+7
+00:00:12,346 --> 00:00:14,186
+from mom, and a shot of ready
+
+8
+00:00:14,186 --> 00:00:15,229
+made antibodies.
+
+9
+00:00:15,729 --> 00:00:16,870
+Here is our strategy.
+
+10
+00:00:16,870 --> 00:00:17,855
+Ask two questions.
+
+11
+00:00:17,855 --> 00:00:19,877
+Did your own body make the antibodies?
+
+12
+00:00:19,877 --> 00:00:21,380
+And did it happen naturally,
+
+13
+00:00:21,380 --> 00:00:22,210
+or from a shot?
+
+14
+00:00:22,710 --> 00:00:23,770
+Now, key concept one.
+
+15
+00:00:24,010 --> 00:00:25,790
+Active immunity means your own immune system
+
+16
+00:00:25,790 --> 00:00:27,250
+makes antibodies and memory cells.
+
+17
+00:00:27,470 --> 00:00:28,670
+It takes time, but it lasts.
+
+18
+00:00:29,505 --> 00:00:30,585
+Now, key concept two.
+
+19
+00:00:30,965 --> 00:00:32,985
+Passive immunity means you receive ready made
+
+20
+00:00:32,985 --> 00:00:34,545
+antibodies. They work right away,
+
+21
+00:00:34,685 --> 00:00:35,985
+but fade within weeks to months.
+
+22
+00:00:36,811 --> 00:00:37,851
+Now, key concept three.
+
+23
+00:00:38,031 --> 00:00:39,691
+Natural means it happens in everyday life.
+
+24
+00:00:39,771 --> 00:00:41,571
+Artificial means it comes from a medical shot.
+
+25
+00:00:42,188 --> 00:00:43,007
+Now, step one.
+
+26
+00:00:43,007 --> 00:00:44,154
+Catching chickenpox.
+
+27
+00:00:44,154 --> 00:00:46,120
+Your body makes its own antibodies,
+
+28
+00:00:46,120 --> 00:00:47,431
+after a real infection.
+
+29
+00:00:47,431 --> 00:00:49,179
+That's natural active immunity.
+
+30
+00:00:49,679 --> 00:00:50,419
+Now, step two.
+
+31
+00:00:50,779 --> 00:00:51,219
+A vaccine.
+
+32
+00:00:51,619 --> 00:00:53,019
+Your body makes its own antibodies,
+
+33
+00:00:53,219 --> 00:00:54,479
+but the trigger came from a shot.
+
+34
+00:00:54,719 --> 00:00:56,019
+That's artificial active immunity.
+
+35
+00:00:56,942 --> 00:00:58,282
+Now, step three.
+
+36
+00:00:58,642 --> 00:01:00,182
+Antibodies crossing the placenta,
+
+37
+00:01:00,182 --> 00:01:01,442
+or arriving in breast milk.
+
+38
+00:01:01,622 --> 00:01:02,562
+Ready made, from mom.
+
+39
+00:01:03,102 --> 00:01:04,542
+That's natural passive immunity.
+
+40
+00:01:05,389 --> 00:01:06,169
+Now, step four.
+
+41
+00:01:06,569 --> 00:01:08,089
+A shot of ready made antibodies,
+
+42
+00:01:08,089 --> 00:01:09,469
+called immune globulin.
+
+43
+00:01:09,469 --> 00:01:11,069
+That's artificial passive immunity.
+
+44
+00:01:11,888 --> 00:01:13,931
+Only the two active kinds make memory
+
+45
+00:01:13,931 --> 00:01:15,489
+cells. That's why they last,
+
+46
+00:01:15,489 --> 00:01:17,263
+and why a repeat exposure gets a
+
+47
+00:01:17,263 --> 00:01:18,607
+faster, bigger response.
+
+48
+00:01:19,107 --> 00:01:21,047
+A common mistake: calling a vaccine passive,
+
+49
+00:01:21,047 --> 00:01:21,907
+because it's a shot.
+
+50
+00:01:22,287 --> 00:01:23,847
+A vaccine makes your own body respond,
+
+51
+00:01:23,847 --> 00:01:24,647
+so it's active.
+
+52
+00:01:25,419 --> 00:01:27,419
+Another one: thinking passive immunity lasts.
+
+53
+00:01:27,919 --> 00:01:29,259
+Borrowed antibodies break down,
+
+54
+00:01:29,259 --> 00:01:30,479
+and no memory cells are made.
+
+55
+00:01:31,174 --> 00:01:32,114
+Now, your turn.
+
+56
+00:01:32,474 --> 00:01:33,494
+A person gets a shot of immune
+
+57
+00:01:33,494 --> 00:01:35,254
+globulin. Which kind of immunity is that?
+
+58
+00:01:35,454 --> 00:01:35,854
+Is it fast?
+
+59
+00:01:36,174 --> 00:01:36,554
+Does it last?
+
+60
+00:01:37,404 --> 00:01:39,344
+Pause the video now and try it yourself!
+
+61
+00:01:44,674 --> 00:01:46,588
+Ready made antibodies from a shot is
+
+62
+00:01:46,588 --> 00:01:48,088
+artificial passive immunity.
+
+63
+00:01:48,588 --> 00:01:49,728
+It works fast, right away.
+
+64
+00:01:49,968 --> 00:01:50,848
+But it doesn't last,
+
+65
+00:01:50,848 --> 00:01:52,388
+because no memory cells are made.
+
+66
+00:01:53,108 --> 00:01:53,768
+Now, to recap.
+
+67
+00:01:54,028 --> 00:01:55,348
+Own antibodies means active,
+
+68
+00:01:55,668 --> 00:01:56,748
+borrowed means passive.
+
+69
+00:01:57,188 --> 00:01:58,228
+Everyday life is natural,
+
+70
+00:01:58,408 --> 00:01:59,208
+a shot is artificial.
+
+71
+00:01:59,508 --> 00:02:00,568
+Only active makes memory.
+
+72
+00:02:01,313 --> 00:02:02,713
+Now, want the one minute version?
+
+73
+00:02:03,153 --> 00:02:04,553
+Watch the matching Short on our channel,
+
+74
+00:02:04,553 --> 00:02:06,153
+and practice free in Body Lab.
+
+75
+00:02:06,513 --> 00:02:07,333
+The link is in the description!

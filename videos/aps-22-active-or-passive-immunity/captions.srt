@@ -1,0 +1,91 @@
+1
+00:00:00,600 --> 00:00:02,380
+A vaccine is a shot.
+
+2
+00:00:02,520 --> 00:00:04,240
+A shot of ready made antibodies is
+
+3
+00:00:04,240 --> 00:00:04,880
+also a shot.
+
+4
+00:00:05,220 --> 00:00:06,280
+So why is one active,
+
+5
+00:00:06,280 --> 00:00:07,160
+and the other passive?
+
+6
+00:00:08,027 --> 00:00:09,887
+Plan: ask who made the antibodies.
+
+7
+00:00:10,745 --> 00:00:12,625
+A vaccine trains your own immune system.
+
+8
+00:00:13,365 --> 00:00:15,025
+Your body makes its own antibodies,
+
+9
+00:00:15,025 --> 00:00:16,145
+and memory cells.
+
+10
+00:00:16,856 --> 00:00:18,916
+A shot of ready made antibodies just
+
+11
+00:00:18,916 --> 00:00:20,016
+borrows someone else's.
+
+12
+00:00:20,712 --> 00:00:21,872
+They work right away,
+
+13
+00:00:22,032 --> 00:00:23,312
+but no memory is made.
+
+14
+00:00:23,974 --> 00:00:24,734
+Pause now!
+
+15
+00:00:25,094 --> 00:00:26,034
+Which one is active,
+
+16
+00:00:26,034 --> 00:00:27,434
+and which one lasts longer?
+
+17
+00:00:31,686 --> 00:00:32,706
+The vaccine is active,
+
+18
+00:00:32,706 --> 00:00:35,066
+and it lasts, thanks to memory cells.
+
+19
+00:00:35,466 --> 00:00:36,926
+Borrowed antibodies are passive,
+
+20
+00:00:36,926 --> 00:00:37,646
+and they fade.
+
+21
+00:00:38,345 --> 00:00:40,014
+Want the full step by step tutorial?
+
+22
+00:00:40,014 --> 00:00:40,961
+It's on our channel,
+
+23
+00:00:40,961 --> 00:00:42,901
+and Body Lab is linked in the description!
