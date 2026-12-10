@@ -1,0 +1,17 @@
+{
+  "title": "Digit Sum 10 | MATHCOUNTS-style Sprint Problem #Shorts",
+  "description": "Competition math (MATHCOUNTS-style Sprint Round practice, grades 6 to 8).\nThe problem: how many positive integers below 1000 have digits that add up to 10. Tool: stars and bars, minus overflow.\n\nWrite each as 3 digits (19 → 019) and split 10 stars with 2 bars: C(12, 2) = 66.\nRemove the 3 splits where one digit would be 10: 66 − 3 = 63.\n\nFull step-by-step tutorial on the channel: \"Digit Sum 10: Stars and Bars\"\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nOriginal practice problem. Not affiliated with or endorsed by the MATHCOUNTS Foundation.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#MATHCOUNTS #CompetitionMath #MathShorts #Shorts",
+  "tags": [
+    "stars and bars",
+    "combinations",
+    "digits",
+    "competition math",
+    "MATHCOUNTS style",
+    "Sprint Round",
+    "middle school math",
+    "math problem",
+    "Shorts"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

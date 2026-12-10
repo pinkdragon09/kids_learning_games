@@ -1,0 +1,307 @@
+1
+00:00:00,600 --> 00:00:01,160
+Here's a puzzle.
+
+2
+00:00:01,460 --> 00:00:03,020
+Three music clubs, lots of overlap.
+
+3
+00:00:03,220 --> 00:00:05,000
+How many students are in exactly one club?
+
+4
+00:00:05,715 --> 00:00:07,635
+Adding the group sizes counts some students
+
+5
+00:00:07,635 --> 00:00:09,015
+twice, or even three times.
+
+6
+00:00:09,315 --> 00:00:10,555
+A Venn diagram sorts it out.
+
+7
+00:00:11,175 --> 00:00:12,819
+Of one hundred twenty students,
+
+8
+00:00:12,819 --> 00:00:14,001
+twenty are in no club.
+
+9
+00:00:14,001 --> 00:00:15,800
+Band has fifty, chorus forty five,
+
+10
+00:00:15,800 --> 00:00:16,879
+and orchestra forty.
+
+11
+00:00:17,379 --> 00:00:18,559
+Band and chorus share twenty,
+
+12
+00:00:19,139 --> 00:00:20,159
+band and orchestra fifteen,
+
+13
+00:00:20,359 --> 00:00:21,559
+chorus and orchestra twelve.
+
+14
+00:00:21,979 --> 00:00:23,559
+How many are in exactly one club?
+
+15
+00:00:24,281 --> 00:00:26,221
+Our tool is find the middle first.
+
+16
+00:00:26,541 --> 00:00:28,221
+Fill the Venn diagram from the center,
+
+17
+00:00:28,441 --> 00:00:29,201
+then work outward.
+
+18
+00:00:29,963 --> 00:00:31,036
+First, key idea one.
+
+19
+00:00:31,036 --> 00:00:33,183
+One hundred twenty minus twenty means one
+
+20
+00:00:33,183 --> 00:00:35,381
+hundred students are in at least one club.
+
+21
+00:00:35,881 --> 00:00:37,261
+Next, key idea two.
+
+22
+00:00:37,641 --> 00:00:38,581
+Add the three clubs,
+
+23
+00:00:38,661 --> 00:00:39,741
+subtract the three pairs,
+
+24
+00:00:39,941 --> 00:00:41,481
+and add back the students in all three.
+
+25
+00:00:42,185 --> 00:00:43,405
+Then, key idea three.
+
+26
+00:00:43,925 --> 00:00:45,125
+Once the center is known,
+
+27
+00:00:45,345 --> 00:00:47,305
+every other region follows by subtraction.
+
+28
+00:00:47,953 --> 00:00:48,679
+Okay, step one.
+
+29
+00:00:48,679 --> 00:00:50,313
+Fifty plus forty five plus forty is
+
+30
+00:00:50,313 --> 00:00:51,448
+one hundred thirty five.
+
+31
+00:00:51,448 --> 00:00:53,173
+Subtract twenty, fifteen, and twelve.
+
+32
+00:00:53,173 --> 00:00:54,353
+That leaves eighty eight.
+
+33
+00:00:54,853 --> 00:00:56,730
+So the center, plus eighty eight,
+
+34
+00:00:56,730 --> 00:00:57,833
+equals one hundred.
+
+35
+00:00:57,833 --> 00:00:59,876
+The center is twelve students in all
+
+36
+00:00:59,876 --> 00:01:00,593
+three clubs.
+
+37
+00:01:01,093 --> 00:01:01,985
+Next, step two.
+
+38
+00:01:01,985 --> 00:01:04,327
+Pairs only: twenty minus twelve is eight,
+
+39
+00:01:04,327 --> 00:01:06,056
+fifteen minus twelve is three,
+
+40
+00:01:06,056 --> 00:01:07,896
+and twelve minus twelve is zero.
+
+41
+00:01:08,396 --> 00:01:09,334
+Then, step three.
+
+42
+00:01:09,334 --> 00:01:10,376
+Band only is fifty,
+
+43
+00:01:10,376 --> 00:01:12,043
+minus eight, three, and twelve.
+
+44
+00:01:12,043 --> 00:01:13,137
+That's twenty seven.
+
+45
+00:01:13,637 --> 00:01:15,156
+Chorus only is forty five,
+
+46
+00:01:15,156 --> 00:01:16,900
+minus eight, zero, and twelve,
+
+47
+00:01:16,900 --> 00:01:18,137
+which is twenty five.
+
+48
+00:01:18,137 --> 00:01:20,162
+Orchestra only is also twenty five.
+
+49
+00:01:20,662 --> 00:01:21,158
+Add them.
+
+50
+00:01:21,158 --> 00:01:23,242
+Twenty seven plus twenty five plus twenty
+
+51
+00:01:23,242 --> 00:01:25,326
+five is seventy seven students in exactly
+
+52
+00:01:25,326 --> 00:01:25,822
+one club.
+
+53
+00:01:26,322 --> 00:01:26,814
+Check it.
+
+54
+00:01:26,814 --> 00:01:28,829
+Seventy seven, plus eleven in two clubs,
+
+55
+00:01:28,829 --> 00:01:30,107
+plus twelve in all three,
+
+56
+00:01:30,107 --> 00:01:31,041
+makes one hundred.
+
+57
+00:01:31,041 --> 00:01:31,729
+That matches.
+
+58
+00:01:32,229 --> 00:01:33,829
+A common mistake: forgetting the twenty students
+
+59
+00:01:33,829 --> 00:01:34,589
+in no club.
+
+60
+00:01:34,589 --> 00:01:36,989
+Only one hundred are inside the circles.
+
+61
+00:01:37,808 --> 00:01:39,988
+Here's another trap: using the pair totals
+
+62
+00:01:39,988 --> 00:01:41,148
+as pair only regions.
+
+63
+00:01:41,588 --> 00:01:43,228
+Each pair total includes the center.
+
+64
+00:01:44,025 --> 00:01:44,945
+Now, your turn.
+
+65
+00:01:45,345 --> 00:01:46,265
+Using the same diagram,
+
+66
+00:01:46,445 --> 00:01:48,165
+how many students are in exactly two clubs?
+
+67
+00:01:48,992 --> 00:01:50,932
+Pause the video now and try it yourself!
+
+68
+00:01:56,262 --> 00:01:57,662
+Okay, the pair only regions are eight,
+
+69
+00:01:57,762 --> 00:01:58,262
+three, and zero.
+
+70
+00:01:59,014 --> 00:02:01,674
+So, eleven students are in exactly two clubs.
+
+71
+00:02:02,538 --> 00:02:03,178
+Let's recap.
+
+72
+00:02:03,558 --> 00:02:05,558
+Find the center with inclusion exclusion,
+
+73
+00:02:05,878 --> 00:02:08,338
+subtract outward, then add the regions you need.
+
+74
+00:02:09,022 --> 00:02:10,362
+Now, want the one minute version?
+
+75
+00:02:10,782 --> 00:02:12,242
+Watch the matching Short on our channel,
+
+76
+00:02:12,242 --> 00:02:14,122
+and practice free in Algebra Arcade.
+
+77
+00:02:14,262 --> 00:02:15,162
+The link is in the description!

@@ -1,0 +1,45 @@
+{
+ "title": "First to Roll a Six",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "You and a friend take turns rolling a die, and you go first. First six wins. What's your chance?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: infinite repeat."
+  },
+  {
+   "id": "s1",
+   "text": "You win at once with probability one sixth."
+  },
+  {
+   "id": "s2",
+   "text": "If you both miss, which has a chance of twenty five out of thirty six, the game restarts."
+  },
+  {
+   "id": "s3",
+   "text": "So your chance p equals one sixth, plus twenty five out of thirty six, times p."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! Solve for p.",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "It's six out of eleven! Eleven out of thirty six, times p, equals one sixth."
+  },
+  {
+   "id": "cta",
+   "text": "Watch the full tutorial on our channel to see every step. And practice free in Algebra Arcade, linked below!"
+  }
+ ]
+}

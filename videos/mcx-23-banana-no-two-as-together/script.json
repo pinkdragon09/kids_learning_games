@@ -1,0 +1,93 @@
+{
+ "title": "BANANA: No Two A's Together",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Here's a puzzle. Rearrange the letters of banana so that no two A's touch. How many ways?"
+  },
+  {
+   "id": "hook_2",
+   "text": "Counting the bad cases gets messy. Instead, build only the good ones."
+  },
+  {
+   "id": "q",
+   "text": "How many arrangements of the letters in banana have no two A's next to each other?"
+  },
+  {
+   "id": "strat",
+   "text": "Our tool is the gaps method. Place the other letters first, then drop the A's into the gaps between them."
+  },
+  {
+   "id": "k1",
+   "text": "First, key idea one. Banana has three copies of A, two copies of N, and one B."
+  },
+  {
+   "id": "k2",
+   "text": "Next, key idea two. Arrange B, N, N first. The gaps before, between, and after them keep the A's apart."
+  },
+  {
+   "id": "k3",
+   "text": "Then, key idea three. Each gap gets at most one A, so we only choose which gaps."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Arrange B, N, and N. Three letters with two the same gives three orders."
+  },
+  {
+   "id": "s2",
+   "text": "Next, step two. Each order has four gaps: one at each end and two in between."
+  },
+  {
+   "id": "s3",
+   "text": "Choose three of the four gaps for the A's. Four choose three is four."
+  },
+  {
+   "id": "s4",
+   "text": "Then, step three. Three orders times four gap choices is twelve arrangements."
+  },
+  {
+   "id": "why",
+   "text": "Why gaps? Two A's in different gaps always have another letter between them."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: counting all sixty arrangements of banana. Many of those put A's together."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: treating the two N's as different. Swapping them gives the same word."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. How many arrangements of A, A, A, B, C, D have no two A's next to each other?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, B, C, D can be ordered six ways, and each order has four gaps."
+  },
+  {
+   "id": "ans2",
+   "text": "So, six orders times four gap choices is twenty four."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. Arrange the other letters, count the gaps, and choose gaps for the letters that must stay apart."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Algebra Arcade. The link is in the description!"
+  }
+ ]
+}

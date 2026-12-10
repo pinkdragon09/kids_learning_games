@@ -1,0 +1,93 @@
+{
+ "title": "Triangles from Two Parallel Lines",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Nine dots sit on two parallel lines. How many triangles can you draw using the dots as corners?"
+  },
+  {
+   "id": "hook_2",
+   "text": "Most groups of three dots make a triangle. But some don't, and those are easy to count."
+  },
+  {
+   "id": "q",
+   "text": "Five points lie on one line and four on a parallel line. How many triangles have their vertices among these nine points?"
+  },
+  {
+   "id": "strat",
+   "text": "Our tool is count the opposite. Count every group of three, then remove the groups that can't make a triangle."
+  },
+  {
+   "id": "k1",
+   "text": "First, key idea one. Any three points make a triangle, unless all three sit on one line."
+  },
+  {
+   "id": "k2",
+   "text": "Next, key idea two. Choosing three of nine points, order doesn't matter. That's nine choose three."
+  },
+  {
+   "id": "k3",
+   "text": "Then, key idea three. The flat ones lie entirely on the top line or entirely on the bottom line."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Nine choose three is nine times eight times seven, divided by six. That's eighty four."
+  },
+  {
+   "id": "s2",
+   "text": "Next, step two. Three points all on the top line: five choose three, which is ten."
+  },
+  {
+   "id": "s3",
+   "text": "And three points all on the bottom line: four choose three, which is four."
+  },
+  {
+   "id": "s4",
+   "text": "Then, step three. Eighty four minus ten minus four is seventy triangles."
+  },
+  {
+   "id": "why",
+   "text": "Check it another way. Two on top and one below gives forty. One on top and two below gives thirty. Seventy."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: counting three points on one line. They make a flat shape, not a triangle."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: forgetting to divide by six. The order of the three points doesn't matter, so each triangle would be counted six times."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Six points lie on one line and three on a parallel line. How many triangles?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, nine choose three is still eighty four. Six choose three is twenty, and three choose three is one."
+  },
+  {
+   "id": "ans2",
+   "text": "So, eighty four minus twenty minus one is sixty three triangles."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. Count all groups of three, subtract the ones on a single line, and the rest are triangles."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Algebra Arcade. The link is in the description!"
+  }
+ ]
+}

@@ -1,0 +1,17 @@
+{
+  "title": "Triangles from Two Lines | MATHCOUNTS-style Sprint Problem #Shorts",
+  "description": "Competition math (MATHCOUNTS-style Sprint Round practice, grades 6 to 8).\nThe problem: how many triangles use 5 points on one line and 4 on a parallel line. Tool: count the opposite.\n\nAny 3 of the 9 points: C(9, 3) = 84. Three points on one line make no triangle:\nC(5, 3) = 10 on top, C(4, 3) = 4 below. 84 − 10 − 4 = 70.\n\nFull step-by-step tutorial on the channel: \"Triangles from Two Parallel Lines\"\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nOriginal practice problem. Not affiliated with or endorsed by the MATHCOUNTS Foundation.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#MATHCOUNTS #CompetitionMath #MathShorts #Shorts",
+  "tags": [
+    "combinations",
+    "counting",
+    "triangles",
+    "competition math",
+    "MATHCOUNTS style",
+    "Sprint Round",
+    "middle school math",
+    "math problem",
+    "Shorts"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

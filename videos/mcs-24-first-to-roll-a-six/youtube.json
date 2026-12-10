@@ -1,0 +1,17 @@
+{
+  "title": "First to Roll a Six | MATHCOUNTS-style Sprint Problem #Shorts",
+  "description": "Competition math (MATHCOUNTS-style Sprint Round practice, grades 6 to 8).\nThe problem: the probability that the first player wins a take-turns game where the first six wins. Tool: infinite repeat.\n\nYou win at once with probability 1/6. If both miss (5/6 × 5/6 = 25/36), the game restarts.\np = 1/6 + (25/36)p → (11/36)p = 1/6 → p = 6/11.\n\nFull step-by-step tutorial on the channel: \"First to Roll a Six: The Game Restarts\"\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nOriginal practice problem. Not affiliated with or endorsed by the MATHCOUNTS Foundation.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#MATHCOUNTS #CompetitionMath #MathShorts #Shorts",
+  "tags": [
+    "probability",
+    "dice",
+    "equations",
+    "competition math",
+    "MATHCOUNTS style",
+    "Sprint Round",
+    "middle school math",
+    "math problem",
+    "Shorts"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

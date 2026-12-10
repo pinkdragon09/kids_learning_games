@@ -1,0 +1,45 @@
+{
+ "title": "BANANA: No Two A's Together",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "How many ways can you arrange the letters of banana with no two A's side by side?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: the gaps method."
+  },
+  {
+   "id": "s1",
+   "text": "First, arrange B, N, and N. There are three orders."
+  },
+  {
+   "id": "s2",
+   "text": "Each order leaves four gaps, at the ends and in between."
+  },
+  {
+   "id": "s3",
+   "text": "Then put the three A's into different gaps."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! How many arrangements?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "It's twelve! Four choose three is four, times three orders."
+  },
+  {
+   "id": "cta",
+   "text": "The full tutorial, with a new problem to try, is on our channel. Algebra Arcade is linked in the description!"
+  }
+ ]
+}

@@ -1,0 +1,87 @@
+1
+00:00:00,600 --> 00:00:01,980
+You and a friend take turns rolling
+
+2
+00:00:01,980 --> 00:00:03,300
+a die, and you go first.
+
+3
+00:00:03,720 --> 00:00:04,580
+First six wins.
+
+4
+00:00:04,940 --> 00:00:05,500
+What's your chance?
+
+5
+00:00:06,269 --> 00:00:07,309
+Plan: infinite repeat.
+
+6
+00:00:08,035 --> 00:00:10,975
+You win at once with probability one sixth.
+
+7
+00:00:11,693 --> 00:00:12,524
+If you both miss,
+
+8
+00:00:12,524 --> 00:00:14,094
+which has a chance of twenty five
+
+9
+00:00:14,094 --> 00:00:14,972
+out of thirty six,
+
+10
+00:00:14,972 --> 00:00:15,849
+the game restarts.
+
+11
+00:00:16,299 --> 00:00:18,333
+So your chance p equals one sixth,
+
+12
+00:00:18,333 --> 00:00:20,425
+plus twenty five out of thirty six,
+
+13
+00:00:20,425 --> 00:00:20,948
+times p.
+
+14
+00:00:21,398 --> 00:00:22,138
+Pause now!
+
+15
+00:00:22,558 --> 00:00:23,358
+Solve for p.
+
+16
+00:00:27,679 --> 00:00:29,180
+It's six out of eleven!
+
+17
+00:00:29,180 --> 00:00:30,807
+Eleven out of thirty six,
+
+18
+00:00:30,807 --> 00:00:32,496
+times p, equals one sixth.
+
+19
+00:00:32,946 --> 00:00:34,286
+Watch the full tutorial on our channel
+
+20
+00:00:34,286 --> 00:00:35,166
+to see every step.
+
+21
+00:00:35,546 --> 00:00:37,206
+And practice free in Algebra Arcade,
+
+22
+00:00:37,206 --> 00:00:37,786
+linked below!

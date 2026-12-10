@@ -1,0 +1,71 @@
+1
+00:00:00,600 --> 00:00:02,983
+How many positive integers below one thousand
+
+2
+00:00:02,983 --> 00:00:04,641
+have digits that add up to ten?
+
+3
+00:00:05,091 --> 00:00:06,451
+Plan: stars and bars,
+
+4
+00:00:06,931 --> 00:00:07,651
+minus overflow.
+
+5
+00:00:08,401 --> 00:00:09,621
+Write each with three digits,
+
+6
+00:00:09,621 --> 00:00:11,541
+and split ten stars into three groups
+
+7
+00:00:11,541 --> 00:00:12,181
+with two bars.
+
+8
+00:00:12,881 --> 00:00:15,164
+Twelve choose two is sixty six ways.
+
+9
+00:00:15,614 --> 00:00:16,714
+But a digit can't be ten.
+
+10
+00:00:17,134 --> 00:00:18,514
+So remove the splits that put all
+
+11
+00:00:18,514 --> 00:00:19,274
+ten stars together.
+
+12
+00:00:19,986 --> 00:00:20,586
+Pause now!
+
+13
+00:00:20,846 --> 00:00:21,586
+How many numbers?
+
+14
+00:00:25,911 --> 00:00:26,925
+It's sixty three!
+
+15
+00:00:26,925 --> 00:00:29,686
+Three splits overflow, so sixty six minus three.
+
+16
+00:00:30,136 --> 00:00:31,476
+Want the full step by step tutorial?
+
+17
+00:00:31,876 --> 00:00:32,756
+It's on our channel,
+
+18
+00:00:32,756 --> 00:00:34,836
+and Algebra Arcade is linked in the description!

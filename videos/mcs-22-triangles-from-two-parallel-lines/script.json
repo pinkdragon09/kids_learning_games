@@ -1,0 +1,45 @@
+{
+ "title": "Triangles from Two Lines",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Five points on one line, four on a parallel line. How many triangles use these points as corners?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: count the opposite."
+  },
+  {
+   "id": "s1",
+   "text": "Pick any three of the nine points. Nine choose three is eighty four."
+  },
+  {
+   "id": "s2",
+   "text": "But three points on the same line make no triangle."
+  },
+  {
+   "id": "s3",
+   "text": "So count the groups of three on each line, and take them away."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! How many triangles?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "It's seventy! Ten groups on top and four on the bottom come off."
+  },
+  {
+   "id": "cta",
+   "text": "Want the full step by step tutorial? It's on our channel, and Algebra Arcade is linked in the description!"
+  }
+ ]
+}

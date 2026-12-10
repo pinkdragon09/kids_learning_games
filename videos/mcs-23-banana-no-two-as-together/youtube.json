@@ -1,0 +1,17 @@
+{
+  "title": "BANANA: No Two A's Together | MATHCOUNTS-style Sprint Problem #Shorts",
+  "description": "Competition math (MATHCOUNTS-style Sprint Round practice, grades 6 to 8).\nThe problem: arrangements of BANANA with no two A's next to each other. Tool: gaps method.\n\nArrange B, N, N first: 3 orders. Each leaves 4 gaps (_B_N_N_).\nPut the 3 A's in 3 different gaps: C(4, 3) = 4. 3 × 4 = 12.\n\nFull step-by-step tutorial on the channel: \"BANANA: No Two A's Together\"\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nOriginal practice problem. Not affiliated with or endorsed by the MATHCOUNTS Foundation.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#MATHCOUNTS #CompetitionMath #MathShorts #Shorts",
+  "tags": [
+    "arrangements",
+    "counting",
+    "gap method",
+    "competition math",
+    "MATHCOUNTS style",
+    "Sprint Round",
+    "middle school math",
+    "math problem",
+    "Shorts"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

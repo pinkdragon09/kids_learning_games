@@ -1,0 +1,267 @@
+1
+00:00:00,600 --> 00:00:02,600
+Nine dots sit on two parallel lines.
+
+2
+00:00:02,920 --> 00:00:04,280
+How many triangles can you draw using
+
+3
+00:00:04,280 --> 00:00:05,040
+the dots as corners?
+
+4
+00:00:05,837 --> 00:00:07,537
+Most groups of three dots make a
+
+5
+00:00:07,537 --> 00:00:09,457
+triangle. But some don't,
+
+6
+00:00:09,457 --> 00:00:10,557
+and those are easy to count.
+
+7
+00:00:11,410 --> 00:00:13,210
+Five points lie on one line and
+
+8
+00:00:13,210 --> 00:00:14,470
+four on a parallel line.
+
+9
+00:00:14,790 --> 00:00:16,750
+How many triangles have their vertices among
+
+10
+00:00:16,750 --> 00:00:17,570
+these nine points?
+
+11
+00:00:18,393 --> 00:00:19,813
+Our tool is count the opposite.
+
+12
+00:00:20,193 --> 00:00:21,413
+Count every group of three,
+
+13
+00:00:21,653 --> 00:00:23,113
+then remove the groups that can't make
+
+14
+00:00:23,113 --> 00:00:23,513
+a triangle.
+
+15
+00:00:24,304 --> 00:00:25,664
+First, key idea one.
+
+16
+00:00:26,084 --> 00:00:27,424
+Any three points make a triangle,
+
+17
+00:00:27,584 --> 00:00:29,024
+unless all three sit on one line.
+
+18
+00:00:29,735 --> 00:00:31,295
+Next, key idea two.
+
+19
+00:00:31,675 --> 00:00:32,895
+Choosing three of nine points,
+
+20
+00:00:33,055 --> 00:00:33,875
+order doesn't matter.
+
+21
+00:00:34,015 --> 00:00:34,995
+That's nine choose three.
+
+22
+00:00:35,723 --> 00:00:36,883
+Then, key idea three.
+
+23
+00:00:37,163 --> 00:00:38,903
+The flat ones lie entirely on the
+
+24
+00:00:38,903 --> 00:00:40,823
+top line or entirely on the bottom line.
+
+25
+00:00:41,491 --> 00:00:42,298
+Okay, step one.
+
+26
+00:00:42,298 --> 00:00:44,214
+Nine choose three is nine times eight
+
+27
+00:00:44,214 --> 00:00:45,676
+times seven, divided by six.
+
+28
+00:00:45,676 --> 00:00:46,684
+That's eighty four.
+
+29
+00:00:47,184 --> 00:00:48,264
+Next, step two.
+
+30
+00:00:48,684 --> 00:00:50,404
+Three points all on the top line:
+
+31
+00:00:50,624 --> 00:00:52,244
+five choose three, which is ten.
+
+32
+00:00:52,978 --> 00:00:54,538
+And three points all on the bottom
+
+33
+00:00:54,538 --> 00:00:55,758
+line: four choose three,
+
+34
+00:00:55,798 --> 00:00:56,278
+which is four.
+
+35
+00:00:56,973 --> 00:00:58,043
+Then, step three.
+
+36
+00:00:58,043 --> 00:01:00,183
+Eighty four minus ten minus four is
+
+37
+00:01:00,183 --> 00:01:01,312
+seventy triangles.
+
+38
+00:01:01,812 --> 00:01:02,572
+Check it another way.
+
+39
+00:01:02,952 --> 00:01:04,352
+Two on top and one below gives
+
+40
+00:01:04,352 --> 00:01:06,312
+forty. One on top and two below
+
+41
+00:01:06,312 --> 00:01:07,332
+gives thirty. Seventy.
+
+42
+00:01:08,088 --> 00:01:09,788
+A common mistake: counting three points on
+
+43
+00:01:09,788 --> 00:01:10,208
+one line.
+
+44
+00:01:10,408 --> 00:01:11,368
+They make a flat shape,
+
+45
+00:01:11,508 --> 00:01:12,008
+not a triangle.
+
+46
+00:01:12,786 --> 00:01:14,966
+Another trap: forgetting to divide by six.
+
+47
+00:01:15,366 --> 00:01:16,826
+The order of the three points doesn't
+
+48
+00:01:16,826 --> 00:01:18,626
+matter, so each triangle would be counted
+
+49
+00:01:18,626 --> 00:01:19,346
+six times.
+
+50
+00:01:20,208 --> 00:01:21,028
+Now, your turn.
+
+51
+00:01:21,448 --> 00:01:23,008
+Six points lie on one line and
+
+52
+00:01:23,008 --> 00:01:24,128
+three on a parallel line.
+
+53
+00:01:24,448 --> 00:01:25,028
+How many triangles?
+
+54
+00:01:25,948 --> 00:01:27,888
+Pause the video now and try it yourself!
+
+55
+00:01:33,218 --> 00:01:35,389
+Okay, nine choose three is still eighty
+
+56
+00:01:35,389 --> 00:01:37,235
+four. Six choose three is twenty,
+
+57
+00:01:37,235 --> 00:01:38,918
+and three choose three is one.
+
+58
+00:01:39,418 --> 00:01:41,574
+So, eighty four minus twenty minus one
+
+59
+00:01:41,574 --> 00:01:43,012
+is sixty three triangles.
+
+60
+00:01:43,512 --> 00:01:44,132
+Let's recap.
+
+61
+00:01:44,372 --> 00:01:45,672
+Count all groups of three,
+
+62
+00:01:45,832 --> 00:01:47,392
+subtract the ones on a single line,
+
+63
+00:01:47,512 --> 00:01:48,552
+and the rest are triangles.
+
+64
+00:01:49,505 --> 00:01:50,845
+Now, want the one minute version?
+
+65
+00:01:51,265 --> 00:01:52,725
+Watch the matching Short on our channel,
+
+66
+00:01:52,725 --> 00:01:54,605
+and practice free in Algebra Arcade.
+
+67
+00:01:54,745 --> 00:01:55,645
+The link is in the description!

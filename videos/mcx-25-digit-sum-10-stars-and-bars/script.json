@@ -1,0 +1,93 @@
+{
+ "title": "Digit Sum 10: Stars and Bars",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Here's a puzzle. How many numbers below one thousand have digits adding to ten? Like nineteen, or seventy three."
+  },
+  {
+   "id": "hook_2",
+   "text": "Listing them takes forever. Stars and bars counts them in one line, plus a small fix."
+  },
+  {
+   "id": "q",
+   "text": "How many positive integers less than one thousand have digits that add up to ten?"
+  },
+  {
+   "id": "strat",
+   "text": "Our tool is stars and bars, minus overflow. Split ten stars into three digits with two bars, then remove the impossible splits."
+  },
+  {
+   "id": "k1",
+   "text": "First, key idea one. Write every number with three digits, using leading zeros. Nineteen becomes zero one nine."
+  },
+  {
+   "id": "k2",
+   "text": "Next, key idea two. Ten stars and two bars make twelve symbols. Where the bars go decides the three digits."
+  },
+  {
+   "id": "k3",
+   "text": "Then, key idea three. A digit can't be ten. So remove any split that puts all ten stars in one group."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Choose two of the twelve places for the bars. Twelve choose two is sixty six."
+  },
+  {
+   "id": "s2",
+   "text": "Next, step two. Find the overflow cases. One digit gets all ten stars, and the others get zero."
+  },
+  {
+   "id": "s3",
+   "text": "That happens three ways: ten in the hundreds place, the tens place, or the ones place."
+  },
+  {
+   "id": "s4",
+   "text": "Then, step three. Sixty six minus three is sixty three numbers."
+  },
+  {
+   "id": "why",
+   "text": "So why can't two digits overflow? Each would need ten stars, but there are only ten in total."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: forgetting the overflow cases. Ten isn't a single digit."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: worrying about leading zeros. Zero one nine is just nineteen, so each number is counted once."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. How many positive integers less than one thousand have digits that add up to five?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, five stars and two bars make seven symbols. Seven choose two is twenty one."
+  },
+  {
+   "id": "ans2",
+   "text": "So, no digit can reach ten, and the answer is twenty one."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. Pad with zeros, count with stars and bars, then subtract any split where a digit overflows."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Algebra Arcade. The link is in the description!"
+  }
+ ]
+}

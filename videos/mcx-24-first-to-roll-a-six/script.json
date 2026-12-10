@@ -1,0 +1,89 @@
+{
+ "title": "First to Roll a Six: The Game Restarts",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "You and a friend take turns rolling a die. First six wins, and you go first. How big is your edge?"
+  },
+  {
+   "id": "hook_2",
+   "text": "The game could go on forever. But there's a neat trick. After two misses, the game restarts."
+  },
+  {
+   "id": "q",
+   "text": "Players take turns rolling a fair die, and you go first. The first to roll a six wins. What's the probability you win?"
+  },
+  {
+   "id": "strat",
+   "text": "Our tool is infinite repeat. If both players miss, you're right back at the start, with the same chance."
+  },
+  {
+   "id": "k1",
+   "text": "First, key idea one. Call your chance of winning p. That's what we want to find."
+  },
+  {
+   "id": "k2",
+   "text": "Next, key idea two. You win right away with probability one sixth."
+  },
+  {
+   "id": "k3",
+   "text": "Then, key idea three. If you miss and your friend misses, which happens twenty five out of thirty six times, the game starts over."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Write one equation. p equals one sixth, plus twenty five out of thirty six, times p."
+  },
+  {
+   "id": "s2",
+   "text": "Next, step two. Gather the p terms. Eleven out of thirty six, times p, equals one sixth."
+  },
+  {
+   "id": "s3",
+   "text": "Then, step three. Divide. p is one sixth times thirty six over eleven, which is six out of eleven."
+  },
+  {
+   "id": "why",
+   "text": "Check it. Your friend wins five out of eleven. Together that's all eleven. Going first helps, but only a little."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: saying one half. Going first gives you the first shot, so your chance is higher."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: answering one sixth. That's only your first roll. You can also win in later rounds."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Play the same game with a coin. The first to flip heads wins, and you go first. What's your chance?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, p equals one half, plus one fourth times p. So three fourths of p is one half."
+  },
+  {
+   "id": "ans2",
+   "text": "So, p is two thirds."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. Name the probability, notice when the game restarts, write one equation, and solve."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Algebra Arcade. The link is in the description!"
+  }
+ ]
+}

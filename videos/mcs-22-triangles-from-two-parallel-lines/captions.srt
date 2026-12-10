@@ -1,0 +1,71 @@
+1
+00:00:00,600 --> 00:00:01,720
+Five points on one line,
+
+2
+00:00:01,900 --> 00:00:02,980
+four on a parallel line.
+
+3
+00:00:03,160 --> 00:00:05,000
+How many triangles use these points as corners?
+
+4
+00:00:05,774 --> 00:00:07,314
+Plan: count the opposite.
+
+5
+00:00:08,067 --> 00:00:09,953
+Pick any three of the nine points.
+
+6
+00:00:09,953 --> 00:00:11,786
+Nine choose three is eighty four.
+
+7
+00:00:12,236 --> 00:00:13,996
+But three points on the same line
+
+8
+00:00:13,996 --> 00:00:15,056
+make no triangle.
+
+9
+00:00:15,802 --> 00:00:17,022
+So count the groups of three on
+
+10
+00:00:17,022 --> 00:00:18,142
+each line, and take them away.
+
+11
+00:00:18,769 --> 00:00:19,269
+Pause now!
+
+12
+00:00:19,689 --> 00:00:20,429
+How many triangles?
+
+13
+00:00:24,843 --> 00:00:25,583
+It's seventy!
+
+14
+00:00:26,123 --> 00:00:27,723
+Ten groups on top and four on
+
+15
+00:00:27,723 --> 00:00:28,543
+the bottom come off.
+
+16
+00:00:29,201 --> 00:00:30,541
+Want the full step by step tutorial?
+
+17
+00:00:30,941 --> 00:00:31,821
+It's on our channel,
+
+18
+00:00:31,821 --> 00:00:33,901
+and Algebra Arcade is linked in the description!

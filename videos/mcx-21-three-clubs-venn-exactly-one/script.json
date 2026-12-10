@@ -1,0 +1,105 @@
+{
+ "title": "Three Clubs Venn: Exactly One",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Here's a puzzle. Three music clubs, lots of overlap. How many students are in exactly one club?"
+  },
+  {
+   "id": "hook_2",
+   "text": "Adding the group sizes counts some students twice, or even three times. A Venn diagram sorts it out."
+  },
+  {
+   "id": "q",
+   "text": "Of one hundred twenty students, twenty are in no club. Band has fifty, chorus forty five, and orchestra forty."
+  },
+  {
+   "id": "q2",
+   "text": "Band and chorus share twenty, band and orchestra fifteen, chorus and orchestra twelve. How many are in exactly one club?"
+  },
+  {
+   "id": "strat",
+   "text": "Our tool is find the middle first. Fill the Venn diagram from the center, then work outward."
+  },
+  {
+   "id": "k1",
+   "text": "First, key idea one. One hundred twenty minus twenty means one hundred students are in at least one club."
+  },
+  {
+   "id": "k2",
+   "text": "Next, key idea two. Add the three clubs, subtract the three pairs, and add back the students in all three."
+  },
+  {
+   "id": "k3",
+   "text": "Then, key idea three. Once the center is known, every other region follows by subtraction."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Fifty plus forty five plus forty is one hundred thirty five. Subtract twenty, fifteen, and twelve. That leaves eighty eight."
+  },
+  {
+   "id": "s2",
+   "text": "So the center, plus eighty eight, equals one hundred. The center is twelve students in all three clubs."
+  },
+  {
+   "id": "s3",
+   "text": "Next, step two. Pairs only: twenty minus twelve is eight, fifteen minus twelve is three, and twelve minus twelve is zero."
+  },
+  {
+   "id": "s4",
+   "text": "Then, step three. Band only is fifty, minus eight, three, and twelve. That's twenty seven."
+  },
+  {
+   "id": "s5",
+   "text": "Chorus only is forty five, minus eight, zero, and twelve, which is twenty five. Orchestra only is also twenty five."
+  },
+  {
+   "id": "s6",
+   "text": "Add them. Twenty seven plus twenty five plus twenty five is seventy seven students in exactly one club."
+  },
+  {
+   "id": "why",
+   "text": "Check it. Seventy seven, plus eleven in two clubs, plus twelve in all three, makes one hundred. That matches."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: forgetting the twenty students in no club. Only one hundred are inside the circles."
+  },
+  {
+   "id": "m2",
+   "text": "Here's another trap: using the pair totals as pair only regions. Each pair total includes the center."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Using the same diagram, how many students are in exactly two clubs?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, the pair only regions are eight, three, and zero."
+  },
+  {
+   "id": "ans2",
+   "text": "So, eleven students are in exactly two clubs."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. Find the center with inclusion exclusion, subtract outward, then add the regions you need."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Algebra Arcade. The link is in the description!"
+  }
+ ]
+}

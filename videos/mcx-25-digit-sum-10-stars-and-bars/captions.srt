@@ -1,0 +1,251 @@
+1
+00:00:00,600 --> 00:00:01,412
+Here's a puzzle.
+
+2
+00:00:01,412 --> 00:00:03,371
+How many numbers below one thousand have
+
+3
+00:00:03,371 --> 00:00:04,422
+digits adding to ten?
+
+4
+00:00:04,422 --> 00:00:05,999
+Like nineteen, or seventy three.
+
+5
+00:00:06,499 --> 00:00:07,839
+Listing them takes forever.
+
+6
+00:00:08,299 --> 00:00:09,859
+Stars and bars counts them in one
+
+7
+00:00:09,859 --> 00:00:11,239
+line, plus a small fix.
+
+8
+00:00:12,061 --> 00:00:14,010
+How many positive integers less than one
+
+9
+00:00:14,010 --> 00:00:15,958
+thousand have digits that add up to ten?
+
+10
+00:00:16,458 --> 00:00:17,918
+Our tool is stars and bars,
+
+11
+00:00:17,918 --> 00:00:18,978
+minus overflow.
+
+12
+00:00:19,338 --> 00:00:21,298
+Split ten stars into three digits with
+
+13
+00:00:21,298 --> 00:00:23,578
+two bars, then remove the impossible splits.
+
+14
+00:00:24,455 --> 00:00:25,472
+First, key idea one.
+
+15
+00:00:25,472 --> 00:00:27,312
+Write every number with three digits,
+
+16
+00:00:27,312 --> 00:00:28,329
+using leading zeros.
+
+17
+00:00:28,329 --> 00:00:29,879
+Nineteen becomes zero one nine.
+
+18
+00:00:30,379 --> 00:00:31,979
+Next, key idea two.
+
+19
+00:00:32,259 --> 00:00:34,199
+Ten stars and two bars make twelve
+
+20
+00:00:34,199 --> 00:00:36,559
+symbols. Where the bars go decides the
+
+21
+00:00:36,559 --> 00:00:36,999
+three digits.
+
+22
+00:00:37,881 --> 00:00:39,161
+Then, key idea three.
+
+23
+00:00:39,681 --> 00:00:40,721
+A digit can't be ten.
+
+24
+00:00:40,941 --> 00:00:42,441
+So remove any split that puts all
+
+25
+00:00:42,441 --> 00:00:43,541
+ten stars in one group.
+
+26
+00:00:44,147 --> 00:00:45,105
+Okay, step one.
+
+27
+00:00:45,105 --> 00:00:47,259
+Choose two of the twelve places for
+
+28
+00:00:47,259 --> 00:00:47,858
+the bars.
+
+29
+00:00:47,858 --> 00:00:49,773
+Twelve choose two is sixty six.
+
+30
+00:00:50,273 --> 00:00:51,473
+Next, step two.
+
+31
+00:00:51,773 --> 00:00:52,833
+Find the overflow cases.
+
+32
+00:00:53,273 --> 00:00:54,633
+One digit gets all ten stars,
+
+33
+00:00:54,633 --> 00:00:55,813
+and the others get zero.
+
+34
+00:00:56,499 --> 00:00:57,419
+That happens three ways:
+
+35
+00:00:57,779 --> 00:00:58,639
+ten in the hundreds place,
+
+36
+00:00:58,839 --> 00:01:00,019
+the tens place, or the ones place.
+
+37
+00:01:00,830 --> 00:01:01,921
+Then, step three.
+
+38
+00:01:01,921 --> 00:01:04,709
+Sixty six minus three is sixty three numbers.
+
+39
+00:01:05,209 --> 00:01:06,949
+So why can't two digits overflow?
+
+40
+00:01:07,369 --> 00:01:08,509
+Each would need ten stars,
+
+41
+00:01:08,689 --> 00:01:09,929
+but there are only ten in total.
+
+42
+00:01:10,670 --> 00:01:13,281
+A common mistake: forgetting the overflow cases.
+
+43
+00:01:13,281 --> 00:01:14,667
+Ten isn't a single digit.
+
+44
+00:01:15,167 --> 00:01:17,950
+Another trap: worrying about leading zeros.
+
+45
+00:01:17,950 --> 00:01:19,974
+Zero one nine is just nineteen,
+
+46
+00:01:19,974 --> 00:01:21,998
+so each number is counted once.
+
+47
+00:01:22,498 --> 00:01:23,319
+Now, your turn.
+
+48
+00:01:23,319 --> 00:01:25,423
+How many positive integers less than one
+
+49
+00:01:25,423 --> 00:01:27,578
+thousand have digits that add up to five?
+
+50
+00:01:28,078 --> 00:01:30,018
+Pause the video now and try it yourself!
+
+51
+00:01:35,348 --> 00:01:37,518
+Okay, five stars and two bars make
+
+52
+00:01:37,518 --> 00:01:38,449
+seven symbols.
+
+53
+00:01:38,449 --> 00:01:40,433
+Seven choose two is twenty one.
+
+54
+00:01:40,933 --> 00:01:42,496
+So, no digit can reach ten,
+
+55
+00:01:42,496 --> 00:01:44,170
+and the answer is twenty one.
+
+56
+00:01:44,670 --> 00:01:45,290
+Let's recap.
+
+57
+00:01:45,610 --> 00:01:47,330
+Pad with zeros, count with stars and
+
+58
+00:01:47,330 --> 00:01:49,270
+bars, then subtract any split where a
+
+59
+00:01:49,270 --> 00:01:49,890
+digit overflows.
+
+60
+00:01:50,777 --> 00:01:52,117
+Now, want the one minute version?
+
+61
+00:01:52,537 --> 00:01:53,997
+Watch the matching Short on our channel,
+
+62
+00:01:53,997 --> 00:01:55,877
+and practice free in Algebra Arcade.
+
+63
+00:01:56,017 --> 00:01:56,917
+The link is in the description!
