@@ -1,0 +1,97 @@
+{
+ "title": "How Many Pages? Count the Digits",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A printer numbers every page of a book. It uses exactly three hundred digits. How many pages does the book have?"
+  },
+  {
+   "id": "hook_2",
+   "text": "Careful. Page seven uses one digit, page seventy uses two, and page one hundred uses three."
+  },
+  {
+   "id": "q",
+   "text": "Numbering the pages of a book, starting at page one, uses three hundred digits in total. How many pages does it have?"
+  },
+  {
+   "id": "strat",
+   "text": "Our tool is break into cases. Group the pages by how many digits each page number uses."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key idea one. Pages one through nine use one digit each. That's nine digits."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key idea two. Pages ten through ninety nine are ninety pages, with two digits each."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key idea three. From page one hundred on, every page uses three digits."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. Ninety pages, with two digits each, use one hundred eighty digits."
+  },
+  {
+   "id": "s2",
+   "text": "Plus nine digits for the first nine pages. That's one hundred eighty nine digits through page ninety nine."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step two. Three hundred minus one hundred eighty nine leaves one hundred eleven digits."
+  },
+  {
+   "id": "s4",
+   "text": "Those go to three digit page numbers. One hundred eleven divided by three is thirty seven pages."
+  },
+  {
+   "id": "s5",
+   "text": "Now, step three. Ninety nine plus thirty seven is one hundred thirty six pages."
+  },
+  {
+   "id": "why",
+   "text": "Check it. Pages one hundred through one hundred thirty six are thirty seven pages, using one hundred eleven digits."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: adding thirty seven to one hundred. Page one hundred is the first of the thirty seven, so add to ninety nine."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: counting ninety nine two digit pages. Ten through ninety nine is only ninety pages."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Numbering a book's pages uses four hundred ninety two digits. How many pages does it have?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Now, four hundred ninety two minus one hundred eighty nine is three hundred three. Divided by three, that's one hundred one pages."
+  },
+  {
+   "id": "ans2",
+   "text": "So, ninety nine plus one hundred one is two hundred pages."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap. Break the pages into one, two, and three digit cases. Subtract, divide, then add to ninety nine."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Algebra Arcade. The link is in the description!"
+  }
+ ]
+}

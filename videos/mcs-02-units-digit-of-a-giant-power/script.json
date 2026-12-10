@@ -1,0 +1,49 @@
+{
+ "title": "Units Digit of a Giant Power",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "What is the units digit of seven to the two thousand twenty seventh, plus three to the two thousand twenty seventh?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: find the cycle of units digits."
+  },
+  {
+   "id": "s1",
+   "text": "Powers of seven end in seven, nine, three, one, then repeat."
+  },
+  {
+   "id": "s2",
+   "text": "Powers of three end in three, nine, seven, one."
+  },
+  {
+   "id": "s3",
+   "text": "Two thousand twenty seven divided by four leaves a remainder of three."
+  },
+  {
+   "id": "s4",
+   "text": "So take the third spot in each cycle, then add."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! What's the units digit?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "Three plus seven is ten, so the units digit is zero!"
+  },
+  {
+   "id": "cta",
+   "text": "Want the full step by step tutorial? It's on our channel, and Algebra Arcade is linked in the description!"
+  }
+ ]
+}

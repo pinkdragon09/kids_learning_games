@@ -1,0 +1,87 @@
+1
+00:00:00,600 --> 00:00:02,460
+Remainder one when divided by two,
+
+2
+00:00:02,580 --> 00:00:04,420
+three, four, five, or six,
+
+3
+00:00:04,420 --> 00:00:05,840
+and divisible by seven.
+
+4
+00:00:06,220 --> 00:00:07,500
+What's the least such number?
+
+5
+00:00:08,177 --> 00:00:09,777
+Plan: L C M plus one.
+
+6
+00:00:10,227 --> 00:00:12,121
+The L C M of two through
+
+7
+00:00:12,121 --> 00:00:13,181
+six is sixty.
+
+8
+00:00:13,631 --> 00:00:15,611
+So the number is one more than
+
+9
+00:00:15,611 --> 00:00:16,511
+a multiple of sixty.
+
+10
+00:00:17,197 --> 00:00:18,100
+So try sixty one,
+
+11
+00:00:18,100 --> 00:00:19,204
+a hundred twenty one,
+
+12
+00:00:19,204 --> 00:00:20,308
+a hundred eighty one,
+
+13
+00:00:20,308 --> 00:00:21,462
+two hundred forty one.
+
+14
+00:00:21,912 --> 00:00:23,432
+None of those are divisible by seven.
+
+15
+00:00:23,612 --> 00:00:24,193
+Try the next one.
+
+16
+00:00:24,749 --> 00:00:25,269
+Pause now!
+
+17
+00:00:25,609 --> 00:00:26,209
+What's the number?
+
+18
+00:00:30,437 --> 00:00:31,708
+It's three hundred one!
+
+19
+00:00:31,708 --> 00:00:33,296
+It's seven times forty three.
+
+20
+00:00:33,746 --> 00:00:35,086
+Want the full step by step tutorial?
+
+21
+00:00:35,486 --> 00:00:36,366
+It's on our channel,
+
+22
+00:00:36,366 --> 00:00:38,446
+and Algebra Arcade is linked in the description!

@@ -1,0 +1,49 @@
+{
+ "title": "The Percent Trap",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A price goes up twenty five percent. By what percent must it drop to get back to the start?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: pick one hundred."
+  },
+  {
+   "id": "s1",
+   "text": "Start at one hundred dollars."
+  },
+  {
+   "id": "s2",
+   "text": "Up twenty five percent makes one hundred twenty five."
+  },
+  {
+   "id": "s3",
+   "text": "To get back, it must drop twenty five dollars."
+  },
+  {
+   "id": "s4",
+   "text": "But the drop is measured from one hundred twenty five."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! What percent is the drop?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "So, twenty five out of one hundred twenty five is one fifth. Twenty percent, not twenty five!"
+  },
+  {
+   "id": "cta",
+   "text": "Want the full step by step tutorial? It's on our channel, and Algebra Arcade is linked in the description!"
+  }
+ ]
+}

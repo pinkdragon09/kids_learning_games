@@ -1,0 +1,101 @@
+{
+ "title": "Units Digit of a Giant Power",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Here's a giant number. Seven to the two thousand twenty seventh power has over seventeen hundred digits. But we only need its last digit."
+  },
+  {
+   "id": "hook_2",
+   "text": "Then add three to the same power. Impossible by hand? With the right tool, it takes one minute."
+  },
+  {
+   "id": "q",
+   "text": "What is the units digit of seven to the two thousand twenty seventh, plus three to the two thousand twenty seventh?"
+  },
+  {
+   "id": "strat",
+   "text": "Our tool is find the cycle. Units digits of powers repeat in a short pattern, so only the remainder matters."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key idea one. The units digit of a product depends only on the units digits you multiply."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key idea two. So units digits of powers repeat. For seven, they go seven, nine, three, one, then repeat."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key idea three. For three, they go three, nine, seven, one. Both cycles have length four."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. Divide the exponent by the cycle length. Two thousand twenty seven divided by four."
+  },
+  {
+   "id": "s2",
+   "text": "Four goes into it five hundred six times, with a remainder of three. So we land on the third spot of each cycle."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step two. The third spot in the cycle of seven is three."
+  },
+  {
+   "id": "s4",
+   "text": "And the third spot in the cycle of three is seven."
+  },
+  {
+   "id": "s5",
+   "text": "Now, step three. Add the units digits. Three plus seven is ten."
+  },
+  {
+   "id": "s6",
+   "text": "So the units digit of the sum is zero."
+  },
+  {
+   "id": "why",
+   "text": "Why does this work? Every four steps, both cycles return to one. So only the remainder matters."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: misreading the remainder. A remainder of zero means the fourth spot, not the first."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: answering ten. The question asks for one digit, and ten has a units digit of zero."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. What is the units digit of two to the two thousand twenty seventh?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Powers of two end in two, four, eight, six. The remainder is three again, so take the third spot."
+  },
+  {
+   "id": "ans2",
+   "text": "The units digit is eight."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap. Find the cycle, divide the exponent by its length, and use the remainder to pick the spot."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Algebra Arcade. The link is in the description!"
+  }
+ ]
+}

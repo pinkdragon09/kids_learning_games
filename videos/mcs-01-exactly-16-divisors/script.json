@@ -1,0 +1,49 @@
+{
+ "title": "Exactly 16 Divisors",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "What is the smallest positive integer with exactly sixteen divisors? You have about forty seconds."
+  },
+  {
+   "id": "plan",
+   "text": "Plan: use the divisor formula. Add one to each exponent, then multiply."
+  },
+  {
+   "id": "s1",
+   "text": "So split sixteen into factors. Each factor is an exponent plus one."
+  },
+  {
+   "id": "s2",
+   "text": "Two to the seventh times three is three hundred eighty four. Two cubed times three cubed is two hundred sixteen."
+  },
+  {
+   "id": "s3",
+   "text": "Two times three times five times seven is two hundred ten."
+  },
+  {
+   "id": "s4",
+   "text": "Now try four times two times two. That's two cubed, times three, times five."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! What's the smallest number?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "One hundred twenty! It has exactly sixteen divisors, the smallest of all the patterns."
+  },
+  {
+   "id": "cta",
+   "text": "Want the full step by step tutorial? It's on our channel, and Algebra Arcade is linked in the description!"
+  }
+ ]
+}

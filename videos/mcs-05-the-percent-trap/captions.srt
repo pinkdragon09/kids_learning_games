@@ -1,0 +1,75 @@
+1
+00:00:00,600 --> 00:00:02,277
+A price goes up twenty five percent.
+
+2
+00:00:02,277 --> 00:00:03,728
+By what percent must it drop to
+
+3
+00:00:03,728 --> 00:00:04,771
+get back to the start?
+
+4
+00:00:05,221 --> 00:00:06,498
+Plan: pick one hundred.
+
+5
+00:00:06,949 --> 00:00:08,522
+Start at one hundred dollars.
+
+6
+00:00:08,972 --> 00:00:10,721
+Up twenty five percent makes one hundred
+
+7
+00:00:10,721 --> 00:00:11,276
+twenty five.
+
+8
+00:00:11,726 --> 00:00:13,434
+To get back, it must drop twenty
+
+9
+00:00:13,434 --> 00:00:14,159
+five dollars.
+
+10
+00:00:14,609 --> 00:00:16,088
+But the drop is measured from one
+
+11
+00:00:16,088 --> 00:00:17,002
+hundred twenty five.
+
+12
+00:00:17,452 --> 00:00:18,172
+Pause now!
+
+13
+00:00:18,612 --> 00:00:19,612
+What percent is the drop?
+
+14
+00:00:23,813 --> 00:00:25,729
+So, twenty five out of one hundred
+
+15
+00:00:25,729 --> 00:00:27,152
+twenty five is one fifth.
+
+16
+00:00:27,152 --> 00:00:28,959
+Twenty percent, not twenty five!
+
+17
+00:00:29,409 --> 00:00:30,749
+Want the full step by step tutorial?
+
+18
+00:00:31,149 --> 00:00:32,029
+It's on our channel,
+
+19
+00:00:32,029 --> 00:00:34,109
+and Algebra Arcade is linked in the description!

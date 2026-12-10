@@ -1,0 +1,18 @@
+{
+  "title": "The Remainder Riddle | MATHCOUNTS-style Sprint Problem #Shorts",
+  "description": "Competition math (MATHCOUNTS-style Sprint Round practice, grades 6 to 8).\nThe problem: the least number with remainder 1 when divided by 2 to 6 that is divisible by 7. Tool: lcm plus one.\n\nn − 1 is a multiple of LCM(2, 3, 4, 5, 6) = 60, so n = 61, 121, 181, 241, 301, …\nThe first divisible by 7 is 301 = 7 × 43.\n\nFull step-by-step tutorial on the channel: \"The Remainder Riddle: LCM Plus One\"\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nOriginal practice problem. Not affiliated with or endorsed by the MATHCOUNTS Foundation.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#MATHCOUNTS #CompetitionMath #MathShorts #Shorts",
+  "tags": [
+    "remainders",
+    "LCM",
+    "divisibility",
+    "number theory",
+    "competition math",
+    "MATHCOUNTS style",
+    "Sprint Round",
+    "middle school math",
+    "math problem",
+    "Shorts"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

@@ -1,0 +1,97 @@
+{
+ "title": "The Percent Trap: Up 25%, Down How Much?",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A price goes up twenty five percent. To get back to the original price, it must go down by what percent?"
+  },
+  {
+   "id": "hook_2",
+   "text": "Most people say twenty five percent. Let's see why that's a trap."
+  },
+  {
+   "id": "q",
+   "text": "A price is increased by twenty five percent. By what percent must the new price decrease to return to the original price?"
+  },
+  {
+   "id": "strat",
+   "text": "Our tool is pick one hundred. Choose an easy starting price, and every percent becomes a plain number."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key idea one. A percent change is always measured from the value just before that change."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key idea two. Going up twenty five percent means multiplying by one and one fourth."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key idea three. Starting at one hundred dollars makes every percent easy to read."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. Start at one hundred dollars. Up twenty five percent adds twenty five, for one hundred twenty five."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. To get back to one hundred, the price must drop twenty five dollars."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. But that drop is measured from one hundred twenty five, the new price."
+  },
+  {
+   "id": "s4",
+   "text": "And twenty five out of one hundred twenty five is one fifth."
+  },
+  {
+   "id": "s5",
+   "text": "And one fifth is twenty percent. So the price must fall twenty percent, not twenty five."
+  },
+  {
+   "id": "why",
+   "text": "Why the difference? The same twenty five dollars is a smaller share of a bigger price."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: undoing a percent with the same percent. Up twenty five, then down twenty five, lands below the start."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: using the original price as the base for the second change. Each change uses the price just before it."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A price goes up twenty percent, then down twenty percent. What percent of the original is the final price?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Start at one hundred. Up twenty percent gives one hundred twenty. Down twenty percent of that removes twenty four."
+  },
+  {
+   "id": "ans2",
+   "text": "That leaves ninety six. The final price is ninety six percent of the original, a four percent loss."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap. Pick one hundred, apply each change to the current price, and measure the drop from the new value."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Algebra Arcade. The link is in the description!"
+  }
+ ]
+}

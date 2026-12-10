@@ -1,0 +1,315 @@
+1
+00:00:00,600 --> 00:00:02,120
+A number leaves a remainder of one
+
+2
+00:00:02,120 --> 00:00:03,120
+when divided by two,
+
+3
+00:00:03,220 --> 00:00:04,960
+three, four, five, or six.
+
+4
+00:00:05,460 --> 00:00:06,720
+But seven divides it evenly.
+
+5
+00:00:07,260 --> 00:00:07,700
+What is it?
+
+6
+00:00:08,322 --> 00:00:09,442
+You could test numbers one at a
+
+7
+00:00:09,442 --> 00:00:11,102
+time. But there's a much faster way
+
+8
+00:00:11,102 --> 00:00:11,722
+to build the answer.
+
+9
+00:00:12,497 --> 00:00:14,517
+Now, find the least positive integer with
+
+10
+00:00:14,517 --> 00:00:16,077
+remainder one when divided by two,
+
+11
+00:00:16,177 --> 00:00:18,037
+three, four, five, and six,
+
+12
+00:00:18,317 --> 00:00:19,737
+that is also divisible by seven.
+
+13
+00:00:20,449 --> 00:00:21,701
+Our tool is L C M plus
+
+14
+00:00:21,701 --> 00:00:23,280
+one. Subtract the remainder,
+
+15
+00:00:23,280 --> 00:00:25,566
+and the number becomes a common multiple.
+
+16
+00:00:26,066 --> 00:00:27,178
+Now, key idea one.
+
+17
+00:00:27,178 --> 00:00:28,992
+If n leaves a remainder of one
+
+18
+00:00:28,992 --> 00:00:31,566
+each time, then n minus one divides evenly.
+
+19
+00:00:32,066 --> 00:00:33,066
+Now, key idea two.
+
+20
+00:00:33,506 --> 00:00:34,806
+A number divisible by two,
+
+21
+00:00:34,846 --> 00:00:36,826
+three, four, five and six is a
+
+22
+00:00:36,826 --> 00:00:38,766
+multiple of their least common multiple.
+
+23
+00:00:39,547 --> 00:00:40,550
+Now, key idea three.
+
+24
+00:00:40,550 --> 00:00:41,743
+Build the L C M from the
+
+25
+00:00:41,743 --> 00:00:43,557
+highest power of each prime you need.
+
+26
+00:00:44,057 --> 00:00:44,817
+Now, step one.
+
+27
+00:00:44,977 --> 00:00:46,037
+Four needs two squared.
+
+28
+00:00:46,297 --> 00:00:47,477
+Three and five need one each.
+
+29
+00:00:47,697 --> 00:00:48,737
+And six is already covered.
+
+30
+00:00:49,495 --> 00:00:50,694
+So the L C M is four
+
+31
+00:00:50,694 --> 00:00:52,064
+times three times five,
+
+32
+00:00:52,064 --> 00:00:52,977
+which is sixty.
+
+33
+00:00:53,477 --> 00:00:54,388
+Now, step two.
+
+34
+00:00:54,388 --> 00:00:56,148
+So n minus one is a multiple
+
+35
+00:00:56,148 --> 00:00:56,755
+of sixty.
+
+36
+00:00:56,755 --> 00:00:58,577
+The candidates are sixty one,
+
+37
+00:00:58,577 --> 00:00:59,912
+a hundred twenty one,
+
+38
+00:00:59,912 --> 00:01:00,580
+and so on.
+
+39
+00:01:01,080 --> 00:01:02,017
+Now, step three.
+
+40
+00:01:02,017 --> 00:01:03,394
+Test each one for seven.
+
+41
+00:01:03,394 --> 00:01:04,221
+Sixty one, no.
+
+42
+00:01:04,221 --> 00:01:06,260
+A hundred twenty one is eleven times
+
+43
+00:01:06,260 --> 00:01:06,921
+eleven, no.
+
+44
+00:01:07,421 --> 00:01:09,271
+Then, a hundred eighty one fails.
+
+45
+00:01:09,271 --> 00:01:11,066
+Two hundred forty one fails too.
+
+46
+00:01:11,566 --> 00:01:13,623
+Next, three hundred one is seven times
+
+47
+00:01:13,623 --> 00:01:14,308
+forty three.
+
+48
+00:01:14,308 --> 00:01:15,890
+Yes! It's divisible by seven.
+
+49
+00:01:16,390 --> 00:01:17,721
+We tested the candidates in order,
+
+50
+00:01:17,721 --> 00:01:19,014
+so three hundred one is the least
+
+51
+00:01:19,014 --> 00:01:19,737
+number that works.
+
+52
+00:01:20,237 --> 00:01:22,312
+A common mistake: multiplying two through six
+
+53
+00:01:22,312 --> 00:01:23,620
+to get seven hundred twenty.
+
+54
+00:01:23,620 --> 00:01:24,793
+That's a common multiple,
+
+55
+00:01:24,793 --> 00:01:25,830
+but not the least one.
+
+56
+00:01:26,330 --> 00:01:28,542
+Another trap: forgetting the plus one.
+
+57
+00:01:28,542 --> 00:01:30,868
+Sixty itself leaves a remainder of zero,
+
+58
+00:01:30,868 --> 00:01:31,379
+not one.
+
+59
+00:01:31,879 --> 00:01:32,679
+Now, your turn.
+
+60
+00:01:33,059 --> 00:01:34,699
+Find the least positive integer with remainder
+
+61
+00:01:34,699 --> 00:01:35,959
+two when divided by three,
+
+62
+00:01:36,019 --> 00:01:37,759
+four, and five, that is divisible by seven.
+
+63
+00:01:38,461 --> 00:01:40,401
+Pause the video now and try it yourself!
+
+64
+00:01:45,731 --> 00:01:47,312
+Now, n minus two is a multiple
+
+65
+00:01:47,312 --> 00:01:47,822
+of sixty.
+
+66
+00:01:47,822 --> 00:01:48,740
+So try sixty two,
+
+67
+00:01:48,740 --> 00:01:49,862
+a hundred twenty two,
+
+68
+00:01:49,862 --> 00:01:51,188
+and a hundred eighty two.
+
+69
+00:01:51,688 --> 00:01:53,673
+Now, a hundred eighty two is seven
+
+70
+00:01:53,673 --> 00:01:54,693
+times twenty six.
+
+71
+00:01:54,693 --> 00:01:56,848
+The answer is one hundred eighty two.
+
+72
+00:01:57,348 --> 00:01:58,118
+Now, to recap.
+
+73
+00:01:58,118 --> 00:02:00,018
+Subtract the remainder, find the L C
+
+74
+00:02:00,018 --> 00:02:01,250
+M, list the candidates,
+
+75
+00:02:01,250 --> 00:02:02,790
+and test the extra condition.
+
+76
+00:02:03,290 --> 00:02:04,630
+Now, want the one minute version?
+
+77
+00:02:05,050 --> 00:02:06,510
+Watch the matching Short on our channel,
+
+78
+00:02:06,510 --> 00:02:08,390
+and practice free in Algebra Arcade.
+
+79
+00:02:08,530 --> 00:02:09,430
+The link is in the description!

@@ -1,0 +1,105 @@
+{
+ "title": "Exactly 16 Divisors: Find the Smallest",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Some numbers have lots of divisors. Twelve has six. But which small number has exactly sixteen?"
+  },
+  {
+   "id": "hook_2",
+   "text": "Guess and check would take forever. With the right tool, this Sprint problem takes about a minute."
+  },
+  {
+   "id": "q",
+   "text": "What is the least positive integer that has exactly sixteen positive divisors?"
+  },
+  {
+   "id": "strat",
+   "text": "Our tool is the divisor formula. Count divisors from the prime factorization, then build the smallest number with that count."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key idea one. Write a number as primes with exponents. Twelve is two squared times three."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key idea two. Add one to each exponent, then multiply. Two plus one, times one plus one, gives six divisors."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key idea three. To keep a number small, give the biggest exponent to the smallest prime."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. Each factor of sixteen is an exponent plus one. So list the ways to write sixteen as a product."
+  },
+  {
+   "id": "s2",
+   "text": "Sixteen alone, eight times two, four times four, four times two times two, and two times two times two times two."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step two. Sixteen alone means two to the fifteenth. That's over thirty two thousand. Far too big."
+  },
+  {
+   "id": "s4",
+   "text": "Eight times two gives two to the seventh times three. That's three hundred eighty four."
+  },
+  {
+   "id": "s5",
+   "text": "Next, four times four gives two cubed times three cubed. That's two hundred sixteen. Better, but keep going."
+  },
+  {
+   "id": "s6",
+   "text": "Then, four times two times two gives two cubed times three times five. That's eight times fifteen, one hundred twenty!"
+  },
+  {
+   "id": "s7",
+   "text": "Two times two times two times two uses four primes. Two times three times five times seven is two hundred ten."
+  },
+  {
+   "id": "why",
+   "text": "Now, compare all five candidates. The smallest is one hundred twenty, and it has exactly sixteen divisors."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: stopping at the first pattern you try. Check every way to factor sixteen. Here, the fourth one wins."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: putting the big exponent on a big prime. Five cubed times two times three is seven hundred fifty, way bigger."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. What is the least positive integer with exactly eighteen positive divisors?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Now, eighteen is three times three times two. So use two squared, times three squared, times five."
+  },
+  {
+   "id": "ans2",
+   "text": "That's four times nine times five, which is one hundred eighty."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap. Add one to each exponent and multiply. List the patterns, put big exponents on small primes, and compare."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Algebra Arcade. The link is in the description!"
+  }
+ ]
+}

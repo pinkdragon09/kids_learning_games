@@ -1,0 +1,311 @@
+1
+00:00:00,600 --> 00:00:02,040
+Some numbers have lots of divisors.
+
+2
+00:00:02,140 --> 00:00:02,780
+Twelve has six.
+
+3
+00:00:03,200 --> 00:00:04,960
+But which small number has exactly sixteen?
+
+4
+00:00:05,768 --> 00:00:07,268
+Guess and check would take forever.
+
+5
+00:00:07,668 --> 00:00:08,408
+With the right tool,
+
+6
+00:00:08,568 --> 00:00:09,888
+this Sprint problem takes about a minute.
+
+7
+00:00:10,561 --> 00:00:12,741
+What is the least positive integer that
+
+8
+00:00:12,741 --> 00:00:15,161
+has exactly sixteen positive divisors?
+
+9
+00:00:15,881 --> 00:00:17,441
+Our tool is the divisor formula.
+
+10
+00:00:17,841 --> 00:00:19,781
+Count divisors from the prime factorization,
+
+11
+00:00:20,081 --> 00:00:22,001
+then build the smallest number with that count.
+
+12
+00:00:22,751 --> 00:00:23,691
+Now, key idea one.
+
+13
+00:00:23,871 --> 00:00:25,851
+Write a number as primes with exponents.
+
+14
+00:00:26,031 --> 00:00:27,571
+Twelve is two squared times three.
+
+15
+00:00:28,257 --> 00:00:29,257
+Now, key idea two.
+
+16
+00:00:29,657 --> 00:00:30,817
+Add one to each exponent,
+
+17
+00:00:31,017 --> 00:00:31,517
+then multiply.
+
+18
+00:00:31,897 --> 00:00:33,417
+Two plus one, times one plus one,
+
+19
+00:00:33,417 --> 00:00:34,357
+gives six divisors.
+
+20
+00:00:35,082 --> 00:00:36,022
+Now, key idea three.
+
+21
+00:00:36,202 --> 00:00:37,082
+To keep a number small,
+
+22
+00:00:37,262 --> 00:00:39,022
+give the biggest exponent to the smallest prime.
+
+23
+00:00:39,723 --> 00:00:40,723
+Now, step one.
+
+24
+00:00:41,023 --> 00:00:42,763
+Each factor of sixteen is an exponent
+
+25
+00:00:42,763 --> 00:00:43,463
+plus one.
+
+26
+00:00:43,863 --> 00:00:45,263
+So list the ways to write sixteen
+
+27
+00:00:45,263 --> 00:00:45,903
+as a product.
+
+28
+00:00:46,664 --> 00:00:48,364
+Sixteen alone, eight times two,
+
+29
+00:00:48,364 --> 00:00:50,084
+four times four, four times two times
+
+30
+00:00:50,084 --> 00:00:51,864
+two, and two times two times two
+
+31
+00:00:51,864 --> 00:00:52,364
+times two.
+
+32
+00:00:53,002 --> 00:00:53,900
+Now, step two.
+
+33
+00:00:53,900 --> 00:00:56,416
+Sixteen alone means two to the fifteenth.
+
+34
+00:00:56,416 --> 00:00:58,392
+That's over thirty two thousand.
+
+35
+00:00:58,392 --> 00:00:59,171
+Far too big.
+
+36
+00:00:59,671 --> 00:01:00,997
+Eight times two gives two to the
+
+37
+00:01:00,997 --> 00:01:01,841
+seventh times three.
+
+38
+00:01:01,841 --> 00:01:03,208
+That's three hundred eighty four.
+
+39
+00:01:03,708 --> 00:01:05,924
+Next, four times four gives two cubed
+
+40
+00:01:05,924 --> 00:01:07,031
+times three cubed.
+
+41
+00:01:07,031 --> 00:01:08,664
+That's two hundred sixteen.
+
+42
+00:01:08,664 --> 00:01:10,063
+Better, but keep going.
+
+43
+00:01:10,563 --> 00:01:12,791
+Then, four times two times two gives
+
+44
+00:01:12,791 --> 00:01:14,839
+two cubed times three times five.
+
+45
+00:01:14,839 --> 00:01:16,525
+That's eight times fifteen,
+
+46
+00:01:16,525 --> 00:01:17,729
+one hundred twenty!
+
+47
+00:01:18,229 --> 00:01:19,810
+Two times two times two times two
+
+48
+00:01:19,810 --> 00:01:20,648
+uses four primes.
+
+49
+00:01:20,648 --> 00:01:22,462
+Two times three times five times seven
+
+50
+00:01:22,462 --> 00:01:23,392
+is two hundred ten.
+
+51
+00:01:23,892 --> 00:01:26,021
+Now, compare all five candidates.
+
+52
+00:01:26,021 --> 00:01:28,276
+The smallest is one hundred twenty,
+
+53
+00:01:28,276 --> 00:01:30,593
+and it has exactly sixteen divisors.
+
+54
+00:01:31,093 --> 00:01:32,713
+A common mistake: stopping at the first
+
+55
+00:01:32,713 --> 00:01:33,413
+pattern you try.
+
+56
+00:01:33,793 --> 00:01:35,273
+Check every way to factor sixteen.
+
+57
+00:01:35,593 --> 00:01:36,813
+Here, the fourth one wins.
+
+58
+00:01:37,633 --> 00:01:39,921
+Another trap: putting the big exponent on
+
+59
+00:01:39,921 --> 00:01:40,630
+a big prime.
+
+60
+00:01:40,630 --> 00:01:42,591
+Five cubed times two times three is
+
+61
+00:01:42,591 --> 00:01:44,389
+seven hundred fifty, way bigger.
+
+62
+00:01:44,889 --> 00:01:45,869
+Now, your turn.
+
+63
+00:01:46,149 --> 00:01:48,109
+What is the least positive integer with
+
+64
+00:01:48,109 --> 00:01:50,289
+exactly eighteen positive divisors?
+
+65
+00:01:51,028 --> 00:01:52,968
+Pause the video now and try it yourself!
+
+66
+00:01:58,298 --> 00:02:00,634
+Now, eighteen is three times three times
+
+67
+00:02:00,634 --> 00:02:02,058
+two. So use two squared,
+
+68
+00:02:02,058 --> 00:02:03,938
+times three squared, times five.
+
+69
+00:02:04,438 --> 00:02:06,048
+That's four times nine times five,
+
+70
+00:02:06,048 --> 00:02:07,382
+which is one hundred eighty.
+
+71
+00:02:07,882 --> 00:02:08,622
+Now, to recap.
+
+72
+00:02:08,882 --> 00:02:10,661
+Add one to each exponent and multiply.
+
+73
+00:02:11,002 --> 00:02:12,862
+List the patterns, put big exponents on
+
+74
+00:02:12,862 --> 00:02:14,022
+small primes, and compare.
+
+75
+00:02:14,738 --> 00:02:16,078
+Now, want the one minute version?
+
+76
+00:02:16,498 --> 00:02:17,958
+Watch the matching Short on our channel,
+
+77
+00:02:17,958 --> 00:02:19,838
+and practice free in Algebra Arcade.
+
+78
+00:02:19,978 --> 00:02:20,878
+The link is in the description!

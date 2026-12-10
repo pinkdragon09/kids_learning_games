@@ -1,0 +1,49 @@
+{
+ "title": "How Many Pages?",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Numbering a book's pages uses exactly three hundred digits. How many pages does the book have?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: break into cases by digits."
+  },
+  {
+   "id": "s1",
+   "text": "Pages one to nine use nine digits."
+  },
+  {
+   "id": "s2",
+   "text": "Pages ten to ninety nine use one hundred eighty more. That's one hundred eighty nine so far."
+  },
+  {
+   "id": "s3",
+   "text": "So one hundred eleven digits are left, for three digit pages."
+  },
+  {
+   "id": "s4",
+   "text": "So, one hundred eleven divided by three is thirty seven pages, starting at page one hundred."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! How many pages?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "It's one hundred thirty six! Ninety nine plus thirty seven."
+  },
+  {
+   "id": "cta",
+   "text": "Want the full step by step tutorial? It's on our channel, and Algebra Arcade is linked in the description!"
+  }
+ ]
+}

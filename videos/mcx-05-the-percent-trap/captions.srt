@@ -1,0 +1,259 @@
+1
+00:00:00,600 --> 00:00:02,156
+A price goes up twenty five percent.
+
+2
+00:00:02,156 --> 00:00:03,627
+To get back to the original price,
+
+3
+00:00:03,627 --> 00:00:05,015
+it must go down by what percent?
+
+4
+00:00:05,515 --> 00:00:06,916
+Most people say twenty five percent.
+
+5
+00:00:06,916 --> 00:00:08,014
+Let's see why that's a trap.
+
+6
+00:00:08,514 --> 00:00:10,309
+A price is increased by twenty five
+
+7
+00:00:10,309 --> 00:00:12,203
+percent. By what percent must the new
+
+8
+00:00:12,203 --> 00:00:14,596
+price decrease to return to the original price?
+
+9
+00:00:15,096 --> 00:00:16,722
+Our tool is pick one hundred.
+
+10
+00:00:16,722 --> 00:00:18,401
+Choose an easy starting price,
+
+11
+00:00:18,401 --> 00:00:20,677
+and every percent becomes a plain number.
+
+12
+00:00:21,177 --> 00:00:22,237
+Now, key idea one.
+
+13
+00:00:22,677 --> 00:00:24,757
+A percent change is always measured from
+
+14
+00:00:24,757 --> 00:00:26,157
+the value just before that change.
+
+15
+00:00:26,997 --> 00:00:28,020
+Now, key idea two.
+
+16
+00:00:28,020 --> 00:00:30,551
+Going up twenty five percent means multiplying
+
+17
+00:00:30,551 --> 00:00:31,790
+by one and one fourth.
+
+18
+00:00:32,290 --> 00:00:33,305
+Now, key idea three.
+
+19
+00:00:33,305 --> 00:00:35,433
+Starting at one hundred dollars makes every
+
+20
+00:00:35,433 --> 00:00:36,497
+percent easy to read.
+
+21
+00:00:36,997 --> 00:00:37,688
+Now, step one.
+
+22
+00:00:37,688 --> 00:00:39,070
+Start at one hundred dollars.
+
+23
+00:00:39,070 --> 00:00:40,958
+Up twenty five percent adds twenty five,
+
+24
+00:00:40,958 --> 00:00:42,294
+for one hundred twenty five.
+
+25
+00:00:42,794 --> 00:00:43,531
+Now, step two.
+
+26
+00:00:43,531 --> 00:00:44,906
+To get back to one hundred,
+
+27
+00:00:44,906 --> 00:00:46,920
+the price must drop twenty five dollars.
+
+28
+00:00:47,420 --> 00:00:48,468
+Now, step three.
+
+29
+00:00:48,468 --> 00:00:50,626
+But that drop is measured from one
+
+30
+00:00:50,626 --> 00:00:52,846
+hundred twenty five, the new price.
+
+31
+00:00:53,346 --> 00:00:54,874
+And twenty five out of one hundred
+
+32
+00:00:54,874 --> 00:00:56,009
+twenty five is one fifth.
+
+33
+00:00:56,509 --> 00:00:57,945
+And one fifth is twenty percent.
+
+34
+00:00:57,945 --> 00:00:59,643
+So the price must fall twenty percent,
+
+35
+00:00:59,643 --> 00:01:00,383
+not twenty five.
+
+36
+00:01:00,883 --> 00:01:01,796
+Why the difference?
+
+37
+00:01:01,796 --> 00:01:03,349
+The same twenty five dollars is a
+
+38
+00:01:03,349 --> 00:01:04,856
+smaller share of a bigger price.
+
+39
+00:01:05,356 --> 00:01:07,266
+A common mistake: undoing a percent with
+
+40
+00:01:07,266 --> 00:01:08,104
+the same percent.
+
+41
+00:01:08,104 --> 00:01:09,921
+Up twenty five, then down twenty five,
+
+42
+00:01:09,921 --> 00:01:10,992
+lands below the start.
+
+43
+00:01:11,492 --> 00:01:13,935
+Another trap: using the original price as
+
+44
+00:01:13,935 --> 00:01:15,797
+the base for the second change.
+
+45
+00:01:15,797 --> 00:01:18,298
+Each change uses the price just before it.
+
+46
+00:01:18,798 --> 00:01:19,631
+Now, your turn.
+
+47
+00:01:19,631 --> 00:01:21,298
+A price goes up twenty percent,
+
+48
+00:01:21,298 --> 00:01:22,652
+then down twenty percent.
+
+49
+00:01:22,652 --> 00:01:24,527
+What percent of the original is the
+
+50
+00:01:24,527 --> 00:01:25,204
+final price?
+
+51
+00:01:25,704 --> 00:01:27,644
+Pause the video now and try it yourself!
+
+52
+00:01:32,974 --> 00:01:33,901
+Start at one hundred.
+
+53
+00:01:33,901 --> 00:01:35,756
+Up twenty percent gives one hundred twenty.
+
+54
+00:01:35,756 --> 00:01:37,821
+Down twenty percent of that removes twenty four.
+
+55
+00:01:38,321 --> 00:01:39,312
+That leaves ninety six.
+
+56
+00:01:39,312 --> 00:01:40,882
+The final price is ninety six percent
+
+57
+00:01:40,882 --> 00:01:42,451
+of the original, a four percent loss.
+
+58
+00:01:42,951 --> 00:01:43,597
+Now, to recap.
+
+59
+00:01:43,597 --> 00:01:45,276
+Pick one hundred, apply each change to
+
+60
+00:01:45,276 --> 00:01:46,998
+the current price, and measure the drop
+
+61
+00:01:46,998 --> 00:01:47,859
+from the new value.
+
+62
+00:01:48,359 --> 00:01:49,699
+Now, want the one minute version?
+
+63
+00:01:50,119 --> 00:01:51,579
+Watch the matching Short on our channel,
+
+64
+00:01:51,579 --> 00:01:53,459
+and practice free in Algebra Arcade.
+
+65
+00:01:53,599 --> 00:01:54,499
+The link is in the description!

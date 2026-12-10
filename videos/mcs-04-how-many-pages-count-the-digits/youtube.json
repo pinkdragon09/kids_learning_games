@@ -1,0 +1,18 @@
+{
+  "title": "How Many Pages? | MATHCOUNTS-style Sprint Problem #Shorts",
+  "description": "Competition math (MATHCOUNTS-style Sprint Round practice, grades 6 to 8).\nThe problem: how many pages a book has if numbering them uses 300 digits. Tool: break into cases.\n\nPages 1–9: 9 digits. Pages 10–99: 90 × 2 = 180 digits. Total 189.\n300 − 189 = 111 digits left, 111 ÷ 3 = 37 three-digit pages. 99 + 37 = 136 pages.\n\nFull step-by-step tutorial on the channel: \"How Many Pages? Count the Digits\"\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nOriginal practice problem. Not affiliated with or endorsed by the MATHCOUNTS Foundation.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#MATHCOUNTS #CompetitionMath #MathShorts #Shorts",
+  "tags": [
+    "counting",
+    "digits",
+    "page numbers",
+    "casework",
+    "competition math",
+    "MATHCOUNTS style",
+    "Sprint Round",
+    "middle school math",
+    "math problem",
+    "Shorts"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

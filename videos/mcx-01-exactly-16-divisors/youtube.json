@@ -1,0 +1,21 @@
+{
+  "title": "Exactly 16 Divisors: Find the Smallest | MATHCOUNTS-style Sprint Problem",
+  "description": "Competition math (MATHCOUNTS-style Sprint Round practice, grades 6 to 8).\nThis problem: the divisor-count formula (add one to each exponent, then multiply) and building the least number with a given number of divisors. Tool: divisor formula.\n\nCHAPTERS (filled in after rendering)\n\nThe challenge, the key idea, an animated worked solution, common mistakes, and a new problem to try yourself.\n\n⚡ The one-minute Short of this problem: \"Exactly 16 Divisors\"\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nOriginal practice problem. Not affiliated with or endorsed by the MATHCOUNTS Foundation.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#MATHCOUNTS #CompetitionMath #MiddleSchoolMath",
+  "tags": [
+    "number theory",
+    "divisors",
+    "number of divisors",
+    "prime factorization",
+    "exponents",
+    "least integer",
+    "competition math",
+    "MATHCOUNTS style",
+    "Sprint Round",
+    "middle school math",
+    "math problem solving",
+    "step by step",
+    "grades 6 to 8"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

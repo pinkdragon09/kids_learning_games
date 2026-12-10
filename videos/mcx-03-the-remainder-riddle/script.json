@@ -1,0 +1,101 @@
+{
+ "title": "The Remainder Riddle: LCM Plus One",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A number leaves a remainder of one when divided by two, three, four, five, or six. But seven divides it evenly. What is it?"
+  },
+  {
+   "id": "hook_2",
+   "text": "You could test numbers one at a time. But there's a much faster way to build the answer."
+  },
+  {
+   "id": "q",
+   "text": "Now, find the least positive integer with remainder one when divided by two, three, four, five, and six, that is also divisible by seven."
+  },
+  {
+   "id": "strat",
+   "text": "Our tool is L C M plus one. Subtract the remainder, and the number becomes a common multiple."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key idea one. If n leaves a remainder of one each time, then n minus one divides evenly."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key idea two. A number divisible by two, three, four, five and six is a multiple of their least common multiple."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key idea three. Build the L C M from the highest power of each prime you need."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. Four needs two squared. Three and five need one each. And six is already covered."
+  },
+  {
+   "id": "s2",
+   "text": "So the L C M is four times three times five, which is sixty."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step two. So n minus one is a multiple of sixty. The candidates are sixty one, a hundred twenty one, and so on."
+  },
+  {
+   "id": "s4",
+   "text": "Now, step three. Test each one for seven. Sixty one, no. A hundred twenty one is eleven times eleven, no."
+  },
+  {
+   "id": "s5",
+   "text": "Then, a hundred eighty one fails. Two hundred forty one fails too."
+  },
+  {
+   "id": "s6",
+   "text": "Next, three hundred one is seven times forty three. Yes! It's divisible by seven."
+  },
+  {
+   "id": "why",
+   "text": "We tested the candidates in order, so three hundred one is the least number that works."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: multiplying two through six to get seven hundred twenty. That's a common multiple, but not the least one."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: forgetting the plus one. Sixty itself leaves a remainder of zero, not one."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Find the least positive integer with remainder two when divided by three, four, and five, that is divisible by seven."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Now, n minus two is a multiple of sixty. So try sixty two, a hundred twenty two, and a hundred eighty two."
+  },
+  {
+   "id": "ans2",
+   "text": "Now, a hundred eighty two is seven times twenty six. The answer is one hundred eighty two."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap. Subtract the remainder, find the L C M, list the candidates, and test the extra condition."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Algebra Arcade. The link is in the description!"
+  }
+ ]
+}

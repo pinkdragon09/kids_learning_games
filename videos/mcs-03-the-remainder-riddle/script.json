@@ -1,0 +1,49 @@
+{
+ "title": "The Remainder Riddle",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Remainder one when divided by two, three, four, five, or six, and divisible by seven. What's the least such number?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: L C M plus one."
+  },
+  {
+   "id": "s1",
+   "text": "The L C M of two through six is sixty."
+  },
+  {
+   "id": "s2",
+   "text": "So the number is one more than a multiple of sixty."
+  },
+  {
+   "id": "s3",
+   "text": "So try sixty one, a hundred twenty one, a hundred eighty one, two hundred forty one."
+  },
+  {
+   "id": "s4",
+   "text": "None of those are divisible by seven. Try the next one."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! What's the number?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "It's three hundred one! It's seven times forty three."
+  },
+  {
+   "id": "cta",
+   "text": "Want the full step by step tutorial? It's on our channel, and Algebra Arcade is linked in the description!"
+  }
+ ]
+}

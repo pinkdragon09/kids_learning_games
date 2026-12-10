@@ -1,0 +1,17 @@
+{
+  "title": "The Percent Trap | MATHCOUNTS-style Sprint Problem #Shorts",
+  "description": "Competition math (MATHCOUNTS-style Sprint Round practice, grades 6 to 8).\nThe problem: the percent decrease that undoes a 25% increase. Tool: pick 100.\n\nStart at $100. Up 25% → $125. To get back you drop $25, measured from $125.\n25 ÷ 125 = 1/5 = 20%, not 25%.\n\nFull step-by-step tutorial on the channel: \"The Percent Trap: Up 25%, Down How Much?\"\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nOriginal practice problem. Not affiliated with or endorsed by the MATHCOUNTS Foundation.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#MATHCOUNTS #CompetitionMath #MathShorts #Shorts",
+  "tags": [
+    "percent",
+    "percent change",
+    "percent decrease",
+    "competition math",
+    "MATHCOUNTS style",
+    "Sprint Round",
+    "middle school math",
+    "math problem",
+    "Shorts"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

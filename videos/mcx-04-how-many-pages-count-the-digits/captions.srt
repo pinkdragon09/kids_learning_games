@@ -1,0 +1,263 @@
+1
+00:00:00,600 --> 00:00:02,204
+A printer numbers every page of a
+
+2
+00:00:02,204 --> 00:00:04,280
+book. It uses exactly three hundred digits.
+
+3
+00:00:04,280 --> 00:00:05,932
+How many pages does the book have?
+
+4
+00:00:06,432 --> 00:00:08,032
+Careful. Page seven uses one digit,
+
+5
+00:00:08,032 --> 00:00:09,192
+page seventy uses two,
+
+6
+00:00:09,192 --> 00:00:11,012
+and page one hundred uses three.
+
+7
+00:00:11,721 --> 00:00:13,061
+Numbering the pages of a book,
+
+8
+00:00:13,061 --> 00:00:14,281
+starting at page one,
+
+9
+00:00:14,281 --> 00:00:16,721
+uses three hundred digits in total.
+
+10
+00:00:17,201 --> 00:00:18,261
+How many pages does it have?
+
+11
+00:00:18,975 --> 00:00:20,598
+Our tool is break into cases.
+
+12
+00:00:20,598 --> 00:00:22,492
+Group the pages by how many digits
+
+13
+00:00:22,492 --> 00:00:23,737
+each page number uses.
+
+14
+00:00:24,237 --> 00:00:25,417
+Now, key idea one.
+
+15
+00:00:25,657 --> 00:00:27,537
+Pages one through nine use one digit
+
+16
+00:00:27,537 --> 00:00:28,817
+each. That's nine digits.
+
+17
+00:00:29,780 --> 00:00:30,915
+Now, key idea two.
+
+18
+00:00:30,915 --> 00:00:33,365
+Pages ten through ninety nine are ninety
+
+19
+00:00:33,365 --> 00:00:35,098
+pages, with two digits each.
+
+20
+00:00:35,598 --> 00:00:36,778
+Now, key idea three.
+
+21
+00:00:36,778 --> 00:00:38,238
+From page one hundred on,
+
+22
+00:00:38,238 --> 00:00:39,923
+every page uses three digits.
+
+23
+00:00:40,423 --> 00:00:41,469
+Now, step one.
+
+24
+00:00:41,469 --> 00:00:43,979
+Ninety pages, with two digits each,
+
+25
+00:00:43,979 --> 00:00:46,141
+use one hundred eighty digits.
+
+26
+00:00:46,641 --> 00:00:48,229
+Plus nine digits for the first nine
+
+27
+00:00:48,229 --> 00:00:50,214
+pages. That's one hundred eighty nine digits
+
+28
+00:00:50,214 --> 00:00:51,361
+through page ninety nine.
+
+29
+00:00:51,861 --> 00:00:52,545
+Now, step two.
+
+30
+00:00:52,545 --> 00:00:54,552
+Three hundred minus one hundred eighty nine
+
+31
+00:00:54,552 --> 00:00:56,103
+leaves one hundred eleven digits.
+
+32
+00:00:56,603 --> 00:00:58,687
+Those go to three digit page numbers.
+
+33
+00:00:58,687 --> 00:01:00,826
+One hundred eleven divided by three is
+
+34
+00:01:00,826 --> 00:01:01,923
+thirty seven pages.
+
+35
+00:01:02,423 --> 00:01:03,462
+Now, step three.
+
+36
+00:01:03,462 --> 00:01:05,724
+Ninety nine plus thirty seven is one
+
+37
+00:01:05,724 --> 00:01:07,313
+hundred thirty six pages.
+
+38
+00:01:07,813 --> 00:01:08,296
+Check it.
+
+39
+00:01:08,296 --> 00:01:10,469
+Pages one hundred through one hundred thirty
+
+40
+00:01:10,469 --> 00:01:11,821
+six are thirty seven pages,
+
+41
+00:01:11,821 --> 00:01:13,414
+using one hundred eleven digits.
+
+42
+00:01:13,914 --> 00:01:15,664
+A common mistake: adding thirty seven to
+
+43
+00:01:15,664 --> 00:01:16,218
+one hundred.
+
+44
+00:01:16,218 --> 00:01:17,626
+Page one hundred is the first of
+
+45
+00:01:17,626 --> 00:01:19,376
+the thirty seven, so add to ninety nine.
+
+46
+00:01:19,876 --> 00:01:22,234
+Another trap: counting ninety nine two digit
+
+47
+00:01:22,234 --> 00:01:24,278
+pages. Ten through ninety nine is only
+
+48
+00:01:24,278 --> 00:01:25,012
+ninety pages.
+
+49
+00:01:25,512 --> 00:01:26,339
+Now, your turn.
+
+50
+00:01:26,339 --> 00:01:28,561
+Numbering a book's pages uses four hundred
+
+51
+00:01:28,561 --> 00:01:29,543
+ninety two digits.
+
+52
+00:01:29,543 --> 00:01:31,042
+How many pages does it have?
+
+53
+00:01:31,542 --> 00:01:33,482
+Pause the video now and try it yourself!
+
+54
+00:01:38,812 --> 00:01:40,463
+Now, four hundred ninety two minus one
+
+55
+00:01:40,463 --> 00:01:42,326
+hundred eighty nine is three hundred three.
+
+56
+00:01:42,326 --> 00:01:44,358
+Divided by three, that's one hundred one pages.
+
+57
+00:01:44,858 --> 00:01:46,931
+So, ninety nine plus one hundred one
+
+58
+00:01:46,931 --> 00:01:48,164
+is two hundred pages.
+
+59
+00:01:48,664 --> 00:01:49,482
+Now, to recap.
+
+60
+00:01:49,482 --> 00:01:50,901
+Break the pages into one,
+
+61
+00:01:50,901 --> 00:01:52,429
+two, and three digit cases.
+
+62
+00:01:52,429 --> 00:01:54,775
+Subtract, divide, then add to ninety nine.
+
+63
+00:01:55,275 --> 00:01:56,615
+Now, want the one minute version?
+
+64
+00:01:57,035 --> 00:01:58,495
+Watch the matching Short on our channel,
+
+65
+00:01:58,495 --> 00:02:00,375
+and practice free in Algebra Arcade.
+
+66
+00:02:00,515 --> 00:02:01,415
+The link is in the description!

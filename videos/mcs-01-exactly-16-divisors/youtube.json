@@ -1,0 +1,17 @@
+{
+  "title": "Exactly 16 Divisors | MATHCOUNTS-style Sprint Problem #Shorts",
+  "description": "Competition math (MATHCOUNTS-style Sprint Round practice, grades 6 to 8).\nThe problem: the least positive integer with exactly 16 divisors. Tool: divisor formula.\n\nNumber of divisors = (each exponent + 1), multiplied. 16 = 16, 8×2, 4×4, 4×2×2, 2×2×2×2.\n2¹⁵, 2⁷×3 = 384, 2³×3³ = 216, 2³×3×5 = 120, 2×3×5×7 = 210. The least is 120.\n\nFull step-by-step tutorial on the channel: \"Exactly 16 Divisors: Find the Smallest\"\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nOriginal practice problem. Not affiliated with or endorsed by the MATHCOUNTS Foundation.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#MATHCOUNTS #CompetitionMath #MathShorts #Shorts",
+  "tags": [
+    "divisors",
+    "number theory",
+    "prime factorization",
+    "competition math",
+    "MATHCOUNTS style",
+    "Sprint Round",
+    "middle school math",
+    "math problem",
+    "Shorts"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

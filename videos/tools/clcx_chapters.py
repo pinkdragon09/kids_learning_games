@@ -9,7 +9,7 @@ sys.path.insert(0, str(pathlib.Path(__file__).parent)); from levels_2027 import 
 PRE = sys.argv[1] if len(sys.argv) > 1 else "clcx"
 V = pathlib.Path(__file__).resolve().parent.parent
 NAMES = {"THE IDEA": "The big idea", "WORKED SOLUTION": "Worked solution", "CHECK WITH KIRCHHOFF": "Check with Kirchhoff",
-         "WHY IT WORKS": "Why it works", "WHY IT MATTERS": "Why it matters", "STRATEGY": "Strategy", "KEY CONCEPTS": "Key concepts", "COMMON MISTAKE": "Common mistakes", "KEY IDEAS": "Key ideas", "STEP BY STEP": "Step by step", "WORKED EXAMPLE": "Worked example", "YOUR TURN": "Your turn (pause and try)", "RECAP": "Recap"}
+         "WHY IT WORKS": "Why it works", "WHY IT MATTERS": "Why it matters", "STRATEGY": "Strategy", "KEY CONCEPTS": "Key concepts", "COMMON MISTAKE": "Common mistakes", "KEY IDEAS": "Key ideas", "KEY IDEA": "Key idea", "STEP BY STEP": "Step by step", "WORKED EXAMPLE": "Worked example", "YOUR TURN": "Your turn (pause and try)", "RECAP": "Recap"}
 for d in sorted(V.glob(f"{PRE}-[0-9][0-9]-*")):
     tlp = d / "timeline.json"
     if not tlp.exists(): continue

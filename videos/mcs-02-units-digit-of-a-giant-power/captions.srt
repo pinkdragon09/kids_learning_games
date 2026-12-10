@@ -1,0 +1,75 @@
+1
+00:00:00,600 --> 00:00:02,074
+What is the units digit of seven
+
+2
+00:00:02,074 --> 00:00:03,681
+to the two thousand twenty seventh,
+
+3
+00:00:03,681 --> 00:00:05,780
+plus three to the two thousand twenty seventh?
+
+4
+00:00:06,230 --> 00:00:08,430
+Plan: find the cycle of units digits.
+
+5
+00:00:09,397 --> 00:00:11,217
+Powers of seven end in seven,
+
+6
+00:00:11,357 --> 00:00:13,197
+nine, three, one, then repeat.
+
+7
+00:00:13,935 --> 00:00:15,535
+Powers of three end in three,
+
+8
+00:00:15,535 --> 00:00:16,475
+nine, seven, one.
+
+9
+00:00:17,149 --> 00:00:19,045
+Two thousand twenty seven divided by four
+
+10
+00:00:19,045 --> 00:00:20,354
+leaves a remainder of three.
+
+11
+00:00:20,804 --> 00:00:22,324
+So take the third spot in each
+
+12
+00:00:22,324 --> 00:00:23,584
+cycle, then add.
+
+13
+00:00:24,223 --> 00:00:24,983
+Pause now!
+
+14
+00:00:25,243 --> 00:00:26,343
+What's the units digit?
+
+15
+00:00:30,735 --> 00:00:32,095
+Three plus seven is ten,
+
+16
+00:00:32,535 --> 00:00:33,955
+so the units digit is zero!
+
+17
+00:00:34,699 --> 00:00:36,039
+Want the full step by step tutorial?
+
+18
+00:00:36,439 --> 00:00:37,319
+It's on our channel,
+
+19
+00:00:37,319 --> 00:00:39,399
+and Algebra Arcade is linked in the description!

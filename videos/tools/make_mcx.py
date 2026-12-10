@@ -1,0 +1,1304 @@
+"""Generate MATHCOUNTS-style Sprint Challenge tutorials mcx-01..15 (1920x1080) and their matching
+Shorts mcs-01..15 (1080x1920).
+
+Design: videos/mathcounts-2027-plan.md. All 15 problems are original (the official MATHCOUNTS
+rounds are copyrighted and never shown or read). Every answer is brute-force checked below.
+Drawn by tools/lesson-kit.js (LESSON.cover shows the problem at t = 0, LESSON.badge is the tool
+badge; Shorts set LESSON.portrait). The problem stays on screen as a Sprint-sheet card.
+usage: make_mcx.py [prefix ...]   e.g. make_mcx.py mcx-01 mcs-01
+"""
+import json, re, sys, pathlib, math
+from fractions import Fraction as Fr
+from itertools import product
+sys.path.insert(0, str(pathlib.Path(__file__).resolve().parent))
+from make_hdx import (lab, rect, arrow, circ, wire, it, check, kw_, INK, MUTED, ACC, GOOD, BAD, SOFT, PAUSE, HEAD)
+from levels_2027 import label, check_brackets
+
+ROOT = pathlib.Path(__file__).resolve().parent.parent
+CTA = "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Algebra Arcade. The link is in the description!"
+CTA_S = "Want the full step by step tutorial? It's on our channel, and Algebra Arcade is linked in the description!"
+CTA_S2 = "The full tutorial, with a new problem to try, is on our channel. Algebra Arcade is linked in the description!"
+CTA_S3 = "For every step explained, watch the full tutorial on our channel. And practice free in Algebra Arcade, linked below!"
+AA = ("➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\n"
+      "https://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\n")
+FIRST = "Competition math (MATHCOUNTS-style Sprint Round practice, grades 6 to 8)."
+NOTAFF = "Original practice problem. Not affiliated with or endorsed by the MATHCOUNTS Foundation."
+HELEN = "Narration is an AI voice clone of Helen's own voice."
+VIDS = []
+def video(**d): VIDS.append(d); return d
+
+# ---------- parts ----------
+BLUE, RED, GOLD, GREY, PAPER = "#4a7fe0", "#e05a4f", "#f2b705", "#b9b3c8", "#fffdf4"
+def poly(pts, color, **kw): return kw_({"k": "poly", "pts": [list(p) for p in pts], "color": color}, kw)
+def curve(*pts, color=ACC, w=6, dash=None, grow=None, **kw): return kw_({"k": "curve", "pts": [list(p) for p in pts], "color": color, "w": w, "dash": dash, "grow": grow}, kw)
+def chip(x, y, w, h, text, fill, size=26, tc="#ffffff", **kw): return rect(x - w / 2, y - h / 2, w, h, text, fill, size, tc, stroke=False, r=h / 2, **kw)
+def box(x, y, w, h, text, size=26, fill="#ffffff", tc=INK, stroke=MUTED, **kw): return rect(x, y, w, h, text, fill, size, tc, stroke=stroke, r=12, **kw)
+
+W_, H_ = 900, 760
+def shift(p, dy):
+    q = dict(p)
+    for k in ("at", "a", "b"):
+        if k in q: q[k] = [q[k][0], q[k][1] + dy]
+    if "pts" in q: q["pts"] = [[x, y + dy] for x, y in q["pts"]]
+    return q
+def wrap(text, n):
+    out, cur = [], ""
+    for w in text.split():
+        if cur and len(cur) + 1 + len(w) > n: out.append(cur); cur = w
+        else: cur = (cur + " " + w).strip()
+    return out + [cur]
+def sheetS(tag, lines, parts=(), h=H_):
+    """Shorts: the same card with the problem re-wrapped large (it is the thumbnail frame); work shifts down."""
+    big = wrap(" ".join(lines), 27); dy = (96 + len(big) * 62) - (64 + len(lines) * 44)
+    return sheet(tag, big, [shift(p, dy) for p in parts], h + dy, 40, 62, 30)
+def sheet(tag, lines, parts=(), h=H_, size=32, lh=None, pad=0):
+    """A Sprint-sheet card at the top (the problem stays visible), work area below."""
+    lh = lh or size + 12; ph = 64 + pad + len(lines) * lh
+    out = [rect(0, 0, W_, ph, None, PAPER, stroke="#d8cfb8", r=14), lab(24, 30, tag, 22, MUTED, "left")]
+    out += [lab(24, 70 + pad + i * lh, s, size, INK, "left") for i, s in enumerate(lines)]
+    return {"w": W_, "h": h, "parts": out + list(parts)}
+def mline(y, s, show=None, color=INK, size=36, x=40, align="left", **kw): return lab(x, y, s, size, color, align, show=show, **kw)
+def ok(x, y, show=None, good=True): return lab(x, y, "✓" if good else "✗", 34, GOOD if good else BAD, "left", show=show)
+
+# =====================================================================
+# Batch 1 · Number sense (01-05)
+# =====================================================================
+
+# ---------- 01  exactly 16 divisors ----------
+def ndiv(n): return sum(1 for d in range(1, n + 1) if n % d == 0)
+check(next(n for n in range(1, 5000) if ndiv(n) == 16), 120); check(next(n for n in range(1, 5000) if ndiv(n) == 18), 180)
+check(ndiv(12), 6)
+ROWS01 = [("16", "2¹⁵", "32,768", 2 ** 15), ("8 × 2", "2⁷ × 3", "384", 2 ** 7 * 3), ("4 × 4", "2³ × 3³", "216", 2 ** 3 * 3 ** 3),
+          ("4 × 2 × 2", "2³ × 3 × 5", "120", 2 ** 3 * 3 * 5), ("2 × 2 × 2 × 2", "2 × 3 × 5 × 7", "210", 210)]
+for _, _, v, n in ROWS01: check(int(v.replace(",", "")), n); check(ndiv(n), 16)
+check(min(n for *_, n in ROWS01), 120); check(5 ** 3 * 2 * 3, 750)
+P01 = ["Least positive integer with exactly", "16 positive divisors?"]
+T01 = ["Least positive integer with exactly", "18 positive divisors?"]
+def table01(pat=None, num=None, val=None, best=None, rows=ROWS01, y0=210):
+    """pat/num/val = per-row show indices ('x' = hidden); best = index that highlights the winner."""
+    out = [lab(40, y0, "16 =", 26, MUTED, "left"), lab(330, y0, "number", 26, MUTED, "left"), lab(700, y0, "value", 26, MUTED, "left")]
+    for i, (p, n, v, _) in enumerate(rows):
+        y = y0 + 70 + i * 96
+        g = lambda a: None if a is None else a[i]
+        if best is not None and v == "120": out.append(rect(20, y - 40, 860, 80, None, "rgba(26,127,75,.12)", stroke=False, r=16, show=best))
+        if g(pat) != "x": out.append(mline(y, p, g(pat), ACC, 32))
+        if g(num) != "x": out.append(mline(y, n, g(num), INK, 34, 330))
+        if g(val) != "x": out.append(mline(y, v, g(val), GOOD if v == "120" else MUTED, 34, 700))
+    return out
+KEY01 = {"w": W_, "h": 640, "parts": [mline(60, "12 = 2² × 3", 0, INK, 44), mline(170, "exponents  2  and  1", 1, MUTED, 34),
+    mline(260, "(2 + 1) × (1 + 1) = 6 divisors", 1, ACC, 38), mline(350, "1, 2, 3, 4, 6, 12", 1, MUTED, 32),
+    mline(470, "small number → big exponent", 2, GOOD, 34), mline(530, "on the smallest prime", 2, GOOD, 34)]}
+
+video(id="mcx-01", slug="exactly-16-divisors", title="Exactly 16 Divisors: Find the Smallest", short_id="mcs-01", tool="Divisor formula",
+  topic="the divisor-count formula (add one to each exponent, then multiply) and building the least number with a given number of divisors",
+  tags=["number theory", "divisors", "number of divisors", "prime factorization", "exponents", "least integer"],
+  lines=[("hook", "Some numbers have lots of divisors. Twelve has six. But which small number has exactly sixteen?"),
+         ("hook_2", "Guess and check would take forever. With the right tool, this Sprint problem takes about a minute."),
+         ("q", "What is the least positive integer that has exactly sixteen positive divisors?"),
+         ("strat", "Our tool is the divisor formula. Count divisors from the prime factorization, then build the smallest number with that count."),
+         ("k1", "Now, key idea one. Write a number as primes with exponents. Twelve is two squared times three."),
+         ("k2", "Now, key idea two. Add one to each exponent, then multiply. Two plus one, times one plus one, gives six divisors."),
+         ("k3", "Now, key idea three. To keep a number small, give the biggest exponent to the smallest prime."),
+         ("s1", "Now, step one. Each factor of sixteen is an exponent plus one. So list the ways to write sixteen as a product."),
+         ("s2", "Sixteen alone, eight times two, four times four, four times two times two, and two times two times two times two."),
+         ("s3", "Now, step two. Sixteen alone means two to the fifteenth. That's over thirty two thousand. Far too big."),
+         ("s4", "Eight times two gives two to the seventh times three. That's three hundred eighty four."),
+         ("s5", "Next, four times four gives two cubed times three cubed. That's two hundred sixteen. Better, but keep going."),
+         ("s6", "Then, four times two times two gives two cubed times three times five. That's eight times fifteen, one hundred twenty!"),
+         ("s7", "Two times two times two times two uses four primes. Two times three times five times seven is two hundred ten."),
+         ("why", "Now, compare all five candidates. The smallest is one hundred twenty, and it has exactly sixteen divisors."),
+         ("m1", "A common mistake: stopping at the first pattern you try. Check every way to factor sixteen. Here, the fourth one wins."),
+         ("m2", "Another trap: putting the big exponent on a big prime. Five cubed times two times three is seven hundred fifty, way bigger."),
+         ("try", "Now, your turn. What is the least positive integer with exactly eighteen positive divisors?"),
+         ("pause", PAUSE),
+         ("ans1", "Now, eighteen is three times three times two. So use two squared, times three squared, times five."),
+         ("ans2", "That's four times nine times five, which is one hundred eighty."),
+         ("recap", "Now, to recap. Add one to each exponent and multiply. List the patterns, put big exponents on small primes, and compare."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", diagram=sheet("SPRINT · PROBLEM 1", P01, [mline(330, "12 has 6 divisors:", None, MUTED, 32), mline(390, "1, 2, 3, 4, 6, 12", None, ACC, 34), lab(450, 560, "16 divisors → ?", 60, BAD)]),
+               items=[it("hook", "Which small number has exactly 16 divisors?", "bullet"), it("q", "Least positive integer with exactly 16 positive divisors?", "note"),
+                      it("strat", "Tool: the divisor formula", "good")]),
+          dict(from_="k1", section="KEY IDEA", head="Count divisors from exponents", diagram=KEY01,
+               items=[it("k1", "12 = 2² × 3", "bullet"), it("k2", "(exponent + 1) multiplied → 3 × 2 = 6", "bullet"), it("k3", "Biggest exponent → smallest prime", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="List the patterns", diagram=sheet("SPRINT · PROBLEM 1", P01, table01(pat=[1] * 5, num=["x"] * 5, val=["x"] * 5)),
+               items=[it("s1", "Each factor = exponent + 1"), it("s2", "16 · 8×2 · 4×4 · 4×2×2 · 2×2×2×2")]),
+          dict(from_="s3", section="WORKED SOLUTION", head="Build each number", diagram=sheet("SPRINT · PROBLEM 1", P01, table01(num=[0, 1, 2, 3, 4], val=[0, 1, 2, 3, 4], best=5)),
+               items=[it("s3", "2¹⁵ = 32,768 · too big"), it("s4", "2⁷ × 3 = 384"), it("s5", "2³ × 3³ = 216"), it("s6", "2³ × 3 × 5 = 120"),
+                      it("s7", "2 × 3 × 5 × 7 = 210"), it("why", "Smallest: 120", "good")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ Stop at the first pattern → check them all", "warn"),
+               it("m2", "✗ Big exponent on a big prime → 5³ × 2 × 3 = 750", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=sheet("YOUR TURN", T01, [mline(260, "18 = 3 × 3 × 2", 1, ACC, 40), mline(360, "2² × 3² × 5", 1, INK, 44),
+               mline(470, "= 4 × 9 × 5 = 180", 2, GOOD, 44)]),
+               items=[it("try", "Least positive integer with exactly 18 divisors?", "bullet"), it("ans1", "18 = 3 × 3 × 2 → 2² × 3² × 5"), it("ans2", "180", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "(exponent + 1) multiplied · list the patterns · big exponents on small primes · compare", "good")])])
+
+video(id="mcs-01", slug="exactly-16-divisors", short=True, pair="mcx-01", title="Exactly 16 Divisors", tool="Divisor formula",
+  topic="the least positive integer with exactly 16 divisors",
+  blurb="Number of divisors = (each exponent + 1), multiplied. 16 = 16, 8×2, 4×4, 4×2×2, 2×2×2×2.\n2¹⁵, 2⁷×3 = 384, 2³×3³ = 216, 2³×3×5 = 120, 2×3×5×7 = 210. The least is 120.\n\n",
+  tags=["divisors", "number theory", "prime factorization"],
+  lines=[("hook", "What is the smallest positive integer with exactly sixteen divisors? You have about forty seconds."),
+         ("plan", "Plan: use the divisor formula. Add one to each exponent, then multiply."),
+         ("s1", "So split sixteen into factors. Each factor is an exponent plus one."),
+         ("s2", "Two to the seventh times three is three hundred eighty four. Two cubed times three cubed is two hundred sixteen."),
+         ("s3", "Two times three times five times seven is two hundred ten."),
+         ("s4", "Now try four times two times two. That's two cubed, times three, times five."),
+         ("pause", "Pause now! What's the smallest number?"),
+         ("answer", "One hundred twenty! It has exactly sixteen divisors, the smallest of all the patterns."),
+         ("cta", CTA_S)],
+  scenes=[dict(from_="hook", section="CAN YOU SOLVE IT?", diagram=sheetS("SPRINT · PROBLEM 1", P01, [mline(330, "12 has 6 divisors:", None, MUTED, 32), mline(390, "1, 2, 3, 4, 6, 12", None, ACC, 34), lab(450, 560, "16 divisors → ?", 60, BAD)]),
+               items=[it("hook", "Least number with exactly 16 divisors?", "bullet"), it("plan", "Divisor formula: (exponent + 1), multiplied", "good")]),
+          dict(from_="s1", section="BUILD THE NUMBERS", diagram=sheetS("SPRINT · PROBLEM 1", P01, table01(pat=[0] * 5, num=["x", 1, 1, "x", 2], val=["x", 1, 1, "x", 2])),
+               items=[it("s1", "Split 16 into factors"), it("s2", "2⁷ × 3 = 384 · 2³ × 3³ = 216"), it("s3", "2 × 3 × 5 × 7 = 210")]),
+          dict(from_="s4", section="BUILD THE NUMBERS", pause=True, diagram=sheetS("SPRINT · PROBLEM 1", P01, table01(num=["x", None, None, 0, None], val=["x", None, None, 2, None], best=2)),
+               items=[it("s4", "4 × 2 × 2 → 2³ × 3 × 5"), it("pause", "Pause: the smallest?", "bullet"), it("answer", "120!", "answer")])])
+
+# ---------- 02  units digit of a giant power ----------
+check((pow(7, 2027, 10) + pow(3, 2027, 10)) % 10, 0); check(pow(2, 2027, 10), 8); check(divmod(2027, 4), (506, 3))
+CYC = {7: [7, 9, 3, 1], 3: [3, 9, 7, 1], 2: [2, 4, 8, 6]}
+for b, c in CYC.items(): check([pow(b, k, 10) for k in range(1, 5)], c)
+check(len(str(7 ** 2027)) > 1700, True)
+P02 = ["Units digit of  7²⁰²⁷ + 3²⁰²⁷ ?"]
+T02 = ["Units digit of  2²⁰²⁷ ?"]
+def cycles02(rows=((7, None), (3, None)), mark=None, y0=200, labels=True):
+    """rows = (base, show); mark = show index that rings the third spot."""
+    out = []
+    if labels: out += [lab(340 + k * 145, y0, f"{['1st', '2nd', '3rd', '4th'][k]}", 24, MUTED) for k in range(4)]
+    for r, (b, sh) in enumerate(rows):
+        y = y0 + 80 + r * 120
+        out += [mline(y, f"{b}ⁿ ends in", sh, INK, 30)]
+        for k, dgt in enumerate(CYC[b]):
+            out.append(circ(340 + k * 145, y, 40, "#ffffff" if k != 2 else "#fff4cc", str(dgt), stroke=ACC, lw=4, size=36, show=sh))
+        if mark is not None: out.append(circ(340 + 2 * 145, y, 50, None, stroke=GOOD, lw=7, show=mark))
+    return out
+KEY02 = {"w": W_, "h": 620, "parts": [mline(60, "only units digits multiply:", 0, MUTED, 30), mline(130, "…7 × …7 = …9", 0, INK, 40),
+    *cycles02(((7, 1), (3, 2)), None, 230)]}
+
+video(id="mcx-02", slug="units-digit-of-a-giant-power", title="Units Digit of a Giant Power", short_id="mcs-02", tool="Find the cycle",
+  topic="cycles of units digits of powers and using the remainder of the exponent to find the units digit",
+  tags=["units digit", "number theory", "exponents", "cycles", "remainders", "modular arithmetic"],
+  lines=[("hook", "Here's a giant number. Seven to the two thousand twenty seventh power has over seventeen hundred digits. But we only need its last digit."),
+         ("hook_2", "Then add three to the same power. Impossible by hand? With the right tool, it takes one minute."),
+         ("q", "What is the units digit of seven to the two thousand twenty seventh, plus three to the two thousand twenty seventh?"),
+         ("strat", "Our tool is find the cycle. Units digits of powers repeat in a short pattern, so only the remainder matters."),
+         ("k1", "Now, key idea one. The units digit of a product depends only on the units digits you multiply."),
+         ("k2", "Now, key idea two. So units digits of powers repeat. For seven, they go seven, nine, three, one, then repeat."),
+         ("k3", "Now, key idea three. For three, they go three, nine, seven, one. Both cycles have length four."),
+         ("s1", "Now, step one. Divide the exponent by the cycle length. Two thousand twenty seven divided by four."),
+         ("s2", "Four goes into it five hundred six times, with a remainder of three. So we land on the third spot of each cycle."),
+         ("s3", "Now, step two. The third spot in the cycle of seven is three."),
+         ("s4", "And the third spot in the cycle of three is seven."),
+         ("s5", "Now, step three. Add the units digits. Three plus seven is ten."),
+         ("s6", "So the units digit of the sum is zero."),
+         ("why", "Why does this work? Every four steps, both cycles return to one. So only the remainder matters."),
+         ("m1", "A common mistake: misreading the remainder. A remainder of zero means the fourth spot, not the first."),
+         ("m2", "Another trap: answering ten. The question asks for one digit, and ten has a units digit of zero."),
+         ("try", "Now, your turn. What is the units digit of two to the two thousand twenty seventh?"),
+         ("pause", PAUSE),
+         ("ans1", "Powers of two end in two, four, eight, six. The remainder is three again, so take the third spot."),
+         ("ans2", "The units digit is eight."),
+         ("recap", "Now, to recap. Find the cycle, divide the exponent by its length, and use the remainder to pick the spot."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", diagram=sheet("SPRINT · PROBLEM 2", P02, [mline(250, "7²⁰²⁷ has 1,700+ digits", None, MUTED, 34), lab(450, 460, "…?", 110, BAD)]),
+               items=[it("hook", "7²⁰²⁷ has 1,700+ digits · we only need the last", "bullet"), it("q", "Units digit of 7²⁰²⁷ + 3²⁰²⁷?", "note"), it("strat", "Tool: find the cycle", "good")]),
+          dict(from_="k1", section="KEY IDEA", head="Units digits repeat", diagram=KEY02,
+               items=[it("k1", "Only units digits matter in a product", "bullet"), it("k2", "7ⁿ: 7, 9, 3, 1, repeat", "bullet"), it("k3", "3ⁿ: 3, 9, 7, 1 · cycle length 4", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="Use the remainder", diagram=sheet("SPRINT · PROBLEM 2", P02, [mline(190, "2027 ÷ 4", 0, INK, 40), lab(250, 190, "= 506 R 3  → 3rd spot", 36, ACC, "left", show=1),
+               *cycles02(((7, None), (3, None)), 1, 210, False), mline(600, "3 + 7 = 10", 4, INK, 42), mline(680, "units digit: 0", 5, GOOD, 42)]),
+               items=[it("s1", "2027 ÷ 4"), it("s2", "= 506 R 3 → 3rd spot"), it("s3", "7²⁰²⁷ ends in 3"), it("s4", "3²⁰²⁷ ends in 7"), it("s5", "3 + 7 = 10"), it("s6", "Units digit: 0", "good")]),
+          dict(from_="why", section="WORKED SOLUTION", head="Why the remainder works", items=[it("why", "Every 4 steps both cycles return to 1 → only the remainder matters", "good")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ Remainder 0 = 1st spot → it's the 4th spot", "warn"), it("m2", "✗ Answer 10 → one digit: 0", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=sheet("YOUR TURN", T02, [*cycles02(((2, 1),), 1, 200), mline(470, "2027 ÷ 4 = 506 R 3", 1, ACC, 38), mline(570, "units digit: 8", 2, GOOD, 44)]),
+               items=[it("try", "Units digit of 2²⁰²⁷?", "bullet"), it("ans1", "2, 4, 8, 6 · remainder 3 → 3rd spot"), it("ans2", "8", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "Find the cycle · divide the exponent by its length · the remainder picks the spot", "good")])])
+
+video(id="mcs-02", slug="units-digit-of-a-giant-power", short=True, pair="mcx-02", title="Units Digit of a Giant Power", tool="Find the cycle",
+  topic="the units digit of 7^2027 + 3^2027",
+  blurb="Units digits of powers of 7 cycle 7, 9, 3, 1; powers of 3 cycle 3, 9, 7, 1.\n2027 = 4 × 506 + 3, so take the 3rd spot: 3 + 7 = 10, units digit 0.\n\n",
+  tags=["units digit", "number theory", "exponents", "cycles"],
+  lines=[("hook", "What is the units digit of seven to the two thousand twenty seventh, plus three to the two thousand twenty seventh?"),
+         ("plan", "Plan: find the cycle of units digits."),
+         ("s1", "Powers of seven end in seven, nine, three, one, then repeat."),
+         ("s2", "Powers of three end in three, nine, seven, one."),
+         ("s3", "Two thousand twenty seven divided by four leaves a remainder of three."),
+         ("s4", "So take the third spot in each cycle, then add."),
+         ("pause", "Pause now! What's the units digit?"),
+         ("answer", "Three plus seven is ten, so the units digit is zero!"),
+         ("cta", CTA_S)],
+  scenes=[dict(from_="hook", section="CAN YOU SOLVE IT?", diagram=sheetS("SPRINT · PROBLEM 2", P02, [mline(250, "7²⁰²⁷ has 1,700+ digits", None, MUTED, 34), lab(450, 460, "…?", 110, BAD)]),
+               items=[it("hook", "Units digit of 7²⁰²⁷ + 3²⁰²⁷?", "bullet"), it("plan", "Find the cycle", "good")]),
+          dict(from_="s1", section="FIND THE CYCLE", diagram=sheetS("SPRINT · PROBLEM 2", P02, cycles02(((7, 0), (3, 1)), None, 200)),
+               items=[it("s1", "7ⁿ: 7, 9, 3, 1"), it("s2", "3ⁿ: 3, 9, 7, 1")]),
+          dict(from_="s3", section="FIND THE CYCLE", pause=True, diagram=sheetS("SPRINT · PROBLEM 2", P02, [*cycles02(((7, None), (3, None)), 1, 200), mline(560, "2027 ÷ 4 = 506 R 3", 0, ACC, 38),
+               mline(650, "3 + 7 = 10 → 0", 3, GOOD, 44)]),
+               items=[it("s3", "2027 ÷ 4 → remainder 3"), it("s4", "3rd spot of each, then add"), it("pause", "Pause: the units digit?", "bullet"), it("answer", "0!", "answer")])])
+
+# ---------- 03  the remainder riddle ----------
+def lcm(*a):
+    r = 1
+    for x in a: r = r * x // math.gcd(r, x)
+    return r
+check(lcm(2, 3, 4, 5, 6), 60)
+check(next(n for n in range(1, 10 ** 4) if all(n % k == 1 for k in (2, 3, 4, 5, 6)) and n % 7 == 0), 301)
+check(next(n for n in range(1, 10 ** 4) if all(n % k == 2 for k in (3, 4, 5)) and n % 7 == 0), 182)
+check((301, 121, 721 % 7, 182), (7 * 43, 11 * 11, 0, 7 * 26))
+CANDS03 = [61, 121, 181, 241, 301]; check([c % 7 == 0 for c in CANDS03], [False] * 4 + [True])
+P03 = ["Least positive n: remainder 1 when divided by", "2, 3, 4, 5 or 6, and n is divisible by 7."]
+T03 = ["Least positive n: remainder 2 when divided by", "3, 4 or 5, and n is divisible by 7."]
+def cands03(shows, y0=360, ticks=None, vals=CANDS03, best=None):
+    out = []
+    for i, v in enumerate(vals):
+        x = 40 + i * 170
+        out.append(box(x, y0, 150, 76, str(v), 34, show=shows[i]))
+        if ticks is not None and ticks[i] != "x": out.append(lab(x + 75, y0 + 120, "✓" if v % 7 == 0 else "✗", 40, GOOD if v % 7 == 0 else BAD, show=ticks[i]))
+    if best is not None: out.append(mline(y0 + 210, f"{vals[-1]} = 7 × {vals[-1] // 7}", best, GOOD, 40))
+    return out
+
+video(id="mcx-03", slug="the-remainder-riddle", title="The Remainder Riddle: LCM Plus One", short_id="mcs-03", tool="LCM plus one",
+  topic="using the least common multiple to solve remainder problems, then testing an extra divisibility condition",
+  tags=["remainders", "LCM", "least common multiple", "divisibility", "number theory"],
+  lines=[("hook", "A number leaves a remainder of one when divided by two, three, four, five, or six. But seven divides it evenly. What is it?"),
+         ("hook_2", "You could test numbers one at a time. But there's a much faster way to build the answer."),
+         ("q", "Now, find the least positive integer with remainder one when divided by two, three, four, five, and six, that is also divisible by seven."),
+         ("strat", "Our tool is L C M plus one. Subtract the remainder, and the number becomes a common multiple."),
+         ("k1", "Now, key idea one. If n leaves a remainder of one each time, then n minus one divides evenly."),
+         ("k2", "Now, key idea two. A number divisible by two, three, four, five and six is a multiple of their least common multiple."),
+         ("k3", "Now, key idea three. Build the L C M from the highest power of each prime you need."),
+         ("s1", "Now, step one. Four needs two squared. Three and five need one each. And six is already covered."),
+         ("s2", "So the L C M is four times three times five, which is sixty."),
+         ("s3", "Now, step two. So n minus one is a multiple of sixty. The candidates are sixty one, a hundred twenty one, and so on."),
+         ("s4", "Now, step three. Test each one for seven. Sixty one, no. A hundred twenty one is eleven times eleven, no."),
+         ("s5", "Then, a hundred eighty one fails. Two hundred forty one fails too."),
+         ("s6", "Next, three hundred one is seven times forty three. Yes! It's divisible by seven."),
+         ("why", "We tested the candidates in order, so three hundred one is the least number that works."),
+         ("m1", "A common mistake: multiplying two through six to get seven hundred twenty. That's a common multiple, but not the least one."),
+         ("m2", "Another trap: forgetting the plus one. Sixty itself leaves a remainder of zero, not one."),
+         ("try", "Now, your turn. Find the least positive integer with remainder two when divided by three, four, and five, that is divisible by seven."),
+         ("pause", PAUSE),
+         ("ans1", "Now, n minus two is a multiple of sixty. So try sixty two, a hundred twenty two, and a hundred eighty two."),
+         ("ans2", "Now, a hundred eighty two is seven times twenty six. The answer is one hundred eighty two."),
+         ("recap", "Now, to recap. Subtract the remainder, find the L C M, list the candidates, and test the extra condition."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", diagram=sheet("SPRINT · PROBLEM 3", P03, [lab(450, 420, "n = ?", 90, BAD)]),
+               items=[it("hook", "Remainder 1 for 2, 3, 4, 5, 6 · divisible by 7", "bullet"), it("q", "Least positive n?", "note"), it("strat", "Tool: LCM plus one", "good")]),
+          dict(from_="k1", section="KEY IDEA", head="Subtract the remainder", diagram=sheet("SPRINT · PROBLEM 3", P03, [mline(240, "n leaves remainder 1", 0, INK, 38), mline(320, "→ n − 1 divides evenly", 0, ACC, 38),
+               mline(420, "n − 1 = multiple of LCM(2, 3, 4, 5, 6)", 1, INK, 32), mline(510, "LCM: highest power of each prime", 2, GOOD, 32)]),
+               items=[it("k1", "n − 1 divides evenly", "bullet"), it("k2", "n − 1 is a multiple of the LCM", "bullet"), it("k3", "LCM: highest power of each prime", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="LCM, then candidates", diagram=sheet("SPRINT · PROBLEM 3", P03, [mline(210, "LCM = 2² × 3 × 5", 0, INK, 40), mline(280, "= 60", 1, ACC, 40),
+               *cands03([2] * 5, 330, [3, 3, 4, 4, 5], best=5)]),
+               items=[it("s1", "4 = 2² · 3 · 5 · (6 covered)"), it("s2", "LCM = 60"), it("s3", "n = 61, 121, 181, …"), it("s4", "61 ✗ · 121 = 11 × 11 ✗"), it("s5", "181 ✗ · 241 ✗"), it("s6", "301 = 7 × 43 ✓", "good")]),
+          dict(from_="why", section="WORKED SOLUTION", head="Why it's the least", items=[it("why", "Candidates tested in order → 301 is the least", "good")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ 2 × 3 × 4 × 5 × 6 = 720 → a multiple, not the least", "warn"), it("m2", "✗ Forget the + 1 → 60 leaves remainder 0", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=sheet("YOUR TURN", T03, [mline(210, "n − 2 = multiple of 60", 1, INK, 38), *cands03([1, 1, 1], 300, [1, 1, 2], vals=[62, 122, 182], best=2)]),
+               items=[it("try", "Remainder 2 for 3, 4, 5 · divisible by 7 · least n?", "bullet"), it("ans1", "n − 2 = 60k → 62, 122, 182"), it("ans2", "182 = 7 × 26", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "Subtract the remainder · LCM · list candidates · test the extra condition", "good")])])
+
+video(id="mcs-03", slug="the-remainder-riddle", short=True, pair="mcx-03", title="The Remainder Riddle", tool="LCM plus one",
+  topic="the least number with remainder 1 when divided by 2 to 6 that is divisible by 7",
+  blurb="n − 1 is a multiple of LCM(2, 3, 4, 5, 6) = 60, so n = 61, 121, 181, 241, 301, …\nThe first divisible by 7 is 301 = 7 × 43.\n\n",
+  tags=["remainders", "LCM", "divisibility", "number theory"],
+  lines=[("hook", "Remainder one when divided by two, three, four, five, or six, and divisible by seven. What's the least such number?"),
+         ("plan", "Plan: L C M plus one."),
+         ("s1", "The L C M of two through six is sixty."),
+         ("s2", "So the number is one more than a multiple of sixty."),
+         ("s3", "So try sixty one, a hundred twenty one, a hundred eighty one, two hundred forty one."),
+         ("s4", "None of those are divisible by seven. Try the next one."),
+         ("pause", "Pause now! What's the number?"),
+         ("answer", "It's three hundred one! It's seven times forty three."),
+         ("cta", CTA_S)],
+  scenes=[dict(from_="hook", section="CAN YOU SOLVE IT?", diagram=sheetS("SPRINT · PROBLEM 3", P03, [lab(450, 420, "n = ?", 90, BAD)]),
+               items=[it("hook", "Remainder 1 for 2–6, divisible by 7: least n?", "bullet"), it("plan", "LCM plus one", "good")]),
+          dict(from_="s1", section="LCM PLUS ONE", diagram=sheetS("SPRINT · PROBLEM 3", P03, [mline(210, "LCM(2, 3, 4, 5, 6) = 60", 0, INK, 38), mline(290, "n = 60k + 1", 1, ACC, 40)]),
+               items=[it("s1", "LCM(2–6) = 60"), it("s2", "n = 60k + 1")]),
+          dict(from_="s3", section="LCM PLUS ONE", pause=True, diagram=sheetS("SPRINT · PROBLEM 3", P03, [mline(210, "n = 60k + 1", None, ACC, 40), *cands03([0, 0, 0, 0, 3], 290, [1, 1, 1, 1, 3], best=3)]),
+               items=[it("s3", "61, 121, 181, 241"), it("s4", "None divisible by 7 → next"), it("pause", "Pause: the number?", "bullet"), it("answer", "301 = 7 × 43!", "answer")])])
+
+# ---------- 04  how many pages ----------
+def pages(digits):
+    t = 0
+    for p in range(1, 10 ** 5):
+        t += len(str(p))
+        if t == digits: return p
+check((pages(300), pages(492)), (136, 200)); check((9 + 90 * 2, 300 - 189, 111 // 3, 99 + 37), (189, 111, 37, 136)); check((492 - 189, 303 // 3, 99 + 101), (303, 101, 200))
+P04 = ["Numbering a book's pages, starting at page 1,", "uses 300 digits in all. How many pages?"]
+T04 = ["Numbering a book's pages, starting at page 1,", "uses 492 digits in all. How many pages?"]
+def bar04(shows=(None, None, None), third="?", total=300, y=300):
+    """A digit budget bar: 9 | 180 | rest, scaled to total."""
+    sc = 820 / total; x = 40; out = []
+    for (w, c, t1, t2), sh in zip([(9, BLUE, "1–9", "9"), (180, ACC, "10–99", "180"), (total - 189, GOLD, f"100–{third}", str(total - 189))], shows):
+        out += [rect(x, y, max(w * sc, 14), 90, None, c, stroke=False, r=8, show=sh), lab(x + max(w * sc, 14) / 2, y + 130, t1, 26, INK, show=sh),
+                lab(x + max(w * sc, 14) / 2, y - 30, t2 + " digits", 24, MUTED, show=sh)]
+        x += w * sc
+    return out
+
+video(id="mcx-04", slug="how-many-pages-count-the-digits", title="How Many Pages? Count the Digits", short_id="mcs-04", tool="Break into cases",
+  topic="counting digits used to number pages by breaking into one-, two- and three-digit cases",
+  tags=["counting", "digits", "page numbers", "casework", "arithmetic"],
+  lines=[("hook", "A printer numbers every page of a book. It uses exactly three hundred digits. How many pages does the book have?"),
+         ("hook_2", "Careful. Page seven uses one digit, page seventy uses two, and page one hundred uses three."),
+         ("q", "Numbering the pages of a book, starting at page one, uses three hundred digits in total. How many pages does it have?"),
+         ("strat", "Our tool is break into cases. Group the pages by how many digits each page number uses."),
+         ("k1", "Now, key idea one. Pages one through nine use one digit each. That's nine digits."),
+         ("k2", "Now, key idea two. Pages ten through ninety nine are ninety pages, with two digits each."),
+         ("k3", "Now, key idea three. From page one hundred on, every page uses three digits."),
+         ("s1", "Now, step one. Ninety pages, with two digits each, use one hundred eighty digits."),
+         ("s2", "Plus nine digits for the first nine pages. That's one hundred eighty nine digits through page ninety nine."),
+         ("s3", "Now, step two. Three hundred minus one hundred eighty nine leaves one hundred eleven digits."),
+         ("s4", "Those go to three digit page numbers. One hundred eleven divided by three is thirty seven pages."),
+         ("s5", "Now, step three. Ninety nine plus thirty seven is one hundred thirty six pages."),
+         ("why", "Check it. Pages one hundred through one hundred thirty six are thirty seven pages, using one hundred eleven digits."),
+         ("m1", "A common mistake: adding thirty seven to one hundred. Page one hundred is the first of the thirty seven, so add to ninety nine."),
+         ("m2", "Another trap: counting ninety nine two digit pages. Ten through ninety nine is only ninety pages."),
+         ("try", "Now, your turn. Numbering a book's pages uses four hundred ninety two digits. How many pages does it have?"),
+         ("pause", PAUSE),
+         ("ans1", "Now, four hundred ninety two minus one hundred eighty nine is three hundred three. Divided by three, that's one hundred one pages."),
+         ("ans2", "So, ninety nine plus one hundred one is two hundred pages."),
+         ("recap", "Now, to recap. Break the pages into one, two, and three digit cases. Subtract, divide, then add to ninety nine."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", diagram=sheet("SPRINT · PROBLEM 4", P04, [mline(260, "page 7 → 1 digit", None, MUTED, 34), mline(330, "page 70 → 2 digits", None, MUTED, 34),
+               mline(400, "page 100 → 3 digits", None, MUTED, 34), lab(450, 560, "pages = ?", 80, BAD)]),
+               items=[it("hook", "300 digits to number the pages: how many pages?", "bullet"), it("q", "Starting at page 1 · 300 digits in all", "note"), it("strat", "Tool: break into cases", "good")]),
+          dict(from_="k1", section="KEY IDEA", head="Three kinds of page", diagram=sheet("SPRINT · PROBLEM 4", P04, bar04((0, 1, 2), "…"))
+               , items=[it("k1", "1–9: 9 pages × 1 digit", "bullet"), it("k2", "10–99: 90 pages × 2 digits", "bullet"), it("k3", "100 on: 3 digits each", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="Spend the digit budget", diagram=sheet("SPRINT · PROBLEM 4", P04, [*bar04((1, 0, 2), "136"), mline(520, "189 used through page 99", 1, INK, 34),
+               mline(590, "300 − 189 = 111 → 111 ÷ 3 = 37", 3, ACC, 34), mline(660, "99 + 37 = 136", 4, GOOD, 42)]),
+               items=[it("s1", "90 × 2 = 180"), it("s2", "+ 9 = 189 through page 99"), it("s3", "300 − 189 = 111"), it("s4", "111 ÷ 3 = 37 pages"), it("s5", "99 + 37 = 136", "good"),
+                      it("why", "Check: 100–136 = 37 pages × 3 = 111 ✓", "note")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ 100 + 37 → page 100 is the first of the 37: 99 + 37", "warn"), it("m2", "✗ 99 two-digit pages → 10–99 is 90 pages", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=sheet("YOUR TURN", T04, [*bar04((None, None, 1), "200", 492), mline(520, "492 − 189 = 303 → 303 ÷ 3 = 101", 1, ACC, 34),
+               mline(600, "99 + 101 = 200", 2, GOOD, 42)]),
+               items=[it("try", "492 digits → how many pages?", "bullet"), it("ans1", "492 − 189 = 303 · ÷ 3 = 101"), it("ans2", "99 + 101 = 200 pages", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "1-, 2-, 3-digit cases · subtract · divide · add to 99", "good")])])
+
+video(id="mcs-04", slug="how-many-pages-count-the-digits", short=True, pair="mcx-04", title="How Many Pages?", tool="Break into cases",
+  topic="how many pages a book has if numbering them uses 300 digits",
+  blurb="Pages 1–9: 9 digits. Pages 10–99: 90 × 2 = 180 digits. Total 189.\n300 − 189 = 111 digits left, 111 ÷ 3 = 37 three-digit pages. 99 + 37 = 136 pages.\n\n",
+  tags=["counting", "digits", "page numbers", "casework"],
+  lines=[("hook", "Numbering a book's pages uses exactly three hundred digits. How many pages does the book have?"),
+         ("plan", "Plan: break into cases by digits."),
+         ("s1", "Pages one to nine use nine digits."),
+         ("s2", "Pages ten to ninety nine use one hundred eighty more. That's one hundred eighty nine so far."),
+         ("s3", "So one hundred eleven digits are left, for three digit pages."),
+         ("s4", "So, one hundred eleven divided by three is thirty seven pages, starting at page one hundred."),
+         ("pause", "Pause now! How many pages?"),
+         ("answer", "It's one hundred thirty six! Ninety nine plus thirty seven."),
+         ("cta", CTA_S)],
+  scenes=[dict(from_="hook", section="CAN YOU SOLVE IT?", diagram=sheetS("SPRINT · PROBLEM 4", P04, [mline(260, "page 7 → 1 digit", None, MUTED, 34), mline(330, "page 70 → 2 digits", None, MUTED, 34),
+               mline(400, "page 100 → 3 digits", None, MUTED, 34), lab(450, 560, "pages = ?", 80, BAD)]),
+               items=[it("hook", "300 digits → how many pages?", "bullet"), it("plan", "Break into cases", "good")]),
+          dict(from_="s1", section="BREAK INTO CASES", diagram=sheetS("SPRINT · PROBLEM 4", P04, [*bar04((0, 1, "x")), mline(520, "9 + 180 = 189", 1, INK, 38)]),
+               items=[it("s1", "1–9: 9 digits"), it("s2", "10–99: 180 → 189 so far")]),
+          dict(from_="s3", section="BREAK INTO CASES", pause=True, diagram=sheetS("SPRINT · PROBLEM 4", P04, [*bar04((None, None, 0)), mline(520, "300 − 189 = 111", 0, INK, 38),
+               mline(600, "111 ÷ 3 = 37 pages", 1, ACC, 38), mline(680, "99 + 37 = 136", 3, GOOD, 42)]),
+               items=[it("s3", "111 digits left"), it("s4", "111 ÷ 3 = 37 pages from page 100"), it("pause", "Pause: how many pages?", "bullet"), it("answer", "136!", "answer")])])
+
+# ---------- 05  the percent trap ----------
+check(Fr(25, 125), Fr(1, 5)); check(Fr(125, 100) * Fr(80, 100), 1); check(Fr(120, 100) * Fr(80, 100), Fr(96, 100)); check(Fr(125) * Fr(75, 100), Fr(9375, 100))
+P05 = ["A price increases by 25%. By what percent must", "the new price decrease to return to the original?"]
+T05 = ["A price rises 20%, then falls 20%. The final price", "is what percent of the original price?"]
+def bars05(vals, shows, y0=720, sc=3.2, labels=None):
+    """Vertical price bars standing on y0."""
+    out = []
+    for i, (v, sh) in enumerate(zip(vals, shows)):
+        if sh == "x": continue
+        x = 90 + i * 260
+        out += [rect(x, y0 - v * sc, 150, v * sc, None, [BLUE, ACC, GOOD][i % 3], stroke=False, r=10, show=sh), lab(x + 75, y0 - v * sc - 30, f"${v:g}", 32, INK, show=sh)]
+        if labels: out.append(lab(x + 75, y0 + 30, labels[i], 24, MUTED, show=sh))
+    return out
+
+video(id="mcx-05", slug="the-percent-trap", title="The Percent Trap: Up 25%, Down How Much?", short_id="mcs-05", tool="Pick 100",
+  topic="percent increase and decrease, and why a percent change must be measured from the value just before it",
+  tags=["percent", "percent change", "percent increase", "percent decrease", "word problems", "ratios"],
+  lines=[("hook", "A price goes up twenty five percent. To get back to the original price, it must go down by what percent?"),
+         ("hook_2", "Most people say twenty five percent. Let's see why that's a trap."),
+         ("q", "A price is increased by twenty five percent. By what percent must the new price decrease to return to the original price?"),
+         ("strat", "Our tool is pick one hundred. Choose an easy starting price, and every percent becomes a plain number."),
+         ("k1", "Now, key idea one. A percent change is always measured from the value just before that change."),
+         ("k2", "Now, key idea two. Going up twenty five percent means multiplying by one and one fourth."),
+         ("k3", "Now, key idea three. Starting at one hundred dollars makes every percent easy to read."),
+         ("s1", "Now, step one. Start at one hundred dollars. Up twenty five percent adds twenty five, for one hundred twenty five."),
+         ("s2", "Now, step two. To get back to one hundred, the price must drop twenty five dollars."),
+         ("s3", "Now, step three. But that drop is measured from one hundred twenty five, the new price."),
+         ("s4", "And twenty five out of one hundred twenty five is one fifth."),
+         ("s5", "And one fifth is twenty percent. So the price must fall twenty percent, not twenty five."),
+         ("why", "Why the difference? The same twenty five dollars is a smaller share of a bigger price."),
+         ("m1", "A common mistake: undoing a percent with the same percent. Up twenty five, then down twenty five, lands below the start."),
+         ("m2", "Another trap: using the original price as the base for the second change. Each change uses the price just before it."),
+         ("try", "Now, your turn. A price goes up twenty percent, then down twenty percent. What percent of the original is the final price?"),
+         ("pause", PAUSE),
+         ("ans1", "Start at one hundred. Up twenty percent gives one hundred twenty. Down twenty percent of that removes twenty four."),
+         ("ans2", "That leaves ninety six. The final price is ninety six percent of the original, a four percent loss."),
+         ("recap", "Now, to recap. Pick one hundred, apply each change to the current price, and measure the drop from the new value."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", diagram=sheet("SPRINT · PROBLEM 5", P05, [lab(450, 330, "+25%  then  −?%", 64, INK), lab(450, 500, "25%?", 90, BAD), lab(450, 590, "(most people's guess)", 28, MUTED)]),
+               items=[it("hook", "Up 25% · down what percent to get back?", "bullet"), it("hook_2", "Most people say 25%…", "note"), it("strat", "Tool: pick 100", "good")]),
+          dict(from_="k1", section="KEY IDEA", head="Measure from the value before", diagram=sheet("SPRINT · PROBLEM 5", P05, [mline(260, "percent change", 0, INK, 38), mline(330, "= change ÷ value before", 0, ACC, 38),
+               mline(430, "+25%  =  × 1¼", 1, INK, 40), mline(530, "start at $100", 2, GOOD, 40)]),
+               items=[it("k1", "Change ÷ value before the change", "bullet"), it("k2", "+25% = × 1¼", "bullet"), it("k3", "Start at $100", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="Pick 100", diagram=sheet("SPRINT · PROBLEM 5", P05, [*bars05([100, 125, 100], [0, 0, 1], labels=["start", "+25%", "back"]),
+               lab(700, 240, "−25 out of 125", 32, BAD, show=2), lab(700, 290, "= 1/5 = 20%", 36, GOOD, show=4)]),
+               items=[it("s1", "$100 → $125"), it("s2", "Drop $25 to get back"), it("s3", "Measured from $125"), it("s4", "25 ÷ 125 = 1/5"), it("s5", "= 20%, not 25%", "good"),
+                      it("why", "Same $25 is a smaller share of a bigger price", "note")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ Undo +25% with −25% → $125 → $93.75", "warn"), it("m2", "✗ Base the 2nd change on the original → use the price just before", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=sheet("YOUR TURN", T05, bars05([100, 120, 96], [None, 1, 2], labels=["start", "+20%", "−20%"])),
+               items=[it("try", "+20%, then −20% → what percent of the start?", "bullet"), it("ans1", "$100 → $120 → minus $24"), it("ans2", "96% (a 4% loss)", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "Pick 100 · apply each change to the current price · measure from the new value", "good")])])
+
+video(id="mcs-05", slug="the-percent-trap", short=True, pair="mcx-05", title="The Percent Trap", tool="Pick 100",
+  topic="the percent decrease that undoes a 25% increase",
+  blurb="Start at $100. Up 25% → $125. To get back you drop $25, measured from $125.\n25 ÷ 125 = 1/5 = 20%, not 25%.\n\n",
+  tags=["percent", "percent change", "percent decrease"],
+  lines=[("hook", "A price goes up twenty five percent. By what percent must it drop to get back to the start?"),
+         ("plan", "Plan: pick one hundred."),
+         ("s1", "Start at one hundred dollars."),
+         ("s2", "Up twenty five percent makes one hundred twenty five."),
+         ("s3", "To get back, it must drop twenty five dollars."),
+         ("s4", "But the drop is measured from one hundred twenty five."),
+         ("pause", "Pause now! What percent is the drop?"),
+         ("answer", "So, twenty five out of one hundred twenty five is one fifth. Twenty percent, not twenty five!"),
+         ("cta", CTA_S)],
+  scenes=[dict(from_="hook", section="CAN YOU SOLVE IT?", diagram=sheetS("SPRINT · PROBLEM 5", P05, [lab(450, 330, "+25%  then  −?%", 64, INK), lab(450, 500, "?", 110, BAD)]),
+               items=[it("hook", "Up 25% · down what percent to get back?", "bullet"), it("plan", "Pick 100", "good")]),
+          dict(from_="s1", section="PICK 100", diagram=sheetS("SPRINT · PROBLEM 5", P05, bars05([100, 125], [0, 1], labels=["start", "+25%"])),
+               items=[it("s1", "Start: $100"), it("s2", "+25% → $125")]),
+          dict(from_="s3", section="PICK 100", pause=True, diagram=sheetS("SPRINT · PROBLEM 5", P05, [*bars05([100, 125, 100], [None, None, 0], labels=["start", "+25%", "back"]),
+               lab(700, 240, "−25 out of 125", 32, BAD, show=1), lab(700, 290, "= 1/5 = 20%", 36, GOOD, show=3)]),
+               items=[it("s3", "Drop $25 to get back"), it("s4", "Measured from $125"), it("pause", "Pause: what percent?", "bullet"), it("answer", "20%, not 25%!", "answer")])])
+
+# =====================================================================
+# Batch 2 · Counting and probability (06-10)
+# =====================================================================
+
+# ---------- 06  climbing digits ----------
+def digs(n): return [int(c) for c in str(n)]
+check(sum(1 for n in range(100, 1000) if digs(n)[0] < digs(n)[1] < digs(n)[2]), 84)
+check(sum(1 for n in range(100, 1000) if digs(n)[0] > digs(n)[1] > digs(n)[2]), 120)
+check((9 * 8 * 7, 504 // 6, 10 * 9 * 8 // 6), (504, 84, 120))
+P06 = ["How many three-digit numbers have strictly", "increasing digits, like 147?"]
+T06 = ["How many three-digit numbers have strictly", "decreasing digits, like 730?"]
+def digits06(y=250, pick=(), pick_show=None, zero_bad=None, show=None):
+    """Chips for the digits 0-9; pick = digits ringed at pick_show; zero_bad = show index that strikes out 0."""
+    out = []
+    for d in range(10):
+        x = 45 + d * 90
+        out.append(circ(x, y, 36, "#ffffff", str(d), stroke=ACC, lw=4, size=34, show=show))
+        if d in pick: out.append(circ(x, y, 36, "#fff4cc", str(d), stroke=GOOD, lw=7, size=34, show=pick_show))
+    if zero_bad is not None: out += [circ(45, y, 36, "#e4e0ea", "0", stroke=GREY, lw=4, size=34, show=zero_bad), lab(45, y + 66, "✗", 34, BAD, show=zero_bad)]
+    return out
+HOOK06 = [lab(450, 290, "147  ✓  climbs", 52, GOOD), lab(450, 380, "174  ✗", 52, BAD), lab(450, 560, "how many?", 70, BAD)]
+
+video(id="mcx-06", slug="climbing-digits-strictly-increasing", title="Climbing Digits: Strictly Increasing Numbers", short_id="mcs-06", tool="Choose, then order",
+  topic="counting numbers with strictly increasing digits by choosing the digits (combinations), since each choice has exactly one increasing order",
+  tags=["counting", "combinations", "combinatorics", "digits", "choose", "increasing digits"],
+  lines=[("hook", "Some numbers climb, like one four seven. Each digit is bigger than the one before. How many three digit numbers climb like that?"),
+         ("hook_2", "Listing them all would take a while. With the right tool, you never write a single list."),
+         ("q", "How many three digit numbers have strictly increasing digits? For example, one four seven."),
+         ("strat", "Our tool is choose, then order. First choose which digits to use. Then count how many ways they can be ordered."),
+         ("k1", "Now, key idea one. Zero can't be used. In a climbing number it would have to come first, and a number can't start with zero."),
+         ("k2", "Now, key idea two. Any three different digits can be put in increasing order in exactly one way."),
+         ("k3", "Now, key idea three. So counting the numbers is the same as counting the ways to choose three digits."),
+         ("s1", "Now, step one. We choose three digits from one through nine. That's nine digits to choose from."),
+         ("s2", "If order mattered, there would be nine times eight times seven choices. That's five hundred four."),
+         ("s3", "But each group of three gets counted six times, once for every order."),
+         ("s4", "Now, step two. Divide by six. Five hundred and four, divided by six, is eighty four."),
+         ("s5", "So there are eighty four three digit numbers with strictly increasing digits."),
+         ("why", "Check a small case. From one, two, three, four, choose three. That's four groups, and four climbing numbers. It matches."),
+         ("m1", "A common mistake: stopping at nine times eight times seven. That counts every order, but only one order climbs."),
+         ("m2", "Another trap: including zero. A number like zero one two isn't a three digit number."),
+         ("try", "Now, your turn. How many three digit numbers have strictly decreasing digits, like seven three zero?"),
+         ("pause", PAUSE),
+         ("ans1", "Now, zero is allowed this time, because it can only go last. So choose three digits from all ten."),
+         ("ans2", "So, ten times nine times eight, divided by six, is one hundred twenty."),
+         ("recap", "Now, to recap. When only one order works, just choose the digits. Count ordered choices, then divide by the number of orders."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", diagram=sheet("SPRINT · PROBLEM 6", P06, HOOK06),
+               items=[it("hook", "Digits that climb, like 147: how many 3-digit numbers?", "bullet"), it("q", "Strictly increasing digits", "note"), it("strat", "Tool: choose, then order", "good")]),
+          dict(from_="k1", section="KEY IDEA", head="One order per choice", diagram=sheet("SPRINT · PROBLEM 6", P06, [*digits06(260, (1, 4, 7), 1, 0),
+               lab(450, 440, "{1, 4, 7}  →  147 only", 44, ACC, show=1), lab(450, 570, "count numbers = count choices", 36, GOOD, show=2)]),
+               items=[it("k1", "No 0: it would have to lead", "bullet"), it("k2", "3 different digits → exactly 1 increasing order", "bullet"), it("k3", "Count the numbers = count the choices", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="Choose 3 of the digits 1–9", diagram=sheet("SPRINT · PROBLEM 6", P06, [*digits06(250, (), None, 0),
+               mline(400, "9 × 8 × 7 = 504 ordered", 1, INK, 38), mline(480, "each group counted 6 times", 2, MUTED, 34), mline(570, "504 ÷ 6 = 84", 3, ACC, 44), mline(660, "84 numbers", 4, GOOD, 44)]),
+               items=[it("s1", "Choose 3 of the digits 1–9"), it("s2", "9 × 8 × 7 = 504 if order mattered"), it("s3", "Each group counted 6 times"), it("s4", "504 ÷ 6 = 84"),
+                      it("s5", "84 numbers", "good"), it("why", "Check: from {1, 2, 3, 4} → 4 groups, 4 numbers ✓", "note")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ 9 × 8 × 7 = 504 → counts every order; only 1 climbs", "warn"), it("m2", "✗ Using 0 → 012 isn't a 3-digit number", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=sheet("YOUR TURN", T06, [*digits06(250, (7, 3, 0), 1),
+               mline(420, "0 can go last → choose from 10", 1, ACC, 36), mline(530, "10 × 9 × 8 ÷ 6 = 120", 2, GOOD, 44)]),
+               items=[it("try", "Strictly decreasing digits, like 730?", "bullet"), it("ans1", "0 allowed (only last) → choose 3 of 10"), it("ans2", "10 × 9 × 8 ÷ 6 = 120", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "One order works → just choose · ordered count ÷ number of orders", "good")])])
+
+video(id="mcs-06", slug="climbing-digits-strictly-increasing", short=True, pair="mcx-06", title="Climbing Digits", tool="Choose, then order",
+  topic="how many 3-digit numbers have strictly increasing digits",
+  blurb="0 can't be used (it would have to lead). Any 3 of the digits 1–9 go in increasing order exactly one way.\nSo count choices: 9 × 8 × 7 ÷ 6 = 84.\n\n",
+  tags=["counting", "combinations", "digits"],
+  lines=[("hook", "Here's a puzzle. How many three digit numbers have strictly increasing digits, like one four seven?"),
+         ("plan", "Plan: choose the digits, then order them."),
+         ("s1", "Zero can't be used, because it would have to come first."),
+         ("s2", "So choose three digits from one through nine."),
+         ("s3", "Each group of three climbs in exactly one order."),
+         ("s4", "So count the groups. Nine times eight times seven, divided by six."),
+         ("pause", "Pause now! How many numbers?"),
+         ("answer", "It's eighty four! Five hundred four divided by six."),
+         ("cta", CTA_S)],
+  scenes=[dict(from_="hook", section="CAN YOU SOLVE IT?", diagram=sheetS("SPRINT · PROBLEM 6", P06, HOOK06),
+               items=[it("hook", "Strictly increasing digits, like 147: how many?", "bullet"), it("plan", "Choose, then order", "good")]),
+          dict(from_="s1", section="CHOOSE, THEN ORDER", diagram=sheetS("SPRINT · PROBLEM 6", P06, [*digits06(260, (1, 4, 7), 2, 0), lab(450, 440, "{1, 4, 7}  →  147 only", 44, ACC, show=2)]),
+               items=[it("s1", "No 0: it would lead"), it("s2", "Choose 3 of 1–9"), it("s3", "Each group: 1 climbing order")]),
+          dict(from_="s4", section="CHOOSE, THEN ORDER", pause=True, diagram=sheetS("SPRINT · PROBLEM 6", P06, [*digits06(260, (), None, None), mline(420, "9 × 8 × 7 = 504", 0, INK, 42),
+               mline(510, "÷ 6 orders each", 0, MUTED, 36), mline(610, "504 ÷ 6 = 84", 2, GOOD, 46)]),
+               items=[it("s4", "9 × 8 × 7, then ÷ 6"), it("pause", "Pause: how many?", "bullet"), it("answer", "84!", "answer")])])
+
+# ---------- 07  at least one 7 ----------
+check(sum(1 for n in range(1000, 10000) if "7" in str(n)), 3168); check(sum(1 for n in range(100, 1000) if "5" in str(n)), 252)
+check((8 * 9 ** 3, 9000 - 5832, 8 * 9 * 9, 900 - 648), (5832, 3168, 648, 252))
+P07 = ["How many four-digit numbers have at least", "one digit equal to 7?"]
+T07 = ["How many three-digit numbers have at least", "one digit equal to 5?"]
+def slots07(vals, notes, show=None, y=330, x0=95, gap=190):
+    out = []
+    for i, (v, n) in enumerate(zip(vals, notes)):
+        x = x0 + i * gap
+        out += [box(x - 70, y - 60, 140, 120, str(v), 56, show=show), lab(x, y + 95, n, 22, MUTED, show=show)]
+        if i < len(vals) - 1: out.append(lab(x + gap / 2, y, "×", 44, MUTED, show=show))
+    return out
+HOOK07 = [mline(270, "1007 · 7777 · 3170 · 9873 …", None, MUTED, 34), mline(350, "one 7? two? three? which spot?", None, MUTED, 32), lab(450, 560, "how many?", 70, BAD)]
+
+video(id="mcx-07", slug="at-least-one-7-count-the-opposite", title="At Least One 7: Count the Opposite", short_id="mcs-07", tool="Count the opposite",
+  topic="counting 'at least one' by counting the complement (numbers with none) and subtracting from the total",
+  tags=["counting", "complementary counting", "combinatorics", "digits", "at least one", "multiplication principle"],
+  lines=[("hook", "How many four digit numbers have at least one seven in them? Counting them directly is a mess."),
+         ("hook_2", "You'd need one seven, two sevens, three sevens, in every spot. There's a much faster way."),
+         ("q", "How many four digit numbers have at least one digit equal to seven?"),
+         ("strat", "Our tool is count the opposite. Count the numbers with no seven at all, then subtract from the total."),
+         ("k1", "First, key idea one. At least one is the opposite of none. Together they make up every number."),
+         ("k2", "Next, key idea two. There are nine thousand four digit numbers, from one thousand to nine thousand nine hundred ninety nine."),
+         ("k3", "Then, key idea three. Counting numbers with no seven is easy. Just count the choices for each digit."),
+         ("s1", "Okay, step one. The first digit can't be zero or seven. That leaves eight choices."),
+         ("s2", "Each of the other three digits can be anything but seven. That's nine choices each."),
+         ("s3", "Next, step two. Eight times nine times nine times nine is five thousand eight hundred thirty two numbers with no seven."),
+         ("s4", "Then, step three. Subtract from the total. Nine thousand minus five thousand eight hundred thirty two."),
+         ("s5", "That's three thousand one hundred sixty eight numbers with at least one seven."),
+         ("why", "Why subtract? Every four digit number either has a seven or doesn't. So the two counts add up to nine thousand."),
+         ("m1", "A common mistake: giving the first digit nine choices. It can't be zero or seven, so only eight digits are left."),
+         ("m2", "Another trap: counting one seven in each spot and adding. Numbers with two sevens get counted twice."),
+         ("try", "Now, your turn. How many three digit numbers have at least one digit equal to five?"),
+         ("pause", PAUSE),
+         ("ans1", "Okay, there are nine hundred three digit numbers. With no five, it's eight times nine times nine, six hundred forty eight."),
+         ("ans2", "So, nine hundred minus six hundred forty eight is two hundred fifty two."),
+         ("recap", "Let's recap. For at least one, count the opposite. Count the numbers with none, then subtract from the total."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", diagram=sheet("SPRINT · PROBLEM 7", P07, HOOK07),
+               items=[it("hook", "4-digit numbers with at least one 7?", "bullet"), it("hook_2", "Direct counting is a mess", "note"), it("strat", "Tool: count the opposite", "good")]),
+          dict(from_="k1", section="KEY IDEA", head="At least one = all − none", diagram=sheet("SPRINT · PROBLEM 7", P07, [rect(60, 230, 780, 130, None, SOFT, stroke=False, r=16, show=0),
+               lab(450, 295, "all 4-digit numbers: 9000", 38, INK, show=1), rect(60, 400, 500, 110, "no 7", "#e4e0ea", 36, INK, stroke=False, r=16, show=0),
+               rect(580, 400, 260, 110, "at least one 7", "#cdeedb", 28, GOOD, stroke=False, r=16, show=0), mline(600, "count the easy side: no 7", 2, ACC, 36)]),
+               items=[it("k1", "At least one ↔ none", "bullet"), it("k2", "1000–9999: 9000 numbers", "bullet"), it("k3", "No 7: count choices per digit", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="Count the numbers with no 7", diagram=sheet("SPRINT · PROBLEM 7", P07, [*slots07([8, 9, 9, 9], ["not 0, not 7", "not 7", "not 7", "not 7"], 0),
+               mline(530, "8 × 9 × 9 × 9 = 5832", 2, INK, 40), mline(610, "9000 − 5832", 3, ACC, 40), mline(690, "= 3168", 4, GOOD, 44)]),
+               items=[it("s1", "1st digit: 8 choices (not 0, not 7)"), it("s2", "Others: 9 choices each"), it("s3", "8 × 9 × 9 × 9 = 5832 with no 7"), it("s4", "9000 − 5832"),
+                      it("s5", "3168 with at least one 7", "good"), it("why", "Every number has a 7 or doesn't → the two counts total 9000", "note")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ 9 choices for the 1st digit → not 0 and not 7: 8", "warn"), it("m2", "✗ Add one 7 per spot → double counts 7s", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=sheet("YOUR TURN", T07, [*slots07([8, 9, 9], ["not 0, not 5", "not 5", "not 5"], 1, 330, 190, 260),
+               mline(540, "900 − 8 × 9 × 9 = 900 − 648", 1, ACC, 36), mline(630, "= 252", 2, GOOD, 46)]),
+               items=[it("try", "3-digit numbers with at least one 5?", "bullet"), it("ans1", "900 total · 8 × 9 × 9 = 648 with no 5"), it("ans2", "900 − 648 = 252", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "At least one → count none · subtract from the total", "good")])])
+
+video(id="mcs-07", slug="at-least-one-7-count-the-opposite", short=True, pair="mcx-07", title="At Least One 7", tool="Count the opposite",
+  topic="how many 4-digit numbers have at least one digit 7",
+  blurb="All 4-digit numbers: 9000. With no 7: 8 × 9 × 9 × 9 = 5832 (the first digit can't be 0 or 7).\n9000 − 5832 = 3168.\n\n",
+  tags=["counting", "complementary counting", "digits"],
+  lines=[("hook", "How many four digit numbers have at least one digit equal to seven?"),
+         ("plan", "Plan: count the opposite."),
+         ("s1", "There are nine thousand four digit numbers in all."),
+         ("s2", "So count the numbers with no seven at all, digit by digit."),
+         ("s3", "Careful. The first digit can't be zero."),
+         ("pause", "Pause now! How many have a seven?"),
+         ("answer", "It's three thousand one hundred sixty eight! With no seven, it's eight times nine cubed, five thousand eight hundred thirty two."),
+         ("cta", CTA_S2)],
+  scenes=[dict(from_="hook", section="CAN YOU SOLVE IT?", diagram=sheetS("SPRINT · PROBLEM 7", P07, HOOK07),
+               items=[it("hook", "4-digit numbers with at least one 7?", "bullet"), it("plan", "Count the opposite", "good")]),
+          dict(from_="s1", section="COUNT THE OPPOSITE", pause=True, diagram=sheetS("SPRINT · PROBLEM 7", P07, [mline(240, "all: 9000", 0, INK, 42),
+               *slots07(["?", "?", "?", "?"], ["not 0, not 7", "not 7", "not 7", "not 7"], 1, 400), mline(560, "no 7s = ?", 1, BAD, 42),
+               mline(650, "8 × 9 × 9 × 9 = 5832", 4, INK, 38), mline(730, "9000 − 5832 = 3168", 4, GOOD, 42)]),
+               items=[it("s1", "All 4-digit numbers: 9000"), it("s2", "Count the numbers with no 7"), it("s3", "1st digit: not 0"), it("pause", "Pause: how many have a 7?", "bullet"),
+                      it("answer", "3168!", "answer")])])
+
+# ---------- 08  grid paths with a puddle ----------
+def npaths(n, bad=()):
+    t = [[0] * (n + 1) for _ in range(n + 1)]
+    for i in range(n + 1):
+        for j in range(n + 1):
+            t[i][j] = 0 if (i, j) in bad else (1 if i == j == 0 else (t[i - 1][j] if i else 0) + (t[i][j - 1] if j else 0))
+    return t
+check(npaths(4)[4][4], 70); check(npaths(4, {(2, 2)})[4][4], 34); check(npaths(2)[2][2] ** 2, 36)
+check(npaths(3)[3][3], 20); check(npaths(3, {(1, 1)})[3][3], 8); check(npaths(1)[1][1] * npaths(2)[2][2], 12)
+check(math.comb(8, 4), 70)
+P08 = ["Moving only right or up on a 4 × 4 grid of blocks,", "how many corner-to-corner paths avoid", "the center point?"]
+T08 = ["Same rules on a 3 × 3 grid: how many paths avoid", "the point 1 right and 1 up from the start?"]
+def grid08(n=4, cell=110, x0=60, top=250, bad=(2, 2), counts=None, path=None, path_show=None, show=None):
+    """Lattice (0..n)²; screen y grows down. counts = show index for the add-the-corners numbers."""
+    X = lambda i: x0 + i * cell; Y = lambda j: top + (n - j) * cell
+    out = []
+    for k in range(n + 1):
+        out += [curve((X(0), Y(k)), (X(n), Y(k)), color=GREY, w=4, show=show), curve((X(k), Y(0)), (X(k), Y(n)), color=GREY, w=4, show=show)]
+    if path: out.append(curve(*[(X(i), Y(j)) for i, j in path], color=ACC, w=9, show=path_show))
+    out += [circ(X(0), Y(0), 14, INK, show=show), lab(X(0) - 28, Y(0) + 34, "A", 30, INK, show=show), circ(X(n), Y(n), 14, INK, show=show), lab(X(n) + 28, Y(n) - 30, "B", 30, INK, show=show)]
+    if bad: out.append(circ(X(bad[0]), Y(bad[1]), 26, BLUE, show=show))
+    if counts is not None:
+        t = npaths(n, {bad} if bad else set())
+        for i in range(n + 1):
+            for j in range(n + 1):
+                if (i, j) == (0, 0): continue
+                out.append(circ(X(i), Y(j), 24, "#ffffff" if (i, j) != bad else "#dbe7fb", str(t[i][j]), stroke=GOOD if (i, j) == (n, n) else MUTED, lw=3, size=22, show=counts))
+    return out
+PATH08 = [(0, 0), (1, 0), (2, 0), (2, 1), (2, 2), (3, 2), (3, 3), (4, 3), (4, 4)]
+HOOK08 = [*grid08(path=PATH08, path_show=None), lab(720, 470, "puddle", 30, BLUE), arrow((640, 470), (310, 470), BLUE), lab(720, 620, "paths = ?", 46, BAD)]
+
+video(id="mcx-08", slug="grid-paths-with-a-puddle", title="Grid Paths with a Puddle", short_id="mcs-08", tool="Count the opposite, then multiply",
+  topic="counting lattice paths with combinations, and subtracting the paths through a blocked point (multiply ways in by ways out)",
+  tags=["counting", "lattice paths", "grid paths", "combinations", "complementary counting", "combinatorics"],
+  lines=[("hook", "You walk from one corner of a city grid to the opposite corner, only moving right or up. But there's a puddle in the middle."),
+         ("hook_2", "How many paths avoid the puddle? Drawing them all would be a nightmare."),
+         ("q", "On a four by four grid of blocks, how many shortest paths from corner to corner avoid the center point?"),
+         ("strat", "Our tool is count the opposite, then multiply. Count all paths, then subtract the paths that hit the puddle."),
+         ("k1", "First, key idea one. Every shortest path uses four rights and four ups, in some order. That's eight moves."),
+         ("k2", "Next, key idea two. So a path is just a choice of which four of the eight moves go right."),
+         ("k3", "Then, key idea three. To pass through a point, multiply the ways to reach it by the ways to leave it."),
+         ("s1", "Okay, step one. Choose four of eight moves. Eight times seven times six times five, divided by twenty four, is seventy."),
+         ("s2", "Next, step two. To reach the center, you need two rights and two ups. That's six ways."),
+         ("s3", "And from the center to the corner, there are six more ways. So six times six is thirty six paths through the puddle."),
+         ("s4", "Then, step three. Seventy minus thirty six is thirty four paths that stay dry."),
+         ("why", "Check it another way. Write the number of paths at each point, adding from below and left, with zero at the puddle."),
+         ("s5", "The top corner gets thirty four. Both methods agree."),
+         ("m1", "A common mistake: adding the two halves instead of multiplying. Each first half pairs with every second half."),
+         ("m2", "Another trap: subtracting just one path through the puddle. Every path through it must go, all thirty six."),
+         ("try", "Now, your turn. On a three by three grid, how many paths avoid the point one block right and one block up from the start?"),
+         ("pause", PAUSE),
+         ("ans1", "Okay, all paths choose three of six moves, twenty ways. Through that point, two ways in, times six ways out, is twelve."),
+         ("ans2", "So, twenty minus twelve leaves eight paths."),
+         ("recap", "Let's recap. Count all paths by choosing moves. Multiply in and out to count paths through the bad point, then subtract."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", diagram=sheet("SPRINT · PROBLEM 8", P08, HOOK08),
+               items=[it("hook", "Corner to corner, only right or up · avoid the puddle", "bullet"), it("q", "4 × 4 blocks · avoid the center point", "note"),
+                      it("strat", "Tool: count the opposite, then multiply", "good")]),
+          dict(from_="k1", section="KEY IDEA", head="A path is a choice of moves", diagram=sheet("SPRINT · PROBLEM 8", P08, [*grid08(path=PATH08, path_show=0, bad=None),
+               mline(260, "R R U U R U R U", 0, ACC, 30, 560), mline(340, "4 R + 4 U = 8 moves", 1, INK, 30, 560), mline(420, "choose the 4 R's", 1, GOOD, 30, 560),
+               mline(540, "through a point:", 2, MUTED, 28, 560), mline(600, "ways in × ways out", 2, ACC, 30, 560)]),
+               items=[it("k1", "4 rights + 4 ups = 8 moves", "bullet"), it("k2", "Path = which 4 moves go right", "bullet"), it("k3", "Through a point: ways in × ways out", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="All paths − wet paths", diagram=sheet("SPRINT · PROBLEM 8", P08, [*grid08(), mline(260, "all: 70", 0, INK, 36, 560),
+               mline(350, "A → puddle: 6", 1, MUTED, 30, 560), mline(420, "puddle → B: 6", 2, MUTED, 30, 560), mline(500, "wet: 6 × 6 = 36", 2, BAD, 32, 560), mline(600, "70 − 36 = 34", 3, GOOD, 40, 560)]),
+               items=[it("s1", "8 × 7 × 6 × 5 ÷ 24 = 70 paths"), it("s2", "A → center: 6 ways"), it("s3", "Center → B: 6 · wet = 6 × 6 = 36"), it("s4", "70 − 36 = 34 dry paths", "good")]),
+          dict(from_="why", section="WORKED SOLUTION", head="Check: add the corners", diagram=sheet("SPRINT · PROBLEM 8", P08, [*grid08(counts=0), mline(300, "each point =", 0, MUTED, 30, 560),
+               mline(360, "below + left", 0, ACC, 32, 560), mline(440, "puddle = 0", 0, BLUE, 32, 560), mline(560, "B = 34 ✓", 1, GOOD, 40, 560)]),
+               items=[it("why", "Write paths at each point · add below + left · 0 at the puddle", "bullet"), it("s5", "Top corner: 34 · both methods agree", "good")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ 6 + 6 → each first half pairs with every second half: 6 × 6", "warn"), it("m2", "✗ Subtract 1 wet path → all 36 must go", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=sheet("YOUR TURN", T08, [*grid08(3, 130, 80, 210, (1, 1)), mline(280, "all: 20", 1, INK, 34, 560),
+               mline(370, "wet: 2 × 6 = 12", 1, BAD, 32, 560), mline(480, "20 − 12 = 8", 2, GOOD, 40, 560)]),
+               items=[it("try", "3 × 3 grid · avoid the point (1 right, 1 up)", "bullet"), it("ans1", "All: 20 · through it: 2 × 6 = 12"), it("ans2", "20 − 12 = 8", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "All paths: choose the moves · bad point: in × out · subtract", "good")])])
+
+video(id="mcs-08", slug="grid-paths-with-a-puddle", short=True, pair="mcx-08", title="Grid Paths with a Puddle", tool="Count the opposite, then multiply",
+  topic="corner-to-corner paths on a 4 × 4 grid that avoid the center point",
+  blurb="Every path is 4 rights and 4 ups: choose 4 of 8 moves = 70 paths.\nThrough the center: 6 ways in × 6 ways out = 36. 70 − 36 = 34.\n\n",
+  tags=["counting", "lattice paths", "combinations"],
+  lines=[("hook", "Corner to corner on a four by four grid, moving only right or up. How many paths avoid the puddle in the center?"),
+         ("plan", "Plan: count all paths, then subtract the wet ones."),
+         ("s1", "Every path is four rights and four ups. Choosing four of eight moves gives seventy paths."),
+         ("s2", "So count the wet paths. Each one goes into the center, then back out."),
+         ("pause", "Pause now! How many paths stay dry?"),
+         ("answer", "It's thirty four! Six ways in, times six ways out, is thirty six wet paths."),
+         ("cta", CTA_S3)],
+  scenes=[dict(from_="hook", section="CAN YOU SOLVE IT?", diagram=sheetS("SPRINT · PROBLEM 8", P08, HOOK08),
+               items=[it("hook", "Corner to corner · avoid the puddle", "bullet"), it("plan", "All paths − wet paths", "good")]),
+          dict(from_="s1", section="COUNT THE OPPOSITE", pause=True, diagram=sheetS("SPRINT · PROBLEM 8", P08, [*grid08(), mline(260, "all: 70", 0, INK, 36, 560),
+               mline(360, "wet: ? in × ? out", 1, BAD, 30, 560), mline(440, "6 × 6 = 36", 3, BAD, 34, 560), mline(560, "70 − 36 = 34", 3, GOOD, 40, 560)]),
+               items=[it("s1", "Choose 4 of 8 moves: 70 paths"), it("s2", "Wet paths: in to the center, then out"), it("pause", "Pause: how many stay dry?", "bullet"), it("answer", "34!", "answer")])])
+
+# ---------- 09  two dice, a prime sum ----------
+PR = {2, 3, 5, 7, 11}
+check(Fr(sum(1 for a in range(1, 7) for b in range(1, 7) if a + b in PR), 36), Fr(5, 12))
+check([sum(1 for a in range(1, 7) for b in range(1, 7) if a + b == s) for s in sorted(PR)], [1, 2, 4, 6, 2])
+check(Fr(sum(1 for a in range(1, 7) for b in range(1, 7) if a * b % 2 == 0), 36), Fr(3, 4)); check(1 - Fr(9, 36), Fr(3, 4))
+P09 = ["Two fair six-sided dice are rolled. What is", "the probability that the sum is prime?", "Express your answer as a common fraction."]
+T09 = ["Two fair dice are rolled. What is the", "probability that the product is even?"]
+def table09(op="+", shade=None, show=None, x0=250, y0=270, c=66):
+    """6×6 outcome table; shade = show index that tints the favorable cells (prime sums, or odd products in red)."""
+    out = [lab(x0 - 50, y0 - 30, op, 30, ACC, show=show)]
+    for k in range(6):
+        out += [lab(x0 + k * c + 30, y0 - 30, str(k + 1), 26, MUTED, show=show), lab(x0 - 30, y0 + k * c + 30, str(k + 1), 26, MUTED, show=show)]
+    for a in range(1, 7):
+        for b in range(1, 7):
+            v = a + b if op == "+" else a * b; x, y = x0 + (b - 1) * c, y0 + (a - 1) * c
+            out.append(rect(x, y, 60, 60, str(v), "#ffffff", 24, INK, stroke="#d8cfb8", r=8, show=show))
+            hit = v in PR if op == "+" else v % 2 == 1
+            if hit and shade is not None: out.append(rect(x, y, 60, 60, str(v), "#cdeedb" if op == "+" else "#f6d6d0", 24, GOOD if op == "+" else BAD, stroke=False, r=8, show=shade))
+    return out
+HOOK09 = [lab(450, 320, "roll 1 and 5 → sum 6", 50, INK), lab(450, 430, "prime?", 60, MUTED), lab(450, 590, "P = ?", 70, BAD)]
+
+video(id="mcx-09", slug="two-dice-a-prime-sum", title="Two Dice, a Prime Sum", short_id="mcs-09", tool="Make a 6×6 table",
+  topic="probability with two dice using a 6 × 6 outcome table, counting favorable outcomes over 36",
+  tags=["probability", "dice", "prime numbers", "outcome table", "counting", "common fraction"],
+  lines=[("hook", "Roll two dice and add them. What's the chance the sum is a prime number?"),
+         ("hook_2", "It sounds like a guess. But a simple table turns it into counting."),
+         ("q", "Two fair six sided dice are rolled. What is the probability that the sum is prime? Give a common fraction."),
+         ("strat", "Our tool is make a six by six table. Every roll gets its own cell, and every cell is equally likely."),
+         ("k1", "First, key idea one. Two dice give six times six, or thirty six, equally likely outcomes."),
+         ("k2", "Next, key idea two. The possible sums run from two to twelve. The primes among them are two, three, five, seven, and eleven."),
+         ("k3", "Then, key idea three. Probability is favorable cells over all cells. Then simplify."),
+         ("s1", "Okay, step one. Fill each cell with its sum, and shade the primes."),
+         ("s2", "A sum of two happens once. Three happens twice. Five happens four times."),
+         ("s3", "And seven happens six times, the most of any sum. Eleven happens twice."),
+         ("s4", "Next, step two. Add them up. One plus two plus four plus six plus two is fifteen cells."),
+         ("s5", "Then, step three. Fifteen out of thirty six simplifies to five twelfths."),
+         ("why", "Why a table? It keeps three plus four and four plus three as separate cells, so every cell is equally likely."),
+         ("m1", "A common mistake: counting nine as prime. Nine is three times three, so it's not prime."),
+         ("m2", "Another trap: treating the eleven sums as equally likely. A sum of seven is six times as likely as a sum of two."),
+         ("try", "Now, your turn. Roll two dice and multiply. What's the probability that the product is even?"),
+         ("pause", PAUSE),
+         ("ans1", "Okay, a product is odd only when both dice are odd. That's three times three, or nine cells."),
+         ("ans2", "So, the probability is one minus nine thirty sixths, which is three fourths."),
+         ("recap", "Let's recap. Make the table, shade the favorable cells, count them, and divide by thirty six."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", diagram=sheet("SPRINT · PROBLEM 9", P09, HOOK09),
+               items=[it("hook", "Two dice: P(sum is prime)?", "bullet"), it("hook_2", "A table turns it into counting", "note"), it("strat", "Tool: make a 6×6 table", "good")]),
+          dict(from_="k1", section="KEY IDEA", head="36 equally likely cells", diagram=sheet("SPRINT · PROBLEM 9", P09, [*table09(show=0), mline(720, "primes: 2, 3, 5, 7, 11", 1, ACC, 32, 250)]),
+               items=[it("k1", "6 × 6 = 36 equally likely outcomes", "bullet"), it("k2", "Sums 2–12 · primes: 2, 3, 5, 7, 11", "bullet"), it("k3", "P = favorable ÷ 36, then simplify", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="Shade the prime sums", diagram=sheet("SPRINT · PROBLEM 9", P09, [*table09(shade=0), mline(720, "1 + 2 + 4 + 6 + 2 = 15 → 15/36 = 5/12", 3, GOOD, 30, 160)]),
+               items=[it("s1", "Fill in sums · shade the primes"), it("s2", "2: 1 · 3: 2 · 5: 4"), it("s3", "7: 6 · 11: 2"), it("s4", "1 + 2 + 4 + 6 + 2 = 15"), it("s5", "15/36 = 5/12", "good"),
+                      it("why", "3 + 4 and 4 + 3 are different cells → all 36 equally likely", "note")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ 9 is prime → 9 = 3 × 3", "warn"), it("m2", "✗ 11 equally likely sums → 7 is 6× as likely as 2", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=sheet("YOUR TURN", T09, [*table09("×", shade=1), mline(720, "odd: 3 × 3 = 9 → P(even) = 1 − 9/36 = 3/4", 2, GOOD, 28, 130)]),
+               items=[it("try", "Two dice: P(product is even)?", "bullet"), it("ans1", "Odd only if both odd: 3 × 3 = 9 cells"), it("ans2", "1 − 9/36 = 3/4", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "Make the table · shade · count · ÷ 36 · simplify", "good")])])
+
+video(id="mcs-09", slug="two-dice-a-prime-sum", short=True, pair="mcx-09", title="Two Dice, a Prime Sum", tool="Make a 6×6 table",
+  topic="the probability that the sum of two dice is prime",
+  blurb="36 equally likely rolls. Prime sums: 2, 3, 5, 7, 11, which happen 1 + 2 + 4 + 6 + 2 = 15 ways.\n15/36 = 5/12. (9 is not prime!)\n\n",
+  tags=["probability", "dice", "prime numbers"],
+  lines=[("hook", "Roll two dice and add. What's the probability the sum is prime?"),
+         ("plan", "Plan: make a six by six table."),
+         ("s1", "There are thirty six equally likely rolls."),
+         ("s2", "The prime sums are two, three, five, seven, and eleven."),
+         ("s3", "So count the cells with a prime sum."),
+         ("pause", "Pause now! What's the probability?"),
+         ("answer", "It's five twelfths! Fifteen of the thirty six cells have a prime sum."),
+         ("cta", CTA_S)],
+  scenes=[dict(from_="hook", section="CAN YOU SOLVE IT?", diagram=sheetS("SPRINT · PROBLEM 9", P09, HOOK09),
+               items=[it("hook", "Two dice: P(sum is prime)?", "bullet"), it("plan", "Make a 6×6 table", "good")]),
+          dict(from_="s1", section="MAKE A 6×6 TABLE", pause=True, diagram=sheetS("SPRINT · PROBLEM 9", P09, [*table09(shade=4, show=0), mline(720, "15/36 = 5/12", 4, GOOD, 40, 330)]),
+               items=[it("s1", "36 equally likely rolls"), it("s2", "Primes: 2, 3, 5, 7, 11"), it("s3", "Count the prime cells"), it("pause", "Pause: the probability?", "bullet"), it("answer", "5/12!", "answer")])])
+
+# ---------- 10  matching socks ----------
+def p_same(r, b):
+    socks = "R" * r + "B" * b; pairs = [(i, j) for i in range(len(socks)) for j in range(i + 1, len(socks))]
+    return Fr(sum(1 for i, j in pairs if socks[i] == socks[j]), len(pairs))
+check(p_same(4, 6), Fr(7, 15)); check(p_same(3, 5), Fr(13, 28))
+check((math.comb(4, 2), math.comb(6, 2), math.comb(10, 2), math.comb(3, 2), math.comb(5, 2), math.comb(8, 2)), (6, 15, 45, 3, 10, 28))
+check(Fr(4, 10) * Fr(3, 9) + Fr(6, 10) * Fr(5, 9), Fr(7, 15)); check(Fr(4, 10) * Fr(3, 9), Fr(2, 15)); check(Fr(6, 10) * Fr(5, 9), Fr(1, 3))
+P10 = ["A drawer holds 4 red and 6 blue socks. Two are", "drawn at random. What is the probability", "they match? Express as a common fraction."]
+T10 = ["A drawer holds 3 red and 5 blue socks. Two are", "drawn. What is the probability they match?"]
+def socks10(r=4, b=6, y=270, show=None):
+    gap = 80 if r + b <= 10 else 70; x0 = 450 - (r + b - 1) * gap / 2
+    return [circ(x0 + i * gap, y, 30, RED if i < r else BLUE, show=show) for i in range(r + b)]
+HOOK10 = [*socks10(), lab(450, 420, "grab 2 in the dark", 40, MUTED), lab(450, 560, "match?  P = ?", 64, BAD)]
+
+video(id="mcx-10", slug="matching-socks-in-the-dark", title="Matching Socks in the Dark", short_id="mcs-10", tool="Count pairs",
+  topic="probability of drawing two of the same color by counting pairs (combinations) of matching outcomes over all pairs",
+  tags=["probability", "combinations", "counting pairs", "without replacement", "common fraction", "socks problem"],
+  lines=[("hook", "It's dark, and you grab two socks from a drawer. What are the chances they match?"),
+         ("hook_2", "The drawer has four red socks and six blue socks. Let's count our way to the answer."),
+         ("q", "A drawer holds four red and six blue socks. Two are drawn at random. What's the probability they're the same color?"),
+         ("strat", "Our tool is count pairs. Count the matching pairs, count all possible pairs, and divide."),
+         ("k1", "First, key idea one. The order you grab the socks doesn't matter. A pair is just a group of two."),
+         ("k2", "Next, key idea two. To count pairs from a group, multiply the size by one less, then divide by two."),
+         ("k3", "Then, key idea three. Matching means both red or both blue. Add those two counts."),
+         ("s1", "Okay, step one. Red pairs: four times three, divided by two, is six."),
+         ("s2", "Blue pairs: six times five, divided by two, is fifteen."),
+         ("s3", "So there are twenty one matching pairs."),
+         ("s4", "Next, step two. All pairs: ten times nine, divided by two, is forty five."),
+         ("s5", "Then, step three. Twenty one out of forty five simplifies to seven fifteenths."),
+         ("why", "Check it another way. Both red has probability two fifteenths, and both blue has one third. Together, seven fifteenths."),
+         ("m1", "A common mistake: forgetting that the first sock is gone. The second draw has only nine socks left."),
+         ("m2", "Another trap: counting ordered pairs on top but unordered pairs on the bottom. Use the same kind for both."),
+         ("try", "Now, your turn. A drawer holds three red and five blue socks. Draw two. What's the probability they match?"),
+         ("pause", PAUSE),
+         ("ans1", "Okay, red pairs are three, and blue pairs are ten. That's thirteen matching pairs."),
+         ("ans2", "All pairs: eight times seven over two, twenty eight. So the probability is thirteen twenty eighths."),
+         ("recap", "Let's recap. Count the matching pairs, count all pairs, and divide. Then simplify."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", diagram=sheet("SPRINT · PROBLEM 10", P10, HOOK10),
+               items=[it("hook", "Grab 2 socks in the dark: P(match)?", "bullet"), it("hook_2", "4 red · 6 blue", "note"), it("strat", "Tool: count pairs", "good")]),
+          dict(from_="k1", section="KEY IDEA", head="Pairs, not orders", diagram=sheet("SPRINT · PROBLEM 10", P10, [*socks10(), mline(380, "pair = group of 2 (order doesn't matter)", 0, INK, 32),
+               mline(470, "pairs from n = n × (n − 1) ÷ 2", 1, ACC, 36), mline(570, "match = both red + both blue", 2, GOOD, 34)]),
+               items=[it("k1", "Order doesn't matter: a pair is a group of 2", "bullet"), it("k2", "Pairs from n: n × (n − 1) ÷ 2", "bullet"), it("k3", "Match = both red or both blue", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="Matching pairs ÷ all pairs", diagram=sheet("SPRINT · PROBLEM 10", P10, [*socks10(), mline(360, "red: 4 × 3 ÷ 2 = 6", 0, RED, 34),
+               mline(430, "blue: 6 × 5 ÷ 2 = 15", 1, BLUE, 34), mline(500, "match: 21", 2, INK, 34), mline(580, "all: 10 × 9 ÷ 2 = 45", 3, MUTED, 34), mline(680, "21/45 = 7/15", 4, GOOD, 44)]),
+               items=[it("s1", "Red pairs: 4 × 3 ÷ 2 = 6"), it("s2", "Blue pairs: 6 × 5 ÷ 2 = 15"), it("s3", "21 matching pairs"), it("s4", "All pairs: 10 × 9 ÷ 2 = 45"), it("s5", "21/45 = 7/15", "good"),
+                      it("why", "Check: 4/10 × 3/9 + 6/10 × 5/9 = 2/15 + 1/3 = 7/15 ✓", "note")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ 4/10 × 4/10 → the 1st sock is gone: 9 left", "warn"), it("m2", "✗ Ordered on top, unordered below → same kind for both", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=sheet("YOUR TURN", T10, [*socks10(3, 5), mline(380, "match: 3 + 10 = 13", 1, INK, 36), mline(470, "all: 8 × 7 ÷ 2 = 28", 2, MUTED, 36),
+               mline(580, "P = 13/28", 2, GOOD, 46)]),
+               items=[it("try", "3 red · 5 blue · P(match)?", "bullet"), it("ans1", "Red 3 + blue 10 = 13 matching pairs"), it("ans2", "All 28 → 13/28", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "Matching pairs ÷ all pairs · simplify", "good")])])
+
+video(id="mcs-10", slug="matching-socks-in-the-dark", short=True, pair="mcx-10", title="Matching Socks in the Dark", tool="Count pairs",
+  topic="the probability that two socks drawn from 4 red and 6 blue match",
+  blurb="Red pairs: 4 × 3 ÷ 2 = 6. Blue pairs: 6 × 5 ÷ 2 = 15. All pairs: 10 × 9 ÷ 2 = 45.\n(6 + 15) ÷ 45 = 21/45 = 7/15.\n\n",
+  tags=["probability", "combinations", "socks problem"],
+  lines=[("hook", "A drawer has four red socks and six blue socks. Grab two in the dark. What's the chance they match?"),
+         ("plan", "Plan: count pairs."),
+         ("s1", "All pairs: ten times nine over two, which is forty five."),
+         ("s2", "So count the matching pairs: both red, or both blue."),
+         ("pause", "Pause now! What's the probability, simplified?"),
+         ("answer", "It's seven fifteenths! Six red pairs plus fifteen blue pairs is twenty one, out of forty five."),
+         ("cta", CTA_S2)],
+  scenes=[dict(from_="hook", section="CAN YOU SOLVE IT?", diagram=sheetS("SPRINT · PROBLEM 10", P10, HOOK10),
+               items=[it("hook", "4 red · 6 blue · grab 2: P(match)?", "bullet"), it("plan", "Count pairs", "good")]),
+          dict(from_="s1", section="COUNT PAIRS", pause=True, diagram=sheetS("SPRINT · PROBLEM 10", P10, [*socks10(), mline(360, "all: 10 × 9 ÷ 2 = 45", 0, MUTED, 36),
+               mline(440, "matching pairs = ?", 1, BAD, 36), mline(530, "red 6 + blue 15 = 21", 3, INK, 36), mline(620, "21/45 = 7/15", 3, GOOD, 46)]),
+               items=[it("s1", "All pairs: 45"), it("s2", "Matching: both red or both blue"), it("pause", "Pause: simplified?", "bullet"), it("answer", "7/15!", "answer")])])
+
+# ---------- 11  two hoses and a drain ----------
+check(1 / (Fr(1, 6) + Fr(1, 3) - Fr(1, 4)), 4); check(1 / (Fr(1, 4) + Fr(1, 12) - Fr(1, 6)), 6)
+check((Fr(2, 12), Fr(4, 12), Fr(3, 12)), (Fr(1, 6), Fr(1, 3), Fr(1, 4))); check(Fr(4, 6) + Fr(4, 3) - 1, 1)
+P11 = ["Hose A fills a pool in 6 hours; hose B fills it", "in 3 hours. A drain empties it in 4 hours. With", "all three open, how many hours to fill it?"]
+T11 = ["A fills a pool in 4 hours, B in 12 hours, and a", "drain empties it in 6 hours. All open: how long?"]
+def row12(y, n, color, label, show=None):
+    """A strip of twelve cells (twelfths of the pool per hour) with the first n filled."""
+    out = [lab(30, y, label, 26, color, "left", show=show)]
+    for k in range(12):
+        out.append(rect(340 + k * 45, y - 24, 41, 48, None, color if k < n else "#ffffff", stroke=False if k < n else "#d8cfb8", r=6, show=show))
+    return out
+P11S = ["Hose A fills a pool in 6 h, hose B in 3 h.", "A drain empties it in 4 h. With all three", "open, how many hours to fill it?"]
+HOOK11 = [lab(170, 300, "A: 6 h", 40, BLUE), lab(450, 300, "B: 3 h", 40, ACC), lab(730, 300, "drain: 4 h", 40, RED),
+          lab(450, 430, "all three open", 36, MUTED), lab(450, 580, "hours = ?", 70, BAD)]
+
+video(id="mcx-11", slug="two-hoses-and-a-drain", title="Two Hoses and a Drain: Add the Rates", short_id="mcs-11", tool="Add the rates",
+  topic="work-rate problems: turning times into rates (jobs per hour), adding helpers and subtracting a drain",
+  tags=["work problems", "rates", "rate problems", "fractions", "word problems", "pipes and cisterns"],
+  lines=[("hook", "Two hoses fill a pool while a drain lets water out. How long until the pool is full?"),
+         ("hook_2", "You can't just add the hours. But you can add something else."),
+         ("q", "Hose A fills a pool in six hours, hose B in three. A drain empties it in four. With all three open, how long?"),
+         ("strat", "Our tool is add the rates. Turn each time into pools per hour, then add, and subtract the drain."),
+         ("k1", "First, key idea one. A rate is the job per hour. Six hours for one pool means one sixth of a pool each hour."),
+         ("k2", "Next, key idea two. Rates working together add. A drain works against you, so subtract its rate."),
+         ("k3", "Then, key idea three. Time equals one job divided by the combined rate."),
+         ("s1", "Okay, step one. Hose A fills one sixth per hour. Hose B fills one third per hour."),
+         ("s2", "And the drain empties one fourth per hour."),
+         ("s3", "Next, step two. Use twelfths. One sixth is two twelfths, one third is four twelfths, and one fourth is three twelfths."),
+         ("s4", "So two plus four minus three is three twelfths of the pool each hour."),
+         ("s5", "Then, step three. Three twelfths is one fourth. One quarter of the pool per hour means four hours."),
+         ("why", "Check it. In four hours, hose A fills two thirds, hose B fills four thirds, and the drain removes one. That's exactly one pool."),
+         ("m1", "A common mistake: adding or averaging the hours. Times don't add. Rates do."),
+         ("m2", "Another trap: adding the drain's rate. It removes water, so its rate is subtracted."),
+         ("try", "Now, your turn. Hose A takes four hours, hose B takes twelve, and a drain empties the pool in six. How long?"),
+         ("pause", PAUSE),
+         ("ans1", "Okay, in twelfths: three plus one minus two is two twelfths, or one sixth of the pool per hour."),
+         ("ans2", "So, the pool fills in six hours."),
+         ("recap", "Let's recap. Turn times into rates, add the helpers, subtract the drain, then flip the combined rate to get the time."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", diagram=sheet("SPRINT · PROBLEM 11", P11, HOOK11),
+               items=[it("hook", "2 hoses fill · 1 drain empties: how long?", "bullet"), it("q", "A: 6 h · B: 3 h · drain: 4 h", "note"), it("strat", "Tool: add the rates", "good")]),
+          dict(from_="k1", section="KEY IDEA", head="Times don't add. Rates do.", diagram=sheet("SPRINT · PROBLEM 11", P11, [mline(280, "6 hours per pool", 0, MUTED, 36),
+               mline(350, "→ 1/6 pool per hour", 0, ACC, 40), mline(460, "helpers add · drain subtracts", 1, INK, 36), mline(570, "time = 1 ÷ combined rate", 2, GOOD, 40)]),
+               items=[it("k1", "6 h for 1 pool → 1/6 pool per hour", "bullet"), it("k2", "Helpers add · the drain subtracts", "bullet"), it("k3", "Time = 1 job ÷ combined rate", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="Count in twelfths", diagram=sheet("SPRINT · PROBLEM 11", P11, [*row12(290, 2, BLUE, "A: 1/6 = 2/12", 0), *row12(380, 4, ACC, "B: 1/3 = 4/12", 0),
+               *row12(470, 3, RED, "drain: −3/12", 1), *row12(580, 3, GOOD, "net: 3/12 = 1/4", 3), mline(680, "1/4 pool per hour → 4 hours", 4, GOOD, 40)]),
+               items=[it("s1", "A: 1/6 per hour · B: 1/3 per hour"), it("s2", "Drain: −1/4 per hour"), it("s3", "In twelfths: 2 + 4 − 3"), it("s4", "= 3/12 of the pool per hour"),
+                      it("s5", "3/12 = 1/4 → 4 hours", "good"), it("why", "Check: 4/6 + 4/3 − 4/4 = 1 pool ✓", "note")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ Add or average the hours → add the rates", "warn"), it("m2", "✗ Add the drain → subtract its rate", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=sheet("YOUR TURN", T11, [*row12(250, 3, BLUE, "A: 1/4 = 3/12", 1), *row12(340, 1, ACC, "B: 1/12", 1),
+               *row12(430, 2, RED, "drain: −2/12", 1), *row12(540, 2, GOOD, "net: 2/12 = 1/6", 1), mline(650, "→ 6 hours", 2, GOOD, 44)]),
+               items=[it("try", "A: 4 h · B: 12 h · drain: 6 h → how long?", "bullet"), it("ans1", "3 + 1 − 2 = 2/12 = 1/6 per hour"), it("ans2", "6 hours", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "Times → rates · add helpers · subtract the drain · time = 1 ÷ rate", "good")])])
+
+video(id="mcs-11", slug="two-hoses-and-a-drain", short=True, pair="mcx-11", title="Two Hoses and a Drain", tool="Add the rates",
+  topic="how long two hoses and a drain take to fill a pool",
+  blurb="Rates add: A fills 1/6 per hour, B fills 1/3, the drain empties 1/4.\n2/12 + 4/12 − 3/12 = 3/12 = 1/4 pool per hour, so 4 hours.\n\n",
+  tags=["work problems", "rates", "fractions"],
+  lines=[("hook", "Hose A fills a pool in six hours, hose B in three. A drain empties it in four. All open: how long?"),
+         ("plan", "Plan: add the rates."),
+         ("s1", "Hose A fills one sixth of the pool per hour, and hose B fills one third."),
+         ("s2", "The drain takes away one fourth per hour."),
+         ("s3", "So add the hoses, and subtract the drain."),
+         ("pause", "Pause now! How many hours?"),
+         ("answer", "It's four hours! Two plus four minus three twelfths is one fourth of the pool each hour."),
+         ("cta", CTA_S3)],
+  scenes=[dict(from_="hook", section="CAN YOU SOLVE IT?", diagram=sheetS("SPRINT · PROBLEM 11", P11S, HOOK11),
+               items=[it("hook", "A: 6 h · B: 3 h · drain: 4 h → how long?", "bullet"), it("plan", "Add the rates", "good")]),
+          dict(from_="s1", section="ADD THE RATES", pause=True, diagram=sheetS("SPRINT · PROBLEM 11", P11S, [mline(240, "A: 1/6 pool per hour", 0, BLUE, 38),
+               mline(310, "B: 1/3 pool per hour", 0, ACC, 38), mline(380, "drain: −1/4 per hour", 1, RED, 38), mline(470, "total rate = ?", 2, BAD, 40),
+               mline(570, "2/12 + 4/12 − 3/12 = 1/4", 4, INK, 36), mline(660, "→ 4 hours", 4, GOOD, 46)]),
+               items=[it("s1", "A: 1/6 · B: 1/3 per hour"), it("s2", "Drain: −1/4 per hour"), it("s3", "Add the hoses, subtract the drain"), it("pause", "Pause: how many hours?", "bullet"),
+                      it("answer", "4 hours!", "answer")])])
+
+# ---------- 12  the average speed trap ----------
+check(Fr(120, 60 // 30 + 60 // 60), 40); check(Fr(240, 120 // 40 + 120 // 60), 48)
+check(Fr(2 * 30 * 60, 30 + 60), 40); check(Fr(2 * 40 * 60, 40 + 60), 48)
+for d in (30, 90, 150): check(Fr(2 * d) / (Fr(d, 30) + Fr(d, 60)), 40)
+P12 = ["You drive to a town at 30 mph and return on", "the same road at 60 mph. What is your average", "speed for the whole round trip?"]
+T12 = ["A car climbs a mountain road at 40 mph and comes", "back down at 60 mph. Average speed for the trip?"]
+def road12(dist, v1, v2, there=None, back=None, a="home", b="town", y=280, dshow=None):
+    x0, x1 = 120, 780
+    return [curve((x0, y), (x1, y), color=GREY, w=6), circ(x0, y, 16, INK), circ(x1, y, 16, INK), lab(x0, y + 45, a, 26, MUTED), lab(x1, y + 45, b, 26, MUTED),
+            lab(450, y - 40, f"{dist} miles", 30, INK, show=dshow),
+            arrow((x0 + 30, y + 110), (x1 - 30, y + 110), BLUE, show=there), lab(450, y + 150, f"{v1} mph · {Fr(dist, v1)} h", 32, BLUE, show=there),
+            arrow((x1 - 30, y + 220), (x0 + 30, y + 220), RED, show=back), lab(450, y + 260, f"{v2} mph · {Fr(dist, v2)} h", 32, RED, show=back)]
+HOOK12 = [mline(280, "there: 30 mph →", None, BLUE, 40, 120), mline(360, "← back: 60 mph", None, RED, 40, 120), lab(450, 500, "average = 45?", 56, BAD), lab(450, 590, "(most people's guess)", 28, MUTED)]
+
+video(id="mcx-12", slug="the-average-speed-trap", title="The Average Speed Trap", short_id="mcs-12", tool="Total distance ÷ total time",
+  topic="average speed for a round trip as total distance divided by total time (not the average of the speeds)",
+  tags=["average speed", "rates", "distance rate time", "word problems", "harmonic mean", "trap problems"],
+  lines=[("hook", "You drive to a town at thirty miles per hour, and come back at sixty. What's your average speed?"),
+         ("hook_2", "Most people say forty five. It sounds right, but it's a trap."),
+         ("q", "You drive to a town at thirty miles per hour and return at sixty. What is your average speed for the round trip?"),
+         ("strat", "Our tool is total distance divided by total time. Average speed is never just the average of the speeds."),
+         ("k1", "First, key idea one. Average speed means total distance divided by total time, for the whole trip."),
+         ("k2", "Next, key idea two. The distance isn't given, so pick an easy one. Sixty miles works for both speeds."),
+         ("k3", "Then, key idea three. You spend more time at the slow speed, so the average leans toward thirty."),
+         ("s1", "Okay, step one. Going there, sixty miles at thirty miles per hour takes two hours."),
+         ("s2", "Coming back, sixty miles at sixty miles per hour takes one hour."),
+         ("s3", "Next, step two. The total distance is one hundred twenty miles. The total time is three hours."),
+         ("s4", "Then, step three. One hundred twenty divided by three is forty miles per hour."),
+         ("s5", "So the average speed is forty, not forty five."),
+         ("why", "Why not forty five? You drive slowly for two hours but fast for only one. The slow part counts double."),
+         ("m1", "A common mistake: averaging the two speeds. That only works when you spend equal time at each speed."),
+         ("m2", "Another trap: thinking the answer depends on the distance. Try any distance. You'll still get forty."),
+         ("try", "Now, your turn. A car climbs a mountain road at forty miles per hour and comes back down at sixty. Average speed?"),
+         ("pause", PAUSE),
+         ("ans1", "Okay, pick one hundred twenty miles. Up takes three hours, down takes two. That's two hundred forty miles in five hours."),
+         ("ans2", "So, two hundred forty divided by five is forty eight miles per hour."),
+         ("recap", "Let's recap. Pick an easy distance, find the total time, and divide total distance by total time."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", diagram=sheet("SPRINT · PROBLEM 12", P12, HOOK12),
+               items=[it("hook", "30 mph there · 60 mph back: average speed?", "bullet"), it("hook_2", "Most people say 45…", "note"), it("strat", "Tool: total distance ÷ total time", "good")]),
+          dict(from_="k1", section="KEY IDEA", head="Average speed = total distance ÷ total time", diagram=sheet("SPRINT · PROBLEM 12", P12, [mline(280, "average speed =", 0, MUTED, 36),
+               mline(350, "total distance ÷ total time", 0, ACC, 40), mline(460, "pick a distance: 60 miles", 1, INK, 38), mline(570, "more time at 30 → leans to 30", 2, GOOD, 36)]),
+               items=[it("k1", "Total distance ÷ total time", "bullet"), it("k2", "Pick an easy distance: 60 miles", "bullet"), it("k3", "More time at the slow speed", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="Pick 60 miles each way", diagram=sheet("SPRINT · PROBLEM 12", P12, [*road12(60, 30, 60, 0, 1, dshow=0),
+               mline(660, "120 miles ÷ 3 h = 40 mph", 3, GOOD, 40)]),
+               items=[it("s1", "There: 60 ÷ 30 = 2 h"), it("s2", "Back: 60 ÷ 60 = 1 h"), it("s3", "Total: 120 miles in 3 h"), it("s4", "120 ÷ 3 = 40 mph"), it("s5", "40, not 45", "good"),
+                      it("why", "2 slow hours, only 1 fast hour → slow counts double", "note")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ (30 + 60) ÷ 2 = 45 → only for equal times", "warn"), it("m2", "✗ \"It depends on the distance\" → any distance gives 40", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=sheet("YOUR TURN", T12, [*road12(120, 40, 60, 1, 1, "bottom", "top", 250, 1),
+               mline(660, "240 miles ÷ 5 h = 48 mph", 2, GOOD, 40)]),
+               items=[it("try", "40 mph up · 60 mph down: average speed?", "bullet"), it("ans1", "Pick 120 miles: 3 h + 2 h = 5 h for 240 miles"), it("ans2", "240 ÷ 5 = 48 mph", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "Pick a distance · total time · total distance ÷ total time", "good")])])
+
+video(id="mcs-12", slug="the-average-speed-trap", short=True, pair="mcx-12", title="The Average Speed Trap", tool="Total distance ÷ total time",
+  topic="the average speed of a round trip at 30 mph there and 60 mph back",
+  blurb="Pick 60 miles each way: 2 hours there, 1 hour back.\n120 miles ÷ 3 hours = 40 mph, not 45.\n\n",
+  tags=["average speed", "rates", "distance rate time"],
+  lines=[("hook", "You drive there at thirty miles per hour, and back at sixty. What's your average speed? Hint: it's not forty five."),
+         ("plan", "Plan: total distance divided by total time."),
+         ("s1", "Pick sixty miles each way."),
+         ("s2", "Find the time for each leg, then divide the total distance by the total time."),
+         ("pause", "Pause now! What's the average speed?"),
+         ("answer", "It's forty miles per hour! Two hours there, one hour back, so one hundred twenty miles in three hours."),
+         ("cta", CTA_S)],
+  scenes=[dict(from_="hook", section="CAN YOU SOLVE IT?", diagram=sheetS("SPRINT · PROBLEM 12", P12, HOOK12),
+               items=[it("hook", "30 mph there · 60 mph back: average?", "bullet"), it("plan", "Total distance ÷ total time", "good")]),
+          dict(from_="s1", section="TOTAL ÷ TOTAL", pause=True, diagram=sheetS("SPRINT · PROBLEM 12", P12, [*road12(60, 30, 60, 3, 3, dshow=0),
+               mline(650, "120 miles ÷ 3 h", 3, INK, 40), mline(730, "= 40 mph", 3, GOOD, 46)]),
+               items=[it("s1", "Pick 60 miles each way"), it("s2", "Time each leg · total ÷ total"), it("pause", "Pause: average speed?", "bullet"), it("answer", "40 mph!", "answer")])])
+
+# ---------- 13  the sliding ladder ----------
+def leg(c, a): b = math.isqrt(c * c - a * a); assert b * b + a * a == c * c, (c, a); return b
+check((leg(13, 5), leg(13, 12), leg(13, 5) - leg(13, 12)), (12, 5, 7)); check((leg(25, 7), leg(25, 15), leg(25, 7) - leg(25, 15)), (24, 20, 4))
+check(5 ** 2 + 12 ** 2, 13 ** 2)
+P13 = ["A 13-foot ladder leans on a wall, its foot 5 feet", "from the wall. The foot slides out to 12 feet.", "How many feet does the top slide down?"]
+T13 = ["A 25-foot ladder's foot is 7 feet from the wall. It", "slides out to 15 feet. How far does the top drop?"]
+def ladder13(L, a1, a2, sc, s1=None, h1=None, s2=None, h2=None, drop=None, q1=False, wall=700, floor=700):
+    """Two ladder positions against a wall; s*/h* = show indices for each ladder and its height label ('x' hides)."""
+    t1, t2 = floor - leg(L, a1) * sc, floor - leg(L, a2) * sc; f1, f2 = wall - a1 * sc, wall - a2 * sc
+    out = [curve((wall, floor), (wall, min(t1, t2) - 40), color=INK, w=8), curve((60, floor), (wall + 60, floor), color=INK, w=6)]
+    for k, (f, t, a, c, s, h) in enumerate(((f1, t1, a1, ACC, s1, h1), (f2, t2, a2, GOLD, s2, h2))):
+        if s == "x": continue
+        out += [curve((f, floor), (wall, t), color=c, w=10, show=s), lab(f + (wall - f) / 2, floor + 38, f"{a} ft", 24, c, show=s)]
+        if k == 0: out.append(lab((f + wall) / 2 - 56, (floor + t) / 2, f"{L} ft", 26, c, show=s))
+        if h != "x": out.append(lab(wall + 16, t, "? ft" if q1 else f"{leg(L, a)} ft", 26, c, "left", show=h))
+    if drop is not None: out += [arrow((wall + 120, t1), (wall + 120, t2), BAD, show=drop), lab(wall + 160, (t1 + t2) / 2, f"{leg(L, a1) - leg(L, a2)}", 34, BAD, show=drop)]
+    return out
+HOOK13 = [*ladder13(13, 5, 12, 36, None, None, "x", "x", q1=True), lab(300, 300, "top drops ? ft", 40, BAD)]
+
+video(id="mcx-13", slug="the-sliding-ladder", title="The Sliding Ladder: Pythagorean Triples", short_id="mcs-13", tool="Pythagorean triples",
+  topic="the Pythagorean theorem and common triples (5-12-13, 7-24-25) applied to a ladder sliding down a wall",
+  tags=["geometry", "Pythagorean theorem", "Pythagorean triples", "right triangles", "ladder problem", "word problems"],
+  lines=[("hook", "A ladder leans against a wall. Its foot slips outward. How far does the top slide down?"),
+         ("hook_2", "You might guess it's the same distance. But ladders don't work that way."),
+         ("q", "A thirteen foot ladder leans on a wall, its foot five feet out. The foot slides to twelve feet. How far does the top drop?"),
+         ("strat", "Our tool is Pythagorean triples. Whole number right triangles we already know save us from square roots."),
+         ("k1", "First, key idea one. The wall, the ground, and the ladder make a right triangle. The ladder is the hypotenuse."),
+         ("k2", "Next, key idea two. The ladder's length never changes as it slides. Only the two legs change."),
+         ("k3", "Then, key idea three. Know your triples. Three, four, five. Five, twelve, thirteen. Seven, twenty four, twenty five."),
+         ("s1", "Okay, step one. Before the slide, one leg is five and the hypotenuse is thirteen."),
+         ("s2", "That's the five, twelve, thirteen triple. So the top starts twelve feet up."),
+         ("s3", "Next, step two. After the slide, the foot is twelve feet out. Same triple, legs swapped."),
+         ("s4", "So the top is now only five feet up."),
+         ("s5", "Then, step three. Twelve minus five is seven. The top slides down seven feet."),
+         ("why", "Check it. Five squared plus twelve squared is twenty five plus one hundred forty four, which is one hundred sixty nine, thirteen squared."),
+         ("m1", "A common mistake: subtracting lengths directly, like thirteen minus five. Use the Pythagorean theorem for each position."),
+         ("m2", "Another trap: changing the ladder's length. It stays thirteen feet in both triangles."),
+         ("try", "Now, your turn. A twenty five foot ladder's foot is seven feet out. It slides to fifteen feet. How far does the top drop?"),
+         ("pause", PAUSE),
+         ("ans1", "Okay, seven, twenty four, twenty five puts the top at twenty four feet. Fifteen, twenty, twenty five puts it at twenty."),
+         ("ans2", "So, the top drops four feet. Here the foot moved eight, so the two distances don't match."),
+         ("recap", "Let's recap. Draw the right triangle, keep the ladder as the hypotenuse, and use known triples before and after."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", diagram=sheet("SPRINT · PROBLEM 13", P13, HOOK13),
+               items=[it("hook", "The foot slips out: how far does the top drop?", "bullet"), it("q", "13 ft ladder · foot 5 ft → 12 ft", "note"), it("strat", "Tool: Pythagorean triples", "good")]),
+          dict(from_="k1", section="KEY IDEA", head="A right triangle with a fixed hypotenuse", diagram=sheet("SPRINT · PROBLEM 13", P13, [*ladder13(13, 5, 12, 36, 0, "x", "x", "x"),
+               mline(300, "a² + b² = c²", 0, INK, 40, 60), mline(380, "c = ladder, fixed", 1, ACC, 32, 60), mline(470, "3-4-5", 2, GOOD, 34, 60), mline(530, "5-12-13", 2, GOOD, 34, 60),
+               mline(590, "7-24-25", 2, GOOD, 34, 60)]),
+               items=[it("k1", "Wall + ground + ladder = right triangle", "bullet"), it("k2", "The ladder (hypotenuse) never changes", "bullet"), it("k3", "Triples: 3-4-5 · 5-12-13 · 7-24-25", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="Before and after", diagram=sheet("SPRINT · PROBLEM 13", P13, [*ladder13(13, 5, 12, 36, 0, 1, 2, 3, 4),
+               mline(300, "5-12-13", 1, ACC, 36, 60), mline(370, "12-5-13", 3, GOLD, 36, 60), mline(460, "12 − 5 = 7 ft", 4, GOOD, 38, 60)]),
+               items=[it("s1", "Before: leg 5, hypotenuse 13"), it("s2", "5-12-13 → top at 12 ft"), it("s3", "After: foot at 12 ft · same triple"), it("s4", "Top at 5 ft"),
+                      it("s5", "12 − 5 = 7 ft", "good"), it("why", "Check: 25 + 144 = 169 = 13² ✓", "note")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ 13 − 5 → use a² + b² = c² for each position", "warn"), it("m2", "✗ Change the ladder's length → it stays 13 ft", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=sheet("YOUR TURN", T13, [*ladder13(25, 7, 15, 19, None, 1, None, 1, 2),
+               mline(300, "7-24-25 → 24 ft", 1, ACC, 32, 60), mline(370, "15-20-25 → 20 ft", 1, GOLD, 32, 60), mline(460, "drop: 4 ft", 2, GOOD, 38, 60)]),
+               items=[it("try", "25 ft ladder · foot 7 ft → 15 ft: drop?", "bullet"), it("ans1", "7-24-25 → 24 ft · 15-20-25 → 20 ft"), it("ans2", "4 ft", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "Right triangle · ladder = hypotenuse · triples before and after", "good")])])
+
+video(id="mcs-13", slug="the-sliding-ladder", short=True, pair="mcx-13", title="The Sliding Ladder", tool="Pythagorean triples",
+  topic="how far the top of a 13-foot ladder drops when its foot slides from 5 to 12 feet out",
+  blurb="5-12-13: with the foot 5 ft out, the top is 12 ft up.\nWith the foot 12 ft out, the top is 5 ft up. It dropped 12 − 5 = 7 ft.\n\n",
+  tags=["Pythagorean theorem", "Pythagorean triples", "geometry"],
+  lines=[("hook", "A thirteen foot ladder's foot is five feet from the wall. It slides out to twelve feet. How far does the top drop?"),
+         ("plan", "Plan: use Pythagorean triples."),
+         ("s1", "First, five, twelve, thirteen means the top starts twelve feet up."),
+         ("s2", "After the slide, the foot is twelve feet out."),
+         ("s3", "So find the new height of the top."),
+         ("pause", "Pause now! How far did the top drop?"),
+         ("answer", "It's seven feet! Same triple, legs swapped, so the top is now five feet up."),
+         ("cta", CTA_S2)],
+  scenes=[dict(from_="hook", section="CAN YOU SOLVE IT?", diagram=sheetS("SPRINT · PROBLEM 13", P13, HOOK13),
+               items=[it("hook", "13 ft ladder · foot 5 ft → 12 ft: drop?", "bullet"), it("plan", "Pythagorean triples", "good")]),
+          dict(from_="s1", section="PYTHAGOREAN TRIPLES", pause=True, diagram=sheetS("SPRINT · PROBLEM 13", P13, [*ladder13(13, 5, 12, 36, None, 0, 1, 4, 4),
+               mline(300, "5-12-13", 0, ACC, 36, 60), mline(370, "new height = ?", 2, BAD, 34, 60), mline(440, "12-5-13", 4, GOLD, 36, 60)]),
+               items=[it("s1", "5-12-13 → top at 12 ft"), it("s2", "Foot slides to 12 ft"), it("s3", "Find the new height"), it("pause", "Pause: how far did it drop?", "bullet"),
+                      it("answer", "7 ft!", "answer")])])
+
+# ---------- 14  four quarter circles ----------
+check((10 * 10, Fr(4, 4) * 5 * 5, 8 * 8, 4 * 4), (100, 25, 64, 16)); check(round(100 - 25 * math.pi, 1), 21.5); check(round(25 * math.pi, 1), 78.5)
+P14 = ["A square has side 10. A quarter circle of radius 5", "is cut from each corner. What area is left?", "Express your answer in terms of π."]
+T14 = ["A circle is inscribed in a square with side 8. What is", "the area inside the square but outside the circle?"]
+def sector(cx, cy, r, a0, a1, color, show=None, n=24):
+    return poly([(cx, cy)] + [(cx + r * math.cos(math.radians(a0 + (a1 - a0) * k / n)), cy + r * math.sin(math.radians(a0 + (a1 - a0) * k / n))) for k in range(n + 1)], color, show=show)
+LEFT14 = "#fde9a8"
+def square14(sq=None, quarters=None, whole=None, x0=70, y0=250, s=260, labels=True):
+    """Square with a quarter circle at each corner; whole = show index that assembles the four quarters into one circle on the right."""
+    x1, y1, r = x0 + s, y0 + s, s / 2; q = "rgba(74,127,224,.75)"
+    out = [rect(x0, y0, s, s, None, LEFT14, stroke=INK, r=0, show=sq)]
+    if quarters != "x":
+        out += [sector(x0, y0, r, 0, 90, q, quarters), sector(x1, y0, r, 90, 180, q, quarters), sector(x1, y1, r, 180, 270, q, quarters), sector(x0, y1, r, 270, 360, q, quarters)]
+    if labels: out += [lab(x0 + s / 2, y1 + 34, "10", 28, INK, show=sq), lab(x0 + r / 2, y0 + r / 2 - 6, "r = 5", 22, "#ffffff", show=quarters)]
+    if whole is not None:
+        cx, cy = 700, y0 + s / 2
+        out += [sector(cx, cy, r, 0, 90, q, whole), sector(cx, cy, r, 90, 180, q, whole), sector(cx, cy, r, 180, 270, q, whole), sector(cx, cy, r, 270, 360, q, whole),
+                lab(cx, cy, "r = 5", 28, "#ffffff", show=whole), lab(cx, y1 + 34, "4 quarters = 1 circle", 26, MUTED, show=whole)]
+    return out
+def inscribed14(sq=None, circ_show=None, x0=70, y0=230, s=300):
+    return [rect(x0, y0, s, s, None, LEFT14, stroke=INK, r=0, show=sq), circ(x0 + s / 2, y0 + s / 2, s / 2, "rgba(74,127,224,.75)", show=circ_show),
+            lab(x0 + s / 2, y0 + s + 34, "8", 28, INK, show=sq)]
+
+video(id="mcx-14", slug="four-quarter-circles-in-a-square", title="Four Quarter Circles: Area in Terms of π", short_id="mcs-14", tool="Whole minus parts",
+  topic="shaded-area problems: area of the whole square minus four quarter circles (one full circle), answered in terms of pi",
+  tags=["geometry", "area", "circles", "shaded area", "pi", "quarter circle"],
+  lines=[("hook", "A square has a quarter circle cut from each corner. How much area is left in the middle?"),
+         ("hook_2", "You don't need any fancy curve formulas. Just a whole, and some parts."),
+         ("q", "A square with side ten has a quarter circle of radius five at each corner. What area is left? Answer in terms of pi."),
+         ("strat", "Our tool is whole minus parts. Find the area of the whole shape, then subtract the pieces you remove."),
+         ("k1", "First, key idea one. The area of a circle is pi times the radius squared."),
+         ("k2", "Next, key idea two. A quarter circle is one fourth of that. And four quarters make one whole circle."),
+         ("k3", "Then, key idea three. In terms of pi means leave pi as a symbol. Don't use three point one four."),
+         ("s1", "Okay, step one. The whole square has area ten times ten, which is one hundred."),
+         ("s2", "Next, step two. Slide the four corner pieces together. They form one full circle of radius five."),
+         ("s3", "That circle's area is pi times five squared, which is twenty five pi."),
+         ("s4", "Then, step three. Subtract. The area left is one hundred minus twenty five pi."),
+         ("why", "Check the size. Twenty five pi is about seventy eight and a half, so about twenty one and a half square units remain."),
+         ("m1", "A common mistake: using a radius of ten. Each quarter circle has radius five, half the side."),
+         ("m2", "Another trap: subtracting four whole circles. Each corner piece is only a quarter."),
+         ("try", "Now, your turn. A circle fits exactly inside a square with side eight. What area is inside the square but outside the circle?"),
+         ("pause", PAUSE),
+         ("ans1", "Okay, the square's area is sixty four. The circle's radius is four, so its area is sixteen pi."),
+         ("ans2", "So, the corner area is sixty four minus sixteen pi."),
+         ("recap", "Let's recap. Find the whole, find the parts, and subtract. Leave pi as pi."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", diagram=sheet("SPRINT · PROBLEM 14", P14, [*square14(), lab(700, 380, "area = ?", 56, BAD)]),
+               items=[it("hook", "Quarter circles cut from each corner: area left?", "bullet"), it("q", "Side 10 · radius 5 · in terms of π", "note"), it("strat", "Tool: whole minus parts", "good")]),
+          dict(from_="k1", section="KEY IDEA", head="Circle area: πr²", diagram=sheet("SPRINT · PROBLEM 14", P14, [*square14(whole=1), mline(640, "A = πr²", 0, ACC, 40, 70),
+               mline(700, "leave π as π", 2, GOOD, 34, 70)]),
+               items=[it("k1", "Circle: A = πr²", "bullet"), it("k2", "Quarter = ¼ · four quarters = one circle", "bullet"), it("k3", "\"In terms of π\": keep π, don't use 3.14", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="Whole minus parts", diagram=sheet("SPRINT · PROBLEM 14", P14, [*square14(whole=1), mline(620, "square: 10 × 10 = 100", 0, INK, 34, 70),
+               mline(680, "circle: π × 5² = 25π", 2, ACC, 34, 70), mline(745, "left: 100 − 25π", 3, GOOD, 40, 70)], h=800),
+               items=[it("s1", "Square: 10 × 10 = 100"), it("s2", "4 quarters → 1 circle, r = 5"), it("s3", "π × 5² = 25π"), it("s4", "100 − 25π", "good"),
+                      it("why", "25π ≈ 78.5 → about 21.5 left", "note")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ Radius 10 → radius is half the side: 5", "warn"), it("m2", "✗ Subtract 4 whole circles → each is a quarter", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=sheet("YOUR TURN", T14, [*inscribed14(), mline(330, "square: 64", 1, INK, 34, 440),
+               mline(400, "circle: π × 4² = 16π", 1, ACC, 34, 440), mline(500, "64 − 16π", 2, GOOD, 44, 440)]),
+               items=[it("try", "Circle inside a square of side 8: area outside?", "bullet"), it("ans1", "Square 64 · circle r = 4 → 16π"), it("ans2", "64 − 16π", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "Whole − parts · four quarters = one circle · keep π", "good")])])
+
+video(id="mcs-14", slug="four-quarter-circles-in-a-square", short=True, pair="mcx-14", title="Four Quarter Circles in a Square", tool="Whole minus parts",
+  topic="the area left in a square of side 10 after a quarter circle of radius 5 is cut from each corner",
+  blurb="Square: 10 × 10 = 100. The four quarter circles make one circle of radius 5: π × 5² = 25π.\nArea left: 100 − 25π.\n\n",
+  tags=["geometry", "area", "circles", "pi"],
+  lines=[("hook", "A square with side ten has a quarter circle of radius five at each corner. What area is left?"),
+         ("plan", "Plan: whole minus parts."),
+         ("s1", "The square's area is one hundred."),
+         ("s2", "The four quarter circles fit together into one circle of radius five."),
+         ("pause", "Pause now! What area is left?"),
+         ("answer", "It's one hundred minus twenty five pi! The circle's area is pi times five squared."),
+         ("cta", CTA_S3)],
+  scenes=[dict(from_="hook", section="CAN YOU SOLVE IT?", diagram=sheetS("SPRINT · PROBLEM 14", P14, [*square14(), lab(700, 380, "area = ?", 56, BAD)]),
+               items=[it("hook", "Side 10 · quarter circles r = 5: area left?", "bullet"), it("plan", "Whole minus parts", "good")]),
+          dict(from_="s1", section="WHOLE MINUS PARTS", pause=True, diagram=sheetS("SPRINT · PROBLEM 14", P14, [*square14(whole=1), mline(620, "square: 100", 0, INK, 36, 70),
+               mline(690, "circle: π × 5² = 25π", 3, ACC, 36, 70), mline(760, "left: 100 − 25π", 3, GOOD, 40, 70)], h=800),
+               items=[it("s1", "Square: 100"), it("s2", "4 quarters = 1 circle, r = 5"), it("pause", "Pause: area left?", "bullet"), it("answer", "100 − 25π!", "answer")])])
+
+# ---------- 15  polygon detective ----------
+def ngon_from_interior(a): assert 360 % (180 - a) == 0; return 360 // (180 - a)
+check((ngon_from_interior(150), ngon_from_interior(144)), (12, 10)); check((12 * 9 // 2, 10 * 7 // 2, 4 * 1 // 2), (54, 35, 2))
+check(sum(1 for i in range(12) for j in range(i + 1, 12) if (j - i) % 12 not in (1, 11)), 54)
+P15 = ["Each interior angle of a regular polygon is 150°.", "How many diagonals does the polygon have?"]
+T15 = ["Each interior angle of a regular polygon is 144°.", "How many diagonals does it have?"]
+def poly15(n=12, cx=250, cy=460, R=200, show=None, ext=None, diag=None):
+    V = [(cx + R * math.cos(math.radians(-90 + 360 * k / n)), cy + R * math.sin(math.radians(-90 + 360 * k / n))) for k in range(n)]
+    out = [poly(V, SOFT, show=show), curve(*V, V[0], color=ACC, w=5, show=show)]
+    if diag is not None: out += [curve(V[0], V[k], color=GOOD, w=3, show=diag) for k in range(2, n - 1)]
+    if ext is not None:
+        (x0, y0), (x1, y1) = V[0], V[1]; ex = (x1 + (x1 - x0) * 0.9, y1 + (y1 - y0) * 0.9)
+        out += [curve((x1, y1), ex, color=BAD, w=4, dash=[10, 8], show=ext), lab(x1 + 46, y1 - 2, f"{360 // n}°", 26, BAD, show=ext),
+                lab(x1 - 34, y1 + 40, f"{180 - 360 // n}°", 24, ACC, show=show)]
+    return out
+HOOK15 = [*poly15(12, 250, 460, 200, None), lab(680, 380, "sides?", 46, MUTED), lab(680, 500, "diagonals?", 46, BAD)]
+
+video(id="mcx-15", slug="polygon-detective-angles-to-diagonals", title="Polygon Detective: Angles to Diagonals", short_id="mcs-15", tool="Exterior angles",
+  topic="finding the number of sides of a regular polygon from its exterior angle (360 ÷ exterior angle), then counting diagonals n(n − 3)/2",
+  tags=["geometry", "polygons", "interior angles", "exterior angles", "diagonals", "regular polygon"],
+  lines=[("hook", "A regular polygon has interior angles of one hundred fifty degrees. How many diagonals does it have?"),
+         ("hook_2", "That's two problems in one. First find the number of sides, then count the diagonals."),
+         ("q", "Each interior angle of a regular polygon is one hundred fifty degrees. How many diagonals does the polygon have?"),
+         ("strat", "Our tool is exterior angles. They always add to three sixty, which makes counting the sides easy."),
+         ("k1", "First, key idea one. At each corner, the interior and exterior angles make a straight line, one hundred eighty degrees."),
+         ("k2", "Next, key idea two. Walk around any polygon and you turn a full circle. The exterior angles add to three hundred sixty."),
+         ("k3", "Then, key idea three. From each corner, you can draw a diagonal to every corner except itself and its two neighbors."),
+         ("s1", "Okay, step one. Each exterior angle is one hundred eighty minus one hundred fifty, which is thirty degrees."),
+         ("s2", "Next, step two. Three hundred sixty divided by thirty is twelve. So the polygon has twelve sides."),
+         ("s3", "Then, step three. From each of the twelve corners, you can draw nine diagonals."),
+         ("s4", "That counts each diagonal twice, once from each end. So divide by two."),
+         ("s5", "So, twelve times nine, divided by two, is fifty four diagonals."),
+         ("why", "Check with a square. Four times one, divided by two, is two diagonals. That's right."),
+         ("m1", "A common mistake: dividing three sixty by the interior angle. Use the exterior angle, thirty degrees."),
+         ("m2", "Another trap: forgetting to divide by two. Each diagonal has two ends, so it gets counted twice."),
+         ("try", "Now, your turn. Each interior angle of a regular polygon is one hundred forty four degrees. How many diagonals?"),
+         ("pause", PAUSE),
+         ("ans1", "Okay, the exterior angle is thirty six. Three hundred sixty divided by thirty six is ten sides."),
+         ("ans2", "So, ten times seven, divided by two, is thirty five diagonals."),
+         ("recap", "Let's recap. Exterior angle first, then sides from three sixty, then diagonals from n times n minus three over two."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", diagram=sheet("SPRINT · PROBLEM 15", P15, HOOK15),
+               items=[it("hook", "Interior angles of 150° → how many diagonals?", "bullet"), it("hook_2", "Two problems in one: sides, then diagonals", "note"),
+                      it("strat", "Tool: exterior angles", "good")]),
+          dict(from_="k1", section="KEY IDEA", head="Exterior angles add to 360°", diagram=sheet("SPRINT · PROBLEM 15", P15, [*poly15(12, 250, 460, 200, None, 0, 2),
+               mline(330, "interior + exterior = 180°", 0, INK, 30, 500), mline(420, "exteriors add to 360°", 1, ACC, 32, 500), mline(510, "diagonals from a corner:", 2, MUTED, 28, 500),
+               mline(560, "n − 3", 2, GOOD, 34, 500)]),
+               items=[it("k1", "Interior + exterior = 180°", "bullet"), it("k2", "Exterior angles add to 360°", "bullet"), it("k3", "From each corner: n − 3 diagonals", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="Sides, then diagonals", diagram=sheet("SPRINT · PROBLEM 15", P15, [*poly15(12, 250, 460, 200, None, 0, 2),
+               mline(300, "180 − 150 = 30°", 0, INK, 32, 500), mline(370, "360 ÷ 30 = 12 sides", 1, ACC, 32, 500), mline(450, "9 from each corner", 2, MUTED, 30, 500),
+               mline(520, "counted twice → ÷ 2", 3, MUTED, 30, 500), mline(610, "12 × 9 ÷ 2 = 54", 4, GOOD, 38, 500)]),
+               items=[it("s1", "Exterior: 180 − 150 = 30°"), it("s2", "360 ÷ 30 = 12 sides"), it("s3", "12 − 3 = 9 diagonals from each corner"), it("s4", "Each counted twice → ÷ 2"),
+                      it("s5", "12 × 9 ÷ 2 = 54", "good"), it("why", "Check a square: 4 × 1 ÷ 2 = 2 ✓", "note")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ 360 ÷ 150 → use the exterior angle: 30°", "warn"), it("m2", "✗ Forget ÷ 2 → each diagonal has two ends", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=sheet("YOUR TURN", T15, [*poly15(10, 250, 460, 200, 1, 1, 1),
+               mline(330, "exterior 36° → 10 sides", 1, ACC, 30, 500), mline(430, "10 × 7 ÷ 2 = 35", 2, GOOD, 38, 500)]),
+               items=[it("try", "Interior angles of 144° → diagonals?", "bullet"), it("ans1", "Exterior 36° → 360 ÷ 36 = 10 sides"), it("ans2", "10 × 7 ÷ 2 = 35", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "Exterior angle → sides = 360 ÷ exterior → diagonals = n(n − 3) ÷ 2", "good")])])
+
+video(id="mcs-15", slug="polygon-detective-angles-to-diagonals", short=True, pair="mcx-15", title="Polygon Detective", tool="Exterior angles",
+  topic="the number of diagonals of a regular polygon whose interior angles are 150°",
+  blurb="Exterior angle: 180° − 150° = 30°. Sides: 360 ÷ 30 = 12.\nDiagonals: 12 × 9 ÷ 2 = 54.\n\n",
+  tags=["geometry", "polygons", "exterior angles", "diagonals"],
+  lines=[("hook", "Each interior angle of a regular polygon is one hundred fifty degrees. How many diagonals does it have?"),
+         ("plan", "Plan: use exterior angles."),
+         ("s1", "Each exterior angle is one hundred eighty minus one hundred fifty, or thirty degrees."),
+         ("s2", "The exterior angles add to three sixty. That gives the number of sides."),
+         ("s3", "Then count the diagonals from each corner, and don't count any twice."),
+         ("pause", "Pause now! How many diagonals?"),
+         ("answer", "It's fifty four! Twelve sides, nine diagonals from each corner, divided by two."),
+         ("cta", CTA_S)],
+  scenes=[dict(from_="hook", section="CAN YOU SOLVE IT?", diagram=sheetS("SPRINT · PROBLEM 15", P15, HOOK15),
+               items=[it("hook", "Interior angles 150° → diagonals?", "bullet"), it("plan", "Exterior angles", "good")]),
+          dict(from_="s1", section="EXTERIOR ANGLES", pause=True, diagram=sheetS("SPRINT · PROBLEM 15", P15, [*poly15(12, 250, 460, 200, None, 0, 4),
+               mline(300, "180 − 150 = 30°", 0, INK, 32, 500), mline(370, "sides = 360 ÷ 30", 1, ACC, 32, 500), mline(450, "diagonals = ?", 2, BAD, 32, 500),
+               mline(540, "12 × 9 ÷ 2 = 54", 4, GOOD, 38, 500)]),
+               items=[it("s1", "Exterior: 30°"), it("s2", "Exteriors add to 360° → sides"), it("s3", "Diagonals per corner · no double count"), it("pause", "Pause: how many diagonals?", "bullet"),
+                      it("answer", "54!", "answer")])])
+
+# ---------- writer ----------
+HEAD_P = HEAD.replace("aspect-ratio: 16 / 9", "aspect-ratio: 9 / 16").replace('width="1920" height="1080"', 'width="1080" height="1920"') \
+    .replace("canvas {{ width: 100vw; max-height: 100vh;", "canvas {{ height: 100vh; max-width: 100vw;").replace("body.render canvas {{ width: 1920px; max-height: none; }}", "body.render canvas {{ width: 1080px; height: auto; max-width: none; }}")
+assert "1080px" in HEAD_P and "9 / 16" in HEAD_P
+BYID = lambda i: next(x for x in VIDS if x["id"] == i)
+SUFX, SUFS = " | MATHCOUNTS-style Sprint Problem", " | MATHCOUNTS-style Sprint Problem #Shorts"
+def lint(V):
+    for i, s in V["lines"]:
+        n = len(s.split()); assert n <= 25, (V["id"], i, n, s)
+        assert not re.search(r"[0-9%=×÷/<>+&π]", s), (V["id"], i, s)
+        assert "ninths" not in s.lower(), (V["id"], i)
+    ids = [i for i, _ in V["lines"]]
+    if V.get("short"): assert ids[-3:] == ["pause", "answer", "cta"] and ids[:2] == ["hook", "plan"], ids
+    else:
+        assert ids.index("try") < ids.index("pause") < ids.index("ans1") and ids[-2:] == ["recap", "cta"], ids
+        norm = lambda t: re.sub(r"[^a-z]", "", t.lower().replace("100", "one hundred").replace("6", "six").replace("×", " by ").replace("÷", " divided by "))
+        assert norm(V["tool"]) in norm(dict(V["lines"])["strat"]), (V["id"], "strat must name the tool")
+def write(V):
+    lint(V); short = V.get("short")
+    d = ROOT / f"{V['id']}-{V['slug']}"; d.mkdir(exist_ok=True)
+    ids = [i for i, _ in V["lines"]]; assert len(ids) == len(set(ids)), ids
+    after = 4.0 if short else 5.0
+    lines = [{"id": i, "text": s} | ({"after": after} if i == "pause" else {}) for i, s in V["lines"]]
+    size = [1080, 1920] if short else [1920, 1080]
+    (d / "script.json").write_text(json.dumps({"title": V["title"], "size": size, "lead": 0.6, "gap": 0.45 if short else 0.5, "tail": 2.0 if short else 2.5, "lines": lines}, ensure_ascii=False, indent=1))
+    scenes = []
+    for s in V["scenes"]:
+        s = dict(s); s["from"] = s.pop("from_"); assert s["from"] in ids, s["from"]
+        for x in s.get("items", []): assert x["at"] in ids, (V["id"], x["at"])
+        if "diagram" in s:
+            s["diagram"] = {**s["diagram"], "parts": [p for p in s["diagram"]["parts"] if p.get("show") != "x"]}   # "x" = never shown in this scene
+            for p in s["diagram"]["parts"]:
+                for key in ("show", "hide"):
+                    if p.get(key) is not None: assert p[key] < len(s["items"]), (V["id"], s["from"], key, p[key])
+        scenes.append(s)
+    n = int(V["id"][4:])
+    if short:
+        tut = BYID(V["pair"])
+        les = {"title": V["title"], "tag": f"SPRINT  ·  {V['tool'].upper()}", "portrait": True, "cover": True,
+               "cta": {"top": "More free practice", "big": "ALGEBRA ARCADE", "sub": "Free math games in your browser · no sign-up"}, "scenes": scenes}
+        title = V["title"] + SUFS
+        desc = (f"{FIRST}\nThe problem: {V['topic']}. Tool: {V['tool'].lower()}.\n\n" + V["blurb"] +
+                f"Full step-by-step tutorial on the channel: \"{tut['title']}\"\n\n" + AA + NOTAFF + "\n\n" + HELEN + "\n\n#MATHCOUNTS #CompetitionMath #MathShorts #Shorts")
+        tags = V["tags"] + ["competition math", "MATHCOUNTS style", "Sprint Round", "middle school math", "math problem", "Shorts"]
+    else:
+        sh = BYID(V["short_id"])
+        les = {"title": V["title"], "tag": f"MATHCOUNTS-STYLE SPRINT  ·  PROBLEM {n}", "cover": True, "badge": f"TOOL: {V['tool']}",
+               "cta": {"top": "Watch the one-minute Short · practice free", "big": "ALGEBRA ARCADE", "sub": "Free math games in your browser · no sign-up"}, "scenes": scenes}
+        title = V["title"] + SUFX
+        desc = (f"{FIRST}\nThis problem: {V['topic']}. Tool: {V['tool'].lower()}.\n\n"
+                "CHAPTERS (filled in after rendering)\n\n"
+                "The challenge, the key idea, an animated worked solution, common mistakes, and a new problem to try yourself.\n\n"
+                f"⚡ The one-minute Short of this problem: \"{sh['title']}\"\n\n" + AA + NOTAFF + "\n\n" + HELEN + "\n\n#MATHCOUNTS #CompetitionMath #MiddleSchoolMath")
+        tags = V["tags"] + ["competition math", "MATHCOUNTS style", "Sprint Round", "middle school math", "math problem solving", "step by step", "grades 6 to 8"]
+    (d / "lesson.js").write_text("window.LESSON = " + json.dumps(les, ensure_ascii=False, indent=1, default=float) + ";\n")
+    (d / "animation.html").write_text((HEAD_P if short else HEAD).format(title=V["title"]))
+    y = label(d.name, {"title": title, "description": desc, "tags": tags, "categoryId": "27", "containsSyntheticMedia": True})
+    assert y["title"] == title and len(title) <= 100 and "SciOly" not in title, title; check_brackets(y)
+    assert y["description"].split("\n")[0] == FIRST and NOTAFF in y["description"] and HELEN in y["description"] and "math/algebra-arcade/" in y["description"]
+    assert sum(len(t) + 2 for t in tags) < 500, (V["id"], "tags too long")
+    (d / "youtube.json").write_text(json.dumps(y, ensure_ascii=False, indent=2) + "\n")
+    return d
+
+if __name__ == "__main__":
+    want = sys.argv[1:]
+    for V in VIDS:
+        if want and not any(V["id"].startswith(w) for w in want): continue
+        d = write(V); print(d.name, len(V["lines"]), "lines", sum(len(t.split()) for _, t in V["lines"]), "words")

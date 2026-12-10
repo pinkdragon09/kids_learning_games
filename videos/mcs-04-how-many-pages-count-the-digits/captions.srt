@@ -1,0 +1,79 @@
+1
+00:00:00,600 --> 00:00:02,860
+Numbering a book's pages uses exactly three
+
+2
+00:00:02,860 --> 00:00:03,880
+hundred digits.
+
+3
+00:00:04,480 --> 00:00:05,880
+How many pages does the book have?
+
+4
+00:00:06,580 --> 00:00:08,540
+Plan: break into cases by digits.
+
+5
+00:00:09,426 --> 00:00:11,206
+Pages one to nine use nine digits.
+
+6
+00:00:12,044 --> 00:00:13,523
+Pages ten to ninety nine use one
+
+7
+00:00:13,523 --> 00:00:14,465
+hundred eighty more.
+
+8
+00:00:14,465 --> 00:00:16,213
+That's one hundred eighty nine so far.
+
+9
+00:00:16,663 --> 00:00:18,809
+So one hundred eleven digits are left,
+
+10
+00:00:18,809 --> 00:00:20,075
+for three digit pages.
+
+11
+00:00:20,525 --> 00:00:22,544
+So, one hundred eleven divided by three
+
+12
+00:00:22,544 --> 00:00:23,705
+is thirty seven pages,
+
+13
+00:00:23,705 --> 00:00:25,220
+starting at page one hundred.
+
+14
+00:00:25,670 --> 00:00:26,170
+Pause now!
+
+15
+00:00:26,550 --> 00:00:27,110
+How many pages?
+
+16
+00:00:31,594 --> 00:00:33,836
+It's one hundred thirty six!
+
+17
+00:00:33,836 --> 00:00:36,232
+Ninety nine plus thirty seven.
+
+18
+00:00:36,682 --> 00:00:38,022
+Want the full step by step tutorial?
+
+19
+00:00:38,422 --> 00:00:39,302
+It's on our channel,
+
+20
+00:00:39,302 --> 00:00:41,382
+and Algebra Arcade is linked in the description!
