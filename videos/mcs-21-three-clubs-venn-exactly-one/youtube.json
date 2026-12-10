@@ -1,0 +1,17 @@
+{
+  "title": "Three Clubs Venn | MATHCOUNTS-style Sprint Problem #Shorts",
+  "description": "Competition math (MATHCOUNTS-style Sprint Round practice, grades 6 to 8).\nThe problem: how many students are in exactly one of three overlapping groups. Tool: find the middle first.\n\n100 students are in at least one group. 50 + 45 + 40 − 20 − 15 − 12 = 88, so 12 are in all three.\nPairs only: 8, 3, 0. Exactly one: 27 + 25 + 25 = 77.\n\nFull step-by-step tutorial on the channel: \"Three Clubs Venn: Exactly One\"\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nOriginal practice problem. Not affiliated with or endorsed by the MATHCOUNTS Foundation.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#MATHCOUNTS #CompetitionMath #MathShorts #Shorts",
+  "tags": [
+    "Venn diagram",
+    "inclusion-exclusion",
+    "counting",
+    "competition math",
+    "MATHCOUNTS style",
+    "Sprint Round",
+    "middle school math",
+    "math problem",
+    "Shorts"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

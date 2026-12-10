@@ -1,0 +1,45 @@
+{
+ "title": "Three Clubs Venn",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Of one hundred twenty students, twenty are in no club. How many are in exactly one of band, chorus, or orchestra?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: find the middle first."
+  },
+  {
+   "id": "s1",
+   "text": "Adding groups and subtracting pairs puts twelve students in all three."
+  },
+  {
+   "id": "s2",
+   "text": "Subtract outward to get the pair only regions: eight, three, and zero."
+  },
+  {
+   "id": "s3",
+   "text": "Each one club region is that club, minus its pieces."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! How many are in exactly one?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "It's seventy seven! Twenty seven, plus twenty five, plus twenty five."
+  },
+  {
+   "id": "cta",
+   "text": "Watch the full tutorial on our channel to see every step. And practice free in Algebra Arcade, linked below!"
+  }
+ ]
+}

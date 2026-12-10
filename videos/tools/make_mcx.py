@@ -1614,14 +1614,14 @@ check((T21, ONES21, PAIRS21, sum(ONES21), sum(PAIRS21)), (12, (27, 25, 25), (8, 
 check(sum(ONES21) + sum(PAIRS21) + T21, 100)
 P21 = ["Of 120 students, 20 are in no club. Band has 50,", "chorus 45, orchestra 40. Band and chorus share 20,", "band and orchestra 15, chorus and orchestra 12.", "How many are in exactly one club?"]
 T21P = ["Same clubs as before: how many students are", "in exactly two clubs?"]
-def venn21(show=None, center=None, pairs=None, ones=None, q=None, none=None, y=520, r=135):
+def venn21(show=None, center=None, pairs=None, ones=None, q=None, none=None, y=520, r=135, odx=-200):
     """ones: show index for the one-group values (or a 3-tuple); q: show index for '?' placeholders that vanish when the values appear."""
     cb, cc, co = (380, y - 40), (520, y - 40), (450, y + 80)
     os_ = ones if isinstance(ones, tuple) else (ones,) * 3
     spots = ((310, y - 60, BLUE), (590, y - 60, RED), (450, y + 160, "#b58a00"))
     out = [circ(*cb, r, "rgba(74,127,224,.15)", stroke=BLUE, lw=4, show=show), circ(*cc, r, "rgba(224,90,79,.15)", stroke=RED, lw=4, show=show),
            circ(*co, r, "rgba(242,183,5,.18)", stroke=GOLD, lw=4, show=show),
-           lab(cb[0] - 120, cb[1] - 140, "band 50", 26, BLUE, show=show), lab(cc[0] + 120, cc[1] - 140, "chorus 45", 26, RED, show=show), lab(co[0] - 200, co[1] + 100, "orchestra 40", 26, "#b58a00", show=show),
+           lab(cb[0] - 120, cb[1] - 140, "band 50", 26, BLUE, show=show), lab(cc[0] + 120, cc[1] - 140, "chorus 45", 26, RED, show=show), lab(co[0] + odx, co[1] + 100, "orchestra 40", 26, "#b58a00", show=show),
            lab(450, y + 5, str(T21), 34, ACC, show=center),
            lab(450, y - 110, str(PAIRS21[0]), 30, INK, show=pairs), lab(370, y + 60, str(PAIRS21[1]), 30, INK, show=pairs), lab(530, y + 60, str(PAIRS21[2]), 30, INK, show=pairs),
            lab(800, y + 190, "none: 20", 26, MUTED, show=none)]
@@ -1685,7 +1685,7 @@ video(id="mcs-21", slug="three-clubs-venn-exactly-one", short=True, pair="mcx-21
          ("cta", CTA_S3)],
   scenes=[dict(from_="hook", section="CAN YOU SOLVE IT?", diagram=sheetS("SPRINT · PROBLEM 21", P21, HOOK21, n=24),
                items=[it("hook", "Exactly one group: how many?", "bullet"), it("plan", "Find the middle first", "good")]),
-          dict(from_="s1", section="CENTER OUT", pause=True, diagram=sheetS("SPRINT · PROBLEM 21", P21, venn21(0, 0, 1, 4, 2, 0) + [mline(735, "27 + 25 + 25 = 77", 4, GOOD, 34)], n=24),
+          dict(from_="s1", section="CENTER OUT", pause=True, diagram=sheetS("SPRINT · PROBLEM 21", P21, venn21(0, 0, 1, 4, 2, 0, odx=-260) + [mline(820, "27 + 25 + 25 = 77", 4, GOOD, 36)], h=H_ + 90, n=24),
                items=[it("s1", "Center: 12"), it("s2", "Pairs only: 8, 3, 0"), it("s3", "One club only: subtract its pieces"), it("pause", "Pause: exactly one?", "bullet"), it("answer", "77!", "answer")])])
 
 # ---------- 22  points on two parallel lines ----------

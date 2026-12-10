@@ -1,0 +1,79 @@
+1
+00:00:00,600 --> 00:00:02,252
+Of one hundred twenty students,
+
+2
+00:00:02,252 --> 00:00:03,439
+twenty are in no club.
+
+3
+00:00:03,439 --> 00:00:05,039
+How many are in exactly one of
+
+4
+00:00:05,039 --> 00:00:06,484
+band, chorus, or orchestra?
+
+5
+00:00:06,934 --> 00:00:08,534
+Plan: find the middle first.
+
+6
+00:00:09,359 --> 00:00:11,699
+Adding groups and subtracting pairs puts twelve
+
+7
+00:00:11,699 --> 00:00:12,719
+students in all three.
+
+8
+00:00:13,364 --> 00:00:15,484
+Subtract outward to get the pair only
+
+9
+00:00:15,484 --> 00:00:17,444
+regions: eight, three, and zero.
+
+10
+00:00:18,145 --> 00:00:19,865
+Each one club region is that club,
+
+11
+00:00:19,865 --> 00:00:20,685
+minus its pieces.
+
+12
+00:00:21,480 --> 00:00:22,220
+Pause now!
+
+13
+00:00:22,660 --> 00:00:24,520
+How many are in exactly one?
+
+14
+00:00:28,759 --> 00:00:29,814
+It's seventy seven!
+
+15
+00:00:29,814 --> 00:00:31,503
+Twenty seven, plus twenty five,
+
+16
+00:00:31,503 --> 00:00:32,453
+plus twenty five.
+
+17
+00:00:32,903 --> 00:00:34,243
+Watch the full tutorial on our channel
+
+18
+00:00:34,243 --> 00:00:35,123
+to see every step.
+
+19
+00:00:35,503 --> 00:00:37,163
+And practice free in Algebra Arcade,
+
+20
+00:00:37,163 --> 00:00:37,743
+linked below!
