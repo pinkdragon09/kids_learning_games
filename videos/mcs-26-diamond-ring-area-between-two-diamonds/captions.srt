@@ -1,0 +1,71 @@
+1
+00:00:00,600 --> 00:00:01,160
+Here's the question.
+
+2
+00:00:01,380 --> 00:00:03,000
+What's the area between the diamonds where
+
+3
+00:00:03,000 --> 00:00:05,340
+absolute value of x plus absolute value
+
+4
+00:00:05,340 --> 00:00:06,540
+of y equals six,
+
+5
+00:00:06,540 --> 00:00:07,560
+and equals three?
+
+6
+00:00:08,135 --> 00:00:09,615
+Plan: diamond area.
+
+7
+00:00:10,454 --> 00:00:12,134
+Each graph is a diamond with corners
+
+8
+00:00:12,454 --> 00:00:13,674
+k units from the center.
+
+9
+00:00:14,348 --> 00:00:15,891
+Its diagonals are two k long,
+
+10
+00:00:15,891 --> 00:00:17,434
+so its area is two k squared.
+
+11
+00:00:17,884 --> 00:00:19,424
+Find both areas, then subtract.
+
+12
+00:00:20,328 --> 00:00:21,088
+Pause now!
+
+13
+00:00:21,348 --> 00:00:22,768
+What's the area of the ring?
+
+14
+00:00:27,124 --> 00:00:28,248
+It's fifty four!
+
+15
+00:00:28,248 --> 00:00:30,099
+Seventy two minus eighteen.
+
+16
+00:00:30,549 --> 00:00:31,949
+The full tutorial, with a new problem
+
+17
+00:00:31,949 --> 00:00:33,169
+to try, is on our channel.
+
+18
+00:00:33,569 --> 00:00:35,149
+Algebra Arcade is linked in the description!

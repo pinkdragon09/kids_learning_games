@@ -1,0 +1,83 @@
+1
+00:00:00,600 --> 00:00:02,545
+A rectangle has a diagonal of twenty
+
+2
+00:00:02,545 --> 00:00:04,385
+five and a perimeter of sixty two.
+
+3
+00:00:04,385 --> 00:00:05,279
+What's its area?
+
+4
+00:00:05,729 --> 00:00:06,889
+Plan: square the sum.
+
+5
+00:00:07,498 --> 00:00:08,962
+The sides add to thirty one,
+
+6
+00:00:08,962 --> 00:00:10,830
+and their squares add to six hundred
+
+7
+00:00:10,830 --> 00:00:11,688
+and twenty five.
+
+8
+00:00:12,138 --> 00:00:12,790
+Square the sum.
+
+9
+00:00:12,790 --> 00:00:14,379
+Thirty one squared is nine hundred and
+
+10
+00:00:14,379 --> 00:00:14,827
+sixty one.
+
+11
+00:00:15,277 --> 00:00:16,417
+That equals the squares,
+
+12
+00:00:16,417 --> 00:00:18,117
+plus two times the area.
+
+13
+00:00:18,817 --> 00:00:19,577
+Pause now!
+
+14
+00:00:19,917 --> 00:00:20,637
+What's the area?
+
+15
+00:00:24,948 --> 00:00:26,473
+It's one hundred sixty eight!
+
+16
+00:00:26,473 --> 00:00:28,658
+The difference is three hundred and thirty
+
+17
+00:00:28,658 --> 00:00:30,437
+six, and half of that is the area.
+
+18
+00:00:30,887 --> 00:00:32,227
+Watch the full tutorial on our channel
+
+19
+00:00:32,227 --> 00:00:33,107
+to see every step.
+
+20
+00:00:33,487 --> 00:00:35,147
+And practice free in Algebra Arcade,
+
+21
+00:00:35,147 --> 00:00:35,727
+linked below!

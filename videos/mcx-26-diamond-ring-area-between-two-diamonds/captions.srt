@@ -1,0 +1,259 @@
+1
+00:00:00,600 --> 00:00:01,120
+Here's a puzzle.
+
+2
+00:00:01,440 --> 00:00:03,040
+Two diamonds, one inside the other,
+
+3
+00:00:03,340 --> 00:00:04,620
+drawn by absolute values.
+
+4
+00:00:05,120 --> 00:00:06,560
+What's the area of the ring between them?
+
+5
+00:00:07,200 --> 00:00:08,580
+No counting squares needed.
+
+6
+00:00:08,980 --> 00:00:10,720
+Each diamond is just a square turned
+
+7
+00:00:10,720 --> 00:00:11,320
+on its corner.
+
+8
+00:00:12,041 --> 00:00:13,521
+Find the area between two graphs.
+
+9
+00:00:13,721 --> 00:00:15,861
+The first is absolute value of x
+
+10
+00:00:15,861 --> 00:00:17,521
+plus absolute value of y equals six.
+
+11
+00:00:18,341 --> 00:00:20,541
+The second is absolute value of x
+
+12
+00:00:20,541 --> 00:00:22,561
+plus absolute value of y equals three.
+
+13
+00:00:23,001 --> 00:00:24,601
+What's the area of the ring between them?
+
+14
+00:00:25,293 --> 00:00:26,809
+Our tool is diamond area.
+
+15
+00:00:26,809 --> 00:00:28,908
+A diamond reaching k units from the
+
+16
+00:00:28,908 --> 00:00:30,716
+center has area two k squared.
+
+17
+00:00:31,216 --> 00:00:32,176
+First, key idea one.
+
+18
+00:00:32,476 --> 00:00:33,916
+The graph of absolute value of x
+
+19
+00:00:33,916 --> 00:00:35,556
+plus absolute value of y equals k
+
+20
+00:00:35,556 --> 00:00:36,016
+is a diamond.
+
+21
+00:00:36,782 --> 00:00:38,071
+Next, key idea two.
+
+22
+00:00:38,071 --> 00:00:40,197
+Its corners sit k units from the
+
+23
+00:00:40,197 --> 00:00:41,550
+center, on the axes.
+
+24
+00:00:41,550 --> 00:00:43,612
+So each diagonal is two k long.
+
+25
+00:00:44,112 --> 00:00:45,537
+Then, key idea three.
+
+26
+00:00:45,537 --> 00:00:47,932
+A diamond's area is half the product
+
+27
+00:00:47,932 --> 00:00:49,098
+of its diagonals.
+
+28
+00:00:49,098 --> 00:00:50,781
+Half of two k times two k
+
+29
+00:00:50,781 --> 00:00:51,947
+is two k squared.
+
+30
+00:00:52,447 --> 00:00:53,201
+Okay, step one.
+
+31
+00:00:53,201 --> 00:00:54,663
+The big diamond has k equal to
+
+32
+00:00:54,663 --> 00:00:56,643
+six. Two times thirty six is seventy two.
+
+33
+00:00:57,143 --> 00:00:58,243
+Next, step two.
+
+34
+00:00:58,723 --> 00:01:00,223
+The small diamond has k equal to
+
+35
+00:01:00,223 --> 00:01:01,843
+three. Two times nine is eighteen.
+
+36
+00:01:02,673 --> 00:01:03,721
+Then, step three.
+
+37
+00:01:03,721 --> 00:01:06,747
+Subtract. Seventy two minus eighteen is fifty four.
+
+38
+00:01:07,247 --> 00:01:07,766
+Check it.
+
+39
+00:01:07,766 --> 00:01:09,841
+Doubling k makes the diamond four times
+
+40
+00:01:09,841 --> 00:01:12,124
+bigger. Eighteen times four is seventy two.
+
+41
+00:01:12,624 --> 00:01:14,424
+A common mistake: using six as the
+
+42
+00:01:14,424 --> 00:01:14,844
+side length.
+
+43
+00:01:15,044 --> 00:01:16,744
+Six is the distance to a corner,
+
+44
+00:01:16,924 --> 00:01:17,384
+not a side.
+
+45
+00:01:18,060 --> 00:01:20,060
+Another trap: thinking the area halves when
+
+46
+00:01:20,060 --> 00:01:20,760
+k halves.
+
+47
+00:01:21,080 --> 00:01:22,240
+Area scales with the square,
+
+48
+00:01:22,240 --> 00:01:23,340
+so it drops to one fourth.
+
+49
+00:01:24,078 --> 00:01:25,058
+Now, your turn.
+
+50
+00:01:25,558 --> 00:01:27,438
+Find the area enclosed by absolute value
+
+51
+00:01:27,438 --> 00:01:29,418
+of x, plus two times absolute value
+
+52
+00:01:29,418 --> 00:01:30,518
+of y, equals four.
+
+53
+00:01:31,221 --> 00:01:33,161
+Pause the video now and try it yourself!
+
+54
+00:01:38,492 --> 00:01:39,732
+Okay, the corners are at x equals
+
+55
+00:01:39,732 --> 00:01:41,172
+four and y equals two.
+
+56
+00:01:41,432 --> 00:01:42,692
+So the diagonals are eight and four.
+
+57
+00:01:43,382 --> 00:01:45,442
+So, half of eight times four is sixteen.
+
+58
+00:01:46,284 --> 00:01:46,924
+Let's recap.
+
+59
+00:01:47,324 --> 00:01:49,204
+Absolute value sums make diamonds.
+
+60
+00:01:49,564 --> 00:01:51,364
+Find the corners, then take half the
+
+61
+00:01:51,364 --> 00:01:52,444
+product of the diagonals.
+
+62
+00:01:53,137 --> 00:01:54,477
+Now, want the one minute version?
+
+63
+00:01:54,897 --> 00:01:56,357
+Watch the matching Short on our channel,
+
+64
+00:01:56,357 --> 00:01:58,237
+and practice free in Algebra Arcade.
+
+65
+00:01:58,377 --> 00:01:59,277
+The link is in the description!

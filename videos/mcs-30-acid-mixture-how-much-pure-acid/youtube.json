@@ -1,0 +1,17 @@
+{
+  "title": "Acid Mixture | MATHCOUNTS-style Sprint Problem #Shorts",
+  "description": "Competition math (MATHCOUNTS-style Sprint Round practice, grades 6 to 8).\nThe problem: how much pure acid turns 20 liters of 30% acid into 50% acid. Tool: track the pure part.\n\n20 L of 30% acid holds 6 L of acid. Add x L of pure acid: 6 + x = ½(20 + x).\nSo 12 + 2x = 20 + x and x = 8 L (14 L of acid in 28 L).\n\nFull step-by-step tutorial on the channel: \"Acid Mixture: How Much Pure Acid?\"\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nOriginal practice problem. Not affiliated with or endorsed by the MATHCOUNTS Foundation.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#MATHCOUNTS #CompetitionMath #MathShorts #Shorts",
+  "tags": [
+    "mixtures",
+    "percent",
+    "equations",
+    "competition math",
+    "MATHCOUNTS style",
+    "Sprint Round",
+    "middle school math",
+    "math problem",
+    "Shorts"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

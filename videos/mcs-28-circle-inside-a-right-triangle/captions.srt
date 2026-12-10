@@ -1,0 +1,67 @@
+1
+00:00:00,600 --> 00:00:02,340
+A circle fits inside a right triangle
+
+2
+00:00:02,340 --> 00:00:03,600
+with sides nine, twelve,
+
+3
+00:00:03,800 --> 00:00:04,220
+and fifteen.
+
+4
+00:00:04,540 --> 00:00:05,160
+What's its radius?
+
+5
+00:00:06,039 --> 00:00:07,539
+Plan: area two ways.
+
+6
+00:00:08,420 --> 00:00:10,706
+From the legs, the area is fifty four.
+
+7
+00:00:11,156 --> 00:00:12,696
+Split it from the center into three
+
+8
+00:00:12,696 --> 00:00:14,276
+triangles, each with height r.
+
+9
+00:00:14,958 --> 00:00:17,142
+Together, that's r times half the perimeter,
+
+10
+00:00:17,142 --> 00:00:17,725
+eighteen r.
+
+11
+00:00:18,175 --> 00:00:18,995
+Pause now!
+
+12
+00:00:19,415 --> 00:00:20,155
+What's the radius?
+
+13
+00:00:24,621 --> 00:00:25,236
+It's three!
+
+14
+00:00:25,236 --> 00:00:26,773
+Eighteen r equals fifty four.
+
+15
+00:00:27,223 --> 00:00:28,563
+Want the full step by step tutorial?
+
+16
+00:00:28,963 --> 00:00:29,843
+It's on our channel,
+
+17
+00:00:29,843 --> 00:00:31,923
+and Algebra Arcade is linked in the description!

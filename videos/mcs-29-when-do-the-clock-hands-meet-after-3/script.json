@@ -1,0 +1,45 @@
+{
+ "title": "Clock Hands Meet After 3:00",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "After three o'clock, when do the hour and minute hands first meet?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: relative speed."
+  },
+  {
+   "id": "s1",
+   "text": "The minute hand moves six degrees per minute, and the hour hand moves half a degree."
+  },
+  {
+   "id": "s2",
+   "text": "So the gap closes five and a half degrees every minute."
+  },
+  {
+   "id": "s3",
+   "text": "At three o'clock, the gap is ninety degrees."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! How many minutes after three?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "It's sixteen and four elevenths minutes! Ninety divided by five and a half."
+  },
+  {
+   "id": "cta",
+   "text": "The full tutorial, with a new problem to try, is on our channel. Algebra Arcade is linked in the description!"
+  }
+ ]
+}

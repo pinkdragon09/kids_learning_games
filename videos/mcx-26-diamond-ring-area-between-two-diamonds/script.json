@@ -1,0 +1,93 @@
+{
+ "title": "Diamond Ring: Area Between Two Diamonds",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Here's a puzzle. Two diamonds, one inside the other, drawn by absolute values. What's the area of the ring between them?"
+  },
+  {
+   "id": "hook_2",
+   "text": "No counting squares needed. Each diamond is just a square turned on its corner."
+  },
+  {
+   "id": "q",
+   "text": "Find the area between two graphs. The first is absolute value of x plus absolute value of y equals six."
+  },
+  {
+   "id": "q2",
+   "text": "The second is absolute value of x plus absolute value of y equals three. What's the area of the ring between them?"
+  },
+  {
+   "id": "strat",
+   "text": "Our tool is diamond area. A diamond reaching k units from the center has area two k squared."
+  },
+  {
+   "id": "k1",
+   "text": "First, key idea one. The graph of absolute value of x plus absolute value of y equals k is a diamond."
+  },
+  {
+   "id": "k2",
+   "text": "Next, key idea two. Its corners sit k units from the center, on the axes. So each diagonal is two k long."
+  },
+  {
+   "id": "k3",
+   "text": "Then, key idea three. A diamond's area is half the product of its diagonals. Half of two k times two k is two k squared."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. The big diamond has k equal to six. Two times thirty six is seventy two."
+  },
+  {
+   "id": "s2",
+   "text": "Next, step two. The small diamond has k equal to three. Two times nine is eighteen."
+  },
+  {
+   "id": "s3",
+   "text": "Then, step three. Subtract. Seventy two minus eighteen is fifty four."
+  },
+  {
+   "id": "why",
+   "text": "Check it. Doubling k makes the diamond four times bigger. Eighteen times four is seventy two."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: using six as the side length. Six is the distance to a corner, not a side."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: thinking the area halves when k halves. Area scales with the square, so it drops to one fourth."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Find the area enclosed by absolute value of x, plus two times absolute value of y, equals four."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, the corners are at x equals four and y equals two. So the diagonals are eight and four."
+  },
+  {
+   "id": "ans2",
+   "text": "So, half of eight times four is sixteen."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. Absolute value sums make diamonds. Find the corners, then take half the product of the diagonals."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Algebra Arcade. The link is in the description!"
+  }
+ ]
+}

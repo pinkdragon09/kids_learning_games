@@ -1,0 +1,45 @@
+{
+ "title": "Rectangle from Diagonal and Perimeter",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A rectangle has a diagonal of twenty five and a perimeter of sixty two. What's its area?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: square the sum."
+  },
+  {
+   "id": "s1",
+   "text": "The sides add to thirty one, and their squares add to six hundred and twenty five."
+  },
+  {
+   "id": "s2",
+   "text": "Square the sum. Thirty one squared is nine hundred and sixty one."
+  },
+  {
+   "id": "s3",
+   "text": "That equals the squares, plus two times the area."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! What's the area?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "It's one hundred sixty eight! The difference is three hundred and thirty six, and half of that is the area."
+  },
+  {
+   "id": "cta",
+   "text": "Watch the full tutorial on our channel to see every step. And practice free in Algebra Arcade, linked below!"
+  }
+ ]
+}

@@ -1,0 +1,93 @@
+{
+ "title": "Circle Inside a Right Triangle",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A circle fits snugly inside a right triangle with sides nine, twelve, and fifteen. What's its radius?"
+  },
+  {
+   "id": "hook_2",
+   "text": "No ruler needed. Just compute the triangle's area in two different ways."
+  },
+  {
+   "id": "q",
+   "text": "A circle is inscribed in a right triangle with sides nine, twelve, and fifteen. What is the radius of the circle?"
+  },
+  {
+   "id": "strat",
+   "text": "Our tool is area two ways. Find the area with the legs, then again using the radius, and set them equal."
+  },
+  {
+   "id": "k1",
+   "text": "First, key idea one. The legs are nine and twelve, so the area is half of nine times twelve, fifty four."
+  },
+  {
+   "id": "k2",
+   "text": "Next, key idea two. Draw lines from the center to the three corners. That makes three smaller triangles."
+  },
+  {
+   "id": "k3",
+   "text": "Then, key idea three. Each small triangle has height r, the radius, and one side of the big triangle as its base."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. The three areas add to half of r, times nine plus twelve plus fifteen."
+  },
+  {
+   "id": "s2",
+   "text": "That's half of r times thirty six, or eighteen r."
+  },
+  {
+   "id": "s3",
+   "text": "Next, step two. Set eighteen r equal to fifty four."
+  },
+  {
+   "id": "s4",
+   "text": "Then, step three. Divide. The radius is three."
+  },
+  {
+   "id": "why",
+   "text": "Here's a shortcut for right triangles. Add the legs, subtract the long side, and halve it. That gives three again."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: using the full perimeter instead of half. That gives a radius of one and a half."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: trying to measure the circle directly. The radius is the height of all three small triangles."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Find the radius of the circle inscribed in a five, twelve, thirteen right triangle."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, the area is thirty, and half the perimeter is fifteen. So fifteen r equals thirty."
+  },
+  {
+   "id": "ans2",
+   "text": "So, the radius is two."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. Find the area from the legs, write it again as the radius times half the perimeter, and solve."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Algebra Arcade. The link is in the description!"
+  }
+ ]
+}

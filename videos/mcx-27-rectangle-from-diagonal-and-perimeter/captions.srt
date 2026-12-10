@@ -1,0 +1,271 @@
+1
+00:00:00,600 --> 00:00:02,523
+A rectangle's diagonal is twenty five,
+
+2
+00:00:02,523 --> 00:00:04,100
+and its perimeter is sixty two.
+
+3
+00:00:04,100 --> 00:00:05,974
+Can you find the area without finding
+
+4
+00:00:05,974 --> 00:00:06,516
+the sides?
+
+5
+00:00:07,016 --> 00:00:08,076
+You could solve for each side.
+
+6
+00:00:08,456 --> 00:00:09,796
+But one squaring trick hands you the
+
+7
+00:00:09,796 --> 00:00:10,296
+area directly.
+
+8
+00:00:11,211 --> 00:00:13,222
+A rectangle has a diagonal of length
+
+9
+00:00:13,222 --> 00:00:15,233
+twenty five and a perimeter of sixty
+
+10
+00:00:15,233 --> 00:00:16,483
+two. What is its area?
+
+11
+00:00:16,983 --> 00:00:18,423
+Our tool is square the sum.
+
+12
+00:00:18,743 --> 00:00:20,443
+Squaring a plus b creates exactly the
+
+13
+00:00:20,443 --> 00:00:21,083
+product we need.
+
+14
+00:00:21,720 --> 00:00:22,841
+First, key idea one.
+
+15
+00:00:22,841 --> 00:00:24,122
+Call the sides a and b.
+
+16
+00:00:24,122 --> 00:00:25,938
+Half the perimeter gives a plus b
+
+17
+00:00:25,938 --> 00:00:26,952
+equals thirty one.
+
+18
+00:00:27,452 --> 00:00:28,590
+Next, key idea two.
+
+19
+00:00:28,590 --> 00:00:30,696
+The diagonal makes a right triangle.
+
+20
+00:00:30,696 --> 00:00:32,688
+So a squared plus b squared equals
+
+21
+00:00:32,688 --> 00:00:34,338
+six hundred and twenty five.
+
+22
+00:00:34,838 --> 00:00:36,073
+Then, key idea three.
+
+23
+00:00:36,073 --> 00:00:37,756
+The square of a plus b equals
+
+24
+00:00:37,756 --> 00:00:39,215
+a squared plus b squared,
+
+25
+00:00:39,215 --> 00:00:40,001
+plus two a b.
+
+26
+00:00:40,501 --> 00:00:41,157
+Okay, step one.
+
+27
+00:00:41,157 --> 00:00:42,755
+Thirty one squared is nine hundred and
+
+28
+00:00:42,755 --> 00:00:43,206
+sixty one.
+
+29
+00:00:43,706 --> 00:00:44,527
+Next, step two.
+
+30
+00:00:44,527 --> 00:00:46,424
+So nine hundred and sixty one equals
+
+31
+00:00:46,424 --> 00:00:47,912
+six hundred and twenty five,
+
+32
+00:00:47,912 --> 00:00:48,630
+plus two a b.
+
+33
+00:00:49,130 --> 00:00:50,989
+Subtract. Two a b is three hundred
+
+34
+00:00:50,989 --> 00:00:51,839
+and thirty six.
+
+35
+00:00:52,339 --> 00:00:53,428
+Then, step three.
+
+36
+00:00:53,428 --> 00:00:54,335
+Divide by two.
+
+37
+00:00:54,335 --> 00:00:55,605
+The area, a times b,
+
+38
+00:00:55,605 --> 00:00:57,298
+is one hundred sixty eight.
+
+39
+00:00:57,798 --> 00:00:58,250
+Check it.
+
+40
+00:00:58,250 --> 00:00:59,922
+The sides are seven and twenty four.
+
+41
+00:00:59,922 --> 00:01:01,685
+Seven times twenty four is one hundred
+
+42
+00:01:01,685 --> 00:01:02,272
+sixty eight.
+
+43
+00:01:02,772 --> 00:01:04,695
+A common mistake: using sixty two as
+
+44
+00:01:04,695 --> 00:01:05,215
+a plus b.
+
+45
+00:01:05,215 --> 00:01:07,190
+The perimeter counts each side twice,
+
+46
+00:01:07,190 --> 00:01:08,594
+so a plus b is thirty one.
+
+47
+00:01:09,094 --> 00:01:11,394
+Another trap: solving for the sides first.
+
+48
+00:01:11,734 --> 00:01:13,114
+It works, but it's slower,
+
+49
+00:01:13,114 --> 00:01:14,794
+and the question only asks for the area.
+
+50
+00:01:15,550 --> 00:01:16,393
+Now, your turn.
+
+51
+00:01:16,393 --> 00:01:18,184
+A rectangle has a diagonal of ten
+
+52
+00:01:18,184 --> 00:01:19,923
+and a perimeter of twenty eight.
+
+53
+00:01:19,923 --> 00:01:20,871
+What is its area?
+
+54
+00:01:21,371 --> 00:01:23,311
+Pause the video now and try it yourself!
+
+55
+00:01:28,641 --> 00:01:30,113
+Okay, a plus b is fourteen,
+
+56
+00:01:30,113 --> 00:01:32,374
+and fourteen squared is one hundred ninety
+
+57
+00:01:32,374 --> 00:01:34,740
+six. Subtract one hundred to get ninety six.
+
+58
+00:01:35,240 --> 00:01:37,050
+So, two a b is ninety six,
+
+59
+00:01:37,050 --> 00:01:38,994
+and the area is forty eight.
+
+60
+00:01:39,494 --> 00:01:40,128
+Let's recap.
+
+61
+00:01:40,128 --> 00:01:41,445
+Get a plus b and a squared
+
+62
+00:01:41,445 --> 00:01:42,225
+plus b squared.
+
+63
+00:01:42,225 --> 00:01:43,981
+Square the sum, and the leftover is
+
+64
+00:01:43,981 --> 00:01:44,761
+twice the area.
+
+65
+00:01:45,261 --> 00:01:46,601
+Now, want the one minute version?
+
+66
+00:01:47,021 --> 00:01:48,481
+Watch the matching Short on our channel,
+
+67
+00:01:48,481 --> 00:01:50,361
+and practice free in Algebra Arcade.
+
+68
+00:01:50,501 --> 00:01:51,401
+The link is in the description!

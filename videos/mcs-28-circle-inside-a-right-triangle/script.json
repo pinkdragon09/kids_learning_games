@@ -1,0 +1,45 @@
+{
+ "title": "Circle Inside a Right Triangle",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A circle fits inside a right triangle with sides nine, twelve, and fifteen. What's its radius?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: area two ways."
+  },
+  {
+   "id": "s1",
+   "text": "From the legs, the area is fifty four."
+  },
+  {
+   "id": "s2",
+   "text": "Split it from the center into three triangles, each with height r."
+  },
+  {
+   "id": "s3",
+   "text": "Together, that's r times half the perimeter, eighteen r."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! What's the radius?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "It's three! Eighteen r equals fifty four."
+  },
+  {
+   "id": "cta",
+   "text": "Want the full step by step tutorial? It's on our channel, and Algebra Arcade is linked in the description!"
+  }
+ ]
+}

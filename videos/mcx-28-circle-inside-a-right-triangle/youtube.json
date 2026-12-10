@@ -1,0 +1,21 @@
+{
+  "title": "Circle Inside a Right Triangle | MATHCOUNTS-style Sprint Problem",
+  "description": "Competition math (MATHCOUNTS-style Sprint Round practice, grades 6 to 8).\nThis problem: the inradius of a right triangle: area = r × semiperimeter, plus the shortcut r = (a + b − c)/2. Tool: area two ways.\n\nCHAPTERS\n0:00 The challenge\n0:24 Key idea\n0:45 Worked solution\n1:08 Common mistakes\n1:19 Your turn (pause and try)\n1:39 Recap\n\nThe challenge, the key idea, an animated worked solution, common mistakes, and a new problem to try yourself.\n\n⚡ The one-minute Short of this problem: \"Circle Inside a Right Triangle\"\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nOriginal practice problem. Not affiliated with or endorsed by the MATHCOUNTS Foundation.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#MATHCOUNTS #CompetitionMath #MiddleSchoolMath",
+  "tags": [
+    "geometry",
+    "incircle",
+    "inscribed circle",
+    "right triangles",
+    "area",
+    "radius",
+    "competition math",
+    "MATHCOUNTS style",
+    "Sprint Round",
+    "middle school math",
+    "math problem solving",
+    "step by step",
+    "grades 6 to 8"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

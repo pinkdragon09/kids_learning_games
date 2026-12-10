@@ -1,0 +1,17 @@
+{
+  "title": "Rectangle from Diagonal and Perimeter | MATHCOUNTS-style Sprint Problem #Shorts",
+  "description": "Competition math (MATHCOUNTS-style Sprint Round practice, grades 6 to 8).\nThe problem: the area of a rectangle with diagonal 25 and perimeter 62. Tool: square the sum.\n\na + b = 31 and a² + b² = 625. Square the sum: 961 = 625 + 2ab, so 2ab = 336.\nThe area ab = 168 (the sides are 7 and 24, but you never need them).\n\nFull step-by-step tutorial on the channel: \"Rectangle from Diagonal and Perimeter\"\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nOriginal practice problem. Not affiliated with or endorsed by the MATHCOUNTS Foundation.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#MATHCOUNTS #CompetitionMath #MathShorts #Shorts",
+  "tags": [
+    "algebra",
+    "rectangles",
+    "Pythagorean theorem",
+    "competition math",
+    "MATHCOUNTS style",
+    "Sprint Round",
+    "middle school math",
+    "math problem",
+    "Shorts"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

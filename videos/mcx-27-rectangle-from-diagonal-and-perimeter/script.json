@@ -1,0 +1,93 @@
+{
+ "title": "Rectangle from Diagonal and Perimeter",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A rectangle's diagonal is twenty five, and its perimeter is sixty two. Can you find the area without finding the sides?"
+  },
+  {
+   "id": "hook_2",
+   "text": "You could solve for each side. But one squaring trick hands you the area directly."
+  },
+  {
+   "id": "q",
+   "text": "A rectangle has a diagonal of length twenty five and a perimeter of sixty two. What is its area?"
+  },
+  {
+   "id": "strat",
+   "text": "Our tool is square the sum. Squaring a plus b creates exactly the product we need."
+  },
+  {
+   "id": "k1",
+   "text": "First, key idea one. Call the sides a and b. Half the perimeter gives a plus b equals thirty one."
+  },
+  {
+   "id": "k2",
+   "text": "Next, key idea two. The diagonal makes a right triangle. So a squared plus b squared equals six hundred and twenty five."
+  },
+  {
+   "id": "k3",
+   "text": "Then, key idea three. The square of a plus b equals a squared plus b squared, plus two a b."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Thirty one squared is nine hundred and sixty one."
+  },
+  {
+   "id": "s2",
+   "text": "Next, step two. So nine hundred and sixty one equals six hundred and twenty five, plus two a b."
+  },
+  {
+   "id": "s3",
+   "text": "Subtract. Two a b is three hundred and thirty six."
+  },
+  {
+   "id": "s4",
+   "text": "Then, step three. Divide by two. The area, a times b, is one hundred sixty eight."
+  },
+  {
+   "id": "why",
+   "text": "Check it. The sides are seven and twenty four. Seven times twenty four is one hundred sixty eight."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: using sixty two as a plus b. The perimeter counts each side twice, so a plus b is thirty one."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: solving for the sides first. It works, but it's slower, and the question only asks for the area."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A rectangle has a diagonal of ten and a perimeter of twenty eight. What is its area?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, a plus b is fourteen, and fourteen squared is one hundred ninety six. Subtract one hundred to get ninety six."
+  },
+  {
+   "id": "ans2",
+   "text": "So, two a b is ninety six, and the area is forty eight."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. Get a plus b and a squared plus b squared. Square the sum, and the leftover is twice the area."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Algebra Arcade. The link is in the description!"
+  }
+ ]
+}

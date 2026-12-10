@@ -1,0 +1,93 @@
+{
+ "title": "Acid Mixture: How Much Pure Acid?",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Here's the question. Start with twenty liters of thirty percent acid. How much pure acid do you add to make it fifty percent?"
+  },
+  {
+   "id": "hook_2",
+   "text": "The percents change, but one thing is easy to track: the amount of pure acid."
+  },
+  {
+   "id": "q",
+   "text": "Twenty liters of thirty percent acid are mixed with pure acid to make a fifty percent solution. How many liters are added?"
+  },
+  {
+   "id": "strat",
+   "text": "Our tool is track the pure part. Count the liters of pure acid before and after, then write one equation."
+  },
+  {
+   "id": "k1",
+   "text": "First, key idea one. Thirty percent of twenty liters is six liters of pure acid."
+  },
+  {
+   "id": "k2",
+   "text": "Next, key idea two. Adding x liters of pure acid adds x to the acid, and x to the total."
+  },
+  {
+   "id": "k3",
+   "text": "Then, key idea three. At the end, the acid must be half of the total."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. The acid becomes six plus x. The total becomes twenty plus x."
+  },
+  {
+   "id": "s2",
+   "text": "Next, step two. Set six plus x equal to half of twenty plus x."
+  },
+  {
+   "id": "s3",
+   "text": "Double both sides. Twelve plus two x equals twenty plus x."
+  },
+  {
+   "id": "s4",
+   "text": "Then, step three. Subtract. x equals eight liters."
+  },
+  {
+   "id": "why",
+   "text": "Check it. Fourteen liters of acid in twenty eight liters total is exactly half."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: averaging the percents. Thirty and one hundred only average to fifty with equal amounts."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: forgetting that the total grows too. The new acid adds to both the acid and the total."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. How much water do you add to ten liters of forty percent acid to make it twenty five percent?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, water adds no acid, so there are still four liters of acid. Four equals one fourth of ten plus x."
+  },
+  {
+   "id": "ans2",
+   "text": "So, ten plus x is sixteen, and x is six liters of water."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. Track the pure part before and after, and set it equal to the target percent of the new total."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Algebra Arcade. The link is in the description!"
+  }
+ ]
+}

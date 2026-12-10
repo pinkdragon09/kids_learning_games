@@ -1,0 +1,45 @@
+{
+ "title": "Acid Mixture",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Here's the question. Start with twenty liters of thirty percent acid. How much pure acid makes it fifty percent?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: track the pure part."
+  },
+  {
+   "id": "s1",
+   "text": "Right now, there are six liters of pure acid."
+  },
+  {
+   "id": "s2",
+   "text": "Add x liters of pure acid. Now it's six plus x, out of twenty plus x."
+  },
+  {
+   "id": "s3",
+   "text": "Set the acid equal to half of the total."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! How many liters of pure acid?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "It's eight liters! Then fourteen out of twenty eight is exactly half."
+  },
+  {
+   "id": "cta",
+   "text": "Watch the full tutorial on our channel to see every step. And practice free in Algebra Arcade, linked below!"
+  }
+ ]
+}

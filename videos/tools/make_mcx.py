@@ -43,7 +43,7 @@ def shift(p, dy):
     return q
 def wrap(text, n):
     out, cur = [], ""
-    for w in text.split():
+    for w in [w for w in text.split(" ") if w]:  # split on plain spaces only, so NBSP keeps expressions whole
         if cur and len(cur) + 1 + len(w) > n: out.append(cur); cur = w
         else: cur = (cur + " " + w).strip()
     return out + [cur]
@@ -1982,6 +1982,382 @@ video(id="mcs-25", slug="digit-sum-10-stars-and-bars", short=True, pair="mcx-25"
           dict(from_="s1", section="STARS AND BARS", pause=True, diagram=sheetS("SPRINT · PROBLEM 25", P25, [*stars25((3, 0, 7), 0, 290),
                mline(430, "C(12, 2) = 66", 1, INK, 38), mline(510, "overflow splits = ?", 2, BAD, 34), *overflow25(4, 4, 590), mline(690, "66 − 3 = 63", 4, GOOD, 44)]),
                items=[it("s1", "Pad · 10 stars, 2 bars"), it("s2", "C(12, 2) = 66"), it("s3", "Remove digit-10 splits"), it("pause", "Pause: how many?", "bullet"), it("answer", "63!", "answer")])])
+
+# =====================================================================
+# Set 2 · Batch 6 · Geometry, clocks, mixtures (26-30)
+# =====================================================================
+def shoelace(pts): return abs(sum(x1 * y2 - x2 * y1 for (x1, y1), (x2, y2) in zip(pts, pts[1:] + pts[:1]))) / 2
+
+# ---------- 26  diamond ring ----------
+def diamond(a, b): return [(a, 0), (0, b), (-a, 0), (0, -b)]
+check((shoelace(diamond(6, 6)) - shoelace(diamond(3, 3)), shoelace(diamond(4, 2))), (54, 16))
+check(sum(1 for i in range(-600, 601) for j in range(-600, 601) if 3 < abs(i / 100) + abs(j / 100) <= 6) / 10 ** 4 - 54 < 0.1, True)
+P26 = ["What is the area of the region between the graphs", "of |x| + |y| = 6 and |x| + |y| = 3?"]
+P26S = ["What is the area of the region between the graphs of", "|x|\u00a0+\u00a0|y|\u00a0=\u00a06 and |x|\u00a0+\u00a0|y|\u00a0=\u00a03?"]
+T26 = ["What is the area of the region enclosed by", "the graph of |x| + 2|y| = 4?"]
+def grid26(big=6, small=3, show=None, big_show=None, small_show=None, ring=None, labels=None, cx=450, cy=500, u=34, by=None):
+    by = big if by is None else by
+    out = [curve((cx - 7 * u, cy), (cx + 7 * u, cy), color=GREY, w=2, show=show), curve((cx, cy - 7 * u), (cx, cy + 7 * u), color=GREY, w=2, show=show),
+           lab(cx + 7 * u + 18, cy, "x", 24, MUTED, show=show), lab(cx, cy - 7 * u - 20, "y", 24, MUTED, show=show)]
+    P = lambda pts: [(cx + x * u, cy - y * u) for x, y in pts]
+    out.append(poly(P(diamond(big, by)), "rgba(52,168,83,.28)" if ring is not None else "rgba(74,127,224,.18)", show=big_show))
+    out.append(curve(*P(diamond(big, by) + [(big, 0)]), color=BLUE, w=4, show=big_show))
+    if small:
+        out.append(poly(P(diamond(small, small)), "#ffffff", show=small_show))
+        out.append(curve(*P(diamond(small, small) + [(small, 0)]), color=RED, w=4, show=small_show))
+    if labels is not None:
+        out += [lab(cx + big * u + 22, cy + 24, str(big), 26, BLUE, show=labels), lab(cx + 18, cy - by * u - 20, str(by), 26, BLUE, show=labels)]
+        if small: out += [lab(cx + small * u + 8, cy + 24, str(small), 24, RED, show=labels)]
+    return out
+HOOK26 = grid26(6, 3, None, None, None) + [lab(450, 760, "area between = ?", 44, BAD)]
+
+video(id="mcx-26", slug="diamond-ring-area-between-two-diamonds", title="Diamond Ring: Area Between Two Diamonds", short_id="mcs-26", tool="Diamond area",
+  topic="graphs of |x| + |y| = k are diamonds (tilted squares) with area 2k²; the area between two of them",
+  tags=["geometry", "absolute value", "graphing", "area", "coordinate geometry", "rhombus"],
+  lines=[("hook", "Here's a puzzle. Two diamonds, one inside the other, drawn by absolute values. What's the area of the ring between them?"),
+         ("hook_2", "No counting squares needed. Each diamond is just a square turned on its corner."),
+         ("q", "Find the area between two graphs. The first is absolute value of x plus absolute value of y equals six."),
+         ("q2", "The second is absolute value of x plus absolute value of y equals three. What's the area of the ring between them?"),
+         ("strat", "Our tool is diamond area. A diamond reaching k units from the center has area two k squared."),
+         ("k1", "First, key idea one. The graph of absolute value of x plus absolute value of y equals k is a diamond."),
+         ("k2", "Next, key idea two. Its corners sit k units from the center, on the axes. So each diagonal is two k long."),
+         ("k3", "Then, key idea three. A diamond's area is half the product of its diagonals. Half of two k times two k is two k squared."),
+         ("s1", "Okay, step one. The big diamond has k equal to six. Two times thirty six is seventy two."),
+         ("s2", "Next, step two. The small diamond has k equal to three. Two times nine is eighteen."),
+         ("s3", "Then, step three. Subtract. Seventy two minus eighteen is fifty four."),
+         ("why", "Check it. Doubling k makes the diamond four times bigger. Eighteen times four is seventy two."),
+         ("m1", "A common mistake: using six as the side length. Six is the distance to a corner, not a side."),
+         ("m2", "Another trap: thinking the area halves when k halves. Area scales with the square, so it drops to one fourth."),
+         ("try", "Now, your turn. Find the area enclosed by absolute value of x, plus two times absolute value of y, equals four."),
+         ("pause", PAUSE),
+         ("ans1", "Okay, the corners are at x equals four and y equals two. So the diagonals are eight and four."),
+         ("ans2", "So, half of eight times four is sixteen."),
+         ("recap", "Let's recap. Absolute value sums make diamonds. Find the corners, then take half the product of the diagonals."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", diagram=sheet("SPRINT · PROBLEM 26", P26, HOOK26),
+               items=[it("hook", "Area between two diamonds?", "bullet"), it("hook_2", "Each is a square on its corner", "note"), it("strat", "Tool: diamond area", "good")]),
+          dict(from_="k1", section="KEY IDEA", head="Area = 2k²", diagram=sheet("SPRINT · PROBLEM 26", P26, grid26(6, 0, None, 0, None, None, 1) + [
+               curve((450 - 6 * 34, 500), (450 + 6 * 34, 500), color=ACC, w=5, show=1), curve((450, 500 - 6 * 34), (450, 500 + 6 * 34), color=ACC, w=5, show=1),
+               mline(745, "½ × 2k × 2k = 2k²", 2, GOOD, 34, 520)]),
+               items=[it("k1", "|x| + |y| = k → a diamond", "bullet"), it("k2", "Corners k from the center → diagonals 2k", "bullet"), it("k3", "Area = ½ × 2k × 2k = 2k²", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="Big minus small", diagram=sheet("SPRINT · PROBLEM 26", P26, grid26(6, 3, None, None, 1, 2, None) + [
+               mline(260, "big: 2 × 6² = 72", 0, BLUE, 30, 560), mline(300, "small: 2 × 3² = 18", 1, RED, 30, 560), mline(745, "72 − 18 = 54", 2, GOOD, 38, 520)]),
+               items=[it("s1", "Big: k = 6 → 2 × 36 = 72"), it("s2", "Small: k = 3 → 2 × 9 = 18"), it("s3", "72 − 18 = 54", "good"), it("why", "Double k → 4 × the area: 18 × 4 = 72 ✓", "note")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ 6 as the side → 6 reaches a corner", "warn"), it("m2", "✗ Half of k → half the area? No: one fourth", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=sheet("YOUR TURN", T26, grid26(4, 0, None, 1, None, None, 1, by=2) + [
+               mline(745, "½ × 8 × 4 = 16", 2, GOOD, 38, 520)]),
+               items=[it("try", "Area inside |x| + 2|y| = 4?", "bullet"), it("ans1", "Corners (±4, 0), (0, ±2) → diagonals 8 and 4"), it("ans2", "16", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "Absolute value sums → diamonds · ½ × diagonal × diagonal", "good")])])
+
+video(id="mcs-26", slug="diamond-ring-area-between-two-diamonds", short=True, pair="mcx-26", title="Diamond Ring", tool="Diamond area",
+  topic="the area between the graphs of |x| + |y| = 6 and |x| + |y| = 3",
+  blurb="|x| + |y| = k is a diamond with diagonals 2k, so its area is ½ × 2k × 2k = 2k².\nBig: 2 × 36 = 72. Small: 2 × 9 = 18. Ring: 72 − 18 = 54.\n\n",
+  tags=["absolute value", "area", "graphing"],
+  lines=[("hook", "Here's the question. What's the area between the diamonds where absolute value of x plus absolute value of y equals six, and equals three?"),
+         ("plan", "Plan: diamond area."),
+         ("s1", "Each graph is a diamond with corners k units from the center."),
+         ("s2", "Its diagonals are two k long, so its area is two k squared."),
+         ("s3", "Find both areas, then subtract."),
+         ("pause", "Pause now! What's the area of the ring?"),
+         ("answer", "It's fifty four! Seventy two minus eighteen."),
+         ("cta", CTA_S2)],
+  scenes=[dict(from_="hook", section="CAN YOU SOLVE IT?", diagram=sheetS("SPRINT · PROBLEM 26", P26S, HOOK26),
+               items=[it("hook", "Area between the diamonds?", "bullet"), it("plan", "Diamond area", "good")]),
+          dict(from_="s1", section="DIAMOND AREA", pause=True, diagram=sheetS("SPRINT · PROBLEM 26", P26S, grid26(6, 3, None, None, None, 4, 0, cy=470, u=28) + [
+               mline(720, "area = 2k² · big ? small ?", 1, BAD, 34), mline(790, "72 − 18 = 54", 4, GOOD, 40)], h=H_ + 60),
+               items=[it("s1", "Corners k from the center"), it("s2", "Area = 2k²"), it("s3", "Big − small"), it("pause", "Pause: the ring's area?", "bullet"), it("answer", "54!", "answer")])])
+
+# ---------- 27  rectangle from diagonal and perimeter ----------
+def rect_area(diag, per):
+    return [a * b for a in range(1, per) for b in range(a, per) if 2 * (a + b) == per and a * a + b * b == diag * diag]
+check((rect_area(25, 62), rect_area(10, 28)), ([168], [48])); check((31 ** 2, 31 ** 2 - 625, 14 ** 2 - 100), (961, 336, 96))
+P27 = ["A rectangle has a diagonal of length 25 and a", "perimeter of 62. What is its area?"]
+T27 = ["A rectangle has a diagonal of length 10 and a", "perimeter of 28. What is its area?"]
+def rect27(d="25", show=None, x0=110, y0=260, w=420, h=150):
+    return [rect(x0, y0, w, h, None, "rgba(74,127,224,.12)", stroke=BLUE, show=show), curve((x0, y0 + h), (x0 + w, y0), color=ACC, w=5, show=show),
+            lab(x0 + w / 2, y0 + h + 30, "a", 32, INK, show=show), lab(x0 - 26, y0 + h / 2, "b", 32, INK, show=show), lab(x0 + w / 2 + 20, y0 + h / 2 - 30, d, 32, ACC, show=show)]
+HOOK27 = rect27("25") + [lab(450, 520, "perimeter 62", 34, MUTED), lab(450, 640, "area = ?", 56, BAD)]
+
+video(id="mcx-27", slug="rectangle-from-diagonal-and-perimeter", title="Rectangle from Diagonal and Perimeter", short_id="mcs-27", tool="Square the sum",
+  topic="finding ab from a + b and a² + b² using (a + b)² = a² + b² + 2ab, without solving for the sides",
+  tags=["algebra", "geometry", "rectangles", "Pythagorean theorem", "identities", "area"],
+  lines=[("hook", "A rectangle's diagonal is twenty five, and its perimeter is sixty two. Can you find the area without finding the sides?"),
+         ("hook_2", "You could solve for each side. But one squaring trick hands you the area directly."),
+         ("q", "A rectangle has a diagonal of length twenty five and a perimeter of sixty two. What is its area?"),
+         ("strat", "Our tool is square the sum. Squaring a plus b creates exactly the product we need."),
+         ("k1", "First, key idea one. Call the sides a and b. Half the perimeter gives a plus b equals thirty one."),
+         ("k2", "Next, key idea two. The diagonal makes a right triangle. So a squared plus b squared equals six hundred and twenty five."),
+         ("k3", "Then, key idea three. The square of a plus b equals a squared plus b squared, plus two a b."),
+         ("s1", "Okay, step one. Thirty one squared is nine hundred and sixty one."),
+         ("s2", "Next, step two. So nine hundred and sixty one equals six hundred and twenty five, plus two a b."),
+         ("s3", "Subtract. Two a b is three hundred and thirty six."),
+         ("s4", "Then, step three. Divide by two. The area, a times b, is one hundred sixty eight."),
+         ("why", "Check it. The sides are seven and twenty four. Seven times twenty four is one hundred sixty eight."),
+         ("m1", "A common mistake: using sixty two as a plus b. The perimeter counts each side twice, so a plus b is thirty one."),
+         ("m2", "Another trap: solving for the sides first. It works, but it's slower, and the question only asks for the area."),
+         ("try", "Now, your turn. A rectangle has a diagonal of ten and a perimeter of twenty eight. What is its area?"),
+         ("pause", PAUSE),
+         ("ans1", "Okay, a plus b is fourteen, and fourteen squared is one hundred ninety six. Subtract one hundred to get ninety six."),
+         ("ans2", "So, two a b is ninety six, and the area is forty eight."),
+         ("recap", "Let's recap. Get a plus b and a squared plus b squared. Square the sum, and the leftover is twice the area."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", diagram=sheet("SPRINT · PROBLEM 27", P27, HOOK27),
+               items=[it("hook", "Diagonal 25, perimeter 62: area?", "bullet"), it("hook_2", "No need for the sides", "note"), it("strat", "Tool: square the sum", "good")]),
+          dict(from_="k1", section="KEY IDEA", head="(a + b)² = a² + b² + 2ab", diagram=sheet("SPRINT · PROBLEM 27", P27, rect27("25") + [
+               mline(500, "a + b = 31", 0, INK, 38), mline(570, "a² + b² = 625", 1, INK, 38), mline(650, "(a + b)² = a² + b² + 2ab", 2, ACC, 36)]),
+               items=[it("k1", "Half the perimeter: a + b = 31", "bullet"), it("k2", "Diagonal: a² + b² = 625", "bullet"), it("k3", "(a + b)² = a² + b² + 2ab", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="Square the sum", diagram=sheet("SPRINT · PROBLEM 27", P27, [mline(260, "31² = 961", 0, INK, 40),
+               mline(350, "961 = 625 + 2ab", 1, ACC, 40), mline(440, "2ab = 336", 2, INK, 40), mline(540, "ab = 168", 3, GOOD, 48), mline(640, "(7 × 24 = 168 · 7² + 24² = 625)", 4, MUTED, 28)]),
+               items=[it("s1", "31² = 961"), it("s2", "961 = 625 + 2ab"), it("s3", "2ab = 336"), it("s4", "Area ab = 168", "good"), it("why", "Sides 7 and 24 → 7 × 24 = 168 ✓", "note")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ a + b = 62 → the perimeter counts each side twice", "warn"), it("m2", "✗ Solve for the sides first → slower, not needed", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=sheet("YOUR TURN", T27, [mline(270, "a + b = 14 · a² + b² = 100", 1, INK, 34),
+               mline(360, "196 = 100 + 2ab → 2ab = 96", 1, ACC, 34), mline(460, "area = 48", 2, GOOD, 48)]),
+               items=[it("try", "Diagonal 10, perimeter 28: area?", "bullet"), it("ans1", "14² = 196 → 196 − 100 = 96"), it("ans2", "2ab = 96 → 48", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "a + b and a² + b² · square the sum · leftover = 2 × area", "good")])])
+
+video(id="mcs-27", slug="rectangle-from-diagonal-and-perimeter", short=True, pair="mcx-27", title="Rectangle from Diagonal and Perimeter", tool="Square the sum",
+  topic="the area of a rectangle with diagonal 25 and perimeter 62",
+  blurb="a + b = 31 and a² + b² = 625. Square the sum: 961 = 625 + 2ab, so 2ab = 336.\nThe area ab = 168 (the sides are 7 and 24, but you never need them).\n\n",
+  tags=["algebra", "rectangles", "Pythagorean theorem"],
+  lines=[("hook", "A rectangle has a diagonal of twenty five and a perimeter of sixty two. What's its area?"),
+         ("plan", "Plan: square the sum."),
+         ("s1", "The sides add to thirty one, and their squares add to six hundred and twenty five."),
+         ("s2", "Square the sum. Thirty one squared is nine hundred and sixty one."),
+         ("s3", "That equals the squares, plus two times the area."),
+         ("pause", "Pause now! What's the area?"),
+         ("answer", "It's one hundred sixty eight! The difference is three hundred and thirty six, and half of that is the area."),
+         ("cta", CTA_S3)],
+  scenes=[dict(from_="hook", section="CAN YOU SOLVE IT?", diagram=sheetS("SPRINT · PROBLEM 27", P27, HOOK27),
+               items=[it("hook", "Diagonal 25, perimeter 62: area?", "bullet"), it("plan", "Square the sum", "good")]),
+          dict(from_="s1", section="SQUARE THE SUM", pause=True, diagram=sheetS("SPRINT · PROBLEM 27", P27, [mline(260, "a + b = 31 · a² + b² = 625", 0, INK, 34),
+               mline(350, "31² = 961", 1, INK, 40), mline(440, "961 = 625 + 2ab", 2, ACC, 40), mline(530, "area = ?", 2, BAD, 40), mline(630, "2ab = 336 → ab = 168", 4, GOOD, 40)]),
+               items=[it("s1", "a + b = 31 · a² + b² = 625"), it("s2", "31² = 961"), it("s3", "961 = 625 + 2ab"), it("pause", "Pause: the area?", "bullet"), it("answer", "168!", "answer")])])
+
+# ---------- 28  incircle of a right triangle ----------
+def inradius(a, b, c): s = Fr(a + b + c, 2); return Fr(a * b, 2) / s
+check((inradius(9, 12, 15), inradius(5, 12, 13), Fr(9 + 12 - 15, 2), Fr(5 + 12 - 13, 2)), (3, 2, 3, 2)); check(9 * 9 + 12 * 12, 225)
+P28 = ["A circle is inscribed in a right triangle", "with sides 9, 12 and 15. What is the", "radius of the circle?"]
+T28 = ["A circle is inscribed in a right triangle", "with sides 5, 12 and 13. What is its radius?"]
+def tri28(a=9, b=12, r=3, show=None, circle=None, split=None, radii=None, u=34, x0=120, y0=740):
+    A, B, C = (x0, y0 - a * u), (x0 + b * u, y0), (x0, y0)
+    I = (x0 + r * u, y0 - r * u)
+    out = [poly([A, B, C], "rgba(74,127,224,.10)", show=show), curve(A, B, C, A, color=BLUE, w=4, show=show),
+           lab(x0 - 28, y0 - a * u / 2, str(a), 30, INK, show=show), lab(x0 + b * u / 2, y0 + 30, str(b), 30, INK, show=show),
+           lab(x0 + b * u / 2 + 30, y0 - a * u / 2 - 20, str(int((a * a + b * b) ** 0.5)), 30, INK, show=show),
+           circ(*I, r * u, "rgba(242,183,5,.20)", stroke=GOLD, lw=4, show=circle), circ(*I, 6, INK, show=circle)]
+    if split is not None: out += [curve(I, P, color=ACC, w=3, dash=[8, 6], show=split) for P in (A, B, C)]
+    if radii is not None:
+        h = math.hypot(b, a); foot = (I[0] + r * u * a / h, I[1] - r * u * b / h)
+        out += [curve(I, (I[0], y0), color=BAD, w=4, show=radii), curve(I, (x0, I[1]), color=BAD, w=4, show=radii), curve(I, foot, color=BAD, w=4, show=radii),
+                lab(I[0] + 16, (I[1] + y0) / 2, "r", 28, BAD, "left", show=radii)]
+    return out
+HOOK28 = tri28(9, 12, 3, None, None) + [lab(680, 450, "r = ?", 60, BAD)]
+
+video(id="mcx-28", slug="circle-inside-a-right-triangle", title="Circle Inside a Right Triangle", short_id="mcs-28", tool="Area two ways",
+  topic="the inradius of a right triangle: area = r × semiperimeter, plus the shortcut r = (a + b − c)/2",
+  tags=["geometry", "incircle", "inscribed circle", "right triangles", "area", "radius"],
+  lines=[("hook", "A circle fits snugly inside a right triangle with sides nine, twelve, and fifteen. What's its radius?"),
+         ("hook_2", "No ruler needed. Just compute the triangle's area in two different ways."),
+         ("q", "A circle is inscribed in a right triangle with sides nine, twelve, and fifteen. What is the radius of the circle?"),
+         ("strat", "Our tool is area two ways. Find the area with the legs, then again using the radius, and set them equal."),
+         ("k1", "First, key idea one. The legs are nine and twelve, so the area is half of nine times twelve, fifty four."),
+         ("k2", "Next, key idea two. Draw lines from the center to the three corners. That makes three smaller triangles."),
+         ("k3", "Then, key idea three. Each small triangle has height r, the radius, and one side of the big triangle as its base."),
+         ("s1", "Okay, step one. The three areas add to half of r, times nine plus twelve plus fifteen."),
+         ("s2", "That's half of r times thirty six, or eighteen r."),
+         ("s3", "Next, step two. Set eighteen r equal to fifty four."),
+         ("s4", "Then, step three. Divide. The radius is three."),
+         ("why", "Here's a shortcut for right triangles. Add the legs, subtract the long side, and halve it. That gives three again."),
+         ("m1", "A common mistake: using the full perimeter instead of half. That gives a radius of one and a half."),
+         ("m2", "Another trap: trying to measure the circle directly. The radius is the height of all three small triangles."),
+         ("try", "Now, your turn. Find the radius of the circle inscribed in a five, twelve, thirteen right triangle."),
+         ("pause", PAUSE),
+         ("ans1", "Okay, the area is thirty, and half the perimeter is fifteen. So fifteen r equals thirty."),
+         ("ans2", "So, the radius is two."),
+         ("recap", "Let's recap. Find the area from the legs, write it again as the radius times half the perimeter, and solve."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", diagram=sheet("SPRINT · PROBLEM 28", P28, HOOK28),
+               items=[it("hook", "Circle inside a 9-12-15 triangle: radius?", "bullet"), it("hook_2", "Area, two ways", "note"), it("strat", "Tool: area two ways", "good")]),
+          dict(from_="k1", section="KEY IDEA", head="Three triangles, height r", diagram=sheet("SPRINT · PROBLEM 28", P28, tri28(9, 12, 3, None, None, 1, 2) + [
+               mline(330, "area = ½ × 9 × 12 = 54", 0, INK, 32, 470)]),
+               items=[it("k1", "Area = ½ × 9 × 12 = 54", "bullet"), it("k2", "Center to corners → 3 triangles", "bullet"), it("k3", "Each has height r", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="Set the areas equal", diagram=sheet("SPRINT · PROBLEM 28", P28, tri28(9, 12, 3, None, 3, None, None) + [
+               mline(330, "½ r (9 + 12 + 15)", 0, INK, 36, 470), mline(400, "= 18r", 1, ACC, 38, 470), mline(470, "18r = 54", 2, INK, 38, 470), mline(550, "r = 3", 3, GOOD, 48, 470)]),
+               items=[it("s1", "½ × r × (9 + 12 + 15)"), it("s2", "= 18r"), it("s3", "18r = 54"), it("s4", "r = 3", "good"), it("why", "Shortcut: (9 + 12 − 15) ÷ 2 = 3 ✓", "note")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ Full perimeter → r = 1.5", "warn"), it("m2", "✗ Measure the circle → r is each small triangle's height", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=sheet("YOUR TURN", T28, tri28(5, 12, 2, None, 2, None, None, 38, 120, 740) + [
+               mline(340, "area = 30", 1, INK, 36, 500), mline(400, "half perimeter = 15", 1, INK, 32, 500), mline(470, "15r = 30 → r = 2", 1, ACC, 36, 500)]),
+               items=[it("try", "Radius inside 5-12-13?", "bullet"), it("ans1", "Area 30 · half perimeter 15 → 15r = 30"), it("ans2", "2", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "Area from the legs = r × half the perimeter", "good")])])
+
+video(id="mcs-28", slug="circle-inside-a-right-triangle", short=True, pair="mcx-28", title="Circle Inside a Right Triangle", tool="Area two ways",
+  topic="the radius of the circle inscribed in a 9-12-15 right triangle",
+  blurb="Area from the legs: ½ × 9 × 12 = 54. Split from the center into 3 triangles of height r:\nr × (9 + 12 + 15) ÷ 2 = 18r. 18r = 54, so r = 3.\n\n",
+  tags=["incircle", "right triangles", "area"],
+  lines=[("hook", "A circle fits inside a right triangle with sides nine, twelve, and fifteen. What's its radius?"),
+         ("plan", "Plan: area two ways."),
+         ("s1", "From the legs, the area is fifty four."),
+         ("s2", "Split it from the center into three triangles, each with height r."),
+         ("s3", "Together, that's r times half the perimeter, eighteen r."),
+         ("pause", "Pause now! What's the radius?"),
+         ("answer", "It's three! Eighteen r equals fifty four."),
+         ("cta", CTA_S)],
+  scenes=[dict(from_="hook", section="CAN YOU SOLVE IT?", diagram=sheetS("SPRINT · PROBLEM 28", P28, HOOK28),
+               items=[it("hook", "Radius of the circle?", "bullet"), it("plan", "Area two ways", "good")]),
+          dict(from_="s1", section="AREA TWO WAYS", pause=True, diagram=sheetS("SPRINT · PROBLEM 28", P28, tri28(9, 12, 3, None, None, 1, 1) + [
+               mline(330, "area = 54", 0, INK, 38, 470), mline(400, "= 18r", 2, ACC, 38, 470), mline(470, "r = ?", 2, BAD, 44, 470), mline(550, "r = 3", 4, GOOD, 48, 470)]),
+               items=[it("s1", "Area = 54"), it("s2", "3 triangles, height r"), it("s3", "Total = 18r"), it("pause", "Pause: the radius?", "bullet"), it("answer", "3!", "answer")])])
+
+# ---------- 29  clock hands after 3:00 ----------
+def meet(h): return Fr(30 * h, Fr(11, 2))
+check((meet(3), meet(4)), (Fr(180, 11), Fr(240, 11))); check((divmod(180, 11), divmod(240, 11)), ((16, 4), (21, 9)))
+check((Fr(90 + Fr(1, 2) * Fr(180, 11)) == 6 * Fr(180, 11)), True)
+P29 = ["After 3:00, how many minutes pass before", "the hour and minute hands first point in", "the same direction?"]
+T29 = ["After 4:00, how many minutes pass before", "the hour and minute hands first point in", "the same direction?"]
+def hand(cx, cy, deg, L): t = math.radians(deg); return (cx + L * math.sin(t), cy - L * math.cos(t))
+def clock29(h=3, times=(0, 8, None), shows=(None, 1, 2), cx=300, cy=470, R=170):
+    """times: minutes after h:00 for each frame; None = the meeting time. Each frame shows at its index and hides at the next."""
+    t_meet = float(meet(h))
+    out = [circ(cx, cy, R, "#ffffff", stroke=INK, lw=5)]
+    out += [lab(*hand(cx, cy, 30 * k, R - 26), str(k if k else 12), 24, MUTED) for k in range(12)]
+    for i, t in enumerate(times):
+        t = t_meet if t is None else t; hd, md = 30 * h + 0.5 * t, 6 * t
+        sh, hi = shows[i], (shows[i + 1] if i + 1 < len(shows) else None)
+        gap = (hd - md) % 360
+        out += [curve((cx, cy), hand(cx, cy, md, R - 30), color=BLUE, w=6, show=sh, hide=hi), curve((cx, cy), hand(cx, cy, hd, R - 70), color=RED, w=11, show=sh, hide=hi)]
+        if gap > 1:
+            arc = [hand(cx, cy, md + gap * k / 12, R - 50) for k in range(13)]
+            out += [curve(*arc, color=GOLD, w=5, show=sh, hide=hi), lab(cx, cy + R + 40, f"{h}:{int(t):02d} · gap {gap:g}°", 28, "#b58a00", show=sh, hide=hi)]
+        else: out.append(lab(cx, cy + R + 40, "together!", 30, GOOD, show=sh, hide=hi))
+    out.append(circ(cx, cy, 10, INK))
+    return out
+HOOK29 = clock29(3, (0,), (None,)) + [lab(700, 420, "catch up", 34, MUTED), lab(700, 480, "when?", 52, BAD)]
+
+video(id="mcx-29", slug="when-do-the-clock-hands-meet-after-3", title="When Do the Clock Hands Meet After 3:00?", short_id="mcs-29", tool="Relative speed",
+  topic="clock-hand problems as a chase: the minute hand gains 5.5° per minute on the hour hand",
+  tags=["clock problems", "relative speed", "angles", "rates", "fractions", "word problems"],
+  lines=[("hook", "It's three o'clock. The minute hand starts chasing the hour hand. When does it catch up?"),
+         ("hook_2", "It's not at three fifteen. The hour hand keeps moving too, so it takes a little longer."),
+         ("q", "After three o'clock, how many minutes pass before the hour and minute hands first point the same way?"),
+         ("strat", "Our tool is relative speed. Treat it like a chase, and divide the gap by how fast it closes."),
+         ("k1", "First, key idea one. The minute hand goes all the way around in sixty minutes. That's six degrees per minute."),
+         ("k2", "Next, key idea two. The hour hand moves thirty degrees per hour. That's half a degree per minute."),
+         ("k3", "Then, key idea three. So the minute hand gains five and a half degrees every minute."),
+         ("s1", "Okay, step one. At three o'clock, the hands are ninety degrees apart."),
+         ("s2", "Next, step two. Divide the gap by the closing speed. Ninety divided by five and a half."),
+         ("s3", "That's ninety times two, over eleven, which is one hundred eighty over eleven."),
+         ("s4", "Then, step three. One hundred eighty over eleven is sixteen and four elevenths minutes after three."),
+         ("why", "Check it. The hour hand moves a little over eight degrees, and the minute hand moves ninety more than that."),
+         ("m1", "A common mistake: saying three fifteen. By then, the hour hand has already moved past the three."),
+         ("m2", "Another trap: using six degrees as the closing speed. You must subtract the hour hand's half degree."),
+         ("try", "Now, your turn. After four o'clock, how many minutes pass before the hands first point the same way?"),
+         ("pause", PAUSE),
+         ("ans1", "Okay, at four o'clock the gap is one hundred twenty degrees. Divide by five and a half."),
+         ("ans2", "So, it's two hundred forty over eleven, which is twenty one and nine elevenths minutes."),
+         ("recap", "Let's recap. Find each hand's speed, subtract to get the closing speed, then divide the starting gap by it."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", diagram=sheet("SPRINT · PROBLEM 29", P29, HOOK29),
+               items=[it("hook", "After 3:00: when do the hands meet?", "bullet"), it("hook_2", "Not 3:15: the hour hand moves too", "note"), it("strat", "Tool: relative speed", "good")]),
+          dict(from_="k1", section="KEY IDEA", head="A chase at 5.5° per minute", diagram=sheet("SPRINT · PROBLEM 29", P29, clock29(3, (0,), (None,)) + [
+               mline(330, "minute: 6° per min", 0, BLUE, 30, 520), mline(400, "hour: 0.5° per min", 1, RED, 30, 520), mline(480, "gain: 5.5° per min", 2, GOOD, 32, 520)]),
+               items=[it("k1", "Minute hand: 360° ÷ 60 = 6° per min", "bullet"), it("k2", "Hour hand: 30° ÷ 60 = 0.5° per min", "bullet"), it("k3", "Gap closes 5.5° per min", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="Gap ÷ closing speed", diagram=sheet("SPRINT · PROBLEM 29", P29, clock29(3, (0, 8, None), (None, 1, 3)) + [
+               mline(330, "90 ÷ 5.5", 1, INK, 34, 520), mline(400, "= 180/11", 2, ACC, 34, 520), mline(480, "= 16 4/11 min", 3, GOOD, 38, 520)]),
+               items=[it("s1", "At 3:00 the gap is 90°"), it("s2", "90 ÷ 5.5"), it("s3", "= 180/11"), it("s4", "16 4/11 minutes after 3", "good"),
+                      it("why", "Hour moves 8 2/11° · minute moves 98 2/11° ✓", "note")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ 3:15 → the hour hand has moved past the 3", "warn"), it("m2", "✗ Closing speed 6° → subtract 0.5°", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=sheet("YOUR TURN", T29, clock29(4, (0, None), (None, 1)) + [
+               mline(330, "120 ÷ 5.5", 1, INK, 34, 520), mline(400, "= 240/11", 1, ACC, 34, 520), mline(480, "= 21 9/11 min", 2, GOOD, 38, 520)]),
+               items=[it("try", "After 4:00: when do they meet?", "bullet"), it("ans1", "Gap 120° ÷ 5.5"), it("ans2", "240/11 = 21 9/11 minutes", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "Each hand's speed · subtract · starting gap ÷ closing speed", "good")])])
+
+video(id="mcs-29", slug="when-do-the-clock-hands-meet-after-3", short=True, pair="mcx-29", title="Clock Hands Meet After 3:00", tool="Relative speed",
+  topic="when the hour and minute hands first meet after 3:00",
+  blurb="The minute hand moves 6° per minute and the hour hand 0.5°, so the 90° gap at 3:00 closes at 5.5° per minute.\n90 ÷ 5.5 = 180/11 = 16 4/11 minutes after 3.\n\n",
+  tags=["clock problems", "relative speed", "angles"],
+  lines=[("hook", "After three o'clock, when do the hour and minute hands first meet?"),
+         ("plan", "Plan: relative speed."),
+         ("s1", "The minute hand moves six degrees per minute, and the hour hand moves half a degree."),
+         ("s2", "So the gap closes five and a half degrees every minute."),
+         ("s3", "At three o'clock, the gap is ninety degrees."),
+         ("pause", "Pause now! How many minutes after three?"),
+         ("answer", "It's sixteen and four elevenths minutes! Ninety divided by five and a half."),
+         ("cta", CTA_S2)],
+  scenes=[dict(from_="hook", section="CAN YOU SOLVE IT?", diagram=sheetS("SPRINT · PROBLEM 29", P29, HOOK29),
+               items=[it("hook", "When do the hands meet after 3:00?", "bullet"), it("plan", "Relative speed", "good")]),
+          dict(from_="s1", section="RELATIVE SPEED", pause=True, diagram=sheetS("SPRINT · PROBLEM 29", P29, clock29(3, (0, 8, None), (None, 1, 4)) + [
+               mline(330, "6° − 0.5° = 5.5° per min", 1, ACC, 28, 500), mline(400, "gap at 3:00: 90°", 2, INK, 30, 500), mline(470, "minutes = ?", 2, BAD, 34, 500),
+               mline(550, "90 ÷ 5.5 = 16 4/11", 4, GOOD, 32, 500)]),
+               items=[it("s1", "6° vs 0.5° per minute"), it("s2", "Gap closes 5.5° per minute"), it("s3", "Starting gap: 90°"), it("pause", "Pause: how many minutes?", "bullet"),
+                      it("answer", "16 4/11 minutes!", "answer")])])
+
+# ---------- 30  acid mixture ----------
+check(next(x for x in range(1, 100) if Fr(6 + x) == Fr(1, 2) * (20 + x)), 8); check(next(x for x in range(1, 100) if Fr(4) == Fr(1, 4) * (10 + x)), 6)
+check((Fr(30, 100) * 20, Fr(40, 100) * 10, Fr(14, 28)), (6, 4, Fr(1, 2)))
+P30 = ["20 liters of a 30% acid solution are mixed", "with pure acid to make a 50% acid solution.", "How many liters of pure acid are added?"]
+T30 = ["How many liters of water must be added to", "10 liters of a 40% acid solution to make", "a 25% solution?"]
+def beaker(x, total, acid, show=None, label=None, top_txt=None, y_bot=700, k=12, w=150, acid_txt=None, hide=None):
+    h, a = total * k, acid * k
+    out = [rect(x, y_bot - h, w, h, None, "rgba(74,127,224,.10)", stroke=BLUE, show=show, hide=hide), rect(x, y_bot - a, w, a, acid_txt, "rgba(224,90,79,.45)", 26, INK, show=show, hide=hide)]
+    if top_txt: out.append(lab(x + w / 2, y_bot - h - 26, top_txt, 28, INK, show=show, hide=hide))
+    if label: out.append(lab(x + w / 2, y_bot + 30, label, 26, MUTED, show=show, hide=hide))
+    return out
+HOOK30 = beaker(150, 20, 6, None, "30% acid", "20 L", acid_txt="6 L") + [lab(520, 520, "+ pure acid", 36, BAD), lab(520, 600, "→ 50% ?", 42, BAD)]
+
+video(id="mcx-30", slug="acid-mixture-how-much-pure-acid", title="Acid Mixture: How Much Pure Acid?", short_id="mcs-30", tool="Track the pure part",
+  topic="mixture problems: track the amount of the pure ingredient before and after, then set up one equation",
+  tags=["mixtures", "percent", "algebra", "equations", "word problems", "ratios"],
+  lines=[("hook", "Here's the question. Start with twenty liters of thirty percent acid. How much pure acid do you add to make it fifty percent?"),
+         ("hook_2", "The percents change, but one thing is easy to track: the amount of pure acid."),
+         ("q", "Twenty liters of thirty percent acid are mixed with pure acid to make a fifty percent solution. How many liters are added?"),
+         ("strat", "Our tool is track the pure part. Count the liters of pure acid before and after, then write one equation."),
+         ("k1", "First, key idea one. Thirty percent of twenty liters is six liters of pure acid."),
+         ("k2", "Next, key idea two. Adding x liters of pure acid adds x to the acid, and x to the total."),
+         ("k3", "Then, key idea three. At the end, the acid must be half of the total."),
+         ("s1", "Okay, step one. The acid becomes six plus x. The total becomes twenty plus x."),
+         ("s2", "Next, step two. Set six plus x equal to half of twenty plus x."),
+         ("s3", "Double both sides. Twelve plus two x equals twenty plus x."),
+         ("s4", "Then, step three. Subtract. x equals eight liters."),
+         ("why", "Check it. Fourteen liters of acid in twenty eight liters total is exactly half."),
+         ("m1", "A common mistake: averaging the percents. Thirty and one hundred only average to fifty with equal amounts."),
+         ("m2", "Another trap: forgetting that the total grows too. The new acid adds to both the acid and the total."),
+         ("try", "Now, your turn. How much water do you add to ten liters of forty percent acid to make it twenty five percent?"),
+         ("pause", PAUSE),
+         ("ans1", "Okay, water adds no acid, so there are still four liters of acid. Four equals one fourth of ten plus x."),
+         ("ans2", "So, ten plus x is sixteen, and x is six liters of water."),
+         ("recap", "Let's recap. Track the pure part before and after, and set it equal to the target percent of the new total."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", diagram=sheet("SPRINT · PROBLEM 30", P30, HOOK30),
+               items=[it("hook", "30% → 50%: how much pure acid?", "bullet"), it("hook_2", "Track the acid itself", "note"), it("strat", "Tool: track the pure part", "good")]),
+          dict(from_="k1", section="KEY IDEA", head="Follow the acid", diagram=sheet("SPRINT · PROBLEM 30", P30, beaker(150, 20, 6, None, "before", "20 L", acid_txt="6 L") + [
+               lab(450, 520, "+ x L pure", 32, BAD, show=1), *beaker(600, 28, 14, 2, "after: half acid", "20 + x", acid_txt="6 + x")]),
+               items=[it("k1", "30% of 20 L = 6 L acid", "bullet"), it("k2", "+ x L pure → acid + x, total + x", "bullet"), it("k3", "Goal: acid = ½ of the total", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="One equation", diagram=sheet("SPRINT · PROBLEM 30", P30, [mline(300, "acid 6 + x · total 20 + x", 0, INK, 34),
+               mline(380, "6 + x = ½(20 + x)", 1, ACC, 40), mline(460, "12 + 2x = 20 + x", 2, INK, 40), mline(560, "x = 8 L", 3, GOOD, 50), mline(650, "14 L of 28 L = 50% ✓", 4, MUTED, 30)]),
+               items=[it("s1", "Acid 6 + x · total 20 + x"), it("s2", "6 + x = ½(20 + x)"), it("s3", "12 + 2x = 20 + x"), it("s4", "x = 8 liters", "good"), it("why", "14 of 28 = half ✓", "note")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ Average the percents → only for equal amounts", "warn"), it("m2", "✗ Forget the total grows → x goes in both", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=sheet("YOUR TURN", T30, [mline(290, "acid stays 4 L", 1, INK, 36), mline(370, "4 = ¼(10 + x)", 1, ACC, 40),
+               mline(460, "10 + x = 16", 2, INK, 40), mline(560, "x = 6 L of water", 2, GOOD, 44)]),
+               items=[it("try", "Water to dilute 10 L of 40% to 25%?", "bullet"), it("ans1", "Acid 4 L · 4 = ¼(10 + x)"), it("ans2", "6 liters", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "Track the pure part · before and after · = target % of the new total", "good")])])
+
+video(id="mcs-30", slug="acid-mixture-how-much-pure-acid", short=True, pair="mcx-30", title="Acid Mixture", tool="Track the pure part",
+  topic="how much pure acid turns 20 liters of 30% acid into 50% acid",
+  blurb="20 L of 30% acid holds 6 L of acid. Add x L of pure acid: 6 + x = ½(20 + x).\nSo 12 + 2x = 20 + x and x = 8 L (14 L of acid in 28 L).\n\n",
+  tags=["mixtures", "percent", "equations"],
+  lines=[("hook", "Here's the question. Start with twenty liters of thirty percent acid. How much pure acid makes it fifty percent?"),
+         ("plan", "Plan: track the pure part."),
+         ("s1", "Right now, there are six liters of pure acid."),
+         ("s2", "Add x liters of pure acid. Now it's six plus x, out of twenty plus x."),
+         ("s3", "Set the acid equal to half of the total."),
+         ("pause", "Pause now! How many liters of pure acid?"),
+         ("answer", "It's eight liters! Then fourteen out of twenty eight is exactly half."),
+         ("cta", CTA_S3)],
+  scenes=[dict(from_="hook", section="CAN YOU SOLVE IT?", diagram=sheetS("SPRINT · PROBLEM 30", P30, HOOK30),
+               items=[it("hook", "30% → 50%: how much pure acid?", "bullet"), it("plan", "Track the pure part", "good")]),
+          dict(from_="s1", section="TRACK THE PURE PART", pause=True, diagram=sheetS("SPRINT · PROBLEM 30", P30, [mline(280, "acid now: 6 L", 0, INK, 38),
+               mline(360, "6 + x out of 20 + x", 1, ACC, 38), mline(450, "6 + x = ½(20 + x)", 2, INK, 40), mline(540, "x = ?", 2, BAD, 44), mline(640, "x = 8 L", 4, GOOD, 48)]),
+               items=[it("s1", "6 L of acid now"), it("s2", "6 + x out of 20 + x"), it("s3", "Acid = ½ of the total"), it("pause", "Pause: how many liters?", "bullet"), it("answer", "8 L!", "answer")])])
 
 # ---------- writer ----------
 HEAD_P = HEAD.replace("aspect-ratio: 16 / 9", "aspect-ratio: 9 / 16").replace('width="1920" height="1080"', 'width="1080" height="1920"') \

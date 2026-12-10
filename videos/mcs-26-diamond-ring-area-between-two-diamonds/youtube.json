@@ -1,0 +1,17 @@
+{
+  "title": "Diamond Ring | MATHCOUNTS-style Sprint Problem #Shorts",
+  "description": "Competition math (MATHCOUNTS-style Sprint Round practice, grades 6 to 8).\nThe problem: the area between the graphs of |x| + |y| = 6 and |x| + |y| = 3. Tool: diamond area.\n\n|x| + |y| = k is a diamond with diagonals 2k, so its area is ½ × 2k × 2k = 2k².\nBig: 2 × 36 = 72. Small: 2 × 9 = 18. Ring: 72 − 18 = 54.\n\nFull step-by-step tutorial on the channel: \"Diamond Ring: Area Between Two Diamonds\"\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nOriginal practice problem. Not affiliated with or endorsed by the MATHCOUNTS Foundation.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#MATHCOUNTS #CompetitionMath #MathShorts #Shorts",
+  "tags": [
+    "absolute value",
+    "area",
+    "graphing",
+    "competition math",
+    "MATHCOUNTS style",
+    "Sprint Round",
+    "middle school math",
+    "math problem",
+    "Shorts"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

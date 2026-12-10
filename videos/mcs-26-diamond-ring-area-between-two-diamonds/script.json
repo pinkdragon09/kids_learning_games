@@ -1,0 +1,45 @@
+{
+ "title": "Diamond Ring",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Here's the question. What's the area between the diamonds where absolute value of x plus absolute value of y equals six, and equals three?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: diamond area."
+  },
+  {
+   "id": "s1",
+   "text": "Each graph is a diamond with corners k units from the center."
+  },
+  {
+   "id": "s2",
+   "text": "Its diagonals are two k long, so its area is two k squared."
+  },
+  {
+   "id": "s3",
+   "text": "Find both areas, then subtract."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! What's the area of the ring?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "It's fifty four! Seventy two minus eighteen."
+  },
+  {
+   "id": "cta",
+   "text": "The full tutorial, with a new problem to try, is on our channel. Algebra Arcade is linked in the description!"
+  }
+ ]
+}

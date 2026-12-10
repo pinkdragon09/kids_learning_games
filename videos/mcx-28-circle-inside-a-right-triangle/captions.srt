@@ -1,0 +1,255 @@
+1
+00:00:00,600 --> 00:00:02,400
+A circle fits snugly inside a right
+
+2
+00:00:02,400 --> 00:00:03,680
+triangle with sides nine,
+
+3
+00:00:03,820 --> 00:00:04,640
+twelve, and fifteen.
+
+4
+00:00:05,080 --> 00:00:05,800
+What's its radius?
+
+5
+00:00:06,778 --> 00:00:07,738
+No ruler needed.
+
+6
+00:00:08,178 --> 00:00:10,118
+Just compute the triangle's area in two
+
+7
+00:00:10,118 --> 00:00:10,658
+different ways.
+
+8
+00:00:11,517 --> 00:00:13,077
+A circle is inscribed in a right
+
+9
+00:00:13,077 --> 00:00:14,557
+triangle with sides nine,
+
+10
+00:00:14,717 --> 00:00:15,577
+twelve, and fifteen.
+
+11
+00:00:16,237 --> 00:00:17,617
+What is the radius of the circle?
+
+12
+00:00:18,407 --> 00:00:19,867
+Our tool is area two ways.
+
+13
+00:00:20,387 --> 00:00:21,567
+Find the area with the legs,
+
+14
+00:00:21,667 --> 00:00:22,747
+then again using the radius,
+
+15
+00:00:23,047 --> 00:00:23,767
+and set them equal.
+
+16
+00:00:24,515 --> 00:00:25,587
+First, key idea one.
+
+17
+00:00:25,587 --> 00:00:27,117
+The legs are nine and twelve,
+
+18
+00:00:27,117 --> 00:00:28,546
+so the area is half of nine
+
+19
+00:00:28,546 --> 00:00:29,873
+times twelve, fifty four.
+
+20
+00:00:30,373 --> 00:00:32,073
+Next, key idea two.
+
+21
+00:00:32,373 --> 00:00:34,053
+Draw lines from the center to the
+
+22
+00:00:34,053 --> 00:00:34,613
+three corners.
+
+23
+00:00:34,953 --> 00:00:36,253
+That makes three smaller triangles.
+
+24
+00:00:37,092 --> 00:00:38,452
+Then, key idea three.
+
+25
+00:00:38,952 --> 00:00:40,892
+Each small triangle has height r,
+
+26
+00:00:41,352 --> 00:00:43,312
+the radius, and one side of the
+
+27
+00:00:43,312 --> 00:00:44,532
+big triangle as its base.
+
+28
+00:00:45,412 --> 00:00:46,272
+Okay, step one.
+
+29
+00:00:46,592 --> 00:00:48,272
+The three areas add to half of
+
+30
+00:00:48,272 --> 00:00:50,232
+r, times nine plus twelve plus fifteen.
+
+31
+00:00:50,967 --> 00:00:52,762
+That's half of r times thirty six,
+
+32
+00:00:52,762 --> 00:00:53,531
+or eighteen r.
+
+33
+00:00:54,031 --> 00:00:55,185
+Next, step two.
+
+34
+00:00:55,185 --> 00:00:57,780
+Set eighteen r equal to fifty four.
+
+35
+00:00:58,280 --> 00:00:59,380
+Then, step three.
+
+36
+00:00:59,780 --> 00:01:01,520
+Divide. The radius is three.
+
+37
+00:01:02,181 --> 00:01:03,621
+Here's a shortcut for right triangles.
+
+38
+00:01:04,001 --> 00:01:05,761
+Add the legs, subtract the long side,
+
+39
+00:01:06,001 --> 00:01:06,421
+and halve it.
+
+40
+00:01:06,721 --> 00:01:07,641
+That gives three again.
+
+41
+00:01:08,334 --> 00:01:10,214
+A common mistake: using the full perimeter
+
+42
+00:01:10,214 --> 00:01:11,014
+instead of half.
+
+43
+00:01:11,314 --> 00:01:12,614
+That gives a radius of one and
+
+44
+00:01:12,614 --> 00:01:12,914
+a half.
+
+45
+00:01:13,553 --> 00:01:15,253
+Another trap: trying to measure the circle
+
+46
+00:01:15,253 --> 00:01:17,313
+directly. The radius is the height of
+
+47
+00:01:17,313 --> 00:01:18,473
+all three small triangles.
+
+48
+00:01:19,368 --> 00:01:20,228
+Now, your turn.
+
+49
+00:01:20,748 --> 00:01:22,688
+Find the radius of the circle inscribed
+
+50
+00:01:22,688 --> 00:01:23,528
+in a five, twelve,
+
+51
+00:01:23,708 --> 00:01:24,768
+thirteen right triangle.
+
+52
+00:01:25,510 --> 00:01:27,450
+Pause the video now and try it yourself!
+
+53
+00:01:32,780 --> 00:01:34,068
+Okay, the area is thirty,
+
+54
+00:01:34,068 --> 00:01:35,801
+and half the perimeter is fifteen.
+
+55
+00:01:35,801 --> 00:01:37,188
+So fifteen r equals thirty.
+
+56
+00:01:37,688 --> 00:01:39,088
+So, the radius is two.
+
+57
+00:01:39,831 --> 00:01:40,491
+Let's recap.
+
+58
+00:01:40,991 --> 00:01:42,271
+Find the area from the legs,
+
+59
+00:01:42,531 --> 00:01:44,131
+write it again as the radius times
+
+60
+00:01:44,131 --> 00:01:45,771
+half the perimeter, and solve.
+
+61
+00:01:46,502 --> 00:01:47,842
+Now, want the one minute version?
+
+62
+00:01:48,262 --> 00:01:49,722
+Watch the matching Short on our channel,
+
+63
+00:01:49,722 --> 00:01:51,602
+and practice free in Algebra Arcade.
+
+64
+00:01:51,742 --> 00:01:52,642
+The link is in the description!

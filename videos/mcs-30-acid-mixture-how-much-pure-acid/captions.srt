@@ -1,0 +1,83 @@
+1
+00:00:00,600 --> 00:00:01,580
+Here's the question.
+
+2
+00:00:01,900 --> 00:00:03,600
+Start with twenty liters of thirty percent
+
+3
+00:00:03,600 --> 00:00:05,640
+acid. How much pure acid makes it
+
+4
+00:00:05,640 --> 00:00:06,120
+fifty percent?
+
+5
+00:00:06,772 --> 00:00:08,452
+Plan: track the pure part.
+
+6
+00:00:09,101 --> 00:00:11,001
+Right now, there are six liters of
+
+7
+00:00:11,001 --> 00:00:11,521
+pure acid.
+
+8
+00:00:12,302 --> 00:00:13,922
+Add x liters of pure acid.
+
+9
+00:00:14,442 --> 00:00:15,642
+Now it's six plus x,
+
+10
+00:00:15,642 --> 00:00:16,962
+out of twenty plus x.
+
+11
+00:00:17,690 --> 00:00:19,630
+Set the acid equal to half of
+
+12
+00:00:19,630 --> 00:00:19,970
+the total.
+
+13
+00:00:20,684 --> 00:00:21,244
+Pause now!
+
+14
+00:00:21,764 --> 00:00:23,224
+How many liters of pure acid?
+
+15
+00:00:27,524 --> 00:00:28,496
+It's eight liters!
+
+16
+00:00:28,496 --> 00:00:30,389
+Then fourteen out of twenty eight is
+
+17
+00:00:30,389 --> 00:00:31,105
+exactly half.
+
+18
+00:00:31,555 --> 00:00:32,895
+Watch the full tutorial on our channel
+
+19
+00:00:32,895 --> 00:00:33,775
+to see every step.
+
+20
+00:00:34,155 --> 00:00:35,815
+And practice free in Algebra Arcade,
+
+21
+00:00:35,815 --> 00:00:36,395
+linked below!
