@@ -1,0 +1,18 @@
+{
+  "title": "Polygon Detective | MATHCOUNTS-style Sprint Problem #Shorts",
+  "description": "Competition math (MATHCOUNTS-style Sprint Round practice, grades 6 to 8).\nThe problem: the number of diagonals of a regular polygon whose interior angles are 150°. Tool: exterior angles.\n\nExterior angle: 180° − 150° = 30°. Sides: 360 ÷ 30 = 12.\nDiagonals: 12 × 9 ÷ 2 = 54.\n\nFull step-by-step tutorial on the channel: \"Polygon Detective: Angles to Diagonals\"\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nOriginal practice problem. Not affiliated with or endorsed by the MATHCOUNTS Foundation.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#MATHCOUNTS #CompetitionMath #MathShorts #Shorts",
+  "tags": [
+    "geometry",
+    "polygons",
+    "exterior angles",
+    "diagonals",
+    "competition math",
+    "MATHCOUNTS style",
+    "Sprint Round",
+    "middle school math",
+    "math problem",
+    "Shorts"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

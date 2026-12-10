@@ -1,0 +1,283 @@
+1
+00:00:00,600 --> 00:00:02,060
+A ladder leans against a wall.
+
+2
+00:00:02,240 --> 00:00:03,320
+Its foot slips outward.
+
+3
+00:00:03,780 --> 00:00:05,060
+How far does the top slide down?
+
+4
+00:00:05,750 --> 00:00:07,010
+You might guess it's the same distance.
+
+5
+00:00:07,550 --> 00:00:09,170
+But ladders don't work that way.
+
+6
+00:00:09,901 --> 00:00:11,521
+A thirteen foot ladder leans on a
+
+7
+00:00:11,521 --> 00:00:13,181
+wall, its foot five feet out.
+
+8
+00:00:13,521 --> 00:00:14,821
+The foot slides to twelve feet.
+
+9
+00:00:15,421 --> 00:00:16,541
+How far does the top drop?
+
+10
+00:00:17,264 --> 00:00:19,124
+Our tool is Pythagorean triples.
+
+11
+00:00:19,424 --> 00:00:21,244
+Whole number right triangles we already know
+
+12
+00:00:21,244 --> 00:00:22,304
+save us from square roots.
+
+13
+00:00:23,045 --> 00:00:24,085
+First, key idea one.
+
+14
+00:00:24,445 --> 00:00:25,185
+The wall, the ground,
+
+15
+00:00:25,365 --> 00:00:26,565
+and the ladder make a right triangle.
+
+16
+00:00:27,045 --> 00:00:28,245
+The ladder is the hypotenuse.
+
+17
+00:00:29,045 --> 00:00:30,805
+Next, key idea two.
+
+18
+00:00:31,225 --> 00:00:33,145
+The ladder's length never changes as it
+
+19
+00:00:33,145 --> 00:00:35,205
+slides. Only the two legs change.
+
+20
+00:00:35,964 --> 00:00:37,147
+Then, key idea three.
+
+21
+00:00:37,147 --> 00:00:38,168
+Know your triples.
+
+22
+00:00:38,168 --> 00:00:39,190
+Three, four, five.
+
+23
+00:00:39,190 --> 00:00:40,480
+Five, twelve, thirteen.
+
+24
+00:00:40,480 --> 00:00:42,254
+Seven, twenty four, twenty five.
+
+25
+00:00:42,754 --> 00:00:43,474
+Okay, step one.
+
+26
+00:00:43,714 --> 00:00:45,234
+Before the slide, one leg is five
+
+27
+00:00:45,234 --> 00:00:46,414
+and the hypotenuse is thirteen.
+
+28
+00:00:47,184 --> 00:00:48,328
+That's the five, twelve,
+
+29
+00:00:48,328 --> 00:00:49,106
+thirteen triple.
+
+30
+00:00:49,106 --> 00:00:50,661
+So the top starts twelve feet up.
+
+31
+00:00:51,161 --> 00:00:52,361
+Next, step two.
+
+32
+00:00:52,701 --> 00:00:54,381
+After the slide, the foot is twelve
+
+33
+00:00:54,381 --> 00:00:54,861
+feet out.
+
+34
+00:00:55,201 --> 00:00:56,721
+Same triple, legs swapped.
+
+35
+00:00:57,498 --> 00:00:59,258
+So the top is now only five
+
+36
+00:00:59,258 --> 00:00:59,718
+feet up.
+
+37
+00:01:00,425 --> 00:01:01,345
+Then, step three.
+
+38
+00:01:01,565 --> 00:01:03,145
+Twelve minus five is seven.
+
+39
+00:01:03,565 --> 00:01:05,385
+The top slides down seven feet.
+
+40
+00:01:06,153 --> 00:01:06,570
+Check it.
+
+41
+00:01:06,570 --> 00:01:08,364
+Five squared plus twelve squared is twenty
+
+42
+00:01:08,364 --> 00:01:09,783
+five plus one hundred forty four,
+
+43
+00:01:09,783 --> 00:01:11,160
+which is one hundred sixty nine,
+
+44
+00:01:11,160 --> 00:01:11,911
+thirteen squared.
+
+45
+00:01:12,411 --> 00:01:14,831
+A common mistake: subtracting lengths directly,
+
+46
+00:01:15,111 --> 00:01:16,251
+like thirteen minus five.
+
+47
+00:01:16,611 --> 00:01:18,571
+Use the Pythagorean theorem for each position.
+
+48
+00:01:19,350 --> 00:01:21,150
+Another trap: changing the ladder's length.
+
+49
+00:01:21,490 --> 00:01:23,630
+It stays thirteen feet in both triangles.
+
+50
+00:01:24,574 --> 00:01:25,352
+Now, your turn.
+
+51
+00:01:25,352 --> 00:01:27,102
+A twenty five foot ladder's foot is
+
+52
+00:01:27,102 --> 00:01:27,879
+seven feet out.
+
+53
+00:01:27,879 --> 00:01:29,192
+It slides to fifteen feet.
+
+54
+00:01:29,192 --> 00:01:30,504
+How far does the top drop?
+
+55
+00:01:31,004 --> 00:01:32,944
+Pause the video now and try it yourself!
+
+56
+00:01:38,274 --> 00:01:39,638
+Okay, the seven, twenty four,
+
+57
+00:01:39,638 --> 00:01:41,321
+twenty five triangle puts the top at
+
+58
+00:01:41,321 --> 00:01:42,139
+twenty four feet.
+
+59
+00:01:42,139 --> 00:01:44,276
+The fifteen, twenty, twenty five triangle puts
+
+60
+00:01:44,276 --> 00:01:44,913
+it at twenty.
+
+61
+00:01:45,413 --> 00:01:46,873
+So, the top drops four feet.
+
+62
+00:01:47,193 --> 00:01:48,253
+Here the foot moved eight,
+
+63
+00:01:48,453 --> 00:01:49,713
+so the two distances don't match.
+
+64
+00:01:50,527 --> 00:01:51,167
+Let's recap.
+
+65
+00:01:51,607 --> 00:01:52,507
+Draw the right triangle,
+
+66
+00:01:52,807 --> 00:01:54,347
+keep the ladder as the hypotenuse,
+
+67
+00:01:54,487 --> 00:01:56,307
+and use known triples before and after.
+
+68
+00:01:56,987 --> 00:01:58,327
+Now, want the one minute version?
+
+69
+00:01:58,747 --> 00:02:00,207
+Watch the matching Short on our channel,
+
+70
+00:02:00,207 --> 00:02:02,087
+and practice free in Algebra Arcade.
+
+71
+00:02:02,227 --> 00:02:03,127
+The link is in the description!

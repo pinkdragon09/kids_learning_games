@@ -1,0 +1,97 @@
+{
+ "title": "Polygon Detective: Angles to Diagonals",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A regular polygon has interior angles of one hundred fifty degrees. How many diagonals does it have?"
+  },
+  {
+   "id": "hook_2",
+   "text": "That's two problems in one. First find the number of sides, then count the diagonals."
+  },
+  {
+   "id": "q",
+   "text": "Each interior angle of a regular polygon is one hundred fifty degrees. How many diagonals does the polygon have?"
+  },
+  {
+   "id": "strat",
+   "text": "Our tool is exterior angles. They always add to three sixty, which makes counting the sides easy."
+  },
+  {
+   "id": "k1",
+   "text": "First, key idea one. At each corner, the interior and exterior angles make a straight line, one hundred eighty degrees."
+  },
+  {
+   "id": "k2",
+   "text": "Next, key idea two. Walk around any polygon and you turn a full circle. The exterior angles add to three hundred sixty."
+  },
+  {
+   "id": "k3",
+   "text": "Then, key idea three. From each corner, you can draw a diagonal to every corner except itself and its two neighbors."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Each exterior angle is one hundred eighty minus one hundred fifty, which is thirty degrees."
+  },
+  {
+   "id": "s2",
+   "text": "Next, step two. Three hundred sixty divided by thirty is twelve. So the polygon has twelve sides."
+  },
+  {
+   "id": "s3",
+   "text": "Then, step three. From each of the twelve corners, you can draw nine diagonals."
+  },
+  {
+   "id": "s4",
+   "text": "That counts each diagonal twice, once from each end. So divide by two."
+  },
+  {
+   "id": "s5",
+   "text": "So, twelve times nine, divided by two, is fifty four diagonals."
+  },
+  {
+   "id": "why",
+   "text": "Check with a square. Four times one, divided by two, is two diagonals. That's right."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: dividing three sixty by the interior angle. Use the exterior angle, thirty degrees."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: forgetting to divide by two. Each diagonal has two ends, so it gets counted twice."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Each interior angle of a regular polygon is one hundred forty four degrees. How many diagonals?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, the exterior angle is thirty six. Three hundred sixty divided by thirty six is ten sides."
+  },
+  {
+   "id": "ans2",
+   "text": "So, ten times seven, divided by two, is thirty five diagonals."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. Exterior angle first, then sides from three sixty, then diagonals from n times n minus three over two."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Algebra Arcade. The link is in the description!"
+  }
+ ]
+}

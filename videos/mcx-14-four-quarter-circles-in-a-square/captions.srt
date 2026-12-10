@@ -1,0 +1,243 @@
+1
+00:00:00,600 --> 00:00:02,340
+A square has a quarter circle cut
+
+2
+00:00:02,340 --> 00:00:03,140
+from each corner.
+
+3
+00:00:03,520 --> 00:00:04,980
+How much area is left in the middle?
+
+4
+00:00:05,714 --> 00:00:07,434
+You don't need any fancy curve formulas.
+
+5
+00:00:07,634 --> 00:00:08,994
+Just a whole, and some parts.
+
+6
+00:00:09,797 --> 00:00:11,037
+A square with side ten has a
+
+7
+00:00:11,037 --> 00:00:12,757
+quarter circle of radius five at each
+
+8
+00:00:12,757 --> 00:00:14,557
+corner. What area is left?
+
+9
+00:00:14,937 --> 00:00:15,937
+Answer in terms of pi.
+
+10
+00:00:16,673 --> 00:00:18,313
+Our tool is whole minus parts.
+
+11
+00:00:18,793 --> 00:00:20,193
+Find the area of the whole shape,
+
+12
+00:00:20,453 --> 00:00:21,693
+then subtract the pieces you remove.
+
+13
+00:00:22,500 --> 00:00:23,540
+First, key idea one.
+
+14
+00:00:23,940 --> 00:00:25,500
+The area of a circle is pi
+
+15
+00:00:25,500 --> 00:00:26,620
+times the radius squared.
+
+16
+00:00:27,334 --> 00:00:28,854
+Next, key idea two.
+
+17
+00:00:29,054 --> 00:00:30,534
+A quarter circle is one fourth of
+
+18
+00:00:30,534 --> 00:00:32,574
+that. And four quarters make one whole circle.
+
+19
+00:00:33,274 --> 00:00:34,444
+Then, key idea three.
+
+20
+00:00:34,444 --> 00:00:36,040
+In terms of pi means leave pi
+
+21
+00:00:36,040 --> 00:00:36,731
+as a symbol.
+
+22
+00:00:36,731 --> 00:00:38,433
+Don't use three point one four.
+
+23
+00:00:38,933 --> 00:00:39,668
+Okay, step one.
+
+24
+00:00:39,668 --> 00:00:41,321
+The whole square has area ten times
+
+25
+00:00:41,321 --> 00:00:42,561
+ten, which is one hundred.
+
+26
+00:00:43,061 --> 00:00:44,281
+Next, step two.
+
+27
+00:00:44,721 --> 00:00:46,281
+Slide the four corner pieces together.
+
+28
+00:00:46,461 --> 00:00:48,281
+They form one full circle of radius five.
+
+29
+00:00:49,010 --> 00:00:50,959
+That circle's area is pi times five
+
+30
+00:00:50,959 --> 00:00:52,800
+squared, which is twenty five pi.
+
+31
+00:00:53,300 --> 00:00:54,376
+Then, step three.
+
+32
+00:00:54,376 --> 00:00:56,708
+Subtract. The area left is one hundred
+
+33
+00:00:56,708 --> 00:00:58,023
+minus twenty five pi.
+
+34
+00:00:58,523 --> 00:00:59,267
+Check the size.
+
+35
+00:00:59,267 --> 00:01:01,033
+Twenty five pi is about seventy eight
+
+36
+00:01:01,033 --> 00:01:02,520
+and a half, so about twenty one
+
+37
+00:01:02,520 --> 00:01:04,007
+and a half square units remain.
+
+38
+00:01:04,507 --> 00:01:06,147
+A common mistake: using a radius of
+
+39
+00:01:06,147 --> 00:01:08,467
+ten. Each quarter circle has radius five,
+
+40
+00:01:08,607 --> 00:01:09,227
+half the side.
+
+41
+00:01:09,990 --> 00:01:11,810
+Another trap: subtracting four whole circles.
+
+42
+00:01:12,090 --> 00:01:13,310
+Each corner piece is only a quarter.
+
+43
+00:01:14,064 --> 00:01:14,784
+Now, your turn.
+
+44
+00:01:14,944 --> 00:01:16,764
+A circle fits exactly inside a square
+
+45
+00:01:16,764 --> 00:01:17,524
+with side eight.
+
+46
+00:01:18,004 --> 00:01:19,784
+What area is inside the square but
+
+47
+00:01:19,784 --> 00:01:20,524
+outside the circle?
+
+48
+00:01:21,268 --> 00:01:23,208
+Pause the video now and try it yourself!
+
+49
+00:01:28,539 --> 00:01:30,678
+Okay, the square's area is sixty four.
+
+50
+00:01:30,678 --> 00:01:32,268
+The circle's radius is four,
+
+51
+00:01:32,268 --> 00:01:33,749
+so its area is sixteen pi.
+
+52
+00:01:34,249 --> 00:01:36,217
+So, the corner area is sixty four
+
+53
+00:01:36,217 --> 00:01:37,259
+minus sixteen pi.
+
+54
+00:01:37,759 --> 00:01:38,219
+Let's recap.
+
+55
+00:01:38,399 --> 00:01:39,699
+Find the whole, find the parts,
+
+56
+00:01:39,699 --> 00:01:40,279
+and subtract.
+
+57
+00:01:40,739 --> 00:01:41,779
+Leave pi as pi.
+
+58
+00:01:42,510 --> 00:01:43,850
+Now, want the one minute version?
+
+59
+00:01:44,270 --> 00:01:45,730
+Watch the matching Short on our channel,
+
+60
+00:01:45,730 --> 00:01:47,610
+and practice free in Algebra Arcade.
+
+61
+00:01:47,750 --> 00:01:48,650
+The link is in the description!

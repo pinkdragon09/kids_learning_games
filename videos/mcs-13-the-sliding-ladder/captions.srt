@@ -1,0 +1,71 @@
+1
+00:00:00,600 --> 00:00:02,420
+A thirteen foot ladder's foot is five
+
+2
+00:00:02,420 --> 00:00:03,160
+feet from the wall.
+
+3
+00:00:03,380 --> 00:00:04,620
+It slides out to twelve feet.
+
+4
+00:00:05,000 --> 00:00:06,020
+How far does the top drop?
+
+5
+00:00:06,753 --> 00:00:08,973
+Plan: use Pythagorean triples.
+
+6
+00:00:09,747 --> 00:00:12,327
+First, five, twelve, thirteen means the top
+
+7
+00:00:12,327 --> 00:00:13,167
+starts twelve feet up.
+
+8
+00:00:13,770 --> 00:00:15,450
+After the slide, the foot is twelve
+
+9
+00:00:15,450 --> 00:00:16,029
+feet out.
+
+10
+00:00:16,747 --> 00:00:18,487
+So find the new height of the top.
+
+11
+00:00:19,241 --> 00:00:20,001
+Pause now!
+
+12
+00:00:20,361 --> 00:00:21,481
+How far did the top drop?
+
+13
+00:00:25,652 --> 00:00:26,772
+It's seven feet!
+
+14
+00:00:27,152 --> 00:00:28,412
+Same triple, legs swapped,
+
+15
+00:00:28,452 --> 00:00:29,752
+so the top is now five feet up.
+
+16
+00:00:30,453 --> 00:00:31,853
+The full tutorial, with a new problem
+
+17
+00:00:31,853 --> 00:00:33,073
+to try, is on our channel.
+
+18
+00:00:33,473 --> 00:00:35,053
+Algebra Arcade is linked in the description!

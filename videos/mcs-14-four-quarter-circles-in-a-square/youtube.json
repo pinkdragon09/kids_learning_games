@@ -1,0 +1,18 @@
+{
+  "title": "Four Quarter Circles in a Square | MATHCOUNTS-style Sprint Problem #Shorts",
+  "description": "Competition math (MATHCOUNTS-style Sprint Round practice, grades 6 to 8).\nThe problem: the area left in a square of side 10 after a quarter circle of radius 5 is cut from each corner. Tool: whole minus parts.\n\nSquare: 10 × 10 = 100. The four quarter circles make one circle of radius 5: π × 5² = 25π.\nArea left: 100 − 25π.\n\nFull step-by-step tutorial on the channel: \"Four Quarter Circles: Area in Terms of π\"\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nOriginal practice problem. Not affiliated with or endorsed by the MATHCOUNTS Foundation.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#MATHCOUNTS #CompetitionMath #MathShorts #Shorts",
+  "tags": [
+    "geometry",
+    "area",
+    "circles",
+    "pi",
+    "competition math",
+    "MATHCOUNTS style",
+    "Sprint Round",
+    "middle school math",
+    "math problem",
+    "Shorts"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

@@ -1,0 +1,83 @@
+1
+00:00:00,600 --> 00:00:01,080
+Here's a puzzle.
+
+2
+00:00:01,460 --> 00:00:02,880
+One hose fills the pool in six
+
+3
+00:00:02,880 --> 00:00:04,360
+hours, and another takes three.
+
+4
+00:00:04,760 --> 00:00:05,880
+The drain empties it in four.
+
+5
+00:00:06,320 --> 00:00:07,480
+All open, how long?
+
+6
+00:00:08,149 --> 00:00:09,569
+Plan: add the rates.
+
+7
+00:00:10,447 --> 00:00:12,487
+The first hose fills one sixth of
+
+8
+00:00:12,487 --> 00:00:13,347
+the pool per hour,
+
+9
+00:00:13,347 --> 00:00:15,127
+and the second fills one third.
+
+10
+00:00:15,784 --> 00:00:17,824
+The drain takes away one fourth per hour.
+
+11
+00:00:18,518 --> 00:00:19,518
+So add the hoses,
+
+12
+00:00:19,518 --> 00:00:20,838
+and subtract the drain.
+
+13
+00:00:21,532 --> 00:00:22,272
+Pause now!
+
+14
+00:00:22,612 --> 00:00:23,132
+How many hours?
+
+15
+00:00:27,644 --> 00:00:28,364
+It's four hours!
+
+16
+00:00:28,824 --> 00:00:30,584
+Together, they fill one fourth of the
+
+17
+00:00:30,584 --> 00:00:31,344
+pool each hour.
+
+18
+00:00:32,010 --> 00:00:33,350
+Watch the full tutorial on our channel
+
+19
+00:00:33,350 --> 00:00:34,230
+to see every step.
+
+20
+00:00:34,610 --> 00:00:36,270
+And practice free in Algebra Arcade,
+
+21
+00:00:36,270 --> 00:00:36,850
+linked below!

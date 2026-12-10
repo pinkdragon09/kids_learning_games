@@ -1,0 +1,45 @@
+{
+ "title": "Polygon Detective",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Each interior angle of a regular polygon is one hundred fifty degrees. How many diagonals does it have?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: use exterior angles."
+  },
+  {
+   "id": "s1",
+   "text": "Each exterior angle is one hundred eighty minus one hundred fifty, or thirty degrees."
+  },
+  {
+   "id": "s2",
+   "text": "Next, the exterior angles add to three sixty. That gives the number of sides."
+  },
+  {
+   "id": "s3",
+   "text": "Then count the diagonals from each corner, and don't count any twice."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! How many diagonals?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "It's fifty four! Twelve sides, nine diagonals from each corner, divided by two."
+  },
+  {
+   "id": "cta",
+   "text": "Want the full step by step tutorial? It's on our channel, and Algebra Arcade is linked in the description!"
+  }
+ ]
+}

@@ -1,0 +1,45 @@
+{
+ "title": "Two Hoses and a Drain",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Here's a puzzle. One hose fills the pool in six hours, and another takes three. The drain empties it in four. All open, how long?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: add the rates."
+  },
+  {
+   "id": "s1",
+   "text": "The first hose fills one sixth of the pool per hour, and the second fills one third."
+  },
+  {
+   "id": "s2",
+   "text": "The drain takes away one fourth per hour."
+  },
+  {
+   "id": "s3",
+   "text": "So add the hoses, and subtract the drain."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! How many hours?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "It's four hours! Together, they fill one fourth of the pool each hour."
+  },
+  {
+   "id": "cta",
+   "text": "Watch the full tutorial on our channel to see every step. And practice free in Algebra Arcade, linked below!"
+  }
+ ]
+}

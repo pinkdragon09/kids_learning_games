@@ -1,0 +1,97 @@
+{
+ "title": "The Average Speed Trap",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "You drive to a town at thirty miles per hour, and come back at sixty. What's your average speed?"
+  },
+  {
+   "id": "hook_2",
+   "text": "Most people say forty five. It sounds right, but it's a trap."
+  },
+  {
+   "id": "q",
+   "text": "You drive to a town at thirty miles per hour and return at sixty. What is your average speed for the round trip?"
+  },
+  {
+   "id": "strat",
+   "text": "Our tool is total distance divided by total time. Average speed is never just the average of the speeds."
+  },
+  {
+   "id": "k1",
+   "text": "First, key idea one. Average speed means total distance divided by total time, for the whole trip."
+  },
+  {
+   "id": "k2",
+   "text": "Next, key idea two. The distance isn't given, so pick an easy one. Sixty miles works for both speeds."
+  },
+  {
+   "id": "k3",
+   "text": "Then, key idea three. You spend more time at the slow speed, so the average leans toward thirty."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Going there, sixty miles at thirty miles per hour takes two hours."
+  },
+  {
+   "id": "s2",
+   "text": "Coming back, sixty miles at sixty miles per hour takes one hour."
+  },
+  {
+   "id": "s3",
+   "text": "Next, step two. The total distance is one hundred twenty miles. The total time is three hours."
+  },
+  {
+   "id": "s4",
+   "text": "Then, step three. One hundred twenty divided by three is forty miles per hour."
+  },
+  {
+   "id": "s5",
+   "text": "So the average speed is forty, not forty five."
+  },
+  {
+   "id": "why",
+   "text": "Why not forty five? You drive slowly for two hours but fast for only one. The slow part counts double."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: averaging the two speeds. That only works when you spend equal time at each speed."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: thinking the answer depends on the distance. Try any distance. You'll still get forty."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A car climbs a mountain road at forty miles per hour and comes back down at sixty. Average speed?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, pick one hundred twenty miles. Up takes three hours, down takes two. That's two hundred forty miles in five hours."
+  },
+  {
+   "id": "ans2",
+   "text": "So, two hundred forty divided by five is forty eight miles per hour."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. Pick an easy distance, find the total time, and divide total distance by total time."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Algebra Arcade. The link is in the description!"
+  }
+ ]
+}

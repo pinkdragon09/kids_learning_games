@@ -1,0 +1,93 @@
+{
+ "title": "Four Quarter Circles: Area in Terms of π",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A square has a quarter circle cut from each corner. How much area is left in the middle?"
+  },
+  {
+   "id": "hook_2",
+   "text": "You don't need any fancy curve formulas. Just a whole, and some parts."
+  },
+  {
+   "id": "q",
+   "text": "A square with side ten has a quarter circle of radius five at each corner. What area is left? Answer in terms of pi."
+  },
+  {
+   "id": "strat",
+   "text": "Our tool is whole minus parts. Find the area of the whole shape, then subtract the pieces you remove."
+  },
+  {
+   "id": "k1",
+   "text": "First, key idea one. The area of a circle is pi times the radius squared."
+  },
+  {
+   "id": "k2",
+   "text": "Next, key idea two. A quarter circle is one fourth of that. And four quarters make one whole circle."
+  },
+  {
+   "id": "k3",
+   "text": "Then, key idea three. In terms of pi means leave pi as a symbol. Don't use three point one four."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. The whole square has area ten times ten, which is one hundred."
+  },
+  {
+   "id": "s2",
+   "text": "Next, step two. Slide the four corner pieces together. They form one full circle of radius five."
+  },
+  {
+   "id": "s3",
+   "text": "That circle's area is pi times five squared, which is twenty five pi."
+  },
+  {
+   "id": "s4",
+   "text": "Then, step three. Subtract. The area left is one hundred minus twenty five pi."
+  },
+  {
+   "id": "why",
+   "text": "Check the size. Twenty five pi is about seventy eight and a half, so about twenty one and a half square units remain."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: using a radius of ten. Each quarter circle has radius five, half the side."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: subtracting four whole circles. Each corner piece is only a quarter."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A circle fits exactly inside a square with side eight. What area is inside the square but outside the circle?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, the square's area is sixty four. The circle's radius is four, so its area is sixteen pi."
+  },
+  {
+   "id": "ans2",
+   "text": "So, the corner area is sixty four minus sixteen pi."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. Find the whole, find the parts, and subtract. Leave pi as pi."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Algebra Arcade. The link is in the description!"
+  }
+ ]
+}

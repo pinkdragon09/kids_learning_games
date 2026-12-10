@@ -1,0 +1,97 @@
+{
+ "title": "Two Hoses and a Drain: Add the Rates",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Two hoses fill a pool while a drain lets water out. How long until the pool is full?"
+  },
+  {
+   "id": "hook_2",
+   "text": "You can't just add the hours. But you can add something else."
+  },
+  {
+   "id": "q",
+   "text": "One hose fills the pool in six hours, and a second hose takes three. The drain empties it in four. All three open: how long?"
+  },
+  {
+   "id": "strat",
+   "text": "Our tool is add the rates. Turn each time into pools per hour, then add, and subtract the drain."
+  },
+  {
+   "id": "k1",
+   "text": "First, key idea one. A rate is the job per hour. Six hours for one pool means one sixth of a pool each hour."
+  },
+  {
+   "id": "k2",
+   "text": "Next, key idea two. Rates working together add. A drain works against you, so subtract its rate."
+  },
+  {
+   "id": "k3",
+   "text": "Then, key idea three. Time equals one job divided by the combined rate."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. The first hose fills one sixth per hour. The second fills one third per hour."
+  },
+  {
+   "id": "s2",
+   "text": "And the drain empties one fourth per hour."
+  },
+  {
+   "id": "s3",
+   "text": "Next, step two. Use twelfths. One sixth is two twelfths, one third is four twelfths, and one fourth is three twelfths."
+  },
+  {
+   "id": "s4",
+   "text": "So each hour, the pool gains two plus four minus three. That's three parts out of twelve."
+  },
+  {
+   "id": "s5",
+   "text": "Then, step three. Three twelfths equals one fourth. One fourth of the pool per hour means four hours."
+  },
+  {
+   "id": "why",
+   "text": "Let's check it. In four hours, the first hose fills two thirds, the second fills four thirds, and the drain removes one. Exactly one pool."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: adding or averaging the hours. Times don't add. Rates do."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: adding the drain's rate. It removes water, so its rate is subtracted."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. One hose takes four hours, another takes twelve, and the drain empties the pool in six. How long?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, using twelve parts: three plus one minus two is two parts out of twelve. That's one sixth of the pool per hour."
+  },
+  {
+   "id": "ans2",
+   "text": "So, the pool fills in six hours."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. Turn times into rates, add the helpers, subtract the drain, then flip the combined rate to get the time."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Algebra Arcade. The link is in the description!"
+  }
+ ]
+}

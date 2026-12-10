@@ -1,0 +1,67 @@
+1
+00:00:00,600 --> 00:00:02,367
+You drive there at thirty miles per
+
+2
+00:00:02,367 --> 00:00:03,595
+hour, and back at sixty.
+
+3
+00:00:03,595 --> 00:00:04,920
+What's your average speed?
+
+4
+00:00:04,920 --> 00:00:06,246
+Hint: it's not forty five.
+
+5
+00:00:06,696 --> 00:00:09,296
+Plan: total distance divided by total time.
+
+6
+00:00:10,024 --> 00:00:11,784
+Pick sixty miles each way.
+
+7
+00:00:12,437 --> 00:00:13,557
+Find the time for each leg,
+
+8
+00:00:13,877 --> 00:00:15,417
+then divide the total distance by the
+
+9
+00:00:15,417 --> 00:00:15,877
+total time.
+
+10
+00:00:16,534 --> 00:00:17,194
+Pause now!
+
+11
+00:00:17,514 --> 00:00:18,334
+What's the average speed?
+
+12
+00:00:22,573 --> 00:00:23,954
+It's forty miles per hour!
+
+13
+00:00:23,954 --> 00:00:25,591
+Two hours there, one hour back,
+
+14
+00:00:25,591 --> 00:00:27,842
+so one hundred twenty miles in three hours.
+
+15
+00:00:28,292 --> 00:00:29,632
+Want the full step by step tutorial?
+
+16
+00:00:30,032 --> 00:00:30,912
+It's on our channel,
+
+17
+00:00:30,912 --> 00:00:32,992
+and Algebra Arcade is linked in the description!

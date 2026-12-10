@@ -1,0 +1,45 @@
+{
+ "title": "The Sliding Ladder",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A thirteen foot ladder's foot is five feet from the wall. It slides out to twelve feet. How far does the top drop?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: use Pythagorean triples."
+  },
+  {
+   "id": "s1",
+   "text": "First, five, twelve, thirteen means the top starts twelve feet up."
+  },
+  {
+   "id": "s2",
+   "text": "After the slide, the foot is twelve feet out."
+  },
+  {
+   "id": "s3",
+   "text": "So find the new height of the top."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! How far did the top drop?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "It's seven feet! Same triple, legs swapped, so the top is now five feet up."
+  },
+  {
+   "id": "cta",
+   "text": "The full tutorial, with a new problem to try, is on our channel. Algebra Arcade is linked in the description!"
+  }
+ ]
+}

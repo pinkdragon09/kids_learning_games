@@ -1,0 +1,41 @@
+{
+ "title": "Four Quarter Circles in a Square",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A square with side ten has a quarter circle of radius five at each corner. What area is left?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: whole minus parts."
+  },
+  {
+   "id": "s1",
+   "text": "The square's area is one hundred."
+  },
+  {
+   "id": "s2",
+   "text": "The four quarter circles fit together into one circle of radius five."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! What area is left?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "It's one hundred minus twenty five pi! The circle's area is pi times five squared."
+  },
+  {
+   "id": "cta",
+   "text": "Watch the full tutorial on our channel to see every step. And practice free in Algebra Arcade, linked below!"
+  }
+ ]
+}

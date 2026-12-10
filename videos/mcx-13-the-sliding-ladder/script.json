@@ -1,0 +1,97 @@
+{
+ "title": "The Sliding Ladder: Pythagorean Triples",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A ladder leans against a wall. Its foot slips outward. How far does the top slide down?"
+  },
+  {
+   "id": "hook_2",
+   "text": "You might guess it's the same distance. But ladders don't work that way."
+  },
+  {
+   "id": "q",
+   "text": "A thirteen foot ladder leans on a wall, its foot five feet out. The foot slides to twelve feet. How far does the top drop?"
+  },
+  {
+   "id": "strat",
+   "text": "Our tool is Pythagorean triples. Whole number right triangles we already know save us from square roots."
+  },
+  {
+   "id": "k1",
+   "text": "First, key idea one. The wall, the ground, and the ladder make a right triangle. The ladder is the hypotenuse."
+  },
+  {
+   "id": "k2",
+   "text": "Next, key idea two. The ladder's length never changes as it slides. Only the two legs change."
+  },
+  {
+   "id": "k3",
+   "text": "Then, key idea three. Know your triples. Three, four, five. Five, twelve, thirteen. Seven, twenty four, twenty five."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Before the slide, one leg is five and the hypotenuse is thirteen."
+  },
+  {
+   "id": "s2",
+   "text": "That's the five, twelve, thirteen triple. So the top starts twelve feet up."
+  },
+  {
+   "id": "s3",
+   "text": "Next, step two. After the slide, the foot is twelve feet out. Same triple, legs swapped."
+  },
+  {
+   "id": "s4",
+   "text": "So the top is now only five feet up."
+  },
+  {
+   "id": "s5",
+   "text": "Then, step three. Twelve minus five is seven. The top slides down seven feet."
+  },
+  {
+   "id": "why",
+   "text": "Check it. Five squared plus twelve squared is twenty five plus one hundred forty four, which is one hundred sixty nine, thirteen squared."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: subtracting lengths directly, like thirteen minus five. Use the Pythagorean theorem for each position."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: changing the ladder's length. It stays thirteen feet in both triangles."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A twenty five foot ladder's foot is seven feet out. It slides to fifteen feet. How far does the top drop?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, the seven, twenty four, twenty five triangle puts the top at twenty four feet. The fifteen, twenty, twenty five triangle puts it at twenty."
+  },
+  {
+   "id": "ans2",
+   "text": "So, the top drops four feet. Here the foot moved eight, so the two distances don't match."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. Draw the right triangle, keep the ladder as the hypotenuse, and use known triples before and after."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Algebra Arcade. The link is in the description!"
+  }
+ ]
+}

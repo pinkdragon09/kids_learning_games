@@ -1,0 +1,41 @@
+{
+ "title": "The Average Speed Trap",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "You drive there at thirty miles per hour, and back at sixty. What's your average speed? Hint: it's not forty five."
+  },
+  {
+   "id": "plan",
+   "text": "Plan: total distance divided by total time."
+  },
+  {
+   "id": "s1",
+   "text": "Pick sixty miles each way."
+  },
+  {
+   "id": "s2",
+   "text": "Find the time for each leg, then divide the total distance by the total time."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! What's the average speed?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "It's forty miles per hour! Two hours there, one hour back, so one hundred twenty miles in three hours."
+  },
+  {
+   "id": "cta",
+   "text": "Want the full step by step tutorial? It's on our channel, and Algebra Arcade is linked in the description!"
+  }
+ ]
+}

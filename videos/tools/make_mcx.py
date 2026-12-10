@@ -47,9 +47,9 @@ def wrap(text, n):
         if cur and len(cur) + 1 + len(w) > n: out.append(cur); cur = w
         else: cur = (cur + " " + w).strip()
     return out + [cur]
-def sheetS(tag, lines, parts=(), h=H_):
+def sheetS(tag, lines, parts=(), h=H_, n=27):
     """Shorts: the same card with the problem re-wrapped large (it is the thumbnail frame); work shifts down."""
-    big = wrap(" ".join(lines), 27); dy = (96 + len(big) * 62) - (64 + len(lines) * 44)
+    big = wrap(" ".join(lines), n); dy = (96 + len(big) * 62) - (64 + len(lines) * 44)
     return sheet(tag, big, [shift(p, dy) for p in parts], h + dy, 40, 62, 30)
 def sheet(tag, lines, parts=(), h=H_, size=32, lh=None, pad=0):
     """A Sprint-sheet card at the top (the problem stays visible), work area below."""
@@ -875,22 +875,22 @@ video(id="mcx-11", slug="two-hoses-and-a-drain", title="Two Hoses and a Drain: A
   tags=["work problems", "rates", "rate problems", "fractions", "word problems", "pipes and cisterns"],
   lines=[("hook", "Two hoses fill a pool while a drain lets water out. How long until the pool is full?"),
          ("hook_2", "You can't just add the hours. But you can add something else."),
-         ("q", "Hose A fills a pool in six hours, hose B in three. A drain empties it in four. With all three open, how long?"),
+         ("q", "One hose fills the pool in six hours, and a second hose takes three. The drain empties it in four. All three open: how long?"),
          ("strat", "Our tool is add the rates. Turn each time into pools per hour, then add, and subtract the drain."),
          ("k1", "First, key idea one. A rate is the job per hour. Six hours for one pool means one sixth of a pool each hour."),
          ("k2", "Next, key idea two. Rates working together add. A drain works against you, so subtract its rate."),
          ("k3", "Then, key idea three. Time equals one job divided by the combined rate."),
-         ("s1", "Okay, step one. Hose A fills one sixth per hour. Hose B fills one third per hour."),
+         ("s1", "Okay, step one. The first hose fills one sixth per hour. The second fills one third per hour."),
          ("s2", "And the drain empties one fourth per hour."),
          ("s3", "Next, step two. Use twelfths. One sixth is two twelfths, one third is four twelfths, and one fourth is three twelfths."),
-         ("s4", "So two plus four minus three is three twelfths of the pool each hour."),
-         ("s5", "Then, step three. Three twelfths is one fourth. One quarter of the pool per hour means four hours."),
-         ("why", "Check it. In four hours, hose A fills two thirds, hose B fills four thirds, and the drain removes one. That's exactly one pool."),
+         ("s4", "So each hour, the pool gains two plus four minus three. That's three parts out of twelve."),
+         ("s5", "Then, step three. Three twelfths equals one fourth. One fourth of the pool per hour means four hours."),
+         ("why", "Let's check it. In four hours, the first hose fills two thirds, the second fills four thirds, and the drain removes one. Exactly one pool."),
          ("m1", "A common mistake: adding or averaging the hours. Times don't add. Rates do."),
          ("m2", "Another trap: adding the drain's rate. It removes water, so its rate is subtracted."),
-         ("try", "Now, your turn. Hose A takes four hours, hose B takes twelve, and a drain empties the pool in six. How long?"),
+         ("try", "Now, your turn. One hose takes four hours, another takes twelve, and the drain empties the pool in six. How long?"),
          ("pause", PAUSE),
-         ("ans1", "Okay, in twelfths: three plus one minus two is two twelfths, or one sixth of the pool per hour."),
+         ("ans1", "Okay, using twelve parts: three plus one minus two is two parts out of twelve. That's one sixth of the pool per hour."),
          ("ans2", "So, the pool fills in six hours."),
          ("recap", "Let's recap. Turn times into rates, add the helpers, subtract the drain, then flip the combined rate to get the time."),
          ("cta", CTA)],
@@ -913,9 +913,9 @@ video(id="mcs-11", slug="two-hoses-and-a-drain", short=True, pair="mcx-11", titl
   topic="how long two hoses and a drain take to fill a pool",
   blurb="Rates add: A fills 1/6 per hour, B fills 1/3, the drain empties 1/4.\n2/12 + 4/12 − 3/12 = 3/12 = 1/4 pool per hour, so 4 hours.\n\n",
   tags=["work problems", "rates", "fractions"],
-  lines=[("hook", "Here's a puzzle. Hose A fills a pool in six hours. Hose B takes three. A drain empties it in four. All open, how long?"),
+  lines=[("hook", "Here's a puzzle. One hose fills the pool in six hours, and another takes three. The drain empties it in four. All open, how long?"),
          ("plan", "Plan: add the rates."),
-         ("s1", "Hose A fills one sixth of the pool per hour, and hose B fills one third."),
+         ("s1", "The first hose fills one sixth of the pool per hour, and the second fills one third."),
          ("s2", "The drain takes away one fourth per hour."),
          ("s3", "So add the hoses, and subtract the drain."),
          ("pause", "Pause now! How many hours?"),
@@ -1038,7 +1038,7 @@ video(id="mcx-13", slug="the-sliding-ladder", title="The Sliding Ladder: Pythago
          ("m2", "Another trap: changing the ladder's length. It stays thirteen feet in both triangles."),
          ("try", "Now, your turn. A twenty five foot ladder's foot is seven feet out. It slides to fifteen feet. How far does the top drop?"),
          ("pause", PAUSE),
-         ("ans1", "Okay, seven, twenty four, twenty five puts the top at twenty four feet. Fifteen, twenty, twenty five puts it at twenty."),
+         ("ans1", "Okay, the seven, twenty four, twenty five triangle puts the top at twenty four feet. The fifteen, twenty, twenty five triangle puts it at twenty."),
          ("ans2", "So, the top drops four feet. Here the foot moved eight, so the two distances don't match."),
          ("recap", "Let's recap. Draw the right triangle, keep the ladder as the hypotenuse, and use known triples before and after."),
          ("cta", CTA)],
@@ -1221,7 +1221,7 @@ video(id="mcs-15", slug="polygon-detective-angles-to-diagonals", short=True, pai
   lines=[("hook", "Each interior angle of a regular polygon is one hundred fifty degrees. How many diagonals does it have?"),
          ("plan", "Plan: use exterior angles."),
          ("s1", "Each exterior angle is one hundred eighty minus one hundred fifty, or thirty degrees."),
-         ("s2", "The exterior angles add to three sixty. That gives the number of sides."),
+         ("s2", "Next, the exterior angles add to three sixty. That gives the number of sides."),
          ("s3", "Then count the diagonals from each corner, and don't count any twice."),
          ("pause", "Pause now! How many diagonals?"),
          ("answer", "It's fifty four! Twelve sides, nine diagonals from each corner, divided by two."),
@@ -1596,6 +1596,393 @@ video(id="mcs-20", slug="three-in-a-row-product-is-16-times-the-sum", short=True
                mline(570, "n(n + 2) = 48 → n = 6", 4, INK, 36), mline(650, "6 + 7 + 8 = 21", 4, GOOD, 44)]),
                items=[it("s1", "Sum = 3(n + 1)"), it("s2", "Product = 48(n + 1)"), it("s3", "Cancel (n + 1), solve"), it("pause", "Pause: the sum?", "bullet"), it("answer", "21!", "answer")])])
 
+# =====================================================================
+# Set 2 · Batch 5 · Counting and probability (21-25)
+# =====================================================================
+from math import comb
+from itertools import permutations
+
+# ---------- 21  three-group Venn ----------
+def venn3(n, none, a, b, c, ab, ac, bc):
+    """Brute-force check: return (center, exactly one, exactly two) for the 3-set Venn problem."""
+    t = (n - none) - (a + b + c - ab - ac - bc)
+    pab, pac, pbc = ab - t, ac - t, bc - t
+    ones = (a - pab - pac - t, b - pab - pbc - t, c - pac - pbc - t)
+    return t, ones, (pab, pac, pbc)
+T21, ONES21, PAIRS21 = venn3(120, 20, 50, 45, 40, 20, 15, 12)
+check((T21, ONES21, PAIRS21, sum(ONES21), sum(PAIRS21)), (12, (27, 25, 25), (8, 3, 0), 77, 11))
+check(sum(ONES21) + sum(PAIRS21) + T21, 100)
+P21 = ["Of 120 students, 20 are in no club. Band has 50,", "chorus 45, orchestra 40. Band and chorus share 20,", "band and orchestra 15, chorus and orchestra 12.", "How many are in exactly one club?"]
+T21P = ["Same clubs as before: how many students are", "in exactly two clubs?"]
+def venn21(show=None, center=None, pairs=None, ones=None, q=None, none=None, y=520, r=135):
+    """ones: show index for the one-group values (or a 3-tuple); q: show index for '?' placeholders that vanish when the values appear."""
+    cb, cc, co = (380, y - 40), (520, y - 40), (450, y + 80)
+    os_ = ones if isinstance(ones, tuple) else (ones,) * 3
+    spots = ((310, y - 60, BLUE), (590, y - 60, RED), (450, y + 160, "#b58a00"))
+    out = [circ(*cb, r, "rgba(74,127,224,.15)", stroke=BLUE, lw=4, show=show), circ(*cc, r, "rgba(224,90,79,.15)", stroke=RED, lw=4, show=show),
+           circ(*co, r, "rgba(242,183,5,.18)", stroke=GOLD, lw=4, show=show),
+           lab(cb[0] - 120, cb[1] - 140, "band 50", 26, BLUE, show=show), lab(cc[0] + 120, cc[1] - 140, "chorus 45", 26, RED, show=show), lab(co[0] - 200, co[1] + 100, "orchestra 40", 26, "#b58a00", show=show),
+           lab(450, y + 5, str(T21), 34, ACC, show=center),
+           lab(450, y - 110, str(PAIRS21[0]), 30, INK, show=pairs), lab(370, y + 60, str(PAIRS21[1]), 30, INK, show=pairs), lab(530, y + 60, str(PAIRS21[2]), 30, INK, show=pairs),
+           lab(800, y + 190, "none: 20", 26, MUTED, show=none)]
+    for (x, yy, c), v, o in zip(spots, ONES21, os_):
+        if o is not None or q is None: out.append(lab(x, yy, str(v), 34, c, show=o))
+        if q is not None: out.append(lab(x, yy, "?", 34, c, show=q, hide=o))
+    return out
+HOOK21 = [lab(450, 380, "50 + 45 + 40 = 135 … but only 100 students", 32, INK), lab(450, 520, "exactly one club = ?", 52, BAD)]
+
+video(id="mcx-21", slug="three-clubs-venn-exactly-one", title="Three Clubs Venn: Exactly One", short_id="mcs-21", tool="Find the middle first",
+  topic="three-set Venn diagrams: inclusion-exclusion to find the triple overlap, then subtracting outward to fill every region",
+  tags=["counting", "Venn diagram", "inclusion-exclusion", "sets", "logic", "word problems"],
+  lines=[("hook", "Here's a puzzle. Three music clubs, lots of overlap. How many students are in exactly one club?"),
+         ("hook_2", "Adding the group sizes counts some students twice, or even three times. A Venn diagram sorts it out."),
+         ("q", "Of one hundred twenty students, twenty are in no club. Band has fifty, chorus forty five, and orchestra forty."),
+         ("q2", "Band and chorus share twenty, band and orchestra fifteen, chorus and orchestra twelve. How many are in exactly one club?"),
+         ("strat", "Our tool is find the middle first. Fill the Venn diagram from the center, then work outward."),
+         ("k1", "First, key idea one. One hundred twenty minus twenty means one hundred students are in at least one club."),
+         ("k2", "Next, key idea two. Add the three clubs, subtract the three pairs, and add back the students in all three."),
+         ("k3", "Then, key idea three. Once the center is known, every other region follows by subtraction."),
+         ("s1", "Okay, step one. Fifty plus forty five plus forty is one hundred thirty five. Subtract twenty, fifteen, and twelve. That leaves eighty eight."),
+         ("s2", "So eighty eight plus the center equals one hundred. The center is twelve students in all three clubs."),
+         ("s3", "Next, step two. Pairs only: twenty minus twelve is eight, fifteen minus twelve is three, and twelve minus twelve is zero."),
+         ("s4", "Then, step three. Band only is fifty, minus eight, three, and twelve. That's twenty seven."),
+         ("s5", "Chorus only is forty five, minus eight, zero, and twelve, which is twenty five. Orchestra only is also twenty five."),
+         ("s6", "Add them. Twenty seven plus twenty five plus twenty five is seventy seven students in exactly one club."),
+         ("why", "Check it. Seventy seven, plus eleven in two clubs, plus twelve in all three, makes one hundred. That matches."),
+         ("m1", "A common mistake: forgetting the twenty students in no club. Only one hundred are inside the circles."),
+         ("m2", "Another trap: using the pair totals as pair only regions. Each pair total includes the center."),
+         ("try", "Now, your turn. Using the same diagram, how many students are in exactly two clubs?"),
+         ("pause", PAUSE),
+         ("ans1", "Okay, the pair only regions are eight, three, and zero."),
+         ("ans2", "So, eleven students are in exactly two clubs."),
+         ("recap", "Let's recap. Find the center with inclusion exclusion, subtract outward, then add the regions you need."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", diagram=sheet("SPRINT · PROBLEM 21", P21, HOOK21),
+               items=[it("hook", "Exactly one of three clubs: how many?", "bullet"), it("hook_2", "Club sizes overlap", "note"), it("strat", "Tool: find the middle first", "good")]),
+          dict(from_="k1", section="KEY IDEA", head="Center first", diagram=sheet("SPRINT · PROBLEM 21", P21, [mline(300, "120 − 20 = 100 inside", 0, INK, 38),
+               mline(380, "50 + 45 + 40 − 20 − 15 − 12 + center", 1, ACC, 32), mline(450, "center known → subtract outward", 2, GOOD, 32)]),
+               items=[it("k1", "120 − 20 = 100 in at least one club", "bullet"), it("k2", "Add clubs · subtract pairs · add back the center", "bullet"), it("k3", "Then each region by subtraction", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="Fill from the center out", diagram=sheet("SPRINT · PROBLEM 21", P21,
+               venn21(None, 1, 2, (3, 4, 4), 2, 0) + [mline(735, "27 + 25 + 25 = 77", 5, GOOD, 34)]),
+               items=[it("s1", "135 − 47 = 88"), it("s2", "88 + center = 100 → center 12"), it("s3", "Pairs only: 8, 3, 0"), it("s4", "Band only: 50 − 8 − 3 − 12 = 27"),
+                      it("s5", "Chorus only 25 · orchestra only 25"), it("s6", "27 + 25 + 25 = 77", "good"), it("why", "77 + 11 + 12 = 100 ✓", "note")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ Forget the 20 in no club → only 100 inside", "warn"), it("m2", "✗ Pair totals as pair-only → subtract the center", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=sheet("YOUR TURN", T21P, venn21(None, None, 1, None, None, None, 470) + [mline(720, "8 + 3 + 0 = 11", 2, GOOD, 38)]),
+               items=[it("try", "Exactly two clubs?", "bullet"), it("ans1", "Pair-only regions: 8, 3, 0"), it("ans2", "11", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "Center by inclusion-exclusion · subtract outward · add what you need", "good")])])
+
+video(id="mcs-21", slug="three-clubs-venn-exactly-one", short=True, pair="mcx-21", title="Three Clubs Venn", tool="Find the middle first",
+  topic="how many students are in exactly one of three overlapping groups",
+  blurb="100 students are in at least one group. 50 + 45 + 40 − 20 − 15 − 12 = 88, so 12 are in all three.\nPairs only: 8, 3, 0. Exactly one: 27 + 25 + 25 = 77.\n\n",
+  tags=["Venn diagram", "inclusion-exclusion", "counting"],
+  lines=[("hook", "Of one hundred twenty students, twenty are in no club. How many are in exactly one of band, chorus, or orchestra?"),
+         ("plan", "Plan: find the middle first."),
+         ("s1", "Adding groups and subtracting pairs puts twelve students in all three."),
+         ("s2", "Subtract outward to get the pair only regions: eight, three, and zero."),
+         ("s3", "Each one club region is that club, minus its pieces."),
+         ("pause", "Pause now! How many are in exactly one?"),
+         ("answer", "It's seventy seven! Twenty seven, plus twenty five, plus twenty five."),
+         ("cta", CTA_S3)],
+  scenes=[dict(from_="hook", section="CAN YOU SOLVE IT?", diagram=sheetS("SPRINT · PROBLEM 21", P21, HOOK21, n=24),
+               items=[it("hook", "Exactly one group: how many?", "bullet"), it("plan", "Find the middle first", "good")]),
+          dict(from_="s1", section="CENTER OUT", pause=True, diagram=sheetS("SPRINT · PROBLEM 21", P21, venn21(0, 0, 1, 4, 2, 0) + [mline(735, "27 + 25 + 25 = 77", 4, GOOD, 34)], n=24),
+               items=[it("s1", "Center: 12"), it("s2", "Pairs only: 8, 3, 0"), it("s3", "One club only: subtract its pieces"), it("pause", "Pause: exactly one?", "bullet"), it("answer", "77!", "answer")])])
+
+# ---------- 22  points on two parallel lines ----------
+def tri_count(top, bot):
+    pts = [(i, 0) for i in range(top)] + [(i, 1) for i in range(bot)]
+    from itertools import combinations
+    return sum(1 for t in combinations(pts, 3) if len({p[1] for p in t}) == 2)
+check((tri_count(5, 4), tri_count(6, 3)), (70, 63)); check((comb(9, 3), comb(5, 3), comb(4, 3), comb(6, 3), comb(3, 3)), (84, 10, 4, 20, 1))
+check((comb(5, 2) * 4 + 5 * comb(4, 2)), 70)
+P22 = ["Five points lie on one line, and four points lie", "on a parallel line. How many triangles have all", "three vertices among these nine points?"]
+T22 = ["Six points lie on one line, and three points lie", "on a parallel line. How many triangles?"]
+def lines22(top=5, bot=4, show=None, tri=None, bad_top=False, bad_bot=False, y1=320, y2=520):
+    xs = lambda n: [450 + (i - (n - 1) / 2) * 120 for i in range(n)]
+    out = [curve((90, y1), (810, y1), color=MUTED, w=3, show=show), curve((90, y2), (810, y2), color=MUTED, w=3, show=show)]
+    out += [circ(x, y1, 14, BLUE, show=show) for x in xs(top)] + [circ(x, y2, 14, RED, show=show) for x in xs(bot)]
+    a, b = xs(top), xs(bot)
+    out += [poly([(a[1], y1), (a[3], y1), (b[2], y2)], "rgba(52,168,83,.25)", show=tri), curve((a[1], y1), (a[3], y1), (b[2], y2), (a[1], y1), color=GOOD, w=4, show=tri)]
+    if bad_top is not False: out += [curve((a[0] - 20, y1 - 30), (a[2] + 20, y1 - 30), color=BAD, w=5, show=bad_top), lab(a[1], y1 - 60, "flat ✗", 26, BAD, show=bad_top)]
+    if bad_bot is not False: out += [curve((b[0] - 20, y2 + 30), (b[2] + 20, y2 + 30), color=BAD, w=5, show=bad_bot), lab(b[1], y2 + 60, "flat ✗", 26, BAD, show=bad_bot)]
+    return out
+HOOK22 = lines22(5, 4, None, None) + [lab(450, 640, "how many triangles?", 52, BAD)]
+
+video(id="mcx-22", slug="triangles-from-two-parallel-lines", title="Triangles from Two Parallel Lines", short_id="mcs-22", tool="Count the opposite",
+  topic="counting triangles with combinations: all triples minus the collinear triples on each line",
+  tags=["counting", "combinations", "choose", "triangles", "complementary counting", "geometry"],
+  lines=[("hook", "Nine dots sit on two parallel lines. How many triangles can you draw using the dots as corners?"),
+         ("hook_2", "Most groups of three dots make a triangle. But some don't, and those are easy to count."),
+         ("q", "Five points lie on one line and four on a parallel line. How many triangles have their vertices among these nine points?"),
+         ("strat", "Our tool is count the opposite. Count every group of three, then remove the groups that can't make a triangle."),
+         ("k1", "First, key idea one. Any three points make a triangle, unless all three sit on one line."),
+         ("k2", "Next, key idea two. Choosing three of nine points, order doesn't matter. That's nine choose three."),
+         ("k3", "Then, key idea three. The bad groups lie entirely on the top line or entirely on the bottom line."),
+         ("s1", "Okay, step one. Nine choose three is nine times eight times seven, divided by six. That's eighty four."),
+         ("s2", "Next, step two. Three points all on the top line: five choose three, which is ten."),
+         ("s3", "And three points all on the bottom line: four choose three, which is four."),
+         ("s4", "Then, step three. Eighty four minus ten minus four is seventy triangles."),
+         ("why", "Check it another way. Two on top and one below gives forty. One on top and two below gives thirty. Seventy."),
+         ("m1", "A common mistake: counting three points on one line. They make a flat shape, not a triangle."),
+         ("m2", "Another trap: forgetting to divide by six. The order of the three points doesn't matter."),
+         ("try", "Now, your turn. Six points lie on one line and three on a parallel line. How many triangles?"),
+         ("pause", PAUSE),
+         ("ans1", "Okay, nine choose three is still eighty four. Six choose three is twenty, and three choose three is one."),
+         ("ans2", "So, eighty four minus twenty minus one is sixty three triangles."),
+         ("recap", "Let's recap. Count all groups of three, subtract the ones on a single line, and the rest are triangles."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", diagram=sheet("SPRINT · PROBLEM 22", P22, HOOK22),
+               items=[it("hook", "9 dots on 2 parallel lines: how many triangles?", "bullet"), it("hook_2", "A few triples are flat", "note"), it("strat", "Tool: count the opposite", "good")]),
+          dict(from_="k1", section="KEY IDEA", head="Flat triples don't count", diagram=sheet("SPRINT · PROBLEM 22", P22, lines22(5, 4, None, 0, 2) + [mline(660, "C(9, 3): order doesn't matter", 1, ACC, 32)]),
+               items=[it("k1", "3 points → triangle, unless on one line", "bullet"), it("k2", "Choose 3 of 9: C(9, 3)", "bullet"), it("k3", "Bad triples: all top or all bottom", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="All triples minus flat ones", diagram=sheet("SPRINT · PROBLEM 22", P22, lines22(5, 4, None, None, 1, 2) + [mline(640, "C(9, 3) = 84", 0, INK, 34),
+               mline(690, "C(5, 3) = 10 · C(4, 3) = 4", 1, BAD, 30), mline(740, "84 − 10 − 4 = 70", 3, GOOD, 36)]),
+               items=[it("s1", "C(9, 3) = 9 × 8 × 7 ÷ 6 = 84"), it("s2", "All top: C(5, 3) = 10"), it("s3", "All bottom: C(4, 3) = 4"), it("s4", "84 − 10 − 4 = 70", "good"),
+                      it("why", "2 top + 1 bottom: 40 · 1 top + 2 bottom: 30 → 70 ✓", "note")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ Count 3 points on one line → flat, not a triangle", "warn"), it("m2", "✗ 9 × 8 × 7 without ÷ 6 → order doesn't matter", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=sheet("YOUR TURN", T22, lines22(6, 3, None, None, 1, 1, 300, 480) + [mline(620, "C(9, 3) = 84 · C(6, 3) = 20 · C(3, 3) = 1", 1, INK, 28),
+               mline(690, "84 − 20 − 1 = 63", 2, GOOD, 38)]),
+               items=[it("try", "6 + 3 points: how many triangles?", "bullet"), it("ans1", "84 · C(6, 3) = 20 · C(3, 3) = 1"), it("ans2", "84 − 20 − 1 = 63", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "All triples − triples on one line = triangles", "good")])])
+
+video(id="mcs-22", slug="triangles-from-two-parallel-lines", short=True, pair="mcx-22", title="Triangles from Two Lines", tool="Count the opposite",
+  topic="how many triangles use 5 points on one line and 4 on a parallel line",
+  blurb="Any 3 of the 9 points: C(9, 3) = 84. Three points on one line make no triangle:\nC(5, 3) = 10 on top, C(4, 3) = 4 below. 84 − 10 − 4 = 70.\n\n",
+  tags=["combinations", "counting", "triangles"],
+  lines=[("hook", "Five points on one line, four on a parallel line. How many triangles use these points as corners?"),
+         ("plan", "Plan: count the opposite."),
+         ("s1", "Pick any three of the nine points. Nine choose three is eighty four."),
+         ("s2", "But three points on the same line make no triangle."),
+         ("s3", "So count the groups of three on each line, and take them away."),
+         ("pause", "Pause now! How many triangles?"),
+         ("answer", "It's seventy! Ten groups on top and four on the bottom come off."),
+         ("cta", CTA_S)],
+  scenes=[dict(from_="hook", section="CAN YOU SOLVE IT?", diagram=sheetS("SPRINT · PROBLEM 22", P22, HOOK22),
+               items=[it("hook", "How many triangles?", "bullet"), it("plan", "Count the opposite", "good")]),
+          dict(from_="s1", section="COUNT THE OPPOSITE", pause=True, diagram=sheetS("SPRINT · PROBLEM 22", P22, lines22(5, 4, None, 0, 1, 1) + [mline(640, "C(9, 3) = 84", 0, INK, 34),
+               mline(690, "flat: C(5, 3) + C(4, 3) = ?", 2, BAD, 30), mline(740, "84 − 10 − 4 = 70", 4, GOOD, 36)]),
+               items=[it("s1", "C(9, 3) = 84"), it("s2", "Flat triples: no triangle"), it("s3", "Subtract each line's triples"), it("pause", "Pause: how many?", "bullet"), it("answer", "70!", "answer")])])
+
+# ---------- 23  BANANA with no two A's together ----------
+def no_adj(word, ch):
+    return sum(1 for p in set(permutations(word)) if all(not (p[i] == ch == p[i + 1]) for i in range(len(p) - 1)))
+check((no_adj("BANANA", "A"), no_adj("AAABCD", "A"), len(set(permutations("BANANA")))), (12, 24, 60))
+check((len(set(permutations("BNN"))), comb(4, 3), len(set(permutations("BCD")))), (3, 4, 6))
+P23 = ["How many arrangements of the letters in BANANA", "have no two A's next to each other?"]
+T23 = ["How many arrangements of A, A, A, B, C, D", "have no two A's next to each other?"]
+def gaps23(letters="BNN", show=None, gap_show=None, a_show=None, a_pick=(0, 1, 2), y=330, x0=150, step=180):
+    out = []
+    for i, ch in enumerate(letters):
+        out.append(rect(x0 + step / 2 + i * step - 40, y - 40, 80, 80, ch, "#ffffff", 44, INK, stroke=ACC, r=10, show=show))
+    for g in range(len(letters) + 1):
+        x = x0 + g * step
+        out.append(lab(x, y + 10, "_", 56, MUTED, show=gap_show))
+        if g in a_pick: out.append(circ(x, y - 4, 30, "#fff4cc", "A", stroke=GOLD, lw=4, size=34, show=a_show))
+    return out
+HOOK23 = [lab(450, 330, "B A N A N A", 64, INK), lab(450, 430, "no two A's side by side", 34, MUTED), lab(450, 560, "how many ways?", 56, BAD)]
+
+video(id="mcx-23", slug="banana-no-two-as-together", title="BANANA: No Two A's Together", short_id="mcs-23", tool="Gaps method",
+  topic="arrangements with restrictions: arrange the other letters first, then choose gaps for the letters that must stay apart",
+  tags=["counting", "arrangements", "permutations", "combinations", "gap method", "word problems"],
+  lines=[("hook", "Here's a puzzle. Rearrange the letters of banana so that no two A's touch. How many ways?"),
+         ("hook_2", "Counting the bad cases gets messy. Instead, build only the good ones."),
+         ("q", "How many arrangements of the letters in banana have no two A's next to each other?"),
+         ("strat", "Our tool is the gaps method. Place the other letters first, then drop the A's into the gaps between them."),
+         ("k1", "First, key idea one. Banana has three A's, two N's, and one B."),
+         ("k2", "Next, key idea two. Arrange B, N, N first. The gaps before, between, and after them keep the A's apart."),
+         ("k3", "Then, key idea three. Each gap gets at most one A, so we only choose which gaps."),
+         ("s1", "Okay, step one. Arrange B, N, N. Three letters with two the same gives three orders."),
+         ("s2", "Next, step two. Each order has four gaps: one at each end and two in between."),
+         ("s3", "Choose three of the four gaps for the A's. Four choose three is four."),
+         ("s4", "Then, step three. Three orders times four gap choices is twelve arrangements."),
+         ("why", "Why gaps? Two A's in different gaps always have another letter between them."),
+         ("m1", "A common mistake: counting all sixty arrangements of banana. Many of those put A's together."),
+         ("m2", "Another trap: treating the two N's as different. Swapping them gives the same word."),
+         ("try", "Now, your turn. How many arrangements of A, A, A, B, C, D have no two A's next to each other?"),
+         ("pause", PAUSE),
+         ("ans1", "Okay, B, C, D can be ordered six ways, and each order has four gaps."),
+         ("ans2", "So, six orders times four gap choices is twenty four."),
+         ("recap", "Let's recap. Arrange the other letters, count the gaps, and choose gaps for the letters that must stay apart."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", diagram=sheet("SPRINT · PROBLEM 23", P23, HOOK23),
+               items=[it("hook", "BANANA, no two A's touching: how many?", "bullet"), it("hook_2", "Build only the good ones", "note"), it("strat", "Tool: gaps method", "good")]),
+          dict(from_="k1", section="KEY IDEA", head="Gaps keep letters apart", diagram=sheet("SPRINT · PROBLEM 23", P23, [mline(270, "A A A · N N · B", 0, INK, 40),
+               *gaps23("BNN", 1, 1, 2, (0, 2, 3), 420), mline(540, "one A per gap → never touching", 2, GOOD, 32)]),
+               items=[it("k1", "3 A's · 2 N's · 1 B", "bullet"), it("k2", "Arrange B, N, N first → gaps", "bullet"), it("k3", "At most one A per gap", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="Orders × gap choices", diagram=sheet("SPRINT · PROBLEM 23", P23, [mline(260, "BNN · NBN · NNB → 3 orders", 0, INK, 34),
+               *gaps23("BNN", None, 1, 2, (0, 1, 3), 400), mline(520, "4 gaps, choose 3: C(4, 3) = 4", 2, ACC, 32), mline(600, "3 × 4 = 12", 3, GOOD, 42)]),
+               items=[it("s1", "B, N, N → 3 orders"), it("s2", "_ B _ N _ N _ → 4 gaps"), it("s3", "Choose 3 gaps: C(4, 3) = 4"), it("s4", "3 × 4 = 12", "good"),
+                      it("why", "A's in different gaps never touch", "note")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ All 60 arrangements → many have A's together", "warn"), it("m2", "✗ Two different N's → swapping changes nothing", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=sheet("YOUR TURN", T23, [mline(260, "B, C, D → 6 orders", 1, INK, 36),
+               *gaps23("BCD", 1, 1, 1, (0, 2, 3), 400), mline(520, "6 × C(4, 3) = 6 × 4 = 24", 2, GOOD, 36)]),
+               items=[it("try", "A, A, A, B, C, D: no two A's together?", "bullet"), it("ans1", "6 orders · 4 gaps each"), it("ans2", "6 × 4 = 24", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "Arrange the others · count gaps · choose gaps", "good")])])
+
+video(id="mcs-23", slug="banana-no-two-as-together", short=True, pair="mcx-23", title="BANANA: No Two A's Together", tool="Gaps method",
+  topic="arrangements of BANANA with no two A's next to each other",
+  blurb="Arrange B, N, N first: 3 orders. Each leaves 4 gaps (_B_N_N_).\nPut the 3 A's in 3 different gaps: C(4, 3) = 4. 3 × 4 = 12.\n\n",
+  tags=["arrangements", "counting", "gap method"],
+  lines=[("hook", "How many ways can you arrange the letters of banana with no two A's side by side?"),
+         ("plan", "Plan: the gaps method."),
+         ("s1", "First, arrange B, N, N. There are three orders."),
+         ("s2", "Each order leaves four gaps, at the ends and in between."),
+         ("s3", "Then put the three A's into different gaps."),
+         ("pause", "Pause now! How many arrangements?"),
+         ("answer", "It's twelve! Four choose three is four, times three orders."),
+         ("cta", CTA_S2)],
+  scenes=[dict(from_="hook", section="CAN YOU SOLVE IT?", diagram=sheetS("SPRINT · PROBLEM 23", P23, HOOK23),
+               items=[it("hook", "BANANA, no two A's together?", "bullet"), it("plan", "Gaps method", "good")]),
+          dict(from_="s1", section="GAPS METHOD", pause=True, diagram=sheetS("SPRINT · PROBLEM 23", P23, [mline(260, "BNN · NBN · NNB → 3 orders", 0, INK, 34),
+               *gaps23("BNN", 0, 1, 4, (0, 1, 3), 400), mline(520, "A's go in 3 of 4 gaps: ? ways", 2, BAD, 32), mline(600, "3 × 4 = 12", 4, GOOD, 42)]),
+               items=[it("s1", "3 orders of B, N, N"), it("s2", "_ B _ N _ N _ : 4 gaps"), it("s3", "A's in different gaps"), it("pause", "Pause: how many?", "bullet"), it("answer", "12!", "answer")])])
+
+# ---------- 24  first to roll a six ----------
+def first_wins(p):
+    q = 1 - p; return p / (1 - q * q)
+check((first_wins(Fr(1, 6)), first_wins(Fr(1, 2))), (Fr(6, 11), Fr(2, 3)))
+check(sum(Fr(1, 6) * Fr(25, 36) ** k for k in range(200)) - Fr(6, 11) < Fr(1, 10 ** 9), True)
+P24 = ["You and a friend take turns rolling a fair die,", "and you go first. The first to roll a 6 wins.", "What is the probability that you win?", "Express your answer as a common fraction."]
+T24 = ["Same game with a fair coin: you flip first, and the", "first to flip heads wins. What is your probability?"]
+def loop24(pw="1/6", pm="5/6", show=None, eq=None, y=350):
+    return [box(70, y, 200, 70, "you roll", 30, show=show), box(390, y, 200, 70, "friend rolls", 30, show=show),
+            arrow((270, y + 35), (390, y + 35), MUTED, pm, show=show), chip(170, y + 160, 240, 54, f"6: you win ({pw})", GOOD, 24, show=show),
+            arrow((170, y + 70), (170, y + 140), GOOD, show=show), chip(490, y + 160, 270, 54, f"6: friend wins ({pw})", BAD, 24, show=show),
+            arrow((490, y + 70), (490, y + 140), BAD, show=show),
+            curve((590, y + 35), (700, y + 35), (700, y - 50), (170, y - 50), (170, y), color=ACC, w=5, show=show), lab(735, y - 10, pm, 26, ACC, "left", show=show),
+            lab(440, y - 75, "both miss → restart", 26, ACC, show=show), lab(450, y + 270, "p = 1/6 + (25/36)p", 40, INK, show=eq)]
+HOOK24 = [lab(450, 330, "🎲 you → friend → you → …", 40, INK), lab(450, 430, "first 6 wins", 34, MUTED), lab(450, 560, "your chance = ?", 56, BAD)]
+
+video(id="mcx-24", slug="first-to-roll-a-six", title="First to Roll a Six: The Game Restarts", short_id="mcs-24", tool="Infinite repeat",
+  topic="probability of winning an alternating game, using the fact that the game restarts after both players miss",
+  tags=["probability", "dice", "infinite games", "equations", "fractions", "counting"],
+  lines=[("hook", "You and a friend take turns rolling a die. First six wins, and you go first. How big is your edge?"),
+         ("hook_2", "The game could go on forever. But there's a neat trick. After two misses, the game restarts."),
+         ("q", "Players take turns rolling a fair die, and you go first. The first to roll a six wins. What's the probability you win?"),
+         ("strat", "Our tool is infinite repeat. If both players miss, you're right back at the start, with the same chance."),
+         ("k1", "First, key idea one. Call your chance of winning p. That's what we want to find."),
+         ("k2", "Next, key idea two. You win right away with probability one sixth."),
+         ("k3", "Then, key idea three. If you miss and your friend misses, that's five sixths times five sixths, and the game starts over."),
+         ("s1", "Okay, step one. Write one equation. p equals one sixth, plus twenty five out of thirty six, times p."),
+         ("s2", "Next, step two. Gather the p terms. Eleven out of thirty six, times p, equals one sixth."),
+         ("s3", "Then, step three. Divide. p is one sixth times thirty six over eleven, which is six out of eleven."),
+         ("why", "Check it. Your friend wins five out of eleven. Together that's all eleven. Going first helps, but only a little."),
+         ("m1", "A common mistake: saying one half. Going first gives you the first shot, so your chance is higher."),
+         ("m2", "Another trap: answering one sixth. That's only your first roll. You can also win in later rounds."),
+         ("try", "Now, your turn. Play the same game with a coin. The first to flip heads wins, and you go first. What's your chance?"),
+         ("pause", PAUSE),
+         ("ans1", "Okay, p equals one half, plus one fourth times p. So three fourths of p is one half."),
+         ("ans2", "So, p is two thirds."),
+         ("recap", "Let's recap. Name the probability, notice when the game restarts, write one equation, and solve."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", diagram=sheet("SPRINT · PROBLEM 24", P24, HOOK24),
+               items=[it("hook", "Take turns, first 6 wins: your chance?", "bullet"), it("hook_2", "After two misses, it restarts", "note"), it("strat", "Tool: infinite repeat", "good")]),
+          dict(from_="k1", section="KEY IDEA", head="The restart loop", diagram=sheet("SPRINT · PROBLEM 24", P24, loop24("1/6", "5/6", 1, None)),
+               items=[it("k1", "Your chance: p", "bullet"), it("k2", "Win at once: 1/6", "bullet"), it("k3", "Both miss (5/6 × 5/6) → back to the start", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="One equation", diagram=sheet("SPRINT · PROBLEM 24", P24, loop24("1/6", "5/6", None, 0) + [
+               lab(450, 700, "(11/36)p = 1/6 → p = 6/11", 38, GOOD, show=1)]),
+               items=[it("s1", "p = 1/6 + (25/36)p"), it("s2", "(11/36)p = 1/6"), it("s3", "p = 6/11", "good"), it("why", "Friend: 5/11 · total 11/11 ✓", "note")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ 1/2 → going first helps", "warn"), it("m2", "✗ 1/6 → that's only the first roll", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=sheet("YOUR TURN", T24, [mline(300, "p = 1/2 + (1/4)p", 1, INK, 42), mline(390, "(3/4)p = 1/2", 1, ACC, 40), mline(500, "p = 2/3", 2, GOOD, 48)]),
+               items=[it("try", "Coin version: your chance?", "bullet"), it("ans1", "p = 1/2 + (1/4)p → (3/4)p = 1/2"), it("ans2", "2/3", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "Name p · find the restart · one equation · solve", "good")])])
+
+video(id="mcs-24", slug="first-to-roll-a-six", short=True, pair="mcx-24", title="First to Roll a Six", tool="Infinite repeat",
+  topic="the probability that the first player wins a take-turns game where the first six wins",
+  blurb="You win at once with probability 1/6. If both miss (5/6 × 5/6 = 25/36), the game restarts.\np = 1/6 + (25/36)p → (11/36)p = 1/6 → p = 6/11.\n\n",
+  tags=["probability", "dice", "equations"],
+  lines=[("hook", "You and a friend take turns rolling a die, and you go first. First six wins. What's your chance?"),
+         ("plan", "Plan: infinite repeat."),
+         ("s1", "You win at once with probability one sixth."),
+         ("s2", "If you both miss, five sixths times five sixths, the game restarts."),
+         ("s3", "So your chance p equals one sixth, plus twenty five out of thirty six, times p."),
+         ("pause", "Pause now! Solve for p."),
+         ("answer", "It's six out of eleven! Eleven out of thirty six, times p, equals one sixth."),
+         ("cta", CTA_S3)],
+  scenes=[dict(from_="hook", section="CAN YOU SOLVE IT?", diagram=sheetS("SPRINT · PROBLEM 24", P24, HOOK24, n=21),
+               items=[it("hook", "First 6 wins: your chance?", "bullet"), it("plan", "Infinite repeat", "good")]),
+          dict(from_="s1", section="INFINITE REPEAT", pause=True, diagram=sheetS("SPRINT · PROBLEM 24", P24, [mline(300, "you win at once: 1/6", 0, GOOD, 40),
+               mline(390, "both miss: 5/6 × 5/6 = 25/36", 1, INK, 38), mline(450, "→ the game restarts", 1, ACC, 34),
+               mline(550, "p = 1/6 + (25/36)p", 2, INK, 44), mline(650, "(11/36)p = 1/6 → p = 6/11", 4, GOOD, 38)], n=21),
+               items=[it("s1", "Win at once: 1/6"), it("s2", "Both miss → restart"), it("s3", "p = 1/6 + (25/36)p"), it("pause", "Pause: solve for p", "bullet"), it("answer", "6/11!", "answer")])])
+
+# ---------- 25  digit sum 10 below 1000 ----------
+def dsum(n): return sum(map(int, str(n)))
+check((sum(1 for n in range(1, 1000) if dsum(n) == 10), sum(1 for n in range(1, 1000) if dsum(n) == 5)), (63, 21))
+check((comb(12, 2), comb(7, 2)), (66, 21)); check(sum(1 for a in range(11) for b in range(11) if a + b <= 10 and (a > 9 or b > 9 or 10 - a - b > 9)), 3)
+P25 = ["How many positive integers less than 1000", "have digits that add up to 10?"]
+T25 = ["How many positive integers less than 1000", "have digits that add up to 5?"]
+def stars25(groups=(1, 9, 0), show=None, y=330, x0=95, gap=55):
+    out, x = [], x0
+    for gi, g in enumerate(groups):
+        for _ in range(g): out.append(lab(x, y, "★", 40, GOLD, show=show)); x += gap
+        if gi < 2: out.append(lab(x, y, "|", 52, ACC, show=show)); x += gap
+    out.append(lab(450, y + 60, "→ " + " ".join(map(str, groups)) + f"  ({int(''.join(map(str, groups)))})", 30, MUTED, show=show))
+    return out
+def overflow25(show=None, cross=None, y=560):
+    out = []
+    for i, s in enumerate(("10 | 0 | 0", "0 | 10 | 0", "0 | 0 | 10")):
+        x = 170 + i * 280
+        out += [chip(x, y, 220, 52, s, "#ece6f5", 28, INK, show=show), curve((x - 100, y + 18), (x + 100, y - 18), color=BAD, w=5, show=cross)]
+    return out
+HOOK25 = [lab(450, 320, "19 · 307 · 550 · 901 · …", 40, INK), lab(450, 420, "digits add to 10", 32, MUTED), lab(450, 560, "how many?", 60, BAD)]
+
+video(id="mcx-25", slug="digit-sum-10-stars-and-bars", title="Digit Sum 10: Stars and Bars", short_id="mcs-25", tool="Stars and bars, minus overflow",
+  topic="stars and bars: counting digit strings with a fixed digit sum, then removing the cases where a digit would be 10",
+  tags=["counting", "stars and bars", "combinations", "digits", "choose", "complementary counting"],
+  lines=[("hook", "Here's a puzzle. How many numbers below one thousand have digits adding to ten? Like nineteen, or three hundred seven."),
+         ("hook_2", "Listing them takes forever. Stars and bars counts them in one line, plus a small fix."),
+         ("q", "How many positive integers less than one thousand have digits that add up to ten?"),
+         ("strat", "Our tool is stars and bars, minus overflow. Split ten stars into three digits with two bars, then remove the impossible splits."),
+         ("k1", "First, key idea one. Write every number with three digits, using leading zeros. Nineteen becomes zero one nine."),
+         ("k2", "Next, key idea two. Ten stars and two bars make twelve symbols. Where the bars go decides the three digits."),
+         ("k3", "Then, key idea three. A digit can't be ten. So remove any split that puts all ten stars in one group."),
+         ("s1", "Okay, step one. Choose two of the twelve places for the bars. Twelve choose two is sixty six."),
+         ("s2", "Next, step two. Find the overflow cases. One digit gets all ten stars, and the others get zero."),
+         ("s3", "That happens three ways: ten in the hundreds place, the tens place, or the ones place."),
+         ("s4", "Then, step three. Sixty six minus three is sixty three numbers."),
+         ("why", "Why can't two digits overflow? Each would need ten stars, but there are only ten in total."),
+         ("m1", "A common mistake: forgetting the overflow cases. Ten isn't a single digit."),
+         ("m2", "Another trap: worrying about leading zeros. Zero one nine is just nineteen, so each number is counted once."),
+         ("try", "Now, your turn. How many positive integers less than one thousand have digits that add up to five?"),
+         ("pause", PAUSE),
+         ("ans1", "Okay, five stars and two bars make seven symbols. Seven choose two is twenty one."),
+         ("ans2", "So, no digit can reach ten, and the answer is twenty one."),
+         ("recap", "Let's recap. Pad with zeros, count with stars and bars, then subtract any split where a digit overflows."),
+         ("cta", CTA)],
+  scenes=[dict(from_="hook", section="THE CHALLENGE", diagram=sheet("SPRINT · PROBLEM 25", P25, HOOK25),
+               items=[it("hook", "Below 1000, digit sum 10: how many?", "bullet"), it("hook_2", "One line, plus a small fix", "note"), it("strat", "Tool: stars and bars, minus overflow", "good")]),
+          dict(from_="k1", section="KEY IDEA", head="10 stars, 2 bars", diagram=sheet("SPRINT · PROBLEM 25", P25, [mline(250, "19 → 019", 0, INK, 38), *stars25((0, 1, 9), 1, 360),
+               *stars25((3, 0, 7), 1, 500), mline(640, "10 | 0 | 0 → digit 10?  ✗", 2, BAD, 32)]),
+               items=[it("k1", "Pad to 3 digits: 19 → 019", "bullet"), it("k2", "10 stars + 2 bars = 12 symbols", "bullet"), it("k3", "A digit can't be 10", "bullet")]),
+          dict(from_="s1", section="WORKED SOLUTION", head="Count, then remove overflow", diagram=sheet("SPRINT · PROBLEM 25", P25, [*stars25((3, 0, 7), None, 290),
+               mline(430, "C(12, 2) = 66", 0, INK, 38), *overflow25(1, 2, 540), mline(660, "66 − 3 = 63", 3, GOOD, 44)]),
+               items=[it("s1", "Bars in 2 of 12 places: C(12, 2) = 66"), it("s2", "Overflow: one digit gets all 10"), it("s3", "3 ways: hundreds, tens, ones"), it("s4", "66 − 3 = 63", "good"),
+                      it("why", "Two digits can't both reach 10", "note")]),
+          dict(from_="m1", section="COMMON MISTAKE", items=[it("m1", "✗ Keep the overflow splits → 10 isn't a digit", "warn"), it("m2", "✗ Worry about leading zeros → 019 is just 19", "warn")]),
+          dict(from_="try", section="YOUR TURN", pause=True, diagram=sheet("YOUR TURN", T25, [*stars25((1, 3, 1), 1, 300), mline(430, "C(7, 2) = 21", 1, INK, 40),
+               mline(510, "no overflow (5 < 10)", 2, MUTED, 32), mline(600, "21", 2, GOOD, 48)]),
+               items=[it("try", "Digit sum 5, below 1000?", "bullet"), it("ans1", "5 stars + 2 bars: C(7, 2) = 21"), it("ans2", "No overflow → 21", "answer")]),
+          dict(from_="recap", section="RECAP", items=[it("recap", "Pad with zeros · stars and bars · remove overflow", "good")])])
+
+video(id="mcs-25", slug="digit-sum-10-stars-and-bars", short=True, pair="mcx-25", title="Digit Sum 10", tool="Stars and bars, minus overflow",
+  topic="how many positive integers below 1000 have digits that add up to 10",
+  blurb="Write each as 3 digits (19 → 019) and split 10 stars with 2 bars: C(12, 2) = 66.\nRemove the 3 splits where one digit would be 10: 66 − 3 = 63.\n\n",
+  tags=["stars and bars", "combinations", "digits"],
+  lines=[("hook", "How many positive integers below one thousand have digits that add up to ten?"),
+         ("plan", "Plan: stars and bars, minus overflow."),
+         ("s1", "Write each with three digits, and split ten stars into three groups with two bars."),
+         ("s2", "Twelve choose two is sixty six ways."),
+         ("s3", "But a digit can't be ten. So remove the splits that put all ten stars together."),
+         ("pause", "Pause now! How many numbers?"),
+         ("answer", "It's sixty three! Three splits overflow, so sixty six minus three."),
+         ("cta", CTA_S)],
+  scenes=[dict(from_="hook", section="CAN YOU SOLVE IT?", diagram=sheetS("SPRINT · PROBLEM 25", P25, HOOK25),
+               items=[it("hook", "Digit sum 10, below 1000?", "bullet"), it("plan", "Stars and bars, minus overflow", "good")]),
+          dict(from_="s1", section="STARS AND BARS", pause=True, diagram=sheetS("SPRINT · PROBLEM 25", P25, [*stars25((3, 0, 7), 0, 290),
+               mline(430, "C(12, 2) = 66", 1, INK, 38), mline(510, "overflow splits = ?", 2, BAD, 34), *overflow25(4, 4, 590), mline(690, "66 − 3 = 63", 4, GOOD, 44)]),
+               items=[it("s1", "Pad · 10 stars, 2 bars"), it("s2", "C(12, 2) = 66"), it("s3", "Remove digit-10 splits"), it("pause", "Pause: how many?", "bullet"), it("answer", "63!", "answer")])])
+
 # ---------- writer ----------
 HEAD_P = HEAD.replace("aspect-ratio: 16 / 9", "aspect-ratio: 9 / 16").replace('width="1920" height="1080"', 'width="1080" height="1920"') \
     .replace("canvas {{ width: 100vw; max-height: 100vh;", "canvas {{ height: 100vh; max-width: 100vw;").replace("body.render canvas {{ width: 1920px; max-height: none; }}", "body.render canvas {{ width: 1080px; height: auto; max-width: none; }}")
@@ -1660,7 +2047,12 @@ def write(V):
     return d
 
 if __name__ == "__main__":
-    want = sys.argv[1:]
+    # Folders that already have their final out/<folder>.mp4 are left alone (their youtube.json carries the
+    # real chapters); pass --force to rewrite them anyway (then re-run clcx_chapters.py).
+    force = "--force" in sys.argv; want = [a for a in sys.argv[1:] if a != "--force"]
     for V in VIDS:
         if want and not any(V["id"].startswith(w) for w in want): continue
+        d = ROOT / f"{V['id']}-{V['slug']}"
+        if not force and (d / "out" / f"{d.name}.mp4").exists():
+            lint(V); print(d.name, "rendered: skipped (use --force)"); continue
         d = write(V); print(d.name, len(V["lines"]), "lines", sum(len(t.split()) for _, t in V["lines"]), "words")

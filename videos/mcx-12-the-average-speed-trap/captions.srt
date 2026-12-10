@@ -1,0 +1,267 @@
+1
+00:00:00,600 --> 00:00:01,840
+You drive to a town at thirty
+
+2
+00:00:01,840 --> 00:00:03,400
+miles per hour, and come back at
+
+3
+00:00:03,400 --> 00:00:05,200
+sixty. What's your average speed?
+
+4
+00:00:05,985 --> 00:00:07,133
+Most people say forty five.
+
+5
+00:00:07,133 --> 00:00:08,527
+It sounds right, but it's a trap.
+
+6
+00:00:09,027 --> 00:00:10,267
+You drive to a town at thirty
+
+7
+00:00:10,267 --> 00:00:11,707
+miles per hour and return at sixty.
+
+8
+00:00:12,247 --> 00:00:13,447
+What is your average speed for the
+
+9
+00:00:13,447 --> 00:00:13,827
+round trip?
+
+10
+00:00:14,573 --> 00:00:16,353
+Our tool is total distance divided by
+
+11
+00:00:16,353 --> 00:00:16,933
+total time.
+
+12
+00:00:17,253 --> 00:00:18,933
+Average speed is never just the average
+
+13
+00:00:18,933 --> 00:00:19,513
+of the speeds.
+
+14
+00:00:20,392 --> 00:00:22,472
+First, key idea one.
+
+15
+00:00:22,912 --> 00:00:25,492
+Average speed means total distance divided by
+
+16
+00:00:25,492 --> 00:00:26,872
+total time, for the whole trip.
+
+17
+00:00:27,533 --> 00:00:29,113
+Next, key idea two.
+
+18
+00:00:29,573 --> 00:00:30,733
+The distance isn't given,
+
+19
+00:00:31,013 --> 00:00:31,953
+so pick an easy one.
+
+20
+00:00:32,233 --> 00:00:33,813
+Sixty miles works for both speeds.
+
+21
+00:00:34,701 --> 00:00:35,842
+Then, key idea three.
+
+22
+00:00:36,042 --> 00:00:37,061
+You spend more time at the slow
+
+23
+00:00:37,061 --> 00:00:38,741
+speed, so the average leans toward thirty.
+
+24
+00:00:39,438 --> 00:00:40,198
+Okay, step one.
+
+25
+00:00:40,398 --> 00:00:41,898
+Going there, sixty miles at thirty miles
+
+26
+00:00:41,898 --> 00:00:42,918
+per hour takes two hours.
+
+27
+00:00:43,799 --> 00:00:45,859
+Coming back, sixty miles at sixty miles
+
+28
+00:00:45,859 --> 00:00:46,979
+per hour takes one hour.
+
+29
+00:00:47,722 --> 00:00:48,613
+Next, step two.
+
+30
+00:00:48,613 --> 00:00:50,895
+The total distance is one hundred twenty
+
+31
+00:00:50,895 --> 00:00:53,010
+miles. The total time is three hours.
+
+32
+00:00:53,510 --> 00:00:54,448
+Then, step three.
+
+33
+00:00:54,448 --> 00:00:56,479
+One hundred twenty divided by three is
+
+34
+00:00:56,479 --> 00:00:57,625
+forty miles per hour.
+
+35
+00:00:58,125 --> 00:00:59,793
+So the average speed is forty,
+
+36
+00:00:59,793 --> 00:01:00,654
+not forty five.
+
+37
+00:01:01,154 --> 00:01:02,381
+Why not forty five?
+
+38
+00:01:02,381 --> 00:01:04,528
+You drive slowly for two hours but
+
+39
+00:01:04,528 --> 00:01:05,694
+fast for only one.
+
+40
+00:01:05,694 --> 00:01:07,473
+The slow part counts double.
+
+41
+00:01:07,973 --> 00:01:10,259
+A common mistake: averaging the two speeds.
+
+42
+00:01:10,259 --> 00:01:12,182
+That only works when you spend equal
+
+43
+00:01:12,182 --> 00:01:13,221
+time at each speed.
+
+44
+00:01:13,721 --> 00:01:15,941
+Another trap: thinking the answer depends on
+
+45
+00:01:15,941 --> 00:01:16,421
+the distance.
+
+46
+00:01:16,881 --> 00:01:17,881
+Try any distance.
+
+47
+00:01:18,061 --> 00:01:18,801
+You'll still get forty.
+
+48
+00:01:19,570 --> 00:01:20,550
+Now, your turn.
+
+49
+00:01:21,110 --> 00:01:22,750
+A car climbs a mountain road at
+
+50
+00:01:22,750 --> 00:01:24,430
+forty miles per hour and comes back
+
+51
+00:01:24,430 --> 00:01:25,110
+down at sixty.
+
+52
+00:01:25,490 --> 00:01:26,010
+Average speed?
+
+53
+00:01:26,785 --> 00:01:28,725
+Pause the video now and try it yourself!
+
+54
+00:01:34,055 --> 00:01:35,804
+Okay, pick one hundred twenty miles.
+
+55
+00:01:35,804 --> 00:01:36,845
+Up takes three hours,
+
+56
+00:01:36,845 --> 00:01:37,601
+down takes two.
+
+57
+00:01:37,601 --> 00:01:39,776
+That's two hundred forty miles in five hours.
+
+58
+00:01:40,276 --> 00:01:42,408
+So, two hundred forty divided by five
+
+59
+00:01:42,408 --> 00:01:44,148
+is forty eight miles per hour.
+
+60
+00:01:44,648 --> 00:01:45,308
+Let's recap.
+
+61
+00:01:45,628 --> 00:01:46,588
+Pick an easy distance,
+
+62
+00:01:46,928 --> 00:01:47,808
+find the total time,
+
+63
+00:01:48,068 --> 00:01:49,928
+and divide total distance by total time.
+
+64
+00:01:50,570 --> 00:01:51,910
+Now, want the one minute version?
+
+65
+00:01:52,330 --> 00:01:53,790
+Watch the matching Short on our channel,
+
+66
+00:01:53,790 --> 00:01:55,670
+and practice free in Algebra Arcade.
+
+67
+00:01:55,810 --> 00:01:56,710
+The link is in the description!
