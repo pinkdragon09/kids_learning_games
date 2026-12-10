@@ -1,0 +1,49 @@
+{
+ "title": "Name That Lining",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A microscope slide shows deep crypts full of mucus cells, but no villi. Which part of the gut is it from?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: match each lining's shape to its job."
+  },
+  {
+   "id": "s1",
+   "text": "Many layers of flat cells resist scraping. That's the esophagus."
+  },
+  {
+   "id": "s2",
+   "text": "Pits opening into glands mean the stomach."
+  },
+  {
+   "id": "s3",
+   "text": "Villi, for absorbing food, mean the small intestine."
+  },
+  {
+   "id": "s4",
+   "text": "But slide D has crypts with mucus cells, and no villi."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! Which organ is it?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "The colon! It absorbs water, and its mucus helps waste move along."
+  },
+  {
+   "id": "cta",
+   "text": "Want the full step by step tutorial? It's on our channel, and Body Lab is linked in the description!"
+  }
+ ]
+}

@@ -1,0 +1,283 @@
+1
+00:00:00,600 --> 00:00:02,160
+Your duodenum works like a switchboard.
+
+2
+00:00:02,340 --> 00:00:04,040
+When food arrives, it sends hormone messages
+
+3
+00:00:04,040 --> 00:00:05,680
+that call for exactly the right help.
+
+4
+00:00:06,308 --> 00:00:07,888
+Acidic chyme arrives from the stomach,
+
+5
+00:00:07,888 --> 00:00:09,028
+full of fat and protein.
+
+6
+00:00:09,368 --> 00:00:10,348
+Which hormones are released,
+
+7
+00:00:10,348 --> 00:00:11,688
+and what does each one trigger?
+
+8
+00:00:12,455 --> 00:00:13,515
+Here is our strategy.
+
+9
+00:00:13,895 --> 00:00:15,655
+Match each signal in the food to
+
+10
+00:00:15,655 --> 00:00:16,095
+its hormone.
+
+11
+00:00:16,735 --> 00:00:18,675
+Then follow each hormone to its target.
+
+12
+00:00:19,421 --> 00:00:20,401
+Now, key concept one.
+
+13
+00:00:20,861 --> 00:00:22,301
+The duodenum is the first part of
+
+14
+00:00:22,301 --> 00:00:22,941
+the small intestine.
+
+15
+00:00:23,361 --> 00:00:25,021
+Its wall releases hormones into the blood.
+
+16
+00:00:25,685 --> 00:00:26,745
+Now, key concept two.
+
+17
+00:00:27,045 --> 00:00:27,825
+The liver makes bile,
+
+18
+00:00:27,825 --> 00:00:30,025
+and the gallbladder stores and concentrates it.
+
+19
+00:00:30,345 --> 00:00:32,205
+Bile salts break fat into small droplets.
+
+20
+00:00:33,122 --> 00:00:34,482
+Now, key concept three.
+
+21
+00:00:34,762 --> 00:00:37,262
+The pancreas sends digestive enzymes and bicarbonate
+
+22
+00:00:37,262 --> 00:00:38,042
+into the duodenum.
+
+23
+00:00:38,666 --> 00:00:40,026
+Now, step one.
+
+24
+00:00:40,326 --> 00:00:42,086
+Acid from the stomach triggers a hormone
+
+25
+00:00:42,086 --> 00:00:42,966
+called secretin.
+
+26
+00:00:43,571 --> 00:00:45,031
+Now, step two.
+
+27
+00:00:45,471 --> 00:00:47,971
+Secretin tells the pancreas to release bicarbonate,
+
+28
+00:00:48,051 --> 00:00:49,251
+which neutralizes the acid.
+
+29
+00:00:49,972 --> 00:00:51,138
+Now, step three.
+
+30
+00:00:51,138 --> 00:00:54,017
+Fat and protein trigger a second hormone,
+
+31
+00:00:54,017 --> 00:00:54,497
+C C K.
+
+32
+00:00:54,997 --> 00:00:55,859
+Now, step four.
+
+33
+00:00:55,859 --> 00:00:57,366
+C C K tells the pancreas to
+
+34
+00:00:57,366 --> 00:01:00,166
+release enzymes, and makes the gallbladder contract
+
+35
+00:01:00,166 --> 00:01:01,351
+and squeeze out bile.
+
+36
+00:01:01,851 --> 00:01:03,211
+Now, step five.
+
+37
+00:01:03,511 --> 00:01:04,211
+Follow the bile.
+
+38
+00:01:04,771 --> 00:01:06,511
+The hepatic ducts join into the common
+
+39
+00:01:06,511 --> 00:01:08,391
+hepatic duct, which meets the cystic duct
+
+40
+00:01:08,391 --> 00:01:09,251
+from the gallbladder.
+
+41
+00:01:09,944 --> 00:01:11,704
+Together they form the common bile duct,
+
+42
+00:01:11,704 --> 00:01:13,084
+which empties into the duodenum.
+
+43
+00:01:13,701 --> 00:01:16,013
+A common mistake: swapping the hormones.
+
+44
+00:01:16,013 --> 00:01:18,268
+Secretin answers acid with bicarbonate.
+
+45
+00:01:18,268 --> 00:01:19,959
+C C K answers fat and protein
+
+46
+00:01:19,959 --> 00:01:21,256
+with enzymes and bile.
+
+47
+00:01:21,756 --> 00:01:23,996
+Another one: thinking the gallbladder makes bile.
+
+48
+00:01:24,316 --> 00:01:24,976
+The liver makes it.
+
+49
+00:01:25,056 --> 00:01:26,976
+The gallbladder only stores and concentrates it.
+
+50
+00:01:27,571 --> 00:01:28,191
+Now, your turn.
+
+51
+00:01:28,571 --> 00:01:30,191
+A person has had their gallbladder removed.
+
+52
+00:01:30,591 --> 00:01:31,371
+Do they still make bile?
+
+53
+00:01:31,811 --> 00:01:32,551
+And why are big,
+
+54
+00:01:32,611 --> 00:01:33,971
+fatty meals harder to digest?
+
+55
+00:01:34,857 --> 00:01:36,797
+Pause the video now and try it yourself!
+
+56
+00:01:42,127 --> 00:01:43,947
+Yes. The liver still makes bile.
+
+57
+00:01:44,287 --> 00:01:45,687
+But with no gallbladder to store it,
+
+58
+00:01:45,807 --> 00:01:47,687
+bile trickles into the duodenum all the time.
+
+59
+00:01:48,353 --> 00:01:49,993
+So there's no big squeeze of bile
+
+60
+00:01:49,993 --> 00:01:51,313
+when a fatty meal arrives.
+
+61
+00:01:51,813 --> 00:01:53,813
+Large amounts of fat are harder to digest.
+
+62
+00:01:54,692 --> 00:01:55,486
+Now, to recap.
+
+63
+00:01:55,486 --> 00:01:57,020
+Acid, secretin, bicarbonate.
+
+64
+00:01:57,020 --> 00:01:58,290
+Fat and protein, C C K,
+
+65
+00:01:58,290 --> 00:01:59,242
+enzymes and bile.
+
+66
+00:01:59,242 --> 00:02:00,406
+The liver makes bile,
+
+67
+00:02:00,406 --> 00:02:02,046
+and the gallbladder stores it.
+
+68
+00:02:02,546 --> 00:02:03,946
+Now, want the one minute version?
+
+69
+00:02:04,386 --> 00:02:05,786
+Watch the matching Short on our channel,
+
+70
+00:02:05,786 --> 00:02:07,386
+and practice free in Body Lab.
+
+71
+00:02:07,746 --> 00:02:08,566
+The link is in the description!

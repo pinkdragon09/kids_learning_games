@@ -1,0 +1,311 @@
+1
+00:00:00,600 --> 00:00:02,752
+Appendicitis pain often starts near the belly
+
+2
+00:00:02,752 --> 00:00:03,688
+button, then moves.
+
+3
+00:00:03,688 --> 00:00:04,717
+Where does it end up?
+
+4
+00:00:04,717 --> 00:00:06,308
+First, you need to read the belly
+
+5
+00:00:06,308 --> 00:00:07,010
+map correctly.
+
+6
+00:00:07,510 --> 00:00:09,110
+On a diagram of a patient facing
+
+7
+00:00:09,110 --> 00:00:11,110
+you, trace the colon from the cecum
+
+8
+00:00:11,110 --> 00:00:11,730
+to the rectum.
+
+9
+00:00:12,110 --> 00:00:14,130
+Then find where appendicitis pain settles.
+
+10
+00:00:14,927 --> 00:00:15,867
+Here is our strategy.
+
+11
+00:00:16,347 --> 00:00:17,707
+Switch to the patient's point of view.
+
+12
+00:00:18,007 --> 00:00:19,627
+Then follow the colon around the belly,
+
+13
+00:00:19,827 --> 00:00:20,287
+like a frame.
+
+14
+00:00:21,020 --> 00:00:22,000
+Now, key concept one.
+
+15
+00:00:22,340 --> 00:00:23,620
+A diagram that faces you is like
+
+16
+00:00:23,620 --> 00:00:23,960
+a mirror.
+
+17
+00:00:24,320 --> 00:00:25,820
+The patient's right side is on your left.
+
+18
+00:00:26,560 --> 00:00:27,680
+Now, key concept two.
+
+19
+00:00:28,040 --> 00:00:29,800
+Two lines through the navel split the
+
+20
+00:00:29,800 --> 00:00:31,020
+belly into four quadrants.
+
+21
+00:00:31,300 --> 00:00:32,340
+Upper right, upper left,
+
+22
+00:00:32,400 --> 00:00:33,340
+lower right, and lower left.
+
+23
+00:00:34,076 --> 00:00:35,596
+Now, key concept three.
+
+24
+00:00:35,835 --> 00:00:37,856
+The small intestine joins the large intestine
+
+25
+00:00:37,856 --> 00:00:38,656
+at the cecum.
+
+26
+00:00:38,835 --> 00:00:40,456
+The appendix hangs from the cecum.
+
+27
+00:00:41,037 --> 00:00:41,957
+Now, step one.
+
+28
+00:00:42,437 --> 00:00:43,777
+The cecum sits in the patient's right
+
+29
+00:00:43,777 --> 00:00:44,417
+lower quadrant.
+
+30
+00:00:44,737 --> 00:00:46,357
+On the diagram, that's your lower left.
+
+31
+00:00:47,125 --> 00:00:48,545
+Now, step two.
+
+32
+00:00:49,025 --> 00:00:51,425
+The ascending colon climbs up the patient's
+
+33
+00:00:51,425 --> 00:00:53,225
+right side, to the hepatic flexure,
+
+34
+00:00:53,225 --> 00:00:53,965
+under the liver.
+
+35
+00:00:54,710 --> 00:00:56,170
+Now, step three.
+
+36
+00:00:56,570 --> 00:00:58,630
+The transverse colon crosses the belly,
+
+37
+00:00:58,630 --> 00:01:00,130
+to the splenic flexure,
+
+38
+00:01:00,130 --> 00:01:01,970
+near the spleen on the patient's left.
+
+39
+00:01:02,739 --> 00:01:03,559
+Now, step four.
+
+40
+00:01:03,839 --> 00:01:05,779
+The descending colon runs down the patient's
+
+41
+00:01:05,779 --> 00:01:06,279
+left side.
+
+42
+00:01:06,599 --> 00:01:08,539
+Then the S shaped sigmoid colon leads
+
+43
+00:01:08,539 --> 00:01:09,219
+to the rectum.
+
+44
+00:01:09,798 --> 00:01:10,518
+Now, step five.
+
+45
+00:01:10,838 --> 00:01:12,998
+Appendicitis pain often starts near the navel.
+
+46
+00:01:13,298 --> 00:01:14,398
+Then it moves to the right lower
+
+47
+00:01:14,398 --> 00:01:15,738
+quadrant, over the appendix.
+
+48
+00:01:16,396 --> 00:01:17,256
+On the facing diagram,
+
+49
+00:01:17,416 --> 00:01:18,496
+that's your lower left corner.
+
+50
+00:01:18,716 --> 00:01:20,076
+Always say it from the patient's side:
+
+51
+00:01:20,216 --> 00:01:20,976
+the right lower quadrant.
+
+52
+00:01:21,840 --> 00:01:23,860
+A common mistake: drawing the ascending colon
+
+53
+00:01:23,860 --> 00:01:24,460
+on your right.
+
+54
+00:01:24,800 --> 00:01:25,800
+It's on the patient's right,
+
+55
+00:01:26,000 --> 00:01:26,560
+which is your left.
+
+56
+00:01:27,331 --> 00:01:29,171
+Another one: mixing up the flexures.
+
+57
+00:01:29,271 --> 00:01:30,851
+Hepatic means liver, on the right.
+
+58
+00:01:31,051 --> 00:01:32,591
+Splenic means spleen, on the left.
+
+59
+00:01:33,298 --> 00:01:34,138
+Now, your turn.
+
+60
+00:01:34,718 --> 00:01:35,718
+On a facing diagram,
+
+61
+00:01:35,898 --> 00:01:37,238
+a patient's pain is in your lower
+
+62
+00:01:37,238 --> 00:01:37,858
+left corner.
+
+63
+00:01:38,298 --> 00:01:39,818
+Which quadrant is that for the patient?
+
+64
+00:01:40,537 --> 00:01:42,477
+Pause the video now and try it yourself!
+
+65
+00:01:47,807 --> 00:01:49,447
+Your left is the patient's right.
+
+66
+00:01:49,667 --> 00:01:51,127
+So your lower left corner is the
+
+67
+00:01:51,127 --> 00:01:52,027
+patient's lower right.
+
+68
+00:01:52,758 --> 00:01:54,298
+It's the right lower quadrant,
+
+69
+00:01:54,298 --> 00:01:56,518
+where appendicitis pain often settles.
+
+70
+00:01:57,204 --> 00:01:58,124
+Now, to recap.
+
+71
+00:01:58,304 --> 00:01:59,164
+Use the patient's view.
+
+72
+00:01:59,424 --> 00:02:01,444
+Cecum, ascending colon, hepatic flexure,
+
+73
+00:02:01,524 --> 00:02:03,224
+transverse, splenic flexure, descending,
+
+74
+00:02:03,224 --> 00:02:04,524
+sigmoid, rectum.
+
+75
+00:02:05,138 --> 00:02:06,538
+Now, want the one minute version?
+
+76
+00:02:06,978 --> 00:02:08,378
+Watch the matching Short on our channel,
+
+77
+00:02:08,378 --> 00:02:09,978
+and practice free in Body Lab.
+
+78
+00:02:10,338 --> 00:02:11,158
+The link is in the description!

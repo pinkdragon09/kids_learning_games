@@ -1,0 +1,93 @@
+{
+ "title": "Why Villi Matter: Multiply the Surface",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Your small intestine is only a few centimeters wide. So how can it absorb almost all of your food? The secret is surface area."
+  },
+  {
+   "id": "q",
+   "text": "Start with a smooth tube. Folds triple its inner surface, villi multiply it by ten, and microvilli by twenty. What's the total boost?"
+  },
+  {
+   "id": "strat",
+   "text": "Here is our strategy. Each layer of folding multiplies the area. So we multiply the factors, instead of adding them."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. Circular folds are big ridges in the wall of the small intestine."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. Villi are tiny finger shaped bumps covering the folds. Each villus has blood capillaries and a lacteal inside."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. Microvilli are even tinier bumps on each lining cell, called the brush border. Its enzymes finish digestion."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. Start with a smooth tube, with a surface area of one."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. Circular folds multiply it by three. One times three is three."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. Villi multiply it by ten. Three times ten is thirty."
+  },
+  {
+   "id": "s4",
+   "text": "Now, step four. Microvilli multiply it by twenty. Thirty times twenty is six hundred."
+  },
+  {
+   "id": "s5",
+   "text": "So the folding makes the surface about six hundred times bigger than a smooth tube. That's a huge boost for absorption."
+  },
+  {
+   "id": "s6",
+   "text": "Sources give different numbers for the actual area, so remember the multipliers instead."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: adding the factors. Three plus ten plus twenty is only thirty three. Folding multiplies, so it's six hundred."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: confusing villi and microvilli. Each villus is made of many cells. Microvilli are on a single cell."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Suppose damage flattens the villi, but the folds and microvilli remain. What's the new boost, and how much area is lost?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Without villi, the boost is three times twenty, which is sixty, instead of six hundred."
+  },
+  {
+   "id": "ans2",
+   "text": "That's only one tenth of the area. So absorption drops a lot, and many nutrients pass through unabsorbed."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap. Folds times three, villi times ten, microvilli times twenty. Multiply to get six hundred. Lose a layer, lose its factor."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Body Lab. The link is in the description!"
+  }
+ ]
+}

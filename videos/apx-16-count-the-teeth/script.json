@@ -1,0 +1,93 @@
+{
+ "title": "Count the Teeth: Adult vs Child",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "How many teeth does an adult have? And why does a young child have fewer? Let's count them the smart way."
+  },
+  {
+   "id": "q",
+   "text": "Find how many of each tooth type are in a full adult set, the total number of teeth, and what each type does."
+  },
+  {
+   "id": "strat",
+   "text": "Here is our strategy. Count one quarter of the mouth, from the middle front to the back. Then multiply by four."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. The mouth has four quarters. Upper right, upper left, lower right and lower left. Each quarter is a mirror image."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. There are four tooth types. Incisors, canines, premolars, and molars, from front to back."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. Shape matches the job. Sharp incisors cut. Pointed canines tear. Broad premolars and molars grind."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. Start at the middle front of one quarter. Two incisors, then one canine."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. Then two premolars, and three molars at the back. Two plus one plus two plus three is eight."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. Multiply by four quarters. Eight times four is thirty two teeth."
+  },
+  {
+   "id": "s4",
+   "text": "Now, step four. By type, that's eight incisors, four canines, eight premolars, and twelve molars. Together, thirty two."
+  },
+  {
+   "id": "s5",
+   "text": "Premolars are also called bicuspids. And the last molar in each quarter is the wisdom tooth."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: counting the whole mouth one tooth at a time. Counting one quarter and multiplying is faster and safer."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: mixing up the jobs. Canines tear, but premolars and molars grind."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. An adult has all four wisdom teeth removed. How many teeth are left?"
+  },
+  {
+   "id": "try2",
+   "text": "And a young child's set has no premolars, and only two molars in each quarter. How many teeth is that?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Removing one wisdom tooth from each quarter leaves seven per quarter. Seven times four is twenty eight."
+  },
+  {
+   "id": "ans2",
+   "text": "A child has two incisors, one canine, and two molars per quarter. Five times four is twenty."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap. Count one quarter. Two, one, two, three, then times four. Incisors cut, canines tear, premolars and molars grind."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Body Lab. The link is in the description!"
+  }
+ ]
+}

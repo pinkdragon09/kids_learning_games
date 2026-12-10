@@ -1,0 +1,291 @@
+1
+00:00:00,600 --> 00:00:02,160
+How many teeth does an adult have?
+
+2
+00:00:02,600 --> 00:00:03,840
+And why does a young child have
+
+3
+00:00:03,840 --> 00:00:05,540
+fewer? Let's count them the smart way.
+
+4
+00:00:06,210 --> 00:00:07,750
+Find how many of each tooth type
+
+5
+00:00:07,750 --> 00:00:08,970
+are in a full adult set,
+
+6
+00:00:09,190 --> 00:00:10,090
+the total number of teeth,
+
+7
+00:00:10,470 --> 00:00:11,510
+and what each type does.
+
+8
+00:00:12,298 --> 00:00:13,294
+Here is our strategy.
+
+9
+00:00:13,294 --> 00:00:14,741
+Count one quarter of the mouth,
+
+10
+00:00:14,741 --> 00:00:16,325
+from the middle front to the back.
+
+11
+00:00:16,325 --> 00:00:17,366
+Then multiply by four.
+
+12
+00:00:17,866 --> 00:00:18,906
+Now, key concept one.
+
+13
+00:00:19,266 --> 00:00:20,306
+The mouth has four quarters.
+
+14
+00:00:20,646 --> 00:00:21,786
+Upper right, upper left,
+
+15
+00:00:22,026 --> 00:00:23,186
+lower right and lower left.
+
+16
+00:00:23,646 --> 00:00:25,066
+Each quarter is a mirror image.
+
+17
+00:00:25,896 --> 00:00:26,996
+Now, key concept two.
+
+18
+00:00:27,276 --> 00:00:28,216
+There are four tooth types.
+
+19
+00:00:28,676 --> 00:00:30,936
+Incisors, canines, premolars, and molars,
+
+20
+00:00:30,936 --> 00:00:31,636
+from front to back.
+
+21
+00:00:32,306 --> 00:00:33,754
+Now, key concept three.
+
+22
+00:00:33,754 --> 00:00:35,142
+Shape matches the job.
+
+23
+00:00:35,142 --> 00:00:36,348
+Sharp incisors cut.
+
+24
+00:00:36,348 --> 00:00:37,676
+Pointed canines tear.
+
+25
+00:00:37,676 --> 00:00:39,727
+Broad premolars and molars grind.
+
+26
+00:00:40,227 --> 00:00:41,167
+Now, step one.
+
+27
+00:00:41,367 --> 00:00:42,787
+Start at the middle front of one
+
+28
+00:00:42,787 --> 00:00:45,327
+quarter. Two incisors, then one canine.
+
+29
+00:00:45,985 --> 00:00:46,965
+Now, step two.
+
+30
+00:00:47,445 --> 00:00:49,185
+Then two premolars, and three molars at
+
+31
+00:00:49,185 --> 00:00:49,485
+the back.
+
+32
+00:00:49,745 --> 00:00:51,185
+Two plus one plus two plus three
+
+33
+00:00:51,185 --> 00:00:51,625
+is eight.
+
+34
+00:00:52,323 --> 00:00:53,453
+Now, step three.
+
+35
+00:00:53,453 --> 00:00:55,248
+Multiply by four quarters.
+
+36
+00:00:55,248 --> 00:00:57,774
+Eight times four is thirty two teeth.
+
+37
+00:00:58,274 --> 00:00:59,052
+Now, step four.
+
+38
+00:00:59,052 --> 00:01:00,608
+By type, that's eight incisors,
+
+39
+00:01:00,608 --> 00:01:02,116
+four canines, eight premolars,
+
+40
+00:01:02,116 --> 00:01:03,040
+and twelve molars.
+
+41
+00:01:03,040 --> 00:01:04,110
+Together, thirty two.
+
+42
+00:01:04,610 --> 00:01:06,670
+Premolars are also called bicuspids.
+
+43
+00:01:06,670 --> 00:01:08,430
+And the last molar in each quarter
+
+44
+00:01:08,430 --> 00:01:09,330
+is the wisdom tooth.
+
+45
+00:01:10,064 --> 00:01:11,784
+A common mistake: counting the whole mouth
+
+46
+00:01:11,784 --> 00:01:13,004
+one tooth at a time.
+
+47
+00:01:13,144 --> 00:01:15,084
+Counting one quarter and multiplying is faster
+
+48
+00:01:15,084 --> 00:01:15,564
+and safer.
+
+49
+00:01:16,329 --> 00:01:18,560
+Another one: mixing up the jobs.
+
+50
+00:01:18,560 --> 00:01:21,669
+Canines tear, but premolars and molars grind.
+
+51
+00:01:22,169 --> 00:01:23,149
+Now, your turn.
+
+52
+00:01:23,489 --> 00:01:25,169
+An adult has all four wisdom teeth
+
+53
+00:01:25,169 --> 00:01:26,589
+removed. How many teeth are left?
+
+54
+00:01:27,337 --> 00:01:28,762
+And a young child's set has no
+
+55
+00:01:28,762 --> 00:01:30,555
+premolars, and only two molars in each
+
+56
+00:01:30,555 --> 00:01:32,072
+quarter. How many teeth is that?
+
+57
+00:01:32,572 --> 00:01:34,512
+Pause the video now and try it yourself!
+
+58
+00:01:39,842 --> 00:01:41,939
+Removing one wisdom tooth from each quarter
+
+59
+00:01:41,939 --> 00:01:43,178
+leaves seven per quarter.
+
+60
+00:01:43,178 --> 00:01:44,799
+Seven times four is twenty eight.
+
+61
+00:01:45,299 --> 00:01:46,739
+A child has two incisors,
+
+62
+00:01:47,039 --> 00:01:48,919
+one canine, and two molars per quarter.
+
+63
+00:01:49,319 --> 00:01:50,419
+Five times four is twenty.
+
+64
+00:01:51,163 --> 00:01:51,966
+Now, to recap.
+
+65
+00:01:51,966 --> 00:01:52,984
+Count one quarter.
+
+66
+00:01:52,984 --> 00:01:54,162
+Two, one, two, three,
+
+67
+00:01:54,162 --> 00:01:55,073
+then times four.
+
+68
+00:01:55,073 --> 00:01:56,572
+Incisors cut, canines tear,
+
+69
+00:01:56,572 --> 00:01:58,072
+premolars and molars grind.
+
+70
+00:01:58,572 --> 00:01:59,972
+Now, want the one minute version?
+
+71
+00:02:00,412 --> 00:02:01,812
+Watch the matching Short on our channel,
+
+72
+00:02:01,812 --> 00:02:03,412
+and practice free in Body Lab.
+
+73
+00:02:03,772 --> 00:02:04,592
+The link is in the description!

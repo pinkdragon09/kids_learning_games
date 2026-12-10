@@ -1,0 +1,79 @@
+1
+00:00:00,600 --> 00:00:02,420
+A diagram shows a patient facing you.
+
+2
+00:00:02,720 --> 00:00:04,800
+Appendicitis pain settles over the appendix.
+
+3
+00:00:05,220 --> 00:00:06,440
+Which corner of the diagram do you
+
+4
+00:00:06,440 --> 00:00:06,820
+point to?
+
+5
+00:00:07,459 --> 00:00:09,619
+Plan: switch to the patient's point of view.
+
+6
+00:00:10,266 --> 00:00:12,246
+Facing you, the patient's right side is
+
+7
+00:00:12,246 --> 00:00:12,906
+on your left.
+
+8
+00:00:13,640 --> 00:00:15,080
+The appendix hangs from the cecum,
+
+9
+00:00:15,080 --> 00:00:16,760
+in the patient's right lower quadrant.
+
+10
+00:00:17,547 --> 00:00:19,467
+The pain of appendicitis often starts near
+
+11
+00:00:19,467 --> 00:00:20,967
+the navel, then moves there.
+
+12
+00:00:21,644 --> 00:00:23,204
+So find the patient's right side,
+
+13
+00:00:23,204 --> 00:00:23,964
+then go low.
+
+14
+00:00:24,807 --> 00:00:25,427
+Pause now!
+
+15
+00:00:25,727 --> 00:00:27,007
+Which corner of the diagram is it?
+
+16
+00:00:31,118 --> 00:00:31,998
+Your lower left corner!
+
+17
+00:00:32,198 --> 00:00:33,598
+That's the patient's right lower quadrant.
+
+18
+00:00:34,331 --> 00:00:36,000
+Want the full step by step tutorial?
+
+19
+00:00:36,000 --> 00:00:36,947
+It's on our channel,
+
+20
+00:00:36,947 --> 00:00:38,887
+and Body Lab is linked in the description!

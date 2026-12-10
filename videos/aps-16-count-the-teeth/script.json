@@ -1,0 +1,49 @@
+{
+ "title": "Count the Teeth in Seconds",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "An adult has a full set of teeth. How many is that? You can count them in seconds with one trick."
+  },
+  {
+   "id": "plan",
+   "text": "Plan: count one quarter of the mouth, then multiply by four."
+  },
+  {
+   "id": "s1",
+   "text": "One quarter, starting at the front. Two incisors and one canine."
+  },
+  {
+   "id": "s2",
+   "text": "Then two premolars and three molars."
+  },
+  {
+   "id": "s3",
+   "text": "Two plus one plus two plus three is eight per quarter."
+  },
+  {
+   "id": "s4",
+   "text": "And there are four quarters in the mouth."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! How many teeth are in a full adult set?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "Eight times four is thirty two teeth!"
+  },
+  {
+   "id": "cta",
+   "text": "Want the full step by step tutorial? It's on our channel, and Body Lab is linked in the description!"
+  }
+ ]
+}

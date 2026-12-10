@@ -1,0 +1,89 @@
+{
+ "title": "Name That Lining: Four Microscope Slides",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Four microscope slides came from four parts of the digestive tract, and the labels fell off! Can you match each lining to its organ?"
+  },
+  {
+   "id": "q",
+   "text": "Slide A has many layers of flat cells. B has pits. C has finger shaped villi. D has deep crypts of mucus cells, no villi."
+  },
+  {
+   "id": "strat",
+   "text": "Here is our strategy. Ask what each organ's lining must do. Then match the structure to the job."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. The gut wall has four layers. From the inside out, the mucosa, submucosa, muscularis, and serosa."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. The mucosa is the lining. It changes from organ to organ, because each organ has a different job."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. Protect, secrete, absorb food, or absorb water. Each job needs a different kind of lining."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. Slide A has many layers of flat cells. This stratified lining resists scraping from swallowed food. It's the esophagus."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. Slide B has pits that open into glands. Gastric pits mean the stomach."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. Slide C has villi, with microvilli on its cells. They boost the surface for absorbing food. That's the small intestine."
+  },
+  {
+   "id": "s4",
+   "text": "Now, step four. Slide D has crypts packed with mucus making goblet cells, and no villi. That's the colon, which absorbs water."
+  },
+  {
+   "id": "s5",
+   "text": "The mucus helps drying waste slide along. And with no villi, the colon isn't built for absorbing most nutrients."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking the colon has villi. Villi belong to the small intestine. The colon has crypts only."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: thinking the stomach absorbs most food. It absorbs very little, mainly some water, alcohol, and a few drugs."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A new slide shows finger shaped projections, and cells with a fuzzy brush border. Which organ is it, and which wall layer?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Finger shaped projections are villi, and the fuzzy brush border is microvilli. That's the small intestine."
+  },
+  {
+   "id": "ans2",
+   "text": "Villi are part of the lining, so this is the mucosa, the innermost layer."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap. Layered flat cells, esophagus. Pits, stomach. Villi, small intestine. Crypts without villi, colon."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Body Lab. The link is in the description!"
+  }
+ ]
+}

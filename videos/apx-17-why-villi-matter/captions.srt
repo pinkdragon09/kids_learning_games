@@ -1,0 +1,283 @@
+1
+00:00:00,600 --> 00:00:02,060
+Your small intestine is only a few
+
+2
+00:00:02,060 --> 00:00:02,840
+centimeters wide.
+
+3
+00:00:03,220 --> 00:00:04,680
+So how can it absorb almost all
+
+4
+00:00:04,680 --> 00:00:05,200
+of your food?
+
+5
+00:00:05,500 --> 00:00:07,040
+The secret is surface area.
+
+6
+00:00:07,773 --> 00:00:08,873
+Start with a smooth tube.
+
+7
+00:00:09,153 --> 00:00:10,373
+Folds triple its inner surface,
+
+8
+00:00:10,693 --> 00:00:11,873
+villi multiply it by ten,
+
+9
+00:00:12,273 --> 00:00:13,413
+and microvilli by twenty.
+
+10
+00:00:13,953 --> 00:00:14,733
+What's the total boost?
+
+11
+00:00:15,564 --> 00:00:16,684
+Here is our strategy.
+
+12
+00:00:16,684 --> 00:00:18,874
+Each layer of folding multiplies the area.
+
+13
+00:00:18,874 --> 00:00:20,300
+So we multiply the factors,
+
+14
+00:00:20,300 --> 00:00:21,522
+instead of adding them.
+
+15
+00:00:22,022 --> 00:00:23,322
+Now, key concept one.
+
+16
+00:00:23,562 --> 00:00:25,082
+Circular folds are big ridges in the
+
+17
+00:00:25,082 --> 00:00:26,042
+wall of the small intestine.
+
+18
+00:00:26,791 --> 00:00:28,011
+Now, key concept two.
+
+19
+00:00:28,511 --> 00:00:30,771
+Villi are tiny finger shaped bumps covering
+
+20
+00:00:30,771 --> 00:00:31,251
+the folds.
+
+21
+00:00:31,731 --> 00:00:33,551
+Each villus has blood capillaries and a
+
+22
+00:00:33,551 --> 00:00:34,271
+lacteal inside.
+
+23
+00:00:35,078 --> 00:00:36,118
+Now, key concept three.
+
+24
+00:00:36,458 --> 00:00:38,578
+Microvilli are even tinier bumps on each
+
+25
+00:00:38,578 --> 00:00:40,218
+lining cell, called the brush border.
+
+26
+00:00:40,558 --> 00:00:41,758
+Its enzymes finish digestion.
+
+27
+00:00:42,588 --> 00:00:43,888
+Now, step one.
+
+28
+00:00:44,228 --> 00:00:45,388
+Start with a smooth tube,
+
+29
+00:00:45,388 --> 00:00:46,928
+with a surface area of one.
+
+30
+00:00:47,625 --> 00:00:48,631
+Now, step two.
+
+31
+00:00:48,631 --> 00:00:51,111
+Circular folds multiply it by three.
+
+32
+00:00:51,111 --> 00:00:52,854
+One times three is three.
+
+33
+00:00:53,354 --> 00:00:54,654
+Now, step three.
+
+34
+00:00:54,814 --> 00:00:56,254
+Villi multiply it by ten.
+
+35
+00:00:56,554 --> 00:00:57,834
+Three times ten is thirty.
+
+36
+00:00:58,574 --> 00:00:59,342
+Now, step four.
+
+37
+00:00:59,342 --> 00:01:00,973
+Microvilli multiply it by twenty.
+
+38
+00:01:00,973 --> 00:01:02,701
+Thirty times twenty is six hundred.
+
+39
+00:01:03,201 --> 00:01:05,153
+So the folding makes the surface about
+
+40
+00:01:05,153 --> 00:01:07,106
+six hundred times bigger than a smooth
+
+41
+00:01:07,106 --> 00:01:09,208
+tube. That's a huge boost for absorption.
+
+42
+00:01:09,708 --> 00:01:11,528
+Sources give different numbers for the actual
+
+43
+00:01:11,528 --> 00:01:13,748
+area, so remember the multipliers instead.
+
+44
+00:01:14,536 --> 00:01:16,530
+A common mistake: adding the factors.
+
+45
+00:01:16,530 --> 00:01:18,367
+Three plus ten plus twenty is only
+
+46
+00:01:18,367 --> 00:01:19,102
+thirty three.
+
+47
+00:01:19,102 --> 00:01:21,254
+Folding multiplies, so it's six hundred.
+
+48
+00:01:21,754 --> 00:01:24,234
+Another one: confusing villi and microvilli.
+
+49
+00:01:24,574 --> 00:01:26,074
+Each villus is made of many cells.
+
+50
+00:01:26,574 --> 00:01:27,994
+Microvilli are on a single cell.
+
+51
+00:01:28,738 --> 00:01:29,698
+Now, your turn.
+
+52
+00:01:30,198 --> 00:01:31,818
+Suppose damage flattens the villi,
+
+53
+00:01:32,018 --> 00:01:33,538
+but the folds and microvilli remain.
+
+54
+00:01:34,018 --> 00:01:34,758
+What's the new boost,
+
+55
+00:01:34,758 --> 00:01:35,938
+and how much area is lost?
+
+56
+00:01:36,798 --> 00:01:38,738
+Pause the video now and try it yourself!
+
+57
+00:01:44,068 --> 00:01:46,144
+Without villi, the boost is three times
+
+58
+00:01:46,144 --> 00:01:47,390
+twenty, which is sixty,
+
+59
+00:01:47,390 --> 00:01:48,636
+instead of six hundred.
+
+60
+00:01:49,136 --> 00:01:50,476
+That's only one tenth of the area.
+
+61
+00:01:50,676 --> 00:01:51,956
+So absorption drops a lot,
+
+62
+00:01:51,956 --> 00:01:53,996
+and many nutrients pass through unabsorbed.
+
+63
+00:01:54,582 --> 00:01:55,429
+Now, to recap.
+
+64
+00:01:55,429 --> 00:01:57,463
+Folds times three, villi times ten,
+
+65
+00:01:57,463 --> 00:01:58,876
+microvilli times twenty.
+
+66
+00:01:58,876 --> 00:02:00,514
+Multiply to get six hundred.
+
+67
+00:02:00,514 --> 00:02:02,266
+Lose a layer, lose its factor.
+
+68
+00:02:02,766 --> 00:02:04,166
+Now, want the one minute version?
+
+69
+00:02:04,606 --> 00:02:06,006
+Watch the matching Short on our channel,
+
+70
+00:02:06,006 --> 00:02:07,606
+and practice free in Body Lab.
+
+71
+00:02:07,966 --> 00:02:08,786
+The link is in the description!

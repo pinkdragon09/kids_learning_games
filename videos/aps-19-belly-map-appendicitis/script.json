@@ -1,0 +1,49 @@
+{
+ "title": "Belly Map: Appendicitis",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A diagram shows a patient facing you. Appendicitis pain settles over the appendix. Which corner of the diagram do you point to?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: switch to the patient's point of view."
+  },
+  {
+   "id": "s1",
+   "text": "Facing you, the patient's right side is on your left."
+  },
+  {
+   "id": "s2",
+   "text": "The appendix hangs from the cecum, in the patient's right lower quadrant."
+  },
+  {
+   "id": "s3",
+   "text": "The pain of appendicitis often starts near the navel, then moves there."
+  },
+  {
+   "id": "s4",
+   "text": "So find the patient's right side, then go low."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! Which corner of the diagram is it?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "Your lower left corner! That's the patient's right lower quadrant."
+  },
+  {
+   "id": "cta",
+   "text": "Want the full step by step tutorial? It's on our channel, and Body Lab is linked in the description!"
+  }
+ ]
+}

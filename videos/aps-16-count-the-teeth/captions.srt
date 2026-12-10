@@ -1,0 +1,75 @@
+1
+00:00:00,600 --> 00:00:02,060
+An adult has a full set of
+
+2
+00:00:02,060 --> 00:00:03,220
+teeth. How many is that?
+
+3
+00:00:03,500 --> 00:00:04,760
+You can count them in seconds with
+
+4
+00:00:04,760 --> 00:00:05,200
+one trick.
+
+5
+00:00:05,875 --> 00:00:07,855
+Plan: count one quarter of the mouth,
+
+6
+00:00:08,235 --> 00:00:09,195
+then multiply by four.
+
+7
+00:00:09,849 --> 00:00:11,429
+One quarter, starting at the front.
+
+8
+00:00:11,729 --> 00:00:13,309
+Two incisors and one canine.
+
+9
+00:00:13,936 --> 00:00:15,776
+Then two premolars and three molars.
+
+10
+00:00:16,469 --> 00:00:18,089
+Two plus one plus two plus three
+
+11
+00:00:18,089 --> 00:00:19,269
+is eight per quarter.
+
+12
+00:00:19,968 --> 00:00:21,488
+And there are four quarters in the mouth.
+
+13
+00:00:22,212 --> 00:00:22,952
+Pause now!
+
+14
+00:00:23,432 --> 00:00:24,612
+How many teeth are in a full
+
+15
+00:00:24,612 --> 00:00:25,312
+adult set?
+
+16
+00:00:29,462 --> 00:00:31,690
+Eight times four is thirty two teeth!
+
+17
+00:00:32,140 --> 00:00:33,809
+Want the full step by step tutorial?
+
+18
+00:00:33,809 --> 00:00:34,756
+It's on our channel,
+
+19
+00:00:34,756 --> 00:00:36,696
+and Body Lab is linked in the description!

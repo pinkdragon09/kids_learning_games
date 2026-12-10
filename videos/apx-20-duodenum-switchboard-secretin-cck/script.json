@@ -1,0 +1,93 @@
+{
+ "title": "The Duodenum's Switchboard: Secretin and CCK",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Your duodenum works like a switchboard. When food arrives, it sends hormone messages that call for exactly the right help."
+  },
+  {
+   "id": "q",
+   "text": "Acidic chyme arrives from the stomach, full of fat and protein. Which hormones are released, and what does each one trigger?"
+  },
+  {
+   "id": "strat",
+   "text": "Here is our strategy. Match each signal in the food to its hormone. Then follow each hormone to its target."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. The duodenum is the first part of the small intestine. Its wall releases hormones into the blood."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. The liver makes bile, and the gallbladder stores and concentrates it. Bile salts break fat into small droplets."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. The pancreas sends digestive enzymes and bicarbonate into the duodenum."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. Acid from the stomach triggers a hormone called secretin."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. Secretin tells the pancreas to release bicarbonate, which neutralizes the acid."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. Fat and protein trigger a second hormone, C C K."
+  },
+  {
+   "id": "s4",
+   "text": "Now, step four. C C K tells the pancreas to release enzymes, and makes the gallbladder contract and squeeze out bile."
+  },
+  {
+   "id": "s5",
+   "text": "Now, step five. Follow the bile. The hepatic ducts join into the common hepatic duct, which meets the cystic duct from the gallbladder."
+  },
+  {
+   "id": "s6",
+   "text": "Together they form the common bile duct, which empties into the duodenum."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: swapping the hormones. Secretin answers acid with bicarbonate. C C K answers fat and protein with enzymes and bile."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: thinking the gallbladder makes bile. The liver makes it. The gallbladder only stores and concentrates it."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A person has had their gallbladder removed. Do they still make bile? And why are big, fatty meals harder to digest?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Yes. The liver still makes bile. But with no gallbladder to store it, bile trickles into the duodenum all the time."
+  },
+  {
+   "id": "ans2",
+   "text": "So there's no big squeeze of bile when a fatty meal arrives. Large amounts of fat are harder to digest."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap. Acid, secretin, bicarbonate. Fat and protein, C C K, enzymes and bile. The liver makes bile, and the gallbladder stores it."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Body Lab. The link is in the description!"
+  }
+ ]
+}

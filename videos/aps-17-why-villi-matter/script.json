@@ -1,0 +1,49 @@
+{
+ "title": "Why Villi Matter",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.45,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Folds triple the inner surface of your small intestine. Villi multiply it by ten, and microvilli by twenty. What's the total boost?"
+  },
+  {
+   "id": "plan",
+   "text": "Plan: each layer multiplies the area, so multiply the factors."
+  },
+  {
+   "id": "s1",
+   "text": "Start with a smooth tube, an area of one."
+  },
+  {
+   "id": "s2",
+   "text": "Folds: one times three is three."
+  },
+  {
+   "id": "s3",
+   "text": "Villi: three times ten is thirty."
+  },
+  {
+   "id": "s4",
+   "text": "Then microvilli multiply that by twenty."
+  },
+  {
+   "id": "pause",
+   "text": "Pause now! What's the total boost?",
+   "after": 4.0
+  },
+  {
+   "id": "answer",
+   "text": "Thirty times twenty is six hundred! About six hundred times more surface for absorbing food."
+  },
+  {
+   "id": "cta",
+   "text": "Want the full step by step tutorial? It's on our channel, and Body Lab is linked in the description!"
+  }
+ ]
+}

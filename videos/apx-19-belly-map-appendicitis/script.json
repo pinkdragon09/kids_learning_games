@@ -1,0 +1,93 @@
+{
+ "title": "Belly Map: Where Does Appendicitis Hurt?",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Appendicitis pain often starts near the belly button, then moves. Where does it end up? First, you need to read the belly map correctly."
+  },
+  {
+   "id": "q",
+   "text": "On a diagram of a patient facing you, trace the colon from the cecum to the rectum. Then find where appendicitis pain settles."
+  },
+  {
+   "id": "strat",
+   "text": "Here is our strategy. Switch to the patient's point of view. Then follow the colon around the belly, like a frame."
+  },
+  {
+   "id": "k1",
+   "text": "Now, key concept one. A diagram that faces you is like a mirror. The patient's right side is on your left."
+  },
+  {
+   "id": "k2",
+   "text": "Now, key concept two. Two lines through the navel split the belly into four quadrants. Upper right, upper left, lower right, and lower left."
+  },
+  {
+   "id": "k3",
+   "text": "Now, key concept three. The small intestine joins the large intestine at the cecum. The appendix hangs from the cecum."
+  },
+  {
+   "id": "s1",
+   "text": "Now, step one. The cecum sits in the patient's right lower quadrant. On the diagram, that's your lower left."
+  },
+  {
+   "id": "s2",
+   "text": "Now, step two. The ascending colon climbs up the patient's right side, to the hepatic flexure, under the liver."
+  },
+  {
+   "id": "s3",
+   "text": "Now, step three. The transverse colon crosses the belly, to the splenic flexure, near the spleen on the patient's left."
+  },
+  {
+   "id": "s4",
+   "text": "Now, step four. The descending colon runs down the patient's left side. Then the S shaped sigmoid colon leads to the rectum."
+  },
+  {
+   "id": "s5",
+   "text": "Now, step five. Appendicitis pain often starts near the navel. Then it moves to the right lower quadrant, over the appendix."
+  },
+  {
+   "id": "s6",
+   "text": "On the facing diagram, that's your lower left corner. Always say it from the patient's side: the right lower quadrant."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: drawing the ascending colon on your right. It's on the patient's right, which is your left."
+  },
+  {
+   "id": "m2",
+   "text": "Another one: mixing up the flexures. Hepatic means liver, on the right. Splenic means spleen, on the left."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. On a facing diagram, a patient's pain is in your lower left corner. Which quadrant is that for the patient?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Your left is the patient's right. So your lower left corner is the patient's lower right."
+  },
+  {
+   "id": "ans2",
+   "text": "It's the right lower quadrant, where appendicitis pain often settles."
+  },
+  {
+   "id": "recap",
+   "text": "Now, to recap. Use the patient's view. Cecum, ascending colon, hepatic flexure, transverse, splenic flexure, descending, sigmoid, rectum."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want the one minute version? Watch the matching Short on our channel, and practice free in Body Lab. The link is in the description!"
+  }
+ ]
+}
