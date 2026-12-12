@@ -1,0 +1,355 @@
+1
+00:00:00,600 --> 00:00:01,460
+Here's a roll of tape.
+
+2
+00:00:01,800 --> 00:00:03,120
+If you unrolled every bit of it,
+
+3
+00:00:03,200 --> 00:00:04,140
+how long would the strip be?
+
+4
+00:00:04,782 --> 00:00:06,782
+This one is from the twenty twenty
+
+5
+00:00:06,782 --> 00:00:07,810
+four A M C eight.
+
+6
+00:00:07,810 --> 00:00:09,638
+The roll is four inches across.
+
+7
+00:00:10,138 --> 00:00:11,895
+It's wrapped around a ring two inches
+
+8
+00:00:11,895 --> 00:00:13,514
+across, and the tape is zero point
+
+9
+00:00:13,514 --> 00:00:14,809
+zero one five inches thick.
+
+10
+00:00:15,310 --> 00:00:16,790
+About how long is the tape,
+
+11
+00:00:16,790 --> 00:00:18,390
+rounded to the nearest hundred inches?
+
+12
+00:00:19,250 --> 00:00:20,890
+Now, before we calculate anything,
+
+13
+00:00:21,250 --> 00:00:21,710
+let's think.
+
+14
+00:00:21,950 --> 00:00:22,890
+What makes this problem hard?
+
+15
+00:00:23,588 --> 00:00:24,988
+Each wrap is a circle of a
+
+16
+00:00:24,988 --> 00:00:25,488
+different size.
+
+17
+00:00:25,788 --> 00:00:27,428
+Adding up dozens of circles one at
+
+18
+00:00:27,428 --> 00:00:28,368
+a time would be painful.
+
+19
+00:00:29,102 --> 00:00:30,142
+So let's change the question.
+
+20
+00:00:30,522 --> 00:00:31,602
+When the tape changes shape,
+
+21
+00:00:31,842 --> 00:00:32,562
+what stays the same?
+
+22
+00:00:33,200 --> 00:00:33,940
+The amount of tape!
+
+23
+00:00:34,300 --> 00:00:35,160
+In this side view,
+
+24
+00:00:35,280 --> 00:00:37,320
+unrolling just moves that ring shaped area
+
+25
+00:00:37,320 --> 00:00:39,200
+into one long, thin strip.
+
+26
+00:00:39,965 --> 00:00:41,705
+So we never measure a single wrap.
+
+27
+00:00:41,865 --> 00:00:43,265
+We match two areas instead.
+
+28
+00:00:44,141 --> 00:00:44,881
+Okay, step one.
+
+29
+00:00:45,081 --> 00:00:46,461
+The ring shaped area is the big
+
+30
+00:00:46,461 --> 00:00:47,921
+circle minus the hole in the middle.
+
+31
+00:00:48,667 --> 00:00:50,347
+Now, four inches across means a radius
+
+32
+00:00:50,347 --> 00:00:51,647
+of two, so the big circle has
+
+33
+00:00:51,647 --> 00:00:52,327
+area four pi.
+
+34
+00:00:53,033 --> 00:00:54,213
+The hole has radius one,
+
+35
+00:00:54,433 --> 00:00:55,293
+so its area is pi.
+
+36
+00:00:55,773 --> 00:00:57,293
+Four pi minus pi is three pi.
+
+37
+00:00:58,006 --> 00:00:59,086
+Next, step two.
+
+38
+00:00:59,486 --> 00:01:00,966
+Stretched out, the tape is a thin
+
+39
+00:01:00,966 --> 00:01:03,426
+rectangle. Its area is length times thickness.
+
+40
+00:01:04,312 --> 00:01:06,449
+So the length times zero point zero
+
+41
+00:01:06,449 --> 00:01:08,230
+one five must equal three pi.
+
+42
+00:01:08,730 --> 00:01:09,886
+Then, step three.
+
+43
+00:01:09,886 --> 00:01:12,199
+Three pi divided by zero point zero
+
+44
+00:01:12,199 --> 00:01:13,997
+one five is two hundred pi.
+
+45
+00:01:14,497 --> 00:01:16,214
+Two hundred pi is about six hundred
+
+46
+00:01:16,214 --> 00:01:17,215
+twenty eight inches.
+
+47
+00:01:17,215 --> 00:01:18,741
+Rounded to the nearest hundred,
+
+48
+00:01:18,741 --> 00:01:19,695
+that's six hundred.
+
+49
+00:01:19,695 --> 00:01:20,172
+Answer B.
+
+50
+00:01:20,672 --> 00:01:22,032
+Now, let's check it a completely different
+
+51
+00:01:22,032 --> 00:01:23,552
+way. The tape is one inch deep,
+
+52
+00:01:23,552 --> 00:01:25,312
+from radius one out to radius two.
+
+53
+00:01:26,061 --> 00:01:28,023
+One inch divided by zero point zero
+
+54
+00:01:28,023 --> 00:01:30,094
+one five is about sixty seven layers.
+
+55
+00:01:30,594 --> 00:01:32,194
+The middle layer has a diameter of
+
+56
+00:01:32,194 --> 00:01:33,793
+three, so a typical layer is about
+
+57
+00:01:33,793 --> 00:01:35,484
+three pi, or nine point four inches.
+
+58
+00:01:35,984 --> 00:01:37,912
+Sixty seven layers times nine point four
+
+59
+00:01:37,912 --> 00:01:39,605
+inches is about six hundred thirty.
+
+60
+00:01:39,605 --> 00:01:40,216
+Same answer!
+
+61
+00:01:40,716 --> 00:01:42,481
+A common mistake: forgetting the hole.
+
+62
+00:01:42,481 --> 00:01:44,337
+Using the whole circle gives about eight
+
+63
+00:01:44,337 --> 00:01:46,193
+hundred forty inches, which is too long.
+
+64
+00:01:46,693 --> 00:01:49,093
+Another trap: using the diameter as the
+
+65
+00:01:49,093 --> 00:01:51,893
+radius. Four inches across means a radius
+
+66
+00:01:51,893 --> 00:01:53,253
+of two, not four.
+
+67
+00:01:53,943 --> 00:01:55,023
+Now, your turn.
+
+68
+00:01:55,403 --> 00:01:56,863
+A paper towel roll is six inches
+
+69
+00:01:56,863 --> 00:01:58,983
+across, wound on a tube two inches across.
+
+70
+00:01:59,853 --> 00:02:01,761
+Now, the paper is zero point zero
+
+71
+00:02:01,761 --> 00:02:02,771
+two inches thick.
+
+72
+00:02:02,771 --> 00:02:04,006
+About how long is it,
+
+73
+00:02:04,006 --> 00:02:05,746
+to the nearest hundred inches?
+
+74
+00:02:06,246 --> 00:02:08,186
+Pause the video now and try it yourself!
+
+75
+00:02:13,517 --> 00:02:15,417
+Okay, the radii are three and one,
+
+76
+00:02:15,657 --> 00:02:16,957
+so the area is nine pi minus
+
+77
+00:02:16,957 --> 00:02:18,077
+pi, which is eight pi.
+
+78
+00:02:18,768 --> 00:02:20,829
+Eight pi divided by zero point zero
+
+79
+00:02:20,829 --> 00:02:22,202
+two is four hundred pi,
+
+80
+00:02:22,202 --> 00:02:24,149
+about twelve hundred fifty seven.
+
+81
+00:02:24,149 --> 00:02:26,152
+So, about thirteen hundred inches.
+
+82
+00:02:26,652 --> 00:02:27,232
+Let's recap.
+
+83
+00:02:27,532 --> 00:02:28,652
+When something is rolled up,
+
+84
+00:02:28,832 --> 00:02:30,912
+folded, or poured, ask what stays the
+
+85
+00:02:30,912 --> 00:02:32,732
+same. Here, it was the area.
+
+86
+00:02:33,496 --> 00:02:34,556
+Now, want more?
+
+87
+00:02:34,956 --> 00:02:36,716
+Practice free in Algebra Arcade,
+
+88
+00:02:36,716 --> 00:02:38,656
+and find more competition problems on our
+
+89
+00:02:38,656 --> 00:02:40,216
+channel. The link is in the description!

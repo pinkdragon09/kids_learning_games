@@ -1,0 +1,129 @@
+{
+ "title": "How Long Is the Roll of Tape?",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Here's a roll of tape. If you unrolled every bit of it, how long would the strip be?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty twenty four A M C eight. The roll is four inches across."
+  },
+  {
+   "id": "q2",
+   "text": "It's wrapped around a ring two inches across, and the tape is zero point zero one five inches thick."
+  },
+  {
+   "id": "q3",
+   "text": "About how long is the tape, rounded to the nearest hundred inches?"
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "Each wrap is a circle of a different size. Adding up dozens of circles one at a time would be painful."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. When the tape changes shape, what stays the same?"
+  },
+  {
+   "id": "strat4",
+   "text": "The amount of tape! In this side view, unrolling just moves that ring shaped area into one long, thin strip."
+  },
+  {
+   "id": "strat5",
+   "text": "So we never measure a single wrap. We match two areas instead."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. The ring shaped area is the big circle minus the hole in the middle."
+  },
+  {
+   "id": "s2",
+   "text": "Now, four inches across means a radius of two, so the big circle has area four pi."
+  },
+  {
+   "id": "s3",
+   "text": "The hole has radius one, so its area is pi. Four pi minus pi is three pi."
+  },
+  {
+   "id": "s4",
+   "text": "Next, step two. Stretched out, the tape is a thin rectangle. Its area is length times thickness."
+  },
+  {
+   "id": "s5",
+   "text": "So the length times zero point zero one five must equal three pi."
+  },
+  {
+   "id": "s6",
+   "text": "Then, step three. Three pi divided by zero point zero one five is two hundred pi."
+  },
+  {
+   "id": "s7",
+   "text": "Two hundred pi is about six hundred twenty eight inches. Rounded to the nearest hundred, that's six hundred. Answer B."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check it a completely different way. The tape is one inch deep, from radius one out to radius two."
+  },
+  {
+   "id": "chk2",
+   "text": "One inch divided by zero point zero one five is about sixty seven layers."
+  },
+  {
+   "id": "chk3",
+   "text": "The middle layer has a diameter of three, so a typical layer is about three pi, or nine point four inches."
+  },
+  {
+   "id": "chk4",
+   "text": "Sixty seven layers times nine point four inches is about six hundred thirty. Same answer!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: forgetting the hole. Using the whole circle gives about eight hundred forty inches, which is too long."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: using the diameter as the radius. Four inches across means a radius of two, not four."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A paper towel roll is six inches across, wound on a tube two inches across."
+  },
+  {
+   "id": "try2",
+   "text": "Now, the paper is zero point zero two inches thick. About how long is it, to the nearest hundred inches?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, the radii are three and one, so the area is nine pi minus pi, which is eight pi."
+  },
+  {
+   "id": "ans2",
+   "text": "Eight pi divided by zero point zero two is four hundred pi, about twelve hundred fifty seven. So, about thirteen hundred inches."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. When something is rolled up, folded, or poured, ask what stays the same. Here, it was the area."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}
