@@ -1,0 +1,367 @@
+1
+00:00:00,600 --> 00:00:02,696
+A flippy number alternates two digits,
+
+2
+00:00:02,696 --> 00:00:04,631
+like three seven three seven three.
+
+3
+00:00:04,631 --> 00:00:06,889
+How many five digit flippy numbers divide
+
+4
+00:00:06,889 --> 00:00:07,534
+by fifteen?
+
+5
+00:00:08,034 --> 00:00:09,694
+This one is from the twenty twenty
+
+6
+00:00:09,694 --> 00:00:10,310
+A M C eight.
+
+7
+00:00:10,310 --> 00:00:11,875
+A number is flippy if its digits
+
+8
+00:00:11,875 --> 00:00:13,772
+alternate between two different digits.
+
+9
+00:00:14,272 --> 00:00:16,625
+Now, for example, two zero two zero
+
+10
+00:00:16,625 --> 00:00:19,175
+is flippy, but three eight eight three
+
+11
+00:00:19,175 --> 00:00:19,698
+is not.
+
+12
+00:00:20,198 --> 00:00:22,038
+How many five digit flippy numbers are
+
+13
+00:00:22,038 --> 00:00:22,978
+divisible by fifteen?
+
+14
+00:00:23,418 --> 00:00:24,518
+Look at the choices on screen.
+
+15
+00:00:25,270 --> 00:00:26,910
+Now, before we calculate anything,
+
+16
+00:00:27,270 --> 00:00:27,730
+let's think.
+
+17
+00:00:27,970 --> 00:00:28,910
+What makes this problem hard?
+
+18
+00:00:29,608 --> 00:00:30,908
+There are lots of five digit flippy
+
+19
+00:00:30,908 --> 00:00:33,708
+numbers. Testing each one for fifteen is slow.
+
+20
+00:00:34,438 --> 00:00:35,905
+So let's change the question.
+
+21
+00:00:35,905 --> 00:00:37,323
+Fifteen is three times five.
+
+22
+00:00:37,323 --> 00:00:38,741
+Use the rule for five first,
+
+23
+00:00:38,741 --> 00:00:39,963
+then the rule for three.
+
+24
+00:00:40,463 --> 00:00:42,303
+A five digit flippy number looks like
+
+25
+00:00:42,303 --> 00:00:43,283
+a b a b a.
+
+26
+00:00:43,603 --> 00:00:45,503
+It starts and ends with the same digit.
+
+27
+00:00:46,252 --> 00:00:46,792
+That's the key.
+
+28
+00:00:47,092 --> 00:00:48,852
+The last digit is also the first
+
+29
+00:00:48,852 --> 00:00:50,132
+digit, so it can't be zero.
+
+30
+00:00:50,866 --> 00:00:51,666
+Okay, step one.
+
+31
+00:00:51,966 --> 00:00:53,906
+Divisible by five means the last digit
+
+32
+00:00:53,906 --> 00:00:54,886
+is zero or five.
+
+33
+00:00:55,266 --> 00:00:56,026
+It can't be zero,
+
+34
+00:00:56,186 --> 00:00:56,706
+so it's five.
+
+35
+00:00:57,455 --> 00:00:59,223
+So the number looks like five,
+
+36
+00:00:59,223 --> 00:01:00,249
+b, five, b, five.
+
+37
+00:01:00,749 --> 00:01:01,645
+Next, step two.
+
+38
+00:01:01,645 --> 00:01:03,829
+Divisible by three means the digit sum
+
+39
+00:01:03,829 --> 00:01:04,277
+is too.
+
+40
+00:01:04,277 --> 00:01:06,069
+That sum is fifteen plus two b.
+
+41
+00:01:06,569 --> 00:01:08,669
+Now, fifteen is already a multiple of
+
+42
+00:01:08,669 --> 00:01:10,271
+three, so two b must be too.
+
+43
+00:01:10,271 --> 00:01:11,045
+So b is zero,
+
+44
+00:01:11,045 --> 00:01:12,205
+three, six, or nine.
+
+45
+00:01:12,705 --> 00:01:13,705
+Then, step three.
+
+46
+00:01:13,905 --> 00:01:15,505
+The digit b can't be five,
+
+47
+00:01:15,765 --> 00:01:16,985
+and none of these are five.
+
+48
+00:01:17,145 --> 00:01:18,005
+So there are four numbers.
+
+49
+00:01:18,485 --> 00:01:19,125
+Answer B.
+
+50
+00:01:19,813 --> 00:01:20,990
+Now, let's list them.
+
+51
+00:01:20,990 --> 00:01:22,381
+Five zero five zero five,
+
+52
+00:01:22,381 --> 00:01:23,878
+five three five three five,
+
+53
+00:01:23,878 --> 00:01:25,162
+five six five six five,
+
+54
+00:01:25,162 --> 00:01:26,767
+and five nine five nine five.
+
+55
+00:01:27,267 --> 00:01:28,212
+Each ends in five,
+
+56
+00:01:28,212 --> 00:01:29,457
+so each divides by five.
+
+57
+00:01:29,457 --> 00:01:30,949
+Their digit sums are fifteen,
+
+58
+00:01:30,949 --> 00:01:32,243
+twenty one, twenty seven,
+
+59
+00:01:32,243 --> 00:01:33,139
+and thirty three.
+
+60
+00:01:33,639 --> 00:01:35,219
+All four sums divide by three.
+
+61
+00:01:35,399 --> 00:01:35,939
+It checks out!
+
+62
+00:01:36,559 --> 00:01:38,599
+A common mistake: allowing the last digit
+
+63
+00:01:38,599 --> 00:01:39,139
+to be zero.
+
+64
+00:01:39,459 --> 00:01:40,839
+Then the number would start with zero, too.
+
+65
+00:01:41,541 --> 00:01:43,933
+Another trap: forgetting zero as the middle
+
+66
+00:01:43,933 --> 00:01:45,835
+digit. Five zero five zero five is
+
+67
+00:01:45,835 --> 00:01:47,031
+flippy, and it works.
+
+68
+00:01:47,531 --> 00:01:48,471
+Now, your turn.
+
+69
+00:01:48,951 --> 00:01:50,371
+How many three digit flippy numbers are
+
+70
+00:01:50,371 --> 00:01:51,311
+divisible by fifteen?
+
+71
+00:01:52,110 --> 00:01:53,850
+Now, use the same two rules,
+
+72
+00:01:53,850 --> 00:01:54,550
+one at a time.
+
+73
+00:01:55,201 --> 00:01:57,141
+Pause the video now and try it yourself!
+
+74
+00:02:02,472 --> 00:02:04,216
+Okay, the number is five,
+
+75
+00:02:04,216 --> 00:02:04,820
+b, five.
+
+76
+00:02:04,820 --> 00:02:06,765
+The digit sum is ten plus b,
+
+77
+00:02:06,765 --> 00:02:07,637
+so b is two,
+
+78
+00:02:07,637 --> 00:02:08,710
+five, or eight.
+
+79
+00:02:09,210 --> 00:02:10,570
+So, b can't be five,
+
+80
+00:02:10,730 --> 00:02:12,570
+which leaves five two five and five
+
+81
+00:02:12,650 --> 00:02:13,050
+eight five.
+
+82
+00:02:13,210 --> 00:02:13,810
+That's two numbers.
+
+83
+00:02:14,733 --> 00:02:15,173
+Let's recap.
+
+84
+00:02:15,513 --> 00:02:16,473
+For a big divisor,
+
+85
+00:02:16,653 --> 00:02:17,633
+split it into simple rules,
+
+86
+00:02:17,633 --> 00:02:18,853
+and apply them one at a time.
+
+87
+00:02:19,521 --> 00:02:21,021
+Now, notice the strongest clue came from
+
+88
+00:02:21,021 --> 00:02:22,861
+the shape: the first and last digits match.
+
+89
+00:02:23,667 --> 00:02:24,727
+Now, want more?
+
+90
+00:02:25,127 --> 00:02:26,887
+Practice free in Algebra Arcade,
+
+91
+00:02:26,887 --> 00:02:28,827
+and find more competition problems on our
+
+92
+00:02:28,827 --> 00:02:30,387
+channel. The link is in the description!

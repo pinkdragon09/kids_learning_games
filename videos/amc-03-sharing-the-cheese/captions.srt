@@ -1,0 +1,403 @@
+1
+00:00:00,600 --> 00:00:02,360
+Three friends take turns eating half of
+
+2
+00:00:02,360 --> 00:00:03,000
+a block of cheese.
+
+3
+00:00:03,680 --> 00:00:04,940
+How much does the first friend end
+
+4
+00:00:04,940 --> 00:00:05,280
+up eating?
+
+5
+00:00:06,060 --> 00:00:08,096
+This one is from the twenty twenty
+
+6
+00:00:08,096 --> 00:00:09,143
+five A M C eight.
+
+7
+00:00:09,143 --> 00:00:11,179
+Sarika, Dev, and Rajiv share a big
+
+8
+00:00:11,179 --> 00:00:12,168
+block of cheese.
+
+9
+00:00:12,668 --> 00:00:14,688
+In turn, each person eats half of
+
+10
+00:00:14,688 --> 00:00:15,148
+what remains.
+
+11
+00:00:15,508 --> 00:00:16,788
+Sarika first, then Dev,
+
+12
+00:00:16,968 --> 00:00:18,548
+then Rajiv, then back to Sarika.
+
+13
+00:00:19,245 --> 00:00:20,345
+They stop when the cheese is too
+
+14
+00:00:20,345 --> 00:00:21,005
+small to see.
+
+15
+00:00:21,165 --> 00:00:22,585
+About what fraction of the block does
+
+16
+00:00:22,585 --> 00:00:23,245
+Sarika eat?
+
+17
+00:00:23,935 --> 00:00:25,575
+Now, before we calculate anything,
+
+18
+00:00:25,935 --> 00:00:26,395
+let's think.
+
+19
+00:00:26,635 --> 00:00:27,575
+What makes this problem hard?
+
+20
+00:00:28,273 --> 00:00:29,452
+The turns go on and on.
+
+21
+00:00:29,452 --> 00:00:30,336
+Adding up a half,
+
+22
+00:00:30,336 --> 00:00:32,448
+then a sixteenth, then smaller and smaller
+
+23
+00:00:32,448 --> 00:00:33,529
+pieces looks endless.
+
+24
+00:00:34,029 --> 00:00:35,269
+So let's change the question.
+
+25
+00:00:35,489 --> 00:00:36,649
+Instead of every bite,
+
+26
+00:00:36,809 --> 00:00:39,249
+look at one full round of three turns.
+
+27
+00:00:40,104 --> 00:00:42,704
+In every round, Sarika eats twice what
+
+28
+00:00:42,704 --> 00:00:44,584
+Dev eats, and Dev eats twice what
+
+29
+00:00:44,584 --> 00:00:45,304
+Rajiv eats.
+
+30
+00:00:45,584 --> 00:00:47,024
+Every round has the same ratio.
+
+31
+00:00:47,808 --> 00:00:49,588
+So the whole block splits in that
+
+32
+00:00:49,588 --> 00:00:51,268
+same ratio, four to two to one.
+
+33
+00:00:51,508 --> 00:00:52,568
+No endless sum needed.
+
+34
+00:00:53,320 --> 00:00:54,090
+Okay, step one.
+
+35
+00:00:54,090 --> 00:00:55,631
+Call the cheese at the start of
+
+36
+00:00:55,631 --> 00:00:56,546
+a round one whole.
+
+37
+00:00:56,546 --> 00:00:57,702
+Sarika eats half of it.
+
+38
+00:00:58,202 --> 00:01:00,042
+Dev eats half of the remaining half,
+
+39
+00:01:00,162 --> 00:01:00,782
+which is one quarter.
+
+40
+00:01:01,182 --> 00:01:02,662
+Rajiv eats half of what's left,
+
+41
+00:01:02,862 --> 00:01:03,382
+one eighth.
+
+42
+00:01:04,021 --> 00:01:04,761
+So in one round,
+
+43
+00:01:04,921 --> 00:01:06,301
+the shares are four eighths,
+
+44
+00:01:06,321 --> 00:01:07,481
+two eighths, and one eighth.
+
+45
+00:01:07,501 --> 00:01:09,021
+That's a ratio of four to two
+
+46
+00:01:09,021 --> 00:01:09,361
+to one.
+
+47
+00:01:10,016 --> 00:01:11,076
+Next, step two.
+
+48
+00:01:11,336 --> 00:01:12,676
+The next round starts with only one
+
+49
+00:01:12,676 --> 00:01:13,436
+eighth of the cheese,
+
+50
+00:01:13,596 --> 00:01:14,996
+but the ratio is exactly the same.
+
+51
+00:01:15,679 --> 00:01:16,591
+Then, step three.
+
+52
+00:01:16,591 --> 00:01:18,315
+Every round splits four to two to
+
+53
+00:01:18,315 --> 00:01:20,038
+one, so the whole block does too.
+
+54
+00:01:20,538 --> 00:01:21,958
+Four plus two plus one is seven
+
+55
+00:01:21,958 --> 00:01:23,498
+parts, and Sarika gets four of the
+
+56
+00:01:23,498 --> 00:01:23,918
+seven parts.
+
+57
+00:01:24,735 --> 00:01:27,055
+So Sarika eats about four sevenths of
+
+58
+00:01:27,055 --> 00:01:27,435
+the cheese.
+
+59
+00:01:27,755 --> 00:01:28,375
+Answer A.
+
+60
+00:01:29,041 --> 00:01:30,701
+Now, let's check with a running total.
+
+61
+00:01:31,101 --> 00:01:32,341
+Sarika's bites are one half,
+
+62
+00:01:32,581 --> 00:01:34,241
+then one sixteenth, then even smaller.
+
+63
+00:01:35,055 --> 00:01:36,455
+Each of her bites is one eighth
+
+64
+00:01:36,455 --> 00:01:37,255
+of her bite before,
+
+65
+00:01:37,635 --> 00:01:39,135
+since a full round of halving happens
+
+66
+00:01:39,135 --> 00:01:39,515
+in between.
+
+67
+00:01:40,327 --> 00:01:42,402
+One half plus one sixteenth is nine
+
+68
+00:01:42,402 --> 00:01:44,649
+sixteenths, about zero point five six.
+
+69
+00:01:45,149 --> 00:01:47,300
+Four sevenths is about zero point five
+
+70
+00:01:47,300 --> 00:01:49,451
+seven. The tiny bites close that small
+
+71
+00:01:49,451 --> 00:01:50,554
+gap. It checks out!
+
+72
+00:01:51,054 --> 00:01:52,734
+A common mistake: answering one half,
+
+73
+00:01:52,734 --> 00:01:54,434
+because Sarika's first bite is half.
+
+74
+00:01:54,834 --> 00:01:56,254
+She also gets a bite every round
+
+75
+00:01:56,254 --> 00:01:56,734
+after that.
+
+76
+00:01:57,410 --> 00:01:59,350
+Another trap: one third each,
+
+77
+00:01:59,350 --> 00:02:00,330
+as if it's fair.
+
+78
+00:02:00,750 --> 00:02:02,530
+The shares shrink by half each turn,
+
+79
+00:02:02,530 --> 00:02:03,530
+so they can't be equal.
+
+80
+00:02:04,277 --> 00:02:05,077
+Now, your turn.
+
+81
+00:02:05,317 --> 00:02:06,317
+Two friends share a pizza.
+
+82
+00:02:06,657 --> 00:02:08,337
+Taking turns, each one eats half of
+
+83
+00:02:08,337 --> 00:02:08,737
+what remains.
+
+84
+00:02:09,598 --> 00:02:11,278
+Now, about what fraction of the pizza
+
+85
+00:02:11,278 --> 00:02:12,338
+does the first friend eat?
+
+86
+00:02:13,019 --> 00:02:14,959
+Pause the video now and try it yourself!
+
+87
+00:02:20,289 --> 00:02:22,109
+Okay, in each round the first friend
+
+88
+00:02:22,109 --> 00:02:23,469
+eats twice as much as the second.
+
+89
+00:02:23,669 --> 00:02:25,009
+That's a ratio of two to one.
+
+90
+00:02:25,678 --> 00:02:28,078
+So, the first friend eats two of
+
+91
+00:02:28,078 --> 00:02:30,078
+the three parts, which is two thirds
+
+92
+00:02:30,078 --> 00:02:30,778
+of the pizza.
+
+93
+00:02:31,525 --> 00:02:32,165
+Let's recap.
+
+94
+00:02:32,405 --> 00:02:33,685
+When a process repeats forever,
+
+95
+00:02:33,905 --> 00:02:34,625
+look at one round.
+
+96
+00:02:34,925 --> 00:02:36,605
+If every round has the same ratio,
+
+97
+00:02:36,865 --> 00:02:37,525
+so does the total.
+
+98
+00:02:38,228 --> 00:02:39,288
+Now, want more?
+
+99
+00:02:39,688 --> 00:02:41,448
+Practice free in Algebra Arcade,
+
+100
+00:02:41,448 --> 00:02:43,388
+and find more competition problems on our
+
+101
+00:02:43,388 --> 00:02:44,948
+channel. The link is in the description!

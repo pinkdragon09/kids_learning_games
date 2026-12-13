@@ -1,0 +1,121 @@
+{
+ "title": "A Star From Four Arcs of a Circle: Area Ratio",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A circle is cut into four arcs, and the arcs are flipped to make a star. How does the star's area compare?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty twelve A M C eight. A circle of radius two is cut into four equal arcs."
+  },
+  {
+   "id": "q2",
+   "text": "The four arcs are joined to form the star shape shown."
+  },
+  {
+   "id": "q3",
+   "text": "What is the ratio of the star's area to the circle's area? Look at the five choices on screen."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "The star has curved sides bending inward. There's no simple formula for a shape like that."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. Can we cut and rearrange it into shapes we know?"
+  },
+  {
+   "id": "strat4",
+   "text": "Put the star inside a square. Each corner of the square holds a quarter circle that's not part of the star."
+  },
+  {
+   "id": "strat5",
+   "text": "So the star is the square, minus four quarter circles. And four quarter circles make one whole circle."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Each quarter circle has radius two, so the square's side is two plus two, which is four."
+  },
+  {
+   "id": "s2",
+   "text": "The square's area is four times four, which is sixteen."
+  },
+  {
+   "id": "s3",
+   "text": "Next, step two. The four quarter circles make a full circle of radius two. Its area is four pi."
+  },
+  {
+   "id": "s4",
+   "text": "So the star's area is sixteen minus four pi."
+  },
+  {
+   "id": "s5",
+   "text": "Then, step three. Divide by the circle's area, four pi. That's sixteen minus four pi, over four pi."
+  },
+  {
+   "id": "s6",
+   "text": "Divide top and bottom by four. The ratio is four minus pi, over pi. Answer A."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check with decimals. Four pi is about twelve point six, so the star's area is about three point four."
+  },
+  {
+   "id": "chk2",
+   "text": "Three point four divided by twelve point six is about zero point two seven."
+  },
+  {
+   "id": "chk3",
+   "text": "And four minus pi, over pi, is about zero point eight six over three point one four, again zero point two seven."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking the star has the same area as the circle, since it uses the same arcs. Its area is much smaller."
+  },
+  {
+   "id": "m2",
+   "text": "Now, another trap: using a square of side two instead of four. The square's side is two radii."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Make the same kind of star from a circle of radius three."
+  },
+  {
+   "id": "try2",
+   "text": "Now, what is the area of the star?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, the square's side is six, so its area is thirty six. The circle's area is nine pi."
+  },
+  {
+   "id": "ans2",
+   "text": "So, the star's area is thirty six minus nine pi. And the ratio is still four minus pi, over pi."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. For a curvy shape, cut and rearrange. A square minus a circle is easy to find."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

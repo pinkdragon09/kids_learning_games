@@ -1,0 +1,91 @@
+1
+00:00:00,600 --> 00:00:01,500
+What makes a number prime?
+
+2
+00:00:01,740 --> 00:00:03,060
+Try arranging tiles into a rectangle.
+
+3
+00:00:03,868 --> 00:00:06,588
+Twelve tiles can make lots of rectangles.
+
+4
+00:00:06,868 --> 00:00:08,648
+Two by six, or three by four.
+
+5
+00:00:09,231 --> 00:00:10,251
+Now try seven tiles.
+
+6
+00:00:10,471 --> 00:00:12,211
+The only rectangle is one long row.
+
+7
+00:00:12,732 --> 00:00:13,412
+That's a prime number.
+
+8
+00:00:13,672 --> 00:00:15,292
+Its only factors are one and itself.
+
+9
+00:00:15,980 --> 00:00:17,700
+Careful: one is not prime.
+
+10
+00:00:18,160 --> 00:00:20,220
+A prime needs exactly two different factors.
+
+11
+00:00:21,105 --> 00:00:21,705
+Your turn!
+
+12
+00:00:21,705 --> 00:00:22,685
+Is nine prime?
+
+13
+00:00:22,925 --> 00:00:23,645
+Try to make a rectangle.
+
+14
+00:00:27,620 --> 00:00:28,440
+Not prime!
+
+15
+00:00:28,960 --> 00:00:30,700
+Nine tiles make a three by three
+
+16
+00:00:30,700 --> 00:00:32,240
+square, so three is a factor.
+
+17
+00:00:32,915 --> 00:00:34,995
+A prime number has exactly two factors:
+
+18
+00:00:35,255 --> 00:00:36,295
+one and itself.
+
+19
+00:00:36,815 --> 00:00:38,035
+Like two, three, five,
+
+20
+00:00:38,175 --> 00:00:38,955
+seven, and eleven.
+
+21
+00:00:39,610 --> 00:00:40,010
+Want more?
+
+22
+00:00:40,290 --> 00:00:41,870
+Practice free in Algebra Arcade.
+
+23
+00:00:41,990 --> 00:00:42,950
+The link is in the description!

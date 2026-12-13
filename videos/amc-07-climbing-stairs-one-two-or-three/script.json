@@ -1,0 +1,125 @@
+{
+ "title": "How Many Ways Up Six Stairs?",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Jo climbs six stairs, taking one, two, or three at a time. How many different ways can Jo do it?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty ten A M C eight. Every day at school, Jo climbs a flight of six stairs."
+  },
+  {
+   "id": "q2",
+   "text": "Jo can take the stairs one, two, or three at a time. For example, three, then one, then two."
+  },
+  {
+   "id": "q3",
+   "text": "In how many ways can Jo climb the stairs? The choices run from thirteen up to twenty four."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "Listing every possible climb by hand is risky. It's easy to miss one, or to count one twice."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. Start small. How many ways are there to reach each stair?"
+  },
+  {
+   "id": "strat4",
+   "text": "Here's the key. To land on a stair, Jo's last move came from one, two, or three stairs below. So add those three counts."
+  },
+  {
+   "id": "strat5",
+   "text": "Every count comes from the three counts before it. We build up, stair by stair, all the way to stair six."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. To reach stair one, there's one way. To reach stair two, there are two ways."
+  },
+  {
+   "id": "s2",
+   "text": "For stair three, there are four ways: one at a time, one and two, two and one, or all three at once."
+  },
+  {
+   "id": "s3",
+   "text": "Next, step two. Stair four adds the three counts below it. One plus two plus four is seven."
+  },
+  {
+   "id": "s4",
+   "text": "Stair five is two plus four plus seven, which is thirteen."
+  },
+  {
+   "id": "s5",
+   "text": "Then, step three. Stair six is four plus seven plus thirteen, which is twenty four."
+  },
+  {
+   "id": "s6",
+   "text": "So Jo can climb the stairs in twenty four ways. Answer E."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check another way. Sort the climbs by how many three stair jumps they use."
+  },
+  {
+   "id": "chk2",
+   "text": "Now, take climbs with no threes. Zero, one, two, or three twos give one, five, six, and one ways. That's thirteen."
+  },
+  {
+   "id": "chk3",
+   "text": "Now count the climbs with exactly one three. The rest give ten ways. And with two threes, there's just one way."
+  },
+  {
+   "id": "chk4",
+   "text": "Thirteen plus ten plus one is twenty four. Same answer!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: forgetting that Jo can take all three stairs at once. Then stair three has three ways, and you end at twenty."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: adding only the last two counts. That works for steps of one or two, and gives thirteen, answer A."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A frog hops up seven steps, one or two steps at a time."
+  },
+  {
+   "id": "try2",
+   "text": "Now, in how many different ways can the frog reach the top?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, now each count is the sum of the two before it: one, two, three, five, eight, thirteen."
+  },
+  {
+   "id": "ans2",
+   "text": "So, the seventh step has eight plus thirteen, which is twenty one ways."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. When counting gets big, start small. Find how each step builds from the ones before it."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

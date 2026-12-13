@@ -1,0 +1,371 @@
+1
+00:00:00,600 --> 00:00:02,200
+Three different remainders, all at once.
+
+2
+00:00:02,600 --> 00:00:04,160
+Checking numbers one by one would take
+
+3
+00:00:04,160 --> 00:00:05,480
+forever. Is there a shortcut?
+
+4
+00:00:06,272 --> 00:00:08,194
+This one is from the twenty eighteen
+
+5
+00:00:08,194 --> 00:00:08,869
+A M C eight.
+
+6
+00:00:08,869 --> 00:00:11,154
+We want positive numbers with three digits.
+
+7
+00:00:11,654 --> 00:00:13,274
+Divided by six, the remainder is two.
+
+8
+00:00:13,534 --> 00:00:14,574
+Divided by nine, it's five.
+
+9
+00:00:14,994 --> 00:00:15,734
+And divided by eleven,
+
+10
+00:00:15,914 --> 00:00:16,234
+it's seven.
+
+11
+00:00:16,959 --> 00:00:18,879
+How many three digit numbers do all
+
+12
+00:00:18,879 --> 00:00:20,599
+three? The choices are one,
+
+13
+00:00:20,699 --> 00:00:22,199
+two, three, four, or five.
+
+14
+00:00:22,986 --> 00:00:24,626
+Now, before we calculate anything,
+
+15
+00:00:24,986 --> 00:00:25,446
+let's think.
+
+16
+00:00:25,686 --> 00:00:26,626
+What makes this problem hard?
+
+17
+00:00:27,324 --> 00:00:28,224
+Three different remainders.
+
+18
+00:00:28,344 --> 00:00:30,284
+Testing hundreds of numbers against three conditions,
+
+19
+00:00:30,284 --> 00:00:31,144
+one at a time,
+
+20
+00:00:31,144 --> 00:00:31,904
+would take forever.
+
+21
+00:00:32,687 --> 00:00:33,627
+So let's change the question.
+
+22
+00:00:33,927 --> 00:00:35,187
+Look at each remainder next to its
+
+23
+00:00:35,187 --> 00:00:36,647
+divisor. How far short is it?
+
+24
+00:00:37,232 --> 00:00:38,472
+Two is four short of six.
+
+25
+00:00:38,892 --> 00:00:40,112
+Five is four short of nine.
+
+26
+00:00:40,372 --> 00:00:41,612
+Seven is four short of eleven.
+
+27
+00:00:41,852 --> 00:00:42,752
+They're all four short!
+
+28
+00:00:43,540 --> 00:00:44,740
+So if we add four to our
+
+29
+00:00:44,740 --> 00:00:46,380
+number, it divides evenly by six,
+
+30
+00:00:46,620 --> 00:00:47,760
+by nine, and by eleven.
+
+31
+00:00:48,523 --> 00:00:49,363
+Okay, step one.
+
+32
+00:00:49,363 --> 00:00:50,360
+Call the number n.
+
+33
+00:00:50,360 --> 00:00:51,987
+Then n plus four is a multiple
+
+34
+00:00:51,987 --> 00:00:53,352
+of six, nine, and eleven.
+
+35
+00:00:53,852 --> 00:00:54,892
+Next, step two.
+
+36
+00:00:55,212 --> 00:00:57,192
+The smallest number that all three divide
+
+37
+00:00:57,192 --> 00:00:58,532
+is their least common multiple.
+
+38
+00:00:59,301 --> 00:01:00,751
+Six and nine share a three,
+
+39
+00:01:00,751 --> 00:01:02,409
+so together they need eighteen.
+
+40
+00:01:02,409 --> 00:01:05,051
+Eighteen times eleven is one hundred ninety eight.
+
+41
+00:01:05,551 --> 00:01:06,859
+So n plus four is a multiple
+
+42
+00:01:06,859 --> 00:01:08,167
+of one hundred ninety eight.
+
+43
+00:01:08,167 --> 00:01:09,971
+That makes n four less than a multiple.
+
+44
+00:01:10,471 --> 00:01:11,490
+Then, step three.
+
+45
+00:01:11,490 --> 00:01:13,074
+List them: one ninety four,
+
+46
+00:01:13,074 --> 00:01:14,829
+three ninety two, five ninety,
+
+47
+00:01:14,829 --> 00:01:16,244
+then seven eighty eight,
+
+48
+00:01:16,244 --> 00:01:17,432
+and nine eighty six.
+
+49
+00:01:17,932 --> 00:01:19,512
+The next one would be eleven eighty
+
+50
+00:01:19,512 --> 00:01:20,785
+four, which has four digits.
+
+51
+00:01:20,785 --> 00:01:21,970
+So there are five numbers.
+
+52
+00:01:21,970 --> 00:01:22,409
+Answer E.
+
+53
+00:01:22,909 --> 00:01:24,462
+Now, let's check one of them the
+
+54
+00:01:24,462 --> 00:01:24,932
+slow way.
+
+55
+00:01:24,932 --> 00:01:26,344
+Take one hundred ninety four.
+
+56
+00:01:26,844 --> 00:01:28,866
+Divided by six, it's thirty two with
+
+57
+00:01:28,866 --> 00:01:29,686
+remainder two.
+
+58
+00:01:29,686 --> 00:01:31,763
+Divided by nine, it's twenty one with
+
+59
+00:01:31,763 --> 00:01:32,638
+remainder five.
+
+60
+00:01:33,138 --> 00:01:35,118
+Divided by eleven, it's seventeen with remainder
+
+61
+00:01:35,118 --> 00:01:36,998
+seven. All three remainders match!
+
+62
+00:01:37,786 --> 00:01:39,607
+Each next number adds one ninety eight,
+
+63
+00:01:39,607 --> 00:01:41,292
+and all three divisors go into that.
+
+64
+00:01:41,292 --> 00:01:42,749
+So the remainders never change.
+
+65
+00:01:43,249 --> 00:01:45,146
+A common mistake: multiplying six,
+
+66
+00:01:45,146 --> 00:01:47,098
+nine, and eleven to get five ninety
+
+67
+00:01:47,098 --> 00:01:49,537
+four. That skips numbers and finds only one.
+
+68
+00:01:50,037 --> 00:01:52,388
+Another trap: forgetting to subtract four.
+
+69
+00:01:52,388 --> 00:01:54,904
+Multiples of one ninety eight leave remainder
+
+70
+00:01:54,904 --> 00:01:56,435
+zero, not the ones we need.
+
+71
+00:01:56,935 --> 00:01:57,740
+Now, your turn.
+
+72
+00:01:57,740 --> 00:01:59,754
+Divided by four, a number leaves three.
+
+73
+00:01:59,754 --> 00:02:01,414
+Divided by five, it leaves four.
+
+74
+00:02:01,414 --> 00:02:03,025
+Divided by six, it leaves five.
+
+75
+00:02:03,525 --> 00:02:05,365
+Now, how many three digit numbers do
+
+76
+00:02:05,365 --> 00:02:05,725
+all three?
+
+77
+00:02:06,465 --> 00:02:08,405
+Pause the video now and try it yourself!
+
+78
+00:02:13,736 --> 00:02:15,516
+Okay, every remainder is one short,
+
+79
+00:02:15,896 --> 00:02:17,076
+so n plus one is a multiple
+
+80
+00:02:17,076 --> 00:02:18,676
+of four, five, and six.
+
+81
+00:02:19,156 --> 00:02:20,516
+That means a multiple of sixty.
+
+82
+00:02:21,359 --> 00:02:22,685
+So n is one nineteen,
+
+83
+00:02:22,685 --> 00:02:24,433
+one seventy nine, and so on,
+
+84
+00:02:24,433 --> 00:02:25,819
+up to nine fifty nine.
+
+85
+00:02:25,819 --> 00:02:27,265
+That's fifteen numbers.
+
+86
+00:02:27,765 --> 00:02:28,225
+Let's recap.
+
+87
+00:02:28,705 --> 00:02:29,805
+When remainders look messy,
+
+88
+00:02:29,965 --> 00:02:31,505
+compare each one to its divisor.
+
+89
+00:02:31,865 --> 00:02:33,705
+A shared gap turns them into one multiple.
+
+90
+00:02:34,508 --> 00:02:35,568
+Now, want more?
+
+91
+00:02:35,968 --> 00:02:37,728
+Practice free in Algebra Arcade,
+
+92
+00:02:37,728 --> 00:02:39,668
+and find more competition problems on our
+
+93
+00:02:39,668 --> 00:02:41,228
+channel. The link is in the description!

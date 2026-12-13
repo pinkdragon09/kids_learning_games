@@ -1,0 +1,20 @@
+{
+  "title": "How Many Perfect Cubes Between 2⁸ + 1 and 2¹⁸ + 1? | AMC 8 2018 Problem 25, Strategy First",
+  "description": "Competition math (AMC 8, grades 6 to 8): 2018 AMC 8 Problem 25, solved strategy first.\nThe big idea: the cubes are 7³ (343, the first above 257) up to 64³ = 2¹⁸ (just below 2¹⁸ + 1). Counting cube roots 7, 8, …, 64 gives 64 − 7 + 1 = 58.\n\nCHAPTERS\n0:00 The challenge\n0:23 Strategy first: count the cube roots instead\n0:46 Worked solution\n1:16 Check it another way\n1:31 Common mistakes\n1:42 Your turn (pause and try)\n2:09 Recap\n\nThe strategy, an animated step-by-step solution, a second way to check the answer, common mistakes, and a new problem to try yourself.\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nProblem from the 2018 AMC 8. AMC problems are copyright the Mathematical Association of America (MAA). This channel is not affiliated with or endorsed by the MAA.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#AMC8 #CompetitionMath #MiddleSchoolMath",
+  "tags": [
+    "AMC 8",
+    "AMC 8 2018",
+    "AMC 8 problem 25",
+    "competition math",
+    "exponents",
+    "perfect cubes",
+    "counting",
+    "number sense",
+    "inclusive counting",
+    "problem solving",
+    "middle school math",
+    "step by step"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

@@ -1,0 +1,121 @@
+{
+ "title": "Can the Couple Sit Together? 8 Passengers, 12 Seats",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Twelve seats, eight passengers already sitting. Will a couple still find two seats side by side?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty twenty four A M C eight. A plane has four rows of seats, with three seats in each row."
+  },
+  {
+   "id": "q2",
+   "text": "Eight passengers have boarded and sit randomly. A married couple boards next."
+  },
+  {
+   "id": "q3",
+   "text": "What is the probability there are two empty seats next to each other in the same row? Look at the choices on screen."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "The couple could sit together in lots of different places. Counting all the good seatings directly is tangled."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. Count the opposite: seatings where no two empty seats are side by side."
+  },
+  {
+   "id": "strat4",
+   "text": "Think about the four empty seats instead of the eight people. In a bad seating, no row has empty neighbors."
+  },
+  {
+   "id": "strat5",
+   "text": "Then each row is full, has one empty seat, or has only its two window seats empty."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Choose four of twelve seats to be empty: twelve times eleven times ten times nine, over twenty four. That's four ninety five."
+  },
+  {
+   "id": "s2",
+   "text": "Next, step two. Count the bad ones. If every row has one empty seat, that's three choices per row: eighty one ways."
+  },
+  {
+   "id": "s3",
+   "text": "If one row has both window seats empty, another is full, and two have one: twelve times nine, one hundred eight."
+  },
+  {
+   "id": "s4",
+   "text": "If two rows have both window seats empty, there are six ways. So the bad total is one ninety five."
+  },
+  {
+   "id": "s5",
+   "text": "Then, step three. Good seatings are four ninety five minus one ninety five, which is three hundred."
+  },
+  {
+   "id": "s6",
+   "text": "Three hundred over four ninety five simplifies to twenty over thirty three. Answer C."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check by counting good seatings directly. Pick one row that has two empty neighbors."
+  },
+  {
+   "id": "chk2",
+   "text": "That row has eighty one such seatings, so four rows give three hundred twenty four."
+  },
+  {
+   "id": "chk3",
+   "text": "But twenty four seatings have two such rows and were counted twice. Three twenty four minus twenty four is three hundred. Same answer!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: treating the two window seats in a row as neighbors. The middle seat sits between them."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: checking only one row. The couple can use any of the four rows."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A small plane has three rows of three seats. Six passengers sit randomly."
+  },
+  {
+   "id": "try2",
+   "text": "Now, what is the chance that a couple can still sit side by side in one row?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, there are eighty four ways to leave three seats empty. Forty five of them have no empty neighbors."
+  },
+  {
+   "id": "ans2",
+   "text": "So, the good ones are thirty nine out of eighty four. That's thirteen over twenty eight."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. When the good cases are tangled, count the opposite. Then subtract from the total."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

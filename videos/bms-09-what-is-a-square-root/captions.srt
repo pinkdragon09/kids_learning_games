@@ -1,0 +1,83 @@
+1
+00:00:00,600 --> 00:00:02,200
+What is the square root of nine?
+
+2
+00:00:02,460 --> 00:00:03,760
+Let's build a square to find out.
+
+3
+00:00:04,326 --> 00:00:05,186
+Take nine tiles.
+
+4
+00:00:05,706 --> 00:00:07,466
+Now, arrange them into a perfect square.
+
+5
+00:00:08,132 --> 00:00:09,672
+It's three tiles across and three tiles
+
+6
+00:00:09,672 --> 00:00:11,112
+down. Three times three is nine.
+
+7
+00:00:11,738 --> 00:00:12,918
+So the square root of nine is
+
+8
+00:00:12,918 --> 00:00:14,178
+three. It's the side of the square.
+
+9
+00:00:14,921 --> 00:00:16,733
+Careful: the square root of nine is
+
+10
+00:00:16,733 --> 00:00:17,789
+not four and a half.
+
+11
+00:00:17,789 --> 00:00:18,846
+Don't divide by two!
+
+12
+00:00:19,246 --> 00:00:19,826
+Your turn!
+
+13
+00:00:20,306 --> 00:00:21,806
+Sixteen tiles make a square.
+
+14
+00:00:22,286 --> 00:00:23,526
+What is the square root of sixteen?
+
+15
+00:00:27,499 --> 00:00:30,219
+Four! Four rows of four tiles make sixteen.
+
+16
+00:00:30,907 --> 00:00:31,767
+A square root asks:
+
+17
+00:00:32,187 --> 00:00:33,847
+what number times itself makes this?
+
+18
+00:00:34,227 --> 00:00:35,107
+It's the side of the square.
+
+19
+00:00:35,804 --> 00:00:36,204
+Want more?
+
+20
+00:00:36,484 --> 00:00:38,064
+Practice free in Algebra Arcade.
+
+21
+00:00:38,184 --> 00:00:39,144
+The link is in the description!

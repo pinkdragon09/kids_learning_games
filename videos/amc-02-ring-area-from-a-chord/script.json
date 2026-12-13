@@ -1,0 +1,125 @@
+{
+ "title": "Area Between Two Circles from One Chord",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Two circles share a center. A chord of the big circle just touches the small one. What's the area of the ring between them?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty ten A M C eight. Chord A D touches the inner circle at point B."
+  },
+  {
+   "id": "q2",
+   "text": "Now, A C, from the big circle to the center C, is ten. And the chord A D is sixteen long."
+  },
+  {
+   "id": "q3",
+   "text": "What is the area between the two circles? The choices run from thirty six pi up to one hundred pi."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "We're never told the small circle's radius. Finding each radius, then each area, then subtracting, takes several steps."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. We don't need either radius. We only need big radius squared minus small radius squared."
+  },
+  {
+   "id": "strat4",
+   "text": "And a right triangle hands us exactly that. The radius to the touching point meets the chord at a right angle."
+  },
+  {
+   "id": "strat5",
+   "text": "So the ring's area is pi times the half chord, squared. One right triangle does all the work."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. The ring's area is pi times big radius squared, minus pi times small radius squared."
+  },
+  {
+   "id": "s2",
+   "text": "Next, step two. C B is a radius of the small circle, and it meets the chord at a right angle."
+  },
+  {
+   "id": "s3",
+   "text": "A radius at right angles to a chord cuts it in half, so A B is eight."
+  },
+  {
+   "id": "s4",
+   "text": "Then, step three. In right triangle A B C, A C squared equals A B squared plus B C squared."
+  },
+  {
+   "id": "s5",
+   "text": "So big radius squared minus small radius squared equals A B squared, which is sixty four."
+  },
+  {
+   "id": "s6",
+   "text": "The ring's area is pi times sixty four, or sixty four pi. Answer C."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check it by finding the small radius. The triangle has a leg of eight and a long side of ten."
+  },
+  {
+   "id": "chk2",
+   "text": "Ten squared minus eight squared is thirty six, so the small radius is six. It's a six, eight, ten triangle."
+  },
+  {
+   "id": "chk3",
+   "text": "So the big circle has area one hundred pi, and the small circle has area thirty six pi."
+  },
+  {
+   "id": "chk4",
+   "text": "One hundred pi minus thirty six pi is sixty four pi. Same answer!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: using sixteen, the whole chord, in the triangle. That gives two hundred fifty six pi, which isn't even a choice."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: stopping at the small circle. Its area, thirty six pi, is answer A, but the question asks for the ring."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Two circles share a center. A chord of the big circle is twenty four long and touches the small circle."
+  },
+  {
+   "id": "try2",
+   "text": "Now, what is the area between the two circles? You won't need either radius."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, half the chord is twelve. The right triangle says big radius squared minus small radius squared is twelve squared."
+  },
+  {
+   "id": "ans2",
+   "text": "So, the area between the circles is one hundred forty four pi."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. When you need a difference of squares, look for a right triangle that hands it to you."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

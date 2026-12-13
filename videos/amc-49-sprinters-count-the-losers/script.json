@@ -1,0 +1,113 @@
+{
+ "title": "216 Sprinters, 6 Lanes: How Many Races?",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Two hundred sixteen sprinters, six lanes, and only winners move on. How many races to crown a champion?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty sixteen A M C eight. Two hundred sixteen sprinters enter a race."
+  },
+  {
+   "id": "q2",
+   "text": "Six run at a time. The five who don't win are out, and the winner races again later."
+  },
+  {
+   "id": "q3",
+   "text": "How many races are needed to find the champion? Look at the choices on screen."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "Tracking rounds gets messy, because winners from different races get mixed together."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. Count the sprinters who get eliminated, not the races."
+  },
+  {
+   "id": "strat4",
+   "text": "Every race knocks out exactly five sprinters. No more, no less. It doesn't matter who is racing."
+  },
+  {
+   "id": "strat5",
+   "text": "In the end, everyone but the champion is knocked out. So how many must go?"
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Two hundred sixteen sprinters, and one champion. So two hundred fifteen must be eliminated."
+  },
+  {
+   "id": "s2",
+   "text": "Next, step two. Each race eliminates exactly five sprinters. The winner stays in, so only the other five leave."
+  },
+  {
+   "id": "s3",
+   "text": "Then, step three. Two hundred fifteen divided by five is forty three. So we need forty three races. Answer C."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check with rounds. First, thirty six races cut two sixteen down to thirty six winners."
+  },
+  {
+   "id": "chk2",
+   "text": "Then six races cut thirty six down to six. Then one final race."
+  },
+  {
+   "id": "chk3",
+   "text": "Thirty six plus six plus one is forty three. Same number of races, counted round by round. It checks out!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: dividing two sixteen by six, and stopping at thirty six. The winners still have to race again."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: dividing by six instead of five. Only five sprinters leave each race, because the winner stays."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. One hundred players play a game, four at a time."
+  },
+  {
+   "id": "try2",
+   "text": "Now, three players are out after each game, and the winner plays again. How many games until one champion?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, ninety nine players must be eliminated, three per game."
+  },
+  {
+   "id": "ans2",
+   "text": "So, ninety nine divided by three is thirty three games. The champion is the only player who never loses."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. When each round removes the same number, count what gets removed instead of the rounds. Then divide."
+  },
+  {
+   "id": "recap2",
+   "text": "Now, remember the champion is the only one never removed. Everyone else leaves exactly once."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

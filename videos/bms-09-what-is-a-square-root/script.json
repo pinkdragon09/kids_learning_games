@@ -1,0 +1,49 @@
+{
+ "title": "What Is a Square Root?",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.4,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "What is the square root of nine? Let's build a square to find out."
+  },
+  {
+   "id": "s1",
+   "text": "Take nine tiles. Now, arrange them into a perfect square."
+  },
+  {
+   "id": "s2",
+   "text": "It's three tiles across and three tiles down. Three times three is nine."
+  },
+  {
+   "id": "s3",
+   "text": "So the square root of nine is three. It's the side of the square."
+  },
+  {
+   "id": "m1",
+   "text": "Careful: the square root of nine is not four and a half. Don't divide by two!"
+  },
+  {
+   "id": "pause",
+   "text": "Your turn! Sixteen tiles make a square. What is the square root of sixteen?",
+   "after": 3.6
+  },
+  {
+   "id": "answer",
+   "text": "Four! Four rows of four tiles make sixteen."
+  },
+  {
+   "id": "recap",
+   "text": "A square root asks: what number times itself makes this? It's the side of the square."
+  },
+  {
+   "id": "cta",
+   "text": "Want more? Practice free in Algebra Arcade. The link is in the description!"
+  }
+ ]
+}

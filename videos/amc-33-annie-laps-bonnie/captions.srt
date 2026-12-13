@@ -1,0 +1,319 @@
+1
+00:00:00,600 --> 00:00:02,280
+Annie runs a little faster than Bonnie
+
+2
+00:00:02,280 --> 00:00:03,120
+around the same track.
+
+3
+00:00:03,340 --> 00:00:05,060
+How many laps until Annie passes her?
+
+4
+00:00:05,690 --> 00:00:07,582
+This one is from the twenty sixteen
+
+5
+00:00:07,582 --> 00:00:08,265
+A M C eight.
+
+6
+00:00:08,265 --> 00:00:10,104
+Annie and Bonnie run laps around a
+
+7
+00:00:10,104 --> 00:00:11,470
+four hundred meter track.
+
+8
+00:00:11,970 --> 00:00:13,150
+They start at the same time and
+
+9
+00:00:13,150 --> 00:00:15,110
+place. Annie runs twenty five percent faster
+
+10
+00:00:15,110 --> 00:00:15,530
+than Bonnie.
+
+11
+00:00:16,275 --> 00:00:18,135
+How many laps will Annie have run
+
+12
+00:00:18,135 --> 00:00:19,435
+when she first passes Bonnie?
+
+13
+00:00:19,755 --> 00:00:21,175
+Look at the five choices on screen.
+
+14
+00:00:21,954 --> 00:00:23,594
+Now, before we calculate anything,
+
+15
+00:00:23,954 --> 00:00:24,414
+let's think.
+
+16
+00:00:24,654 --> 00:00:25,594
+What makes this problem hard?
+
+17
+00:00:26,292 --> 00:00:28,112
+Tracking both runners meter by meter,
+
+18
+00:00:28,112 --> 00:00:29,392
+all the way around the oval,
+
+19
+00:00:29,392 --> 00:00:30,392
+would be confusing.
+
+20
+00:00:31,185 --> 00:00:32,425
+So let's change the question.
+
+21
+00:00:32,885 --> 00:00:34,345
+When does Annie pass Bonnie?
+
+22
+00:00:34,545 --> 00:00:36,505
+When she's exactly one full lap ahead.
+
+23
+00:00:37,225 --> 00:00:39,165
+Twenty five percent faster means that for
+
+24
+00:00:39,165 --> 00:00:40,545
+every four laps Bonnie runs,
+
+25
+00:00:40,545 --> 00:00:40,985
+Annie runs five.
+
+26
+00:00:41,702 --> 00:00:42,582
+So we just ask:
+
+27
+00:00:42,802 --> 00:00:44,542
+when is Annie's lead a whole lap?
+
+28
+00:00:44,782 --> 00:00:45,702
+Watch how the lead grows.
+
+29
+00:00:46,526 --> 00:00:47,370
+Okay, step one.
+
+30
+00:00:47,370 --> 00:00:49,006
+Each time Bonnie runs one lap,
+
+31
+00:00:49,006 --> 00:00:50,853
+Annie runs one and a quarter laps.
+
+32
+00:00:51,353 --> 00:00:53,013
+So Annie gains a quarter of a
+
+33
+00:00:53,013 --> 00:00:54,553
+lap for every lap Bonnie runs.
+
+34
+00:00:55,423 --> 00:00:56,763
+Next, step two.
+
+35
+00:00:57,183 --> 00:00:58,543
+To gain one full lap,
+
+36
+00:00:58,783 --> 00:01:00,303
+Annie needs four of those quarters.
+
+37
+00:01:00,783 --> 00:01:02,023
+So Bonnie runs four laps.
+
+38
+00:01:02,863 --> 00:01:03,783
+Then, step three.
+
+39
+00:01:04,243 --> 00:01:06,003
+In that time, Annie runs four laps
+
+40
+00:01:06,003 --> 00:01:07,643
+plus one more, which is five laps.
+
+41
+00:01:07,983 --> 00:01:08,503
+Answer D.
+
+42
+00:01:09,273 --> 00:01:10,727
+Now, let's check with meters.
+
+43
+00:01:10,727 --> 00:01:12,568
+Say Bonnie runs four hundred meters a
+
+44
+00:01:12,568 --> 00:01:14,312
+minute, so Annie runs five hundred.
+
+45
+00:01:14,812 --> 00:01:16,987
+Annie gains one hundred meters each minute.
+
+46
+00:01:16,987 --> 00:01:18,717
+A full lap is four hundred meters,
+
+47
+00:01:18,717 --> 00:01:20,101
+so that takes four minutes.
+
+48
+00:01:20,601 --> 00:01:22,321
+In four minutes, Annie runs two thousand
+
+49
+00:01:22,321 --> 00:01:23,541
+meters, which is five laps.
+
+50
+00:01:23,961 --> 00:01:24,461
+Same answer!
+
+51
+00:01:25,217 --> 00:01:26,797
+A common mistake: answering four.
+
+52
+00:01:27,097 --> 00:01:28,577
+That's how many laps Bonnie has run,
+
+53
+00:01:28,777 --> 00:01:29,157
+not Annie.
+
+54
+00:01:29,856 --> 00:01:31,516
+Another trap: answering one and a quarter.
+
+55
+00:01:31,996 --> 00:01:33,136
+After one of Bonnie's laps,
+
+56
+00:01:33,396 --> 00:01:34,756
+Annie is only a quarter lap ahead.
+
+57
+00:01:35,499 --> 00:01:36,379
+Now, your turn.
+
+58
+00:01:36,839 --> 00:01:37,979
+Two runners start together,
+
+59
+00:01:37,979 --> 00:01:40,119
+and one runs fifty percent faster than
+
+60
+00:01:40,119 --> 00:01:40,459
+the other.
+
+61
+00:01:41,163 --> 00:01:42,723
+Now, how many laps has the faster
+
+62
+00:01:42,723 --> 00:01:44,403
+runner run when she first passes the
+
+63
+00:01:44,403 --> 00:01:44,863
+slower one?
+
+64
+00:01:45,543 --> 00:01:47,483
+Pause the video now and try it yourself!
+
+65
+00:01:52,813 --> 00:01:54,373
+Okay, the faster runner gains half a
+
+66
+00:01:54,373 --> 00:01:55,933
+lap for every lap the slower one
+
+67
+00:01:55,933 --> 00:01:58,073
+runs. Two laps give a full lap's lead.
+
+68
+00:01:58,744 --> 00:02:01,224
+So, the slower runner runs two laps,
+
+69
+00:02:01,224 --> 00:02:03,284
+and the faster runner runs three.
+
+70
+00:02:04,078 --> 00:02:04,718
+Let's recap.
+
+71
+00:02:04,938 --> 00:02:06,758
+To find when one runner laps another,
+
+72
+00:02:07,038 --> 00:02:07,738
+track the lead.
+
+73
+00:02:08,078 --> 00:02:09,858
+Passing means one full lap ahead.
+
+74
+00:02:10,571 --> 00:02:12,431
+Now, notice the size of the track
+
+75
+00:02:12,431 --> 00:02:13,411
+didn't matter at all.
+
+76
+00:02:13,651 --> 00:02:15,131
+Only the ratio of the speeds did.
+
+77
+00:02:15,817 --> 00:02:16,877
+Now, want more?
+
+78
+00:02:17,277 --> 00:02:19,037
+Practice free in Algebra Arcade,
+
+79
+00:02:19,037 --> 00:02:20,977
+and find more competition problems on our
+
+80
+00:02:20,977 --> 00:02:22,537
+channel. The link is in the description!

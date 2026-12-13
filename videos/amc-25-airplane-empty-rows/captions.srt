@@ -1,0 +1,359 @@
+1
+00:00:00,600 --> 00:00:02,820
+Twelve seats, eight passengers already sitting.
+
+2
+00:00:03,260 --> 00:00:04,660
+Will a couple still find two seats
+
+3
+00:00:04,660 --> 00:00:05,300
+side by side?
+
+4
+00:00:05,986 --> 00:00:07,900
+This one is from the twenty twenty
+
+5
+00:00:07,900 --> 00:00:08,884
+four A M C eight.
+
+6
+00:00:08,884 --> 00:00:10,634
+A plane has four rows of seats,
+
+7
+00:00:10,634 --> 00:00:12,275
+with three seats in each row.
+
+8
+00:00:12,775 --> 00:00:14,855
+Eight passengers have boarded and sit randomly.
+
+9
+00:00:15,335 --> 00:00:16,595
+A married couple boards next.
+
+10
+00:00:17,393 --> 00:00:19,074
+What is the probability there are two
+
+11
+00:00:19,074 --> 00:00:20,579
+empty seats next to each other in
+
+12
+00:00:20,579 --> 00:00:21,198
+the same row?
+
+13
+00:00:21,198 --> 00:00:22,570
+Look at the choices on screen.
+
+14
+00:00:23,070 --> 00:00:24,710
+Now, before we calculate anything,
+
+15
+00:00:25,070 --> 00:00:25,530
+let's think.
+
+16
+00:00:25,770 --> 00:00:26,710
+What makes this problem hard?
+
+17
+00:00:27,408 --> 00:00:28,948
+The couple could sit together in lots
+
+18
+00:00:28,948 --> 00:00:29,748
+of different places.
+
+19
+00:00:30,128 --> 00:00:32,508
+Counting all the good seatings directly is tangled.
+
+20
+00:00:33,352 --> 00:00:34,726
+So let's change the question.
+
+21
+00:00:34,726 --> 00:00:36,648
+Count the opposite: seatings where no two
+
+22
+00:00:36,648 --> 00:00:38,022
+empty seats are side by side.
+
+23
+00:00:38,522 --> 00:00:40,062
+Think about the four empty seats instead
+
+24
+00:00:40,062 --> 00:00:40,742
+of the eight people.
+
+25
+00:00:41,222 --> 00:00:41,962
+In a bad seating,
+
+26
+00:00:42,262 --> 00:00:43,442
+no row has empty neighbors.
+
+27
+00:00:44,412 --> 00:00:45,492
+Then each row is full,
+
+28
+00:00:45,912 --> 00:00:47,032
+has one empty seat,
+
+29
+00:00:47,312 --> 00:00:49,252
+or has only its two window seats empty.
+
+30
+00:00:50,044 --> 00:00:50,877
+Okay, step one.
+
+31
+00:00:50,877 --> 00:00:52,646
+Choose four of twelve seats to be
+
+32
+00:00:52,646 --> 00:00:54,884
+empty: twelve times eleven times ten times
+
+33
+00:00:54,884 --> 00:00:56,133
+nine, over twenty four.
+
+34
+00:00:56,133 --> 00:00:57,434
+That's four ninety five.
+
+35
+00:00:57,934 --> 00:00:58,832
+Next, step two.
+
+36
+00:00:58,832 --> 00:00:59,955
+Count the bad ones.
+
+37
+00:00:59,955 --> 00:01:01,808
+If every row has one empty seat,
+
+38
+00:01:01,808 --> 00:01:03,492
+that's three choices per row:
+
+39
+00:01:03,492 --> 00:01:04,446
+eighty one ways.
+
+40
+00:01:04,946 --> 00:01:06,607
+If one row has both window seats
+
+41
+00:01:06,607 --> 00:01:07,815
+empty, another is full,
+
+42
+00:01:07,815 --> 00:01:08,721
+and two have one:
+
+43
+00:01:08,721 --> 00:01:10,633
+twelve times nine, one hundred eight.
+
+44
+00:01:11,133 --> 00:01:13,090
+If two rows have both window seats
+
+45
+00:01:13,090 --> 00:01:14,599
+empty, there are six ways.
+
+46
+00:01:14,599 --> 00:01:16,668
+So the bad total is one ninety five.
+
+47
+00:01:17,168 --> 00:01:18,025
+Then, step three.
+
+48
+00:01:18,025 --> 00:01:19,976
+Good seatings are four ninety five minus
+
+49
+00:01:19,976 --> 00:01:21,928
+one ninety five, which is three hundred.
+
+50
+00:01:22,428 --> 00:01:24,977
+Three hundred over four ninety five simplifies
+
+51
+00:01:24,977 --> 00:01:26,551
+to twenty over thirty three.
+
+52
+00:01:26,551 --> 00:01:27,093
+Answer C.
+
+53
+00:01:27,593 --> 00:01:30,013
+Now, let's check by counting good seatings
+
+54
+00:01:30,013 --> 00:01:32,253
+directly. Pick one row that has two
+
+55
+00:01:32,253 --> 00:01:32,913
+empty neighbors.
+
+56
+00:01:33,734 --> 00:01:35,336
+That row has eighty one such seatings,
+
+57
+00:01:35,336 --> 00:01:37,184
+so four rows give three hundred twenty four.
+
+58
+00:01:37,684 --> 00:01:39,679
+But twenty four seatings have two such
+
+59
+00:01:39,679 --> 00:01:41,163
+rows and were counted twice.
+
+60
+00:01:41,163 --> 00:01:43,158
+Three twenty four minus twenty four is
+
+61
+00:01:43,158 --> 00:01:43,925
+three hundred.
+
+62
+00:01:43,925 --> 00:01:44,590
+Same answer!
+
+63
+00:01:45,090 --> 00:01:46,964
+A common mistake: treating the two window
+
+64
+00:01:46,964 --> 00:01:48,258
+seats in a row as neighbors.
+
+65
+00:01:48,258 --> 00:01:49,820
+The middle seat sits between them.
+
+66
+00:01:50,320 --> 00:01:52,620
+Another trap: checking only one row.
+
+67
+00:01:53,180 --> 00:01:54,440
+The couple can use any of the
+
+68
+00:01:54,440 --> 00:01:54,880
+four rows.
+
+69
+00:01:55,699 --> 00:01:56,799
+Now, your turn.
+
+70
+00:01:57,019 --> 00:01:58,659
+A small plane has three rows of
+
+71
+00:01:58,659 --> 00:01:59,219
+three seats.
+
+72
+00:01:59,459 --> 00:02:00,699
+Six passengers sit randomly.
+
+73
+00:02:01,482 --> 00:02:03,242
+Now, what is the chance that a
+
+74
+00:02:03,242 --> 00:02:05,162
+couple can still sit side by side
+
+75
+00:02:05,162 --> 00:02:05,862
+in one row?
+
+76
+00:02:06,579 --> 00:02:08,519
+Pause the video now and try it yourself!
+
+77
+00:02:13,849 --> 00:02:15,722
+Okay, there are eighty four ways to
+
+78
+00:02:15,722 --> 00:02:17,022
+leave three seats empty.
+
+79
+00:02:17,022 --> 00:02:19,311
+Forty five of them have no empty neighbors.
+
+80
+00:02:19,811 --> 00:02:21,539
+So, the good ones are thirty nine
+
+81
+00:02:21,539 --> 00:02:22,555
+out of eighty four.
+
+82
+00:02:22,555 --> 00:02:24,333
+That's thirteen over twenty eight.
+
+83
+00:02:24,833 --> 00:02:25,453
+Let's recap.
+
+84
+00:02:25,713 --> 00:02:26,973
+When the good cases are tangled,
+
+85
+00:02:27,173 --> 00:02:27,873
+count the opposite.
+
+86
+00:02:28,173 --> 00:02:29,473
+Then subtract from the total.
+
+87
+00:02:30,132 --> 00:02:31,192
+Now, want more?
+
+88
+00:02:31,592 --> 00:02:33,352
+Practice free in Algebra Arcade,
+
+89
+00:02:33,352 --> 00:02:35,292
+and find more competition problems on our
+
+90
+00:02:35,292 --> 00:02:36,852
+channel. The link is in the description!

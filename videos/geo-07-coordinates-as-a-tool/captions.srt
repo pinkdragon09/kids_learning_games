@@ -1,0 +1,327 @@
+1
+00:00:00,600 --> 00:00:02,851
+Some geometry problems get much easier the
+
+2
+00:00:02,851 --> 00:00:04,475
+moment you put them on a grid.
+
+3
+00:00:04,475 --> 00:00:06,150
+Let's turn shapes into numbers.
+
+4
+00:00:06,650 --> 00:00:07,830
+Every point gets an address,
+
+5
+00:00:08,150 --> 00:00:09,410
+an x coordinate and a y coordinate.
+
+6
+00:00:09,670 --> 00:00:10,950
+Go over first, then up.
+
+7
+00:00:11,741 --> 00:00:12,941
+On the grid, a flat length or
+
+8
+00:00:12,941 --> 00:00:13,941
+an upright length is easy.
+
+9
+00:00:14,241 --> 00:00:15,081
+Just subtract the coordinates.
+
+10
+00:00:15,992 --> 00:00:17,012
+And a slanted length?
+
+11
+00:00:17,232 --> 00:00:18,952
+Draw the right triangle underneath it,
+
+12
+00:00:19,172 --> 00:00:20,452
+then use the Pythagorean theorem.
+
+13
+00:00:21,248 --> 00:00:22,148
+Now, why does that work?
+
+14
+00:00:22,408 --> 00:00:23,028
+Take two points.
+
+15
+00:00:23,408 --> 00:00:24,248
+The first is at one,
+
+16
+00:00:24,408 --> 00:00:25,968
+one, and the second is at four, five.
+
+17
+00:00:26,718 --> 00:00:27,878
+Go across from the first point,
+
+18
+00:00:27,878 --> 00:00:28,298
+then up.
+
+19
+00:00:28,538 --> 00:00:30,018
+Across is four minus one,
+
+20
+00:00:30,178 --> 00:00:32,158
+three. Up is five minus one, four.
+
+21
+00:00:32,847 --> 00:00:34,827
+Across and up meet at a right
+
+22
+00:00:34,827 --> 00:00:36,867
+angle. So the slanted distance is the
+
+23
+00:00:36,867 --> 00:00:38,327
+hypotenuse of that right triangle.
+
+24
+00:00:39,071 --> 00:00:40,111
+Three, four, five!
+
+25
+00:00:40,471 --> 00:00:41,571
+The distance is five.
+
+26
+00:00:41,931 --> 00:00:43,731
+Every slanted length on a grid hides
+
+27
+00:00:43,731 --> 00:00:45,051
+a right triangle like this.
+
+28
+00:00:45,821 --> 00:00:46,441
+Example one.
+
+29
+00:00:46,841 --> 00:00:48,561
+A rectangle's bottom left corner is at
+
+30
+00:00:48,561 --> 00:00:49,341
+two, one.
+
+31
+00:00:49,601 --> 00:00:51,041
+Its top right corner is at eight,
+
+32
+00:00:51,141 --> 00:00:52,421
+five. What is its area?
+
+33
+00:00:53,156 --> 00:00:54,456
+The width is eight minus two,
+
+34
+00:00:54,496 --> 00:00:54,976
+which is six.
+
+35
+00:00:55,376 --> 00:00:56,636
+The height is five minus one,
+
+36
+00:00:56,756 --> 00:00:57,196
+which is four.
+
+37
+00:00:57,876 --> 00:00:59,512
+So the area is six times four,
+
+38
+00:00:59,512 --> 00:01:00,199
+twenty four.
+
+39
+00:01:00,199 --> 00:01:02,046
+No ruler needed, just subtraction.
+
+40
+00:01:02,546 --> 00:01:04,326
+Now, the perimeter is just as easy.
+
+41
+00:01:04,566 --> 00:01:05,906
+Six plus four plus six plus four
+
+42
+00:01:05,906 --> 00:01:06,286
+is twenty.
+
+43
+00:01:07,011 --> 00:01:07,611
+Example two.
+
+44
+00:01:07,951 --> 00:01:09,351
+How far apart are the point negative
+
+45
+00:01:09,351 --> 00:01:11,151
+two, negative three and the point four, five?
+
+46
+00:01:11,932 --> 00:01:13,652
+Across is four minus negative two,
+
+47
+00:01:13,652 --> 00:01:14,272
+which is six.
+
+48
+00:01:14,272 --> 00:01:16,032
+Up is five minus negative three,
+
+49
+00:01:16,032 --> 00:01:16,472
+which is eight.
+
+50
+00:01:17,129 --> 00:01:17,829
+Notice the negatives.
+
+51
+00:01:18,369 --> 00:01:20,009
+Subtracting a negative is the same as
+
+52
+00:01:20,009 --> 00:01:22,289
+adding, so across is really four plus two.
+
+53
+00:01:22,950 --> 00:01:24,870
+Six, eight, ten is a doubled three,
+
+54
+00:01:24,870 --> 00:01:25,830
+four, five triangle.
+
+55
+00:01:25,830 --> 00:01:27,010
+So the distance is ten.
+
+56
+00:01:27,733 --> 00:01:29,493
+A common mistake: mixing up the order.
+
+57
+00:01:29,973 --> 00:01:31,453
+The x coordinate always comes first,
+
+58
+00:01:31,753 --> 00:01:32,153
+then y.
+
+59
+00:01:32,453 --> 00:01:33,393
+Over, then up.
+
+60
+00:01:34,056 --> 00:01:35,896
+Another trap: adding the across and up
+
+61
+00:01:35,896 --> 00:01:37,736
+lengths. Six plus eight is fourteen,
+
+62
+00:01:38,116 --> 00:01:39,316
+but the straight path is only ten.
+
+63
+00:01:40,031 --> 00:01:40,871
+Now, your turn.
+
+64
+00:01:41,231 --> 00:01:42,631
+Find the distance from the point one,
+
+65
+00:01:42,671 --> 00:01:44,271
+two to the point six, fourteen.
+
+66
+00:01:45,072 --> 00:01:46,952
+Now, draw the right triangle underneath,
+
+67
+00:01:46,952 --> 00:01:48,612
+and look for a triple you know.
+
+68
+00:01:49,293 --> 00:01:51,233
+Pause the video now and try it yourself!
+
+69
+00:01:56,564 --> 00:01:58,284
+Okay, across is six minus one,
+
+70
+00:01:58,424 --> 00:01:58,944
+which is five.
+
+71
+00:01:59,384 --> 00:02:00,864
+Up is fourteen minus two,
+
+72
+00:02:00,924 --> 00:02:01,424
+which is twelve.
+
+73
+00:02:02,207 --> 00:02:03,627
+Five, twelve, thirteen!
+
+74
+00:02:04,127 --> 00:02:05,127
+The distance is thirteen.
+
+75
+00:02:05,933 --> 00:02:06,433
+Let's recap.
+
+76
+00:02:06,853 --> 00:02:07,753
+Put the shape on a grid.
+
+77
+00:02:08,013 --> 00:02:09,613
+Subtract for flat and upright lengths,
+
+78
+00:02:09,833 --> 00:02:11,513
+and use a right triangle for slanted ones.
+
+79
+00:02:12,352 --> 00:02:13,312
+Now, want more?
+
+80
+00:02:13,752 --> 00:02:15,552
+Practice free in Algebra Arcade,
+
+81
+00:02:15,552 --> 00:02:17,192
+and find more geometry lessons on our
+
+82
+00:02:17,192 --> 00:02:18,672
+channel. The link is in the description!

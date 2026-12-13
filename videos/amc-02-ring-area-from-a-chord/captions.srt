@@ -1,0 +1,375 @@
+1
+00:00:00,600 --> 00:00:01,720
+Two circles share a center.
+
+2
+00:00:02,120 --> 00:00:03,400
+A chord of the big circle just
+
+3
+00:00:03,400 --> 00:00:04,440
+touches the small one.
+
+4
+00:00:04,820 --> 00:00:06,400
+What's the area of the ring between them?
+
+5
+00:00:07,045 --> 00:00:09,118
+This one is from the twenty ten
+
+6
+00:00:09,118 --> 00:00:09,961
+A M C eight.
+
+7
+00:00:09,961 --> 00:00:12,228
+Chord A D touches the inner circle
+
+8
+00:00:12,228 --> 00:00:13,006
+at point B.
+
+9
+00:00:13,506 --> 00:00:15,333
+Now, A C, from the big circle
+
+10
+00:00:15,333 --> 00:00:16,369
+to the center C,
+
+11
+00:00:16,369 --> 00:00:16,856
+is ten.
+
+12
+00:00:16,856 --> 00:00:18,988
+And the chord A D is sixteen long.
+
+13
+00:00:19,488 --> 00:00:21,259
+What is the area between the two
+
+14
+00:00:21,259 --> 00:00:23,460
+circles? The choices run from thirty six
+
+15
+00:00:23,460 --> 00:00:24,802
+pi up to one hundred pi.
+
+16
+00:00:25,302 --> 00:00:26,942
+Now, before we calculate anything,
+
+17
+00:00:27,302 --> 00:00:27,762
+let's think.
+
+18
+00:00:28,002 --> 00:00:28,942
+What makes this problem hard?
+
+19
+00:00:29,640 --> 00:00:31,780
+We're never told the small circle's radius.
+
+20
+00:00:32,200 --> 00:00:33,960
+Finding each radius, then each area,
+
+21
+00:00:34,260 --> 00:00:36,000
+then subtracting, takes several steps.
+
+22
+00:00:36,778 --> 00:00:38,393
+So let's change the question.
+
+23
+00:00:38,393 --> 00:00:39,954
+We don't need either radius.
+
+24
+00:00:39,954 --> 00:00:41,999
+We only need big radius squared minus
+
+25
+00:00:41,999 --> 00:00:43,183
+small radius squared.
+
+26
+00:00:43,683 --> 00:00:45,443
+And a right triangle hands us exactly
+
+27
+00:00:45,443 --> 00:00:47,443
+that. The radius to the touching point
+
+28
+00:00:47,443 --> 00:00:49,143
+meets the chord at a right angle.
+
+29
+00:00:49,837 --> 00:00:51,277
+So the ring's area is pi times
+
+30
+00:00:51,277 --> 00:00:52,157
+the half chord, squared.
+
+31
+00:00:52,577 --> 00:00:54,197
+One right triangle does all the work.
+
+32
+00:00:54,892 --> 00:00:55,752
+Okay, step one.
+
+33
+00:00:56,132 --> 00:00:57,752
+The ring's area is pi times big
+
+34
+00:00:57,752 --> 00:00:59,952
+radius squared, minus pi times small radius squared.
+
+35
+00:01:00,612 --> 00:01:01,539
+Next, step two.
+
+36
+00:01:01,539 --> 00:01:02,873
+C B is a radius of the
+
+37
+00:01:02,873 --> 00:01:05,018
+small circle, and it meets the chord
+
+38
+00:01:05,018 --> 00:01:06,061
+at a right angle.
+
+39
+00:01:06,561 --> 00:01:08,118
+A radius at right angles to a
+
+40
+00:01:08,118 --> 00:01:09,311
+chord cuts it in half,
+
+41
+00:01:09,311 --> 00:01:10,193
+so A B is eight.
+
+42
+00:01:10,693 --> 00:01:11,773
+Then, step three.
+
+43
+00:01:12,193 --> 00:01:14,093
+In right triangle A B C,
+
+44
+00:01:14,433 --> 00:01:16,253
+A C squared equals A B squared
+
+45
+00:01:16,253 --> 00:01:17,233
+plus B C squared.
+
+46
+00:01:17,989 --> 00:01:20,084
+So big radius squared minus small radius
+
+47
+00:01:20,084 --> 00:01:21,515
+squared equals A B squared,
+
+48
+00:01:21,515 --> 00:01:22,588
+which is sixty four.
+
+49
+00:01:23,088 --> 00:01:25,109
+The ring's area is pi times sixty
+
+50
+00:01:25,109 --> 00:01:26,536
+four, or sixty four pi.
+
+51
+00:01:26,536 --> 00:01:27,130
+Answer C.
+
+52
+00:01:27,630 --> 00:01:29,630
+Now, let's check it by finding the
+
+53
+00:01:29,630 --> 00:01:30,270
+small radius.
+
+54
+00:01:30,890 --> 00:01:32,190
+The triangle has a leg of eight
+
+55
+00:01:32,190 --> 00:01:33,470
+and a long side of ten.
+
+56
+00:01:34,209 --> 00:01:36,579
+Ten squared minus eight squared is thirty
+
+57
+00:01:36,579 --> 00:01:38,442
+six, so the small radius is six.
+
+58
+00:01:38,442 --> 00:01:39,514
+It's a six, eight,
+
+59
+00:01:39,514 --> 00:01:40,304
+ten triangle.
+
+60
+00:01:40,804 --> 00:01:42,494
+So the big circle has area one
+
+61
+00:01:42,494 --> 00:01:44,510
+hundred pi, and the small circle has
+
+62
+00:01:44,510 --> 00:01:45,600
+area thirty six pi.
+
+63
+00:01:46,100 --> 00:01:48,344
+One hundred pi minus thirty six pi
+
+64
+00:01:48,344 --> 00:01:49,498
+is sixty four pi.
+
+65
+00:01:49,498 --> 00:01:50,331
+Same answer!
+
+66
+00:01:50,831 --> 00:01:52,417
+A common mistake: using sixteen,
+
+67
+00:01:52,417 --> 00:01:54,050
+the whole chord, in the triangle.
+
+68
+00:01:54,050 --> 00:01:55,828
+That gives two hundred fifty six pi,
+
+69
+00:01:55,828 --> 00:01:57,125
+which isn't even a choice.
+
+70
+00:01:57,625 --> 00:01:59,935
+Another trap: stopping at the small circle.
+
+71
+00:01:59,935 --> 00:02:01,247
+Its area, thirty six pi,
+
+72
+00:02:01,247 --> 00:02:03,085
+is answer A, but the question asks
+
+73
+00:02:03,085 --> 00:02:03,820
+for the ring.
+
+74
+00:02:04,320 --> 00:02:05,108
+Now, your turn.
+
+75
+00:02:05,108 --> 00:02:06,487
+Two circles share a center.
+
+76
+00:02:06,487 --> 00:02:07,915
+A chord of the big circle is
+
+77
+00:02:07,915 --> 00:02:10,230
+twenty four long and touches the small circle.
+
+78
+00:02:10,730 --> 00:02:12,190
+Now, what is the area between the
+
+79
+00:02:12,190 --> 00:02:12,650
+two circles?
+
+80
+00:02:12,830 --> 00:02:13,890
+You won't need either radius.
+
+81
+00:02:14,871 --> 00:02:16,811
+Pause the video now and try it yourself!
+
+82
+00:02:22,141 --> 00:02:23,521
+Okay, half the chord is twelve.
+
+83
+00:02:23,881 --> 00:02:26,341
+The right triangle says big radius squared
+
+84
+00:02:26,341 --> 00:02:28,161
+minus small radius squared is twelve squared.
+
+85
+00:02:28,869 --> 00:02:30,656
+So, the area between the circles is
+
+86
+00:02:30,656 --> 00:02:31,996
+one hundred forty four pi.
+
+87
+00:02:32,496 --> 00:02:32,996
+Let's recap.
+
+88
+00:02:33,416 --> 00:02:34,676
+When you need a difference of squares,
+
+89
+00:02:34,976 --> 00:02:36,476
+look for a right triangle that hands
+
+90
+00:02:36,476 --> 00:02:36,856
+it to you.
+
+91
+00:02:37,554 --> 00:02:38,614
+Now, want more?
+
+92
+00:02:39,014 --> 00:02:40,774
+Practice free in Algebra Arcade,
+
+93
+00:02:40,774 --> 00:02:42,714
+and find more competition problems on our
+
+94
+00:02:42,714 --> 00:02:44,274
+channel. The link is in the description!

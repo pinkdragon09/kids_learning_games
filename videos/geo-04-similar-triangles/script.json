@@ -1,0 +1,105 @@
+{
+ "title": "Similar Triangles: Same Shape, Different Size",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "How tall is a tree you can't climb? A short pole and two shadows can tell you, thanks to similar triangles."
+  },
+  {
+   "id": "idea1",
+   "text": "Two triangles are similar when they have the same three angles. They're the same shape, just a different size."
+  },
+  {
+   "id": "idea2",
+   "text": "Then every side is multiplied by the same number, called the scale factor. If one side doubles, every side doubles."
+  },
+  {
+   "id": "idea3",
+   "text": "So matching sides make equal ratios. Small side over big side is the same for every pair."
+  },
+  {
+   "id": "why1",
+   "text": "Now, why does the same shape mean the same scale? Draw a triangle, then a line across it, parallel to the bottom."
+  },
+  {
+   "id": "why2",
+   "text": "The parallel line copies the bottom angles. So the small top triangle has the same three angles as the big one."
+  },
+  {
+   "id": "why3",
+   "text": "Now, zoom the small triangle up from the top corner. It grows until it fits the big triangle exactly."
+  },
+  {
+   "id": "why4",
+   "text": "Zooming stretches every length by the same factor. That's why matching sides keep the same ratio."
+  },
+  {
+   "id": "a1",
+   "text": "Example one. A small triangle has sides three, four, and five. In a similar big triangle, the shortest side is nine."
+  },
+  {
+   "id": "a2",
+   "text": "Nine over three is three, so the scale factor is three. Every side triples."
+  },
+  {
+   "id": "a3",
+   "text": "So the other sides are four times three, twelve, and five times three, fifteen."
+  },
+  {
+   "id": "b1",
+   "text": "Example two, the tree. A pole two meters tall casts a three meter shadow. The tree's shadow is fifteen meters."
+  },
+  {
+   "id": "b2",
+   "text": "The sun's rays hit both at the same angle, and both stand straight up. So the two triangles are similar."
+  },
+  {
+   "id": "b3",
+   "text": "The tree's shadow is five times longer, so the tree is five times taller. Five times two is ten meters."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: matching the wrong sides. Always pair sides across from equal angles, like shortest with shortest."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: area. If every side doubles, the area doesn't just double. It grows two times two, which is four times."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A fence post one meter tall casts a shadow two meters long."
+  },
+  {
+   "id": "try2",
+   "text": "At the same moment, a tall pole with a flag casts a shadow fourteen meters long. How tall is that pole?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, the shadows give a scale factor of fourteen over two, which is seven."
+  },
+  {
+   "id": "ans2",
+   "text": "So the tall pole is seven times taller than the post. It's seven meters tall."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. Same angles means similar triangles. Find the scale factor from one matching pair, then use it on every side."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more geometry lessons on our channel. The link is in the description!"
+  }
+ ]
+}

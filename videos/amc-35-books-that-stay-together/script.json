@@ -1,0 +1,121 @@
+{
+ "title": "Books That Must Stay Together on a Shelf",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Nine different books on a shelf, with two groups that must stay together. How many ways can we arrange them?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty eighteen A M C eight. Professor Chang has nine different language books on a shelf."
+  },
+  {
+   "id": "q2",
+   "text": "There are two Arabic, three German, and four Spanish books. The Arabic books stay together, and so do the Spanish books."
+  },
+  {
+   "id": "q3",
+   "text": "How many arrangements are possible? Look at the five choices on screen."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "Listing arrangements is hopeless, and the together rules make it hard to count book by book."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. Tape each group that must stay together into one big block."
+  },
+  {
+   "id": "strat4",
+   "text": "The two Arabic books become one block, and the four Spanish books become another block."
+  },
+  {
+   "id": "strat5",
+   "text": "Now arrange the blocks and the German books. Then arrange the books inside each block."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. We have the Arabic block, the Spanish block, and three German books. That's five items."
+  },
+  {
+   "id": "s2",
+   "text": "Five items can be arranged in five factorial ways. That's one hundred twenty."
+  },
+  {
+   "id": "s3",
+   "text": "Next, step two. Inside the Arabic block, the two books can switch places: two ways."
+  },
+  {
+   "id": "s4",
+   "text": "Inside the Spanish block, four books can be arranged in four factorial ways. That's twenty four."
+  },
+  {
+   "id": "s5",
+   "text": "Then, step three. Multiply: one twenty, times two, times twenty four, is five thousand seven hundred sixty. Answer C."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check the idea on a tiny shelf: two Arabic books that stay together, and one German book."
+  },
+  {
+   "id": "chk2",
+   "text": "The block and the German book make two items, in two orders. Inside the block, two orders. That's four."
+  },
+  {
+   "id": "chk3",
+   "text": "If we list them all, we find exactly four orders. The method works!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: forgetting to arrange the books inside the blocks. That gives just one hundred twenty."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: treating the German books as a block too. Nothing says they must stay together."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Arrange two math books, three science books, and one novel, all different."
+  },
+  {
+   "id": "try2",
+   "text": "Now, the math books stay together, and the science books stay together. How many ways?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, there are three items: two blocks and the novel. That's three factorial, six ways."
+  },
+  {
+   "id": "ans2",
+   "text": "So, six times two times six, for inside the blocks, is seventy two ways."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. When things must stay together, tape them into a block. Arrange the blocks, then arrange inside."
+  },
+  {
+   "id": "recap2",
+   "text": "Now, notice the German books moved freely. Only tape the groups the problem names."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

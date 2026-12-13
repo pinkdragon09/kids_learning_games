@@ -1,0 +1,375 @@
+1
+00:00:00,600 --> 00:00:02,321
+Pick three corners of an octagon and
+
+2
+00:00:02,321 --> 00:00:02,972
+connect them.
+
+3
+00:00:02,972 --> 00:00:04,600
+How likely is it that the triangle
+
+4
+00:00:04,600 --> 00:00:06,088
+shares a side with the octagon?
+
+5
+00:00:06,588 --> 00:00:08,700
+This one is from the twenty eighteen
+
+6
+00:00:08,700 --> 00:00:09,442
+A M C eight.
+
+7
+00:00:09,442 --> 00:00:11,725
+Three vertices of a regular octagon are
+
+8
+00:00:11,725 --> 00:00:12,753
+chosen at random.
+
+9
+00:00:13,253 --> 00:00:14,894
+Then they're connected to form a triangle.
+
+10
+00:00:15,780 --> 00:00:17,520
+What's the probability that at least one
+
+11
+00:00:17,520 --> 00:00:19,180
+side of the triangle is also a
+
+12
+00:00:19,180 --> 00:00:20,020
+side of the octagon?
+
+13
+00:00:20,768 --> 00:00:22,408
+Now, before we calculate anything,
+
+14
+00:00:22,768 --> 00:00:23,228
+let's think.
+
+15
+00:00:23,468 --> 00:00:24,408
+What makes this problem hard?
+
+16
+00:00:25,106 --> 00:00:26,926
+At least one side could mean one
+
+17
+00:00:26,926 --> 00:00:28,086
+side, or two sides.
+
+18
+00:00:28,446 --> 00:00:31,786
+Counting both cases without double counting is tricky.
+
+19
+00:00:32,578 --> 00:00:33,498
+So let's change the question.
+
+20
+00:00:33,878 --> 00:00:35,578
+Count the opposite: triangles that share no
+
+21
+00:00:35,578 --> 00:00:36,618
+side with the octagon.
+
+22
+00:00:37,356 --> 00:00:39,516
+No shared side means no two chosen
+
+23
+00:00:39,516 --> 00:00:40,836
+corners are next to each other.
+
+24
+00:00:41,136 --> 00:00:42,456
+That's a cleaner thing to count.
+
+25
+00:00:43,109 --> 00:00:43,669
+Then subtract.
+
+26
+00:00:44,209 --> 00:00:45,949
+All the triangles, minus the ones with
+
+27
+00:00:45,949 --> 00:00:48,009
+no shared side, gives the ones we want.
+
+28
+00:00:48,608 --> 00:00:49,446
+Okay, step one.
+
+29
+00:00:49,446 --> 00:00:50,547
+Count all triangles.
+
+30
+00:00:50,547 --> 00:00:52,853
+Choosing three of eight corners gives eight
+
+31
+00:00:52,853 --> 00:00:54,058
+times seven times six,
+
+32
+00:00:54,058 --> 00:00:55,630
+over six, which is fifty six.
+
+33
+00:00:56,130 --> 00:00:57,390
+Next, step two.
+
+34
+00:00:57,650 --> 00:00:59,470
+Count triangles with no shared side.
+
+35
+00:00:59,870 --> 00:01:00,870
+Pick one corner first.
+
+36
+00:01:01,290 --> 00:01:02,530
+Its two neighbors are off limits.
+
+37
+00:01:03,392 --> 00:01:05,052
+That leaves five corners in a row.
+
+38
+00:01:05,172 --> 00:01:06,332
+We need two of them that aren't
+
+39
+00:01:06,332 --> 00:01:06,992
+next to each other.
+
+40
+00:01:07,192 --> 00:01:07,992
+There are six ways.
+
+41
+00:01:08,782 --> 00:01:10,589
+Okay, there are eight first corners,
+
+42
+00:01:10,589 --> 00:01:11,566
+each with six ways.
+
+43
+00:01:11,566 --> 00:01:12,543
+That's forty eight.
+
+44
+00:01:12,543 --> 00:01:14,644
+But each triangle got counted three times,
+
+45
+00:01:14,644 --> 00:01:15,767
+once from each corner.
+
+46
+00:01:16,267 --> 00:01:18,347
+So there are sixteen triangles with no
+
+47
+00:01:18,347 --> 00:01:18,927
+shared side.
+
+48
+00:01:19,689 --> 00:01:20,711
+Then, step three.
+
+49
+00:01:20,711 --> 00:01:22,641
+Fifty six minus sixteen is forty.
+
+50
+00:01:22,641 --> 00:01:25,138
+So forty triangles share at least one side.
+
+51
+00:01:25,638 --> 00:01:27,559
+Forty out of fifty six simplifies to
+
+52
+00:01:27,559 --> 00:01:28,338
+five sevenths.
+
+53
+00:01:28,338 --> 00:01:28,857
+Answer D.
+
+54
+00:01:29,357 --> 00:01:31,237
+Now, let's check by counting directly.
+
+55
+00:01:31,757 --> 00:01:32,997
+Three corners in a row make a
+
+56
+00:01:32,997 --> 00:01:34,497
+triangle with two octagon sides.
+
+57
+00:01:34,877 --> 00:01:35,577
+There are eight of those.
+
+58
+00:01:36,384 --> 00:01:37,744
+For exactly one shared side,
+
+59
+00:01:37,904 --> 00:01:38,944
+pick one of the eight sides.
+
+60
+00:01:39,304 --> 00:01:40,844
+The third corner can't touch either end
+
+61
+00:01:40,844 --> 00:01:41,064
+of it.
+
+62
+00:01:41,665 --> 00:01:42,895
+That leaves four choices,
+
+63
+00:01:42,895 --> 00:01:44,551
+so eight times four is thirty two.
+
+64
+00:01:45,051 --> 00:01:46,906
+Eight plus thirty two is forty,
+
+65
+00:01:46,906 --> 00:01:48,065
+the same as before.
+
+66
+00:01:48,065 --> 00:01:48,934
+It checks out!
+
+67
+00:01:49,434 --> 00:01:51,066
+A common mistake: for each side,
+
+68
+00:01:51,066 --> 00:01:52,401
+allowing any third corner.
+
+69
+00:01:52,401 --> 00:01:53,588
+That gives forty eight,
+
+70
+00:01:53,588 --> 00:01:55,961
+but triangles with two sides got counted twice.
+
+71
+00:01:56,461 --> 00:01:58,524
+Another trap: forgetting to divide by three
+
+72
+00:01:58,524 --> 00:02:00,025
+when counting from each corner.
+
+73
+00:02:00,025 --> 00:02:02,041
+Then you'd have forty eight bad triangles,
+
+74
+00:02:02,041 --> 00:02:03,026
+which is impossible.
+
+75
+00:02:03,526 --> 00:02:04,506
+Now, your turn.
+
+76
+00:02:04,846 --> 00:02:06,766
+Three corners of a regular hexagon are
+
+77
+00:02:06,766 --> 00:02:08,767
+chosen at random and joined into a triangle.
+
+78
+00:02:09,543 --> 00:02:11,143
+Now, what's the probability that at least
+
+79
+00:02:11,143 --> 00:02:12,623
+one side of the triangle is a
+
+80
+00:02:12,623 --> 00:02:13,343
+side of the hexagon?
+
+81
+00:02:14,026 --> 00:02:15,966
+Pause the video now and try it yourself!
+
+82
+00:02:21,296 --> 00:02:22,376
+Okay, there are twenty triangles.
+
+83
+00:02:22,996 --> 00:02:24,216
+Only two share no side:
+
+84
+00:02:24,376 --> 00:02:25,636
+the ones that use every other corner.
+
+85
+00:02:26,364 --> 00:02:27,604
+So, eighteen out of twenty,
+
+86
+00:02:27,684 --> 00:02:28,584
+which is nine tenths.
+
+87
+00:02:29,191 --> 00:02:29,831
+Let's recap.
+
+88
+00:02:30,111 --> 00:02:31,571
+When a problem says at least one,
+
+89
+00:02:31,791 --> 00:02:33,711
+count the opposite, then subtract it from
+
+90
+00:02:33,711 --> 00:02:34,071
+the total.
+
+91
+00:02:34,796 --> 00:02:35,856
+Now, want more?
+
+92
+00:02:36,256 --> 00:02:38,016
+Practice free in Algebra Arcade,
+
+93
+00:02:38,016 --> 00:02:39,956
+and find more competition problems on our
+
+94
+00:02:39,956 --> 00:02:41,516
+channel. The link is in the description!

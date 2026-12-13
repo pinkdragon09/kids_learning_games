@@ -1,0 +1,125 @@
+{
+ "title": "a + b + c = 0: What Can This Sign Sum Be?",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Three numbers add up to zero. Then we build a strange sum from their signs. What values can it take?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty seventeen A M C eight. The numbers a, b, and c are nonzero, and they add up to zero."
+  },
+  {
+   "id": "q2",
+   "text": "Add a over the absolute value of a, the same for b and c, and a b c over its absolute value."
+  },
+  {
+   "id": "q3",
+   "text": "What are the possible values of this sum? Look at the five choices on screen."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "There are endless choices for a, b, and c. We can't try them all."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. What does a over the absolute value of a actually tell us?"
+  },
+  {
+   "id": "strat4",
+   "text": "It's just the sign. It equals one if a is positive, and minus one if a is negative."
+  },
+  {
+   "id": "strat5",
+   "text": "So only the signs matter. And there are only a few sign patterns to check."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Since the sum is zero, the numbers can't all be positive, and they can't all be negative."
+  },
+  {
+   "id": "s2",
+   "text": "So either two are positive and one is negative, or two are negative and one is positive."
+  },
+  {
+   "id": "s3",
+   "text": "Next, step two. Two positives and one negative: the first three terms give one plus one minus one, which is one."
+  },
+  {
+   "id": "s4",
+   "text": "The product a b c is negative, so the last term is minus one. One minus one is zero."
+  },
+  {
+   "id": "s5",
+   "text": "Then, step three. Two negatives and one positive: the first three give minus one. The product is positive, adding one. Zero again."
+  },
+  {
+   "id": "s6",
+   "text": "Both cases give zero, so zero is the only possible value. Answer A."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check with real numbers. Try one, two, and minus three. They add to zero."
+  },
+  {
+   "id": "chk2",
+   "text": "The signs give one plus one minus one, and the product, minus six, gives minus one. Total: zero."
+  },
+  {
+   "id": "chk3",
+   "text": "Now try minus one, minus two, and three. That's minus one minus one plus one, plus one for the positive product."
+  },
+  {
+   "id": "chk4",
+   "text": "Zero again. It checks out!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: treating each fraction as one. That gives four, but the numbers can't all be positive."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: forgetting the last term. The first three alone give one or minus one, which is answer B."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. The numbers x, y, and z are nonzero, and they add up to zero."
+  },
+  {
+   "id": "try2",
+   "text": "Now, what values can x over the absolute value of x, plus the same for y and z, take?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, the signs are two positives and a negative, or two negatives and a positive."
+  },
+  {
+   "id": "ans2",
+   "text": "So the sum is one, or minus one. Both values are possible."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. When a problem has endless cases, find what really matters. Here, only the signs mattered."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

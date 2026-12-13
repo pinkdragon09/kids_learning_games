@@ -1,0 +1,20 @@
+{
+  "title": "Two Ratios, Three Grades: the Smallest Group | AMC 8 2013 Problem 16, Strategy First",
+  "description": "Competition math (AMC 8, grades 6 to 8): 2013 AMC 8 Problem 16, solved strategy first.\nThe big idea: 8th : 6th = 5 : 3 and 8th : 7th = 8 : 5 share the 8th graders. Make that part the same: LCM(5, 8) = 40. Then 40 : 24 and 40 : 25, so the smallest group is 40 + 24 + 25 = 89.\n\nCHAPTERS\n0:00 The challenge\n0:25 Strategy first: make the shared part match\n0:48 Worked solution\n1:07 Check it another way\n1:22 Common mistakes\n1:33 Your turn (pause and try)\n1:59 Recap\n\nThe strategy, an animated step-by-step solution, a second way to check the answer, common mistakes, and a new problem to try yourself.\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nProblem from the 2013 AMC 8. AMC problems are copyright the Mathematical Association of America (MAA). This channel is not affiliated with or endorsed by the MAA.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#AMC8 #CompetitionMath #MiddleSchoolMath",
+  "tags": [
+    "AMC 8",
+    "AMC 8 2013",
+    "AMC 8 problem 16",
+    "competition math",
+    "ratios",
+    "least common multiple",
+    "proportions",
+    "word problems",
+    "scaling",
+    "problem solving",
+    "middle school math",
+    "step by step"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

@@ -1,0 +1,20 @@
+{
+  "title": "How Many Factors Does 23,232 Have? | AMC 8 2018 Problem 18, Strategy First",
+  "description": "Competition math (AMC 8, grades 6 to 8): 2018 AMC 8 Problem 18, solved strategy first.\nThe big idea: 23,232 = 2⁶ × 3 × 11². A factor picks 0–6 twos (7 choices), 0–1 threes (2 choices) and 0–2 elevens (3 choices): 7 × 2 × 3 = 42 factors.\n\nCHAPTERS\n0:00 The challenge\n0:01 Strategy first: prime factorize, then count choices\n0:02 Worked solution\n0:03 Check it another way\n0:04 Common mistakes\n0:05 Your turn (pause and try)\n0:06 Recap\n\nThe strategy, an animated step-by-step solution, a second way to check the answer, common mistakes, and a new problem to try yourself.\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nProblem from the 2018 AMC 8. AMC problems are copyright the Mathematical Association of America (MAA). This channel is not affiliated with or endorsed by the MAA.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#AMC8 #CompetitionMath #MiddleSchoolMath",
+  "tags": [
+    "AMC 8",
+    "AMC 8 2018",
+    "AMC 8 problem 18",
+    "competition math",
+    "number theory",
+    "factors",
+    "prime factorization",
+    "divisors",
+    "counting",
+    "problem solving",
+    "middle school math",
+    "step by step"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

@@ -1,0 +1,121 @@
+{
+ "title": "Red or Green: Which Chips Run Out First?",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A hat holds red and green chips. We draw until one color runs out. How likely is it that the reds run out first?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty sixteen A M C eight. A top hat holds three red chips and two green chips."
+  },
+  {
+   "id": "q2",
+   "text": "Chips are drawn one at a time, without putting them back, until all three reds or both greens are out."
+  },
+  {
+   "id": "q3",
+   "text": "What is the probability that all three red chips are drawn first?"
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "Here's the problem. The game can stop after two, three, or four draws, and tracking every branch gets messy fast."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. What if we just keep drawing until the hat is empty?"
+  },
+  {
+   "id": "strat4",
+   "text": "Extra draws can't change who ran out first. The reds are all out first exactly when the last chip is green."
+  },
+  {
+   "id": "strat5",
+   "text": "So the question becomes: what's the chance that the very last chip is green?"
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Pretend we draw all five chips and line them up in order."
+  },
+  {
+   "id": "s2",
+   "text": "Next, step two. If the last chip is green, all three reds came out before it. The reds finished first."
+  },
+  {
+   "id": "s3",
+   "text": "If the last chip is red, both greens came out before it. Then the greens finished first."
+  },
+  {
+   "id": "s4",
+   "text": "Then, step three. Each chip is equally likely to be the last one, and two of the five chips are green."
+  },
+  {
+   "id": "s5",
+   "text": "So the chance that the last chip is green is two out of five. Answer B."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check by counting. There are ten ways to choose the two spots for the green chips."
+  },
+  {
+   "id": "chk2",
+   "text": "The reds finish first when a green is in the last spot. The other green can be in any of the first four spots."
+  },
+  {
+   "id": "chk3",
+   "text": "That's four of the ten arrangements."
+  },
+  {
+   "id": "chk4",
+   "text": "Four out of ten is two out of five, the same answer!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking the reds are more likely to finish, because there are more of them. Three reds take longer to run out."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: answering three out of five. That's the chance the greens finish first. Check which color the question asks about."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A bag holds four blue marbles and one yellow marble. You draw them one at a time."
+  },
+  {
+   "id": "try2",
+   "text": "Now, you stop when all four blues are out, or the yellow is out. What's the chance the blues finish first?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, keep drawing to the end. The blues finish first exactly when the last marble is the yellow one."
+  },
+  {
+   "id": "ans2",
+   "text": "So, the chance is one out of five."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. When a game stops early, imagine it running to the end. Often the last item decides everything."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

@@ -1,0 +1,359 @@
+1
+00:00:00,600 --> 00:00:02,440
+A semicircle sits snugly inside a right
+
+2
+00:00:02,440 --> 00:00:03,720
+triangle, touching two sides.
+
+3
+00:00:03,980 --> 00:00:04,780
+How big is its radius?
+
+4
+00:00:05,647 --> 00:00:08,328
+This one is from the twenty seventeen
+
+5
+00:00:08,328 --> 00:00:09,245
+A M C eight.
+
+6
+00:00:09,245 --> 00:00:11,009
+In right triangle A B C,
+
+7
+00:00:11,009 --> 00:00:12,773
+the right angle is at C.
+
+8
+00:00:13,273 --> 00:00:14,649
+A C is twelve and B C
+
+9
+00:00:14,649 --> 00:00:15,211
+is five.
+
+10
+00:00:15,211 --> 00:00:17,275
+A semicircle on side A C touches
+
+11
+00:00:17,275 --> 00:00:18,588
+the other two sides.
+
+12
+00:00:19,088 --> 00:00:19,968
+What is its radius?
+
+13
+00:00:20,428 --> 00:00:21,388
+The choices are fractions,
+
+14
+00:00:21,388 --> 00:00:23,448
+from seven sixths up to sixty thirteenths.
+
+15
+00:00:24,328 --> 00:00:25,968
+Now, before we calculate anything,
+
+16
+00:00:26,328 --> 00:00:26,788
+let's think.
+
+17
+00:00:27,028 --> 00:00:27,968
+What makes this problem hard?
+
+18
+00:00:28,666 --> 00:00:31,026
+Finding the center directly takes coordinates or
+
+19
+00:00:31,026 --> 00:00:31,946
+tricky angle facts.
+
+20
+00:00:32,346 --> 00:00:33,086
+That's a lot of work.
+
+21
+00:00:33,858 --> 00:00:35,158
+So let's change the question.
+
+22
+00:00:35,418 --> 00:00:36,958
+Can we find the triangle's area in
+
+23
+00:00:36,958 --> 00:00:37,618
+two different ways?
+
+24
+00:00:38,410 --> 00:00:39,530
+Draw a line from B to the
+
+25
+00:00:39,530 --> 00:00:41,430
+center. It cuts the triangle into two
+
+26
+00:00:41,430 --> 00:00:43,210
+pieces, and the radius is the height
+
+27
+00:00:43,210 --> 00:00:43,530
+of both.
+
+28
+00:00:44,304 --> 00:00:45,564
+Add the two pieces' areas,
+
+29
+00:00:45,984 --> 00:00:47,604
+set that equal to the whole area,
+
+30
+00:00:48,064 --> 00:00:49,084
+and solve for the radius.
+
+31
+00:00:50,051 --> 00:00:50,820
+Okay, step one.
+
+32
+00:00:50,820 --> 00:00:52,359
+The hypotenuse A B is thirteen,
+
+33
+00:00:52,359 --> 00:00:53,465
+from the five, twelve,
+
+34
+00:00:53,465 --> 00:00:54,667
+thirteen right triangle.
+
+35
+00:00:55,167 --> 00:00:56,927
+The whole triangle has area half of
+
+36
+00:00:56,927 --> 00:00:58,647
+five times twelve, which is thirty.
+
+37
+00:00:59,425 --> 00:01:00,339
+Next, step two.
+
+38
+00:01:00,339 --> 00:01:01,425
+Call the center O.
+
+39
+00:01:01,425 --> 00:01:02,796
+Triangles O B C and O B
+
+40
+00:01:02,796 --> 00:01:04,625
+A have bases five and thirteen,
+
+41
+00:01:04,625 --> 00:01:05,996
+and both have height r.
+
+42
+00:01:06,496 --> 00:01:08,479
+So their areas add up to half
+
+43
+00:01:08,479 --> 00:01:10,660
+of five r, plus half of thirteen
+
+44
+00:01:10,660 --> 00:01:11,850
+r. That's nine r.
+
+45
+00:01:12,350 --> 00:01:13,270
+Then, step three.
+
+46
+00:01:13,670 --> 00:01:14,630
+Nine r equals thirty,
+
+47
+00:01:14,770 --> 00:01:16,210
+so r is thirty divided by nine,
+
+48
+00:01:16,330 --> 00:01:16,930
+which is ten thirds.
+
+49
+00:01:17,750 --> 00:01:18,790
+The radius is ten thirds.
+
+50
+00:01:19,010 --> 00:01:19,470
+Answer D.
+
+51
+00:01:20,189 --> 00:01:21,709
+Now, let's check with tangent lengths.
+
+52
+00:01:22,149 --> 00:01:24,229
+From B, both tangent segments are equal,
+
+53
+00:01:24,469 --> 00:01:25,129
+so each is five.
+
+54
+00:01:25,852 --> 00:01:27,352
+That leaves eight from A to where
+
+55
+00:01:27,352 --> 00:01:29,212
+the semicircle touches the hypotenuse.
+
+56
+00:01:29,991 --> 00:01:31,759
+The radius meets the hypotenuse at a
+
+57
+00:01:31,759 --> 00:01:32,381
+right angle.
+
+58
+00:01:32,381 --> 00:01:33,289
+So twelve minus r,
+
+59
+00:01:33,289 --> 00:01:35,487
+squared, equals eight squared plus r squared.
+
+60
+00:01:35,987 --> 00:01:38,290
+That gives twenty four r equals eighty,
+
+61
+00:01:38,290 --> 00:01:39,442
+so r is ten thirds.
+
+62
+00:01:39,442 --> 00:01:40,190
+Same answer!
+
+63
+00:01:40,690 --> 00:01:42,270
+A common mistake: using the height from
+
+64
+00:01:42,270 --> 00:01:43,330
+C to the hypotenuse.
+
+65
+00:01:43,510 --> 00:01:45,110
+That's sixty thirteenths, answer E,
+
+66
+00:01:45,470 --> 00:01:46,290
+but it isn't the radius.
+
+67
+00:01:47,182 --> 00:01:48,682
+Another trap: forgetting the second piece.
+
+68
+00:01:48,682 --> 00:01:51,202
+Half of five r equals thirty gives
+
+69
+00:01:51,202 --> 00:01:52,822
+twelve, which is far too big.
+
+70
+00:01:53,505 --> 00:01:54,256
+Now, your turn.
+
+71
+00:01:54,256 --> 00:01:55,945
+A right triangle has legs eight and
+
+72
+00:01:55,945 --> 00:01:57,540
+six, with a semicircle on the leg
+
+73
+00:01:57,540 --> 00:01:58,338
+of length eight.
+
+74
+00:01:58,838 --> 00:02:00,958
+Now, the semicircle touches the other two
+
+75
+00:02:00,958 --> 00:02:02,378
+sides. What is its radius?
+
+76
+00:02:03,287 --> 00:02:05,227
+Pause the video now and try it yourself!
+
+77
+00:02:10,558 --> 00:02:12,165
+Okay, the hypotenuse is ten,
+
+78
+00:02:12,165 --> 00:02:13,773
+and the area is twenty four.
+
+79
+00:02:13,773 --> 00:02:15,547
+The two pieces give half of six
+
+80
+00:02:15,547 --> 00:02:16,766
+r plus half of ten r.
+
+81
+00:02:17,266 --> 00:02:18,996
+That's eight r equals twenty four,
+
+82
+00:02:18,996 --> 00:02:20,182
+so the radius is three.
+
+83
+00:02:20,682 --> 00:02:21,322
+Let's recap.
+
+84
+00:02:21,582 --> 00:02:22,722
+When a length is hard to find,
+
+85
+00:02:22,902 --> 00:02:23,982
+write an area two ways.
+
+86
+00:02:24,262 --> 00:02:25,742
+The unknown often falls right out.
+
+87
+00:02:26,338 --> 00:02:27,398
+Now, want more?
+
+88
+00:02:27,798 --> 00:02:29,558
+Practice free in Algebra Arcade,
+
+89
+00:02:29,558 --> 00:02:31,498
+and find more competition problems on our
+
+90
+00:02:31,498 --> 00:02:33,058
+channel. The link is in the description!

@@ -1,0 +1,121 @@
+{
+ "title": "Each Term Is the Product of the Last Two: 6th Term 4000",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Each term is the product of the two before it. The sixth term is four thousand. What was the first term?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty twenty three A M C eight. It's a sequence of positive whole numbers."
+  },
+  {
+   "id": "q2",
+   "text": "Each term after the second is the product of the previous two terms. The sixth term is four thousand."
+  },
+  {
+   "id": "q3",
+   "text": "What is the first term? The choices are one, two, four, five, or ten."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "Now, we could guess the first two terms and multiply forward. But there are two unknowns, so guessing gets messy."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. Write every term using just the first two."
+  },
+  {
+   "id": "strat4",
+   "text": "Call the first term A and the second term B. Then each new term is the product of the two before it."
+  },
+  {
+   "id": "strat5",
+   "text": "The powers of A and B pile up in a pattern. The sixth term becomes one clean equation."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. The third term is A times B. The fourth is B times A B, which is A times B squared."
+  },
+  {
+   "id": "s2",
+   "text": "The fifth is A squared B cubed. The sixth is A cubed times B to the fifth."
+  },
+  {
+   "id": "s3",
+   "text": "Next, step two. Break four thousand into primes. It's two to the fifth, times five cubed."
+  },
+  {
+   "id": "s4",
+   "text": "Then, step three. Match the powers. The A part must be five cubed, and the B part must be two to the fifth."
+  },
+  {
+   "id": "s5",
+   "text": "So A is five and B is two. The first term is five. Answer D."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check by building the sequence. Start with five and two."
+  },
+  {
+   "id": "chk2",
+   "text": "Five times two is ten. Two times ten is twenty. Ten times twenty is two hundred."
+  },
+  {
+   "id": "chk3",
+   "text": "And twenty times two hundred is four thousand. It checks out!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: seeing that four thousand ends in zeros, and guessing the first term is ten. That's answer E."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: mixing up A and B. Two is the second term, not the first. That's answer B."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Same rule: each term is the product of the previous two."
+  },
+  {
+   "id": "try2",
+   "text": "Now, the sixth term is eight hundred sixty four. What is the first term?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, eight sixty four is two to the fifth, times three cubed. So B is two and A is three."
+  },
+  {
+   "id": "ans2",
+   "text": "So, the first term is three. Check: three, two, six, twelve, seventy two, eight sixty four."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. When a sequence follows a rule, write every term with letters. Then match the pattern."
+  },
+  {
+   "id": "recap2",
+   "text": "Now, here's a bonus. The powers of B go one, one, two, three, five. Each is the sum of the two before it."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

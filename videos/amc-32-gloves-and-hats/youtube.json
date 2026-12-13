@@ -1,0 +1,20 @@
+{
+  "title": "Gloves and Hats: the Fewest Wearing Both | AMC 8 2010 Problem 20, Strategy First",
+  "description": "Competition math (AMC 8, grades 6 to 8): 2010 AMC 8 Problem 20, solved strategy first.\nThe big idea: 2/5 and 3/4 of the room must be whole numbers, so the room is a multiple of 20. In a room of 20, 8 wear gloves and 15 wear hats. 8 + 15 = 23 is 3 more than 20, so at least 3 people wear both, and a bigger room only raises that.\n\nCHAPTERS\n0:00 The challenge\n0:22 Strategy first: smallest room, then push the groups apart\n0:47 Worked solution\n1:12 Check it another way\n1:29 Common mistakes\n1:42 Your turn (pause and try)\n2:08 Recap\n\nThe strategy, an animated step-by-step solution, a second way to check the answer, common mistakes, and a new problem to try yourself.\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nProblem from the 2010 AMC 8. AMC problems are copyright the Mathematical Association of America (MAA). This channel is not affiliated with or endorsed by the MAA.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#AMC8 #CompetitionMath #MiddleSchoolMath",
+  "tags": [
+    "AMC 8",
+    "AMC 8 2010",
+    "AMC 8 problem 20",
+    "competition math",
+    "fractions",
+    "overlap",
+    "sets",
+    "Venn diagrams",
+    "logic",
+    "problem solving",
+    "middle school math",
+    "step by step"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

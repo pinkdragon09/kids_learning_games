@@ -1,0 +1,49 @@
+{
+ "title": "What Is Pi?",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.4,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Why does pi show up in every circle? Let's roll one and see."
+  },
+  {
+   "id": "s1",
+   "text": "Take a wheel that's one foot across. That distance is called the diameter."
+  },
+  {
+   "id": "s2",
+   "text": "Now roll the wheel one full turn, and mark how far it went."
+  },
+  {
+   "id": "s3",
+   "text": "It goes a little more than three feet. About three point one four feet."
+  },
+  {
+   "id": "s4",
+   "text": "That number is pi. The distance around any circle is about three point one four times its diameter."
+  },
+  {
+   "id": "pause",
+   "text": "Your turn! A wheel is two feet across. About how far does one turn go?",
+   "after": 3.6
+  },
+  {
+   "id": "answer",
+   "text": "About six point two eight feet! That's two times three point one four."
+  },
+  {
+   "id": "recap",
+   "text": "Pi is how many diameters fit around a circle. It's always about three point one four."
+  },
+  {
+   "id": "cta",
+   "text": "Want more? Practice free in Algebra Arcade. The link is in the description!"
+  }
+ ]
+}

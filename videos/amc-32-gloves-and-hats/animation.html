@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Gloves and Hats: the Fewest Wearing Both · AMC 8 tutorial</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #15131c; }
+  body { display: grid; place-items: center; font-family: system-ui, sans-serif; }
+  canvas { width: 100vw; max-height: 100vh; aspect-ratio: 16 / 9; display: block; object-fit: contain; }
+  #play { position: fixed; inset: 0; margin: auto; width: 200px; height: 200px; border-radius: 50%; border: 0; background: #6b3fc4; color: #fff; font-size: 32px; font-weight: 800; cursor: pointer; box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+  body.render #play, body.playing #play { display: none; }
+  body.render { display: block; background: #fff; }
+  body.render canvas { width: 1920px; max-height: none; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<button id="play" type="button">▶ Play</button>
+<audio id="voice" src="audio/narration.wav" preload="auto"></audio>
+<script src="timeline.js"></script>
+<script src="lesson.js"></script>
+<script src="../tools/lesson-kit.js"></script>
+<script>
+/* Custom drawings for this video, layered over lesson-kit's cards. Cues come from Whisper word times. */
+(function () {
+const TL = window.TIMELINE, LS = window.LESSON, base = window.renderAt;
+const ctx = document.getElementById('c').getContext('2d');
+const C = { ink: '#1d1a2b', muted: '#5f5a70', accent: '#6b3fc4', soft: '#ece4fb', gold: '#f2b705', good: '#1a7f4b', bad: '#b3402e',
+  tape: '#f3c06b', tapeLine: '#d0922f', tapeEdge: '#a86f1c', core: '#c9c4d6', coreEdge: '#8a8598', paper: '#fbfaf4', paperLine: '#cfc9da', tube: '#c89b62' };
+const FONT = 'ui-rounded, "SF Pro Rounded", "Avenir Next", system-ui, sans-serif';
+const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+const T = id => L[id].start, E = id => L[id].end;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const prog = (t, t0, d) => d <= 0 ? (t >= t0 ? 1 : 0) : clamp((t - t0) / d);
+const lerp = (a, b, k) => a + (b - a) * k;
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const easeInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const backOut = x => { const c1 = 1.9, c3 = c1 + 1; return x <= 0 ? 0 : 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const pop = (t, t0, d = .45) => backOut(prog(t, t0, d));
+const win = (t, a, b, fi = .35, fo = .35) => Math.min(prog(t, a, fi), 1 - prog(t, b - fo, fo));
+function wt(id, re, n = 0, frac = 0) {
+  const ws = L[id].words, hits = re ? ws.filter(w => re.test(w.w.replace(/[^\w.%-]/g, ''))) : [];
+  return hits.length ? hits[Math.min(n, hits.length - 1)].t : L[id].start + frac * (L[id].end - L[id].start);
+}
+const PI2 = Math.PI * 2;
+function A(a, fn) { if (a <= .001) return; ctx.save(); ctx.globalAlpha *= clamp(a); fn(); ctx.restore(); }
+function S(x, y, s, fn) { if (s <= .001) return; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); fn(); ctx.restore(); }
+function text(s, x, y, size, color = C.ink, weight = 800, align = 'center') { ctx.font = `${weight} ${size}px ${FONT}`; ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y); }
+function tw(s, size, weight = 800) { ctx.font = `${weight} ${size}px ${FONT}`; return ctx.measureText(s).width; }
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+function pill(s, x, y, size, bg, fg) { const w = tw(s, size, 900) + size * 1.3, h = size * 1.75; rr(x - w / 2, y - h / 2, w, h, h / 2); ctx.fillStyle = bg; ctx.fill(); text(s, x, y + size * .04, size, fg, 900); }
+function line(pts, w, col, dash) { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.setLineDash(dash || []); ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); ctx.setLineDash([]); }
+function circle(x, y, r, fill, stroke, lw = 3) { ctx.beginPath(); ctx.arc(x, y, r, 0, PI2); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); } }
+function ring(x, y, R, r, fill) { ctx.beginPath(); ctx.arc(x, y, R, 0, PI2); ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, PI2, true); ctx.fillStyle = fill; ctx.fill(); }
+function arrowHead(x, y, ang, s, col) { ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-s, -s * .55); ctx.lineTo(-s, s * .55); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.restore(); }
+/* dimension line from x1 to x2 at height y, growing out from the middle */
+function dim(x1, x2, y, label, k, col = C.accent, labelDy = -34) {
+  if (k <= 0) return; const m = (x1 + x2) / 2, h = (x2 - x1) / 2 * easeOut(k);
+  line([[m - h, y], [m + h, y]], 4, col); arrowHead(m + h, y, 0, 18, col); arrowHead(m - h, y, Math.PI, 18, col);
+  A(prog(k, .5, .5), () => S(m, y + labelDy, pop(k, .4, .6), () => pill(label, 0, 0, 30, col, '#fff')));
+}
+/* a tape roll seen from the side: tape from radius r to R in layers, on a grey ring (or cardboard tube) */
+function roll(x, y, R, r, o = {}) {
+  const tape = o.paper ? C.paper : C.tape, ln = o.paper ? C.paperLine : C.tapeLine, edge = o.paper ? C.coreEdge : C.tapeEdge;
+  if (R > r + .5) { ring(x, y, R, r, tape); const n = o.layers || 12;
+    for (let i = 1; i < n; i++) { const p = r + (R - r) * i / n; if (p < R - 1) circle(x, y, p, null, ln, 1.6); }
+    circle(x, y, R, null, edge, 3); }
+  ring(x, y, r, r * .82, o.paper ? C.tube : C.core); circle(x, y, r, null, o.paper ? '#9c7442' : C.coreEdge, 3); circle(x, y, r * .82, null, o.paper ? '#9c7442' : C.coreEdge, 3);
+}
+function leader(x1, y1, x2, y2, label, k, bg = C.gold, fg = C.ink) {
+  if (k <= 0) return; line([[x1, y1], [lerp(x1, x2, easeOut(k)), lerp(y1, y2, easeOut(k))]], 3, C.ink); circle(x1, y1, 6, C.ink);
+  S(x2, y2, pop(k, .3, .5), () => pill(label, 0, 0, 28, bg, fg));
+}
+
+/* scene timing mirrors lesson-kit: each scene fades in at its first line and out at the next scene */
+const SC = LS.scenes.map(s => ({ from: s.from, t0: T(s.from) }));
+SC.forEach((s, i) => { s.t1 = i + 1 < SC.length ? SC[i + 1].t0 : TL.duration + 1; });
+const alphaOf = (i, t) => (LS.cover && i === 0 && t < SC[0].t0) ? 1 : win(t, SC[i].t0 - .2, SC[i].t1 + .05, .35, .3);
+const idx = id => SC.findIndex(s => s.from === id);
+
+/* shared extras for the AMC series */
+function poly(pts, fill, stroke, lw = 3) { ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.lineJoin = 'round'; ctx.stroke(); } }
+function dot(x, y, r = 8, col = C.ink) { circle(x, y, r, col); }
+function rightMark(x, y, ux, uy, vx, vy, s = 22, col = C.ink) { line([[x + ux * s, y + uy * s], [x + (ux + vx) * s, y + (uy + vy) * s], [x + vx * s, y + vy * s]], 3, col); }
+function cross(x, y, s, col = C.bad, w = 6) { line([[x - s, y - s], [x + s, y + s]], w, col); line([[x - s, y + s], [x + s, y - s]], w, col); }
+function tick(x, y, s, col = C.good, w = 7) { line([[x - s, y], [x - s * .3, y + s * .7], [x + s, y - s * .7]], w, col); }
+function grow(a, b, k) { return [lerp(a[0], b[0], easeOut(k)), lerp(a[1], b[1], easeOut(k))]; }
+function seg(a, b, k, w, col, dash) { if (k <= 0) return; line([a, grow(a, b, k)], w, col, dash); }
+function pillAt(s, x, y, t, t0, size = 32, bg = C.gold, fg = C.ink) { A(prog(t, t0 - .1, .35), () => S(x, y, pop(t, t0 - .1), () => pill(s, 0, 0, size, bg, fg))); }
+function textAt(s, x, y, t, t0, size = 32, col = C.ink, weight = 800, align = 'center') { A(prog(t, t0 - .1, .4), () => text(s, x, y, size, col, weight, align)); }
+function clipBox(x, y, w, h, fn) { ctx.save(); rr(x, y, w, h, 30); ctx.clip(); fn(); ctx.restore(); }
+
+/* a row of n people; gk(i), hk(i) give glove / hat visibility 0..1 */
+function crowd(x0, y, n, gap, k, gk, hk, r = 13, hl = () => 0) {
+  for (let i = 0; i < n; i++) A(k, () => { const x = x0 + i * gap, h = hl(i);
+    if (h > 0) A(h, () => { rr(x - r * 1.3, y - r * 3.4, r * 2.6, r * 5, 10); ctx.fillStyle = 'rgba(224,82,74,.18)'; ctx.fill(); });
+    circle(x, y - r * 1.4, r * .7, '#f2d2b6', C.ink, 2); rr(x - r * .8, y - r * .5, r * 1.6, r * 2, 6); ctx.fillStyle = '#b9b2c9'; ctx.fill();
+    const g = gk(i); if (g > 0) A(g, () => { circle(x - r * 1.05, y + r * .6, r * .45, C.gold, C.ink, 1.5); circle(x + r * 1.05, y + r * .6, r * .45, C.gold, C.ink, 1.5); });
+    const hh = hk(i); if (hh > 0) A(hh, () => poly([[x - r * .9, y - r * 1.85], [x + r * .9, y - r * 1.85], [x, y - r * 3.1]], C.accent, null, 0)); });
+}
+function gbar(x0, x1, y, col, lab, k) { if (k <= 0) return; A(k, () => { rr(x0, y - 18, (x1 - x0) * easeOut(clamp(k)), 36, 8); ctx.fillStyle = col; ctx.fill(); text(lab, (x0 + x1) / 2, y + 2, 24, '#fff', 900); }); }
+const in_ = (i, a, b) => (i >= a && i <= b ? 1 : 0);
+function challenge(t) {
+  const k = prog(t, T('hook'), .5);
+  crowd(120, 400, 20, 41, k, i => prog(t, wt('q1', /gloves/i) + i * .03, .3) * in_(i, 0, 7), i => prog(t, wt('q2', /hats/i) + i * .03, .3) * in_(i, 0, 14));
+  textAt('20 people?  40?  60?', 510, 520, t, wt('q2', /neither/i), 30, C.muted, 800);
+  pillAt('fewest wearing both = ?', 510, 640, t, wt('q3', /smallest/i), 36, C.bad, '#fff');
+}
+function strategy(t) {
+  A(win(t, T('strat2'), T('strat3') + .3, .3, .4), () => { text('how many people?  who wears what?', 960, 320, 52, C.bad, 900); });
+  A(win(t, wt('strat3', /small/i) - .3, T('strat4') + .2, .3, .3), () => S(960, 330, pop(t, wt('strat3', /small/i) - .3), () => pill('Smallest room, then slide the groups apart', 0, 0, 46, C.gold, C.ink)));
+  textAt('2/5 and 3/4 of the room → room = 20, 40, 60, …', 960, 300, t, wt('strat4', /twenty/i), 40, C.ink, 900);
+  A(prog(t, T('strat5'), .3), () => { rr(560, 382, 800, 6, 3); ctx.fillStyle = C.soft; ctx.fill(); });
+  gbar(560, 880, 410, C.gold, 'gloves', prog(t, wt('strat5', /glove/i), .5)); gbar(760, 1360, 455, C.accent, 'hats', prog(t, wt('strat5', /other/i) - .2, .5));
+  A(prog(t, wt('strat5', /other/i) + .3, .4), () => { ctx.save(); ctx.setLineDash([6, 5]); poly([[760, 388], [880, 388], [880, 476], [760, 476]], 'rgba(224,82,74,.15)', C.bad, 3); ctx.restore(); text('overlap', 820, 500, 22, C.bad, 900); });
+}
+function solution(t) {
+  const k = prog(t, wt('s1', /twenty/i) - .2, .4);
+  crowd(120, 330, 20, 41, k, i => prog(t, wt('s1', /eight/i) + i * .03, .3) * in_(i, 0, 7), i => prog(t, wt('s2', /fifteen/i) + i * .03, .3) * in_(i, 5, 19), 13, i => prog(t, wt('s4', /three/i), .4) * in_(i, 5, 7));
+  gbar(100, 428, 440, C.gold, '8 gloves', prog(t, wt('s1', /eight/i), .5)); gbar(305, 920, 490, C.accent, '15 hats', prog(t, wt('s2', /fifteen/i), .5));
+  textAt('8 + 15 = 23,  only 20 people', 510, 580, t, wt('s3', /twenty/i, 1), 36, C.ink, 900);
+  textAt('23 − 20 = 3 counted twice', 510, 650, t, wt('s4', /three/i), 36, C.bad, 900);
+  pillAt('minimum: 3', 510, 780, t, wt('s5', /Answer/i), 46, C.good, '#fff');
+}
+function sCheck(t) {
+  const k = prog(t, T('chk1'), .4);
+  crowd(120, 360, 20, 41, k, i => (in_(i, 5, 7) * prog(t, wt('chk1', /three/i), .4)) + (in_(i, 0, 4) * prog(t, wt('chk2', /Five/i), .4)), i => (in_(i, 5, 7) * prog(t, wt('chk1', /three/i), .4)) + (in_(i, 8, 19) * prog(t, wt('chk2', /twelve/i), .4)), 13, i => prog(t, wt('chk1', /three/i), .4) * in_(i, 5, 7));
+  [['5 gloves only', 202, wt('chk2', /Five/i)], ['3 both', 345, wt('chk1', /three/i)], ['12 hats only', 653, wt('chk2', /twelve/i)]].forEach(([s, x, t0]) => textAt(s, x, 450, t, t0, 26, C.ink, 900));
+  textAt('gloves 3 + 5 = 8     hats 3 + 12 = 15', 510, 560, t, wt('chk3', /fifteen/i), 34, C.accent, 900);
+  pillAt('20 people  ✓', 510, 690, t, wt('chk3', /checks/i), 42, C.good, '#fff');
+}
+function yourTurn(t) {
+  const k = prog(t, wt('try', /class/i) - .2, .4);
+  crowd(180, 360, 12, 60, k, () => 0, () => 0, 16, i => prog(t, wt('ans2', /five/i), .4) * in_(i, 4, 7));
+  gbar(150, 630, 470, C.gold, '8 glasses', prog(t, wt('ans1', /Eight/i), .5)); gbar(390, 930, 520, C.accent, '9 sneakers', prog(t, wt('ans1', /nine/i), .5));
+  textAt('8 + 9 = 17,  17 − 12 = 5', 510, 620, t, wt('ans2', /seventeen/i), 36, C.ink, 900);
+  pillAt('at least 5', 510, 740, t, wt('ans2', /least/i), 44, C.good, '#fff');
+}
+const DRAW = { hook: challenge, strat1: strategy, s1: solution, chk1: sCheck, try: yourTurn };
+
+window.renderAt = t => {
+  base(t);
+  SC.forEach((s, i) => { const f = DRAW[s.from]; if (!f) return; const a = alphaOf(i, t); if (a > 0) A(a, () => f(t)); });
+};
+const extra = [[wt('strat3', /slide/i), 'pop'], [wt('strat5', /push/i), 'whoosh']];
+window.SFX = window.SFX.concat(extra.filter(([x]) => x > 0 && x < TL.duration).map(([x, kind]) => ({ t: +x.toFixed(3), kind }))).sort((a, b) => a.t - b.t);
+if (!new URLSearchParams(location.search).has('render')) window.renderAt(new URLSearchParams(location.search).has('t') ? +new URLSearchParams(location.search).get('t') : 8);
+})();
+</script>
+</body>
+</html>

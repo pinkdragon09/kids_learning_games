@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>The Pythagorean Theorem, Seen with Squares · Geometry</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #15131c; }
+  body { display: grid; place-items: center; font-family: system-ui, sans-serif; }
+  canvas { width: 100vw; max-height: 100vh; aspect-ratio: 16 / 9; display: block; object-fit: contain; }
+  #play { position: fixed; inset: 0; margin: auto; width: 200px; height: 200px; border-radius: 50%; border: 0; background: #6b3fc4; color: #fff; font-size: 32px; font-weight: 800; cursor: pointer; box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+  body.render #play, body.playing #play { display: none; }
+  body.render { display: block; background: #fff; }
+  body.render canvas { width: 1920px; max-height: none; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<button id="play" type="button">▶ Play</button>
+<audio id="voice" src="audio/narration.wav" preload="auto"></audio>
+<script src="timeline.js"></script>
+<script src="lesson.js"></script>
+<script src="../tools/lesson-kit.js"></script>
+<script>
+/* Custom drawings for this video, layered over lesson-kit's cards. Cues come from Whisper word times. */
+(function () {
+const TL = window.TIMELINE, LS = window.LESSON, base = window.renderAt;
+const ctx = document.getElementById('c').getContext('2d');
+const C = { ink: '#1d1a2b', muted: '#5f5a70', accent: '#6b3fc4', soft: '#ece4fb', gold: '#f2b705', good: '#1a7f4b', bad: '#b3402e',
+  tape: '#f3c06b', tapeLine: '#d0922f', tapeEdge: '#a86f1c', core: '#c9c4d6', coreEdge: '#8a8598', paper: '#fbfaf4', paperLine: '#cfc9da', tube: '#c89b62' };
+const FONT = 'ui-rounded, "SF Pro Rounded", "Avenir Next", system-ui, sans-serif';
+const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+const T = id => L[id].start, E = id => L[id].end;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const prog = (t, t0, d) => d <= 0 ? (t >= t0 ? 1 : 0) : clamp((t - t0) / d);
+const lerp = (a, b, k) => a + (b - a) * k;
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const easeInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const backOut = x => { const c1 = 1.9, c3 = c1 + 1; return x <= 0 ? 0 : 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const pop = (t, t0, d = .45) => backOut(prog(t, t0, d));
+const win = (t, a, b, fi = .35, fo = .35) => Math.min(prog(t, a, fi), 1 - prog(t, b - fo, fo));
+function wt(id, re, n = 0, frac = 0) {
+  const ws = L[id].words, hits = re ? ws.filter(w => re.test(w.w.replace(/[^\w.%-]/g, ''))) : [];
+  return hits.length ? hits[Math.min(n, hits.length - 1)].t : L[id].start + frac * (L[id].end - L[id].start);
+}
+const PI2 = Math.PI * 2;
+function A(a, fn) { if (a <= .001) return; ctx.save(); ctx.globalAlpha *= clamp(a); fn(); ctx.restore(); }
+function S(x, y, s, fn) { if (s <= .001) return; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); fn(); ctx.restore(); }
+function text(s, x, y, size, color = C.ink, weight = 800, align = 'center') { ctx.font = `${weight} ${size}px ${FONT}`; ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y); }
+function tw(s, size, weight = 800) { ctx.font = `${weight} ${size}px ${FONT}`; return ctx.measureText(s).width; }
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+function pill(s, x, y, size, bg, fg) { const w = tw(s, size, 900) + size * 1.3, h = size * 1.75; rr(x - w / 2, y - h / 2, w, h, h / 2); ctx.fillStyle = bg; ctx.fill(); text(s, x, y + size * .04, size, fg, 900); }
+function line(pts, w, col, dash) { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.setLineDash(dash || []); ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); ctx.setLineDash([]); }
+function circle(x, y, r, fill, stroke, lw = 3) { ctx.beginPath(); ctx.arc(x, y, r, 0, PI2); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); } }
+function ring(x, y, R, r, fill) { ctx.beginPath(); ctx.arc(x, y, R, 0, PI2); ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, PI2, true); ctx.fillStyle = fill; ctx.fill(); }
+function arrowHead(x, y, ang, s, col) { ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-s, -s * .55); ctx.lineTo(-s, s * .55); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.restore(); }
+/* dimension line from x1 to x2 at height y, growing out from the middle */
+function dim(x1, x2, y, label, k, col = C.accent, labelDy = -34) {
+  if (k <= 0) return; const m = (x1 + x2) / 2, h = (x2 - x1) / 2 * easeOut(k);
+  line([[m - h, y], [m + h, y]], 4, col); arrowHead(m + h, y, 0, 18, col); arrowHead(m - h, y, Math.PI, 18, col);
+  A(prog(k, .5, .5), () => S(m, y + labelDy, pop(k, .4, .6), () => pill(label, 0, 0, 30, col, '#fff')));
+}
+/* a tape roll seen from the side: tape from radius r to R in layers, on a grey ring (or cardboard tube) */
+function roll(x, y, R, r, o = {}) {
+  const tape = o.paper ? C.paper : C.tape, ln = o.paper ? C.paperLine : C.tapeLine, edge = o.paper ? C.coreEdge : C.tapeEdge;
+  if (R > r + .5) { ring(x, y, R, r, tape); const n = o.layers || 12;
+    for (let i = 1; i < n; i++) { const p = r + (R - r) * i / n; if (p < R - 1) circle(x, y, p, null, ln, 1.6); }
+    circle(x, y, R, null, edge, 3); }
+  ring(x, y, r, r * .82, o.paper ? C.tube : C.core); circle(x, y, r, null, o.paper ? '#9c7442' : C.coreEdge, 3); circle(x, y, r * .82, null, o.paper ? '#9c7442' : C.coreEdge, 3);
+}
+function leader(x1, y1, x2, y2, label, k, bg = C.gold, fg = C.ink) {
+  if (k <= 0) return; line([[x1, y1], [lerp(x1, x2, easeOut(k)), lerp(y1, y2, easeOut(k))]], 3, C.ink); circle(x1, y1, 6, C.ink);
+  S(x2, y2, pop(k, .3, .5), () => pill(label, 0, 0, 28, bg, fg));
+}
+
+/* scene timing mirrors lesson-kit: each scene fades in at its first line and out at the next scene */
+const SC = LS.scenes.map(s => ({ from: s.from, t0: T(s.from) }));
+SC.forEach((s, i) => { s.t1 = i + 1 < SC.length ? SC[i + 1].t0 : TL.duration + 1; });
+const alphaOf = (i, t) => (LS.cover && i === 0 && t < SC[0].t0) ? 1 : win(t, SC[i].t0 - .2, SC[i].t1 + .05, .35, .3);
+const idx = id => SC.findIndex(s => s.from === id);
+
+/* shared extras for the AMC series */
+function poly(pts, fill, stroke, lw = 3) { ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.lineJoin = 'round'; ctx.stroke(); } }
+function dot(x, y, r = 8, col = C.ink) { circle(x, y, r, col); }
+function rightMark(x, y, ux, uy, vx, vy, s = 22, col = C.ink) { line([[x + ux * s, y + uy * s], [x + (ux + vx) * s, y + (uy + vy) * s], [x + vx * s, y + vy * s]], 3, col); }
+function cross(x, y, s, col = C.bad, w = 6) { line([[x - s, y - s], [x + s, y + s]], w, col); line([[x - s, y + s], [x + s, y - s]], w, col); }
+function tick(x, y, s, col = C.good, w = 7) { line([[x - s, y], [x - s * .3, y + s * .7], [x + s, y - s * .7]], w, col); }
+function grow(a, b, k) { return [lerp(a[0], b[0], easeOut(k)), lerp(a[1], b[1], easeOut(k))]; }
+function seg(a, b, k, w, col, dash) { if (k <= 0) return; line([a, grow(a, b, k)], w, col, dash); }
+function pillAt(s, x, y, t, t0, size = 32, bg = C.gold, fg = C.ink) { A(prog(t, t0 - .1, .35), () => S(x, y, pop(t, t0 - .1), () => pill(s, 0, 0, size, bg, fg))); }
+function textAt(s, x, y, t, t0, size = 32, col = C.ink, weight = 800, align = 'center') { A(prog(t, t0 - .1, .4), () => text(s, x, y, size, col, weight, align)); }
+function clipBox(x, y, w, h, fn) { ctx.save(); rr(x, y, w, h, 30); ctx.clip(); fn(); ctx.restore(); }
+
+/* geometry helpers: angles in degrees, counterclockwise from +x, screen y down */
+const BLUE = '#2f6fd6', ORANGE = '#e07a1f';
+const rad = d => d * Math.PI / 180;
+const P = (o, r, d) => [o[0] + r * Math.cos(rad(d)), o[1] - r * Math.sin(rad(d))];
+const dirOf = (a, b) => Math.atan2(a[1] - b[1], b[0] - a[0]) * 180 / Math.PI;
+const dist = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+const mid = (a, b, k = .5) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
+const add = (a, v) => [a[0] + v[0], a[1] + v[1]];
+function arcA(o, r, d0, d1, col = C.accent, k = 1, lw = 5, fillA = .2) {
+  if (k <= 0) return; const e = d0 + (d1 - d0) * easeOut(clamp(k)), ccw = d1 > d0;
+  ctx.beginPath(); ctx.moveTo(o[0], o[1]); ctx.arc(o[0], o[1], r, -rad(d0), -rad(e), ccw); ctx.closePath();
+  A(fillA, () => { ctx.fillStyle = col; ctx.fill(); });
+  ctx.beginPath(); ctx.arc(o[0], o[1], r, -rad(d0), -rad(e), ccw); ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.stroke();
+}
+/* angle arc from d0 to d1 with a label just outside it */
+function angL(o, r, d0, d1, s, col, k, size = 30, lr = 0) {
+  arcA(o, r, d0, d1, col, k);
+  if (s && k > .4) A(prog(k, .4, .6), () => { const p = P(o, lr || r + 36, (d0 + d1) / 2); text(s, p[0], p[1], size, col, 900); });
+}
+/* the interior angle at V between rays to P1 and P2, as [d0, d1] with d1 > d0 */
+function span(V, P1, P2) { const d1 = dirOf(V, P1), d2 = dirOf(V, P2), df = ((d2 - d1) % 360 + 360) % 360; return df <= 180 ? [d1, d1 + df] : [d2, d2 + 360 - df]; }
+function angAt(V, P1, P2, r, s, col, k, size = 30, lr = 0) { const [a, b] = span(V, P1, P2); angL(V, r, a, b, s, col, k, size, lr); }
+function lineD(o, d, l1, l2, w = 5, col = C.ink, k = 1) { seg(P(o, l1, d + 180), P(o, l2, d), k, w, col); }
+function arrowMark(p, d, col = C.ink, s = 18) { arrowHead(p[0], p[1], -rad(d), s, col); }
+function lab(s, p, col = C.ink, size = 34) { text(s, p[0], p[1], size, col, 900); }
+function ptN(name, p, d, r = 34, col = C.ink) { dot(p[0], p[1], 7, col); const q = P(p, r, d); text(name, q[0], q[1], 32, col, 900); }
+function rA(o, d0, s = 24, col = C.ink) { const a = P(o, s, d0), b = P(o, s, d0 + 90), c = P(a, s, d0 + 90); line([a, c, b], 3, col); }
+function triFrom(Ap, Bp, a, b) { const c = dist(Ap, Bp) * Math.sin(rad(b)) / Math.sin(rad(a + b)); return P(Ap, c, dirOf(Ap, Bp) + a); }
+/* label beside segment ab, off pixels to its left (seen walking from a to b) */
+function sideLab(s, a, b, off, col = C.accent, size = 32) { const q = P(mid(a, b), off, dirOf(a, b) + 90); text(s, q[0], q[1], size, col, 900); }
+function sidePill(s, a, b, off, k, bg = C.accent, fg = '#fff', size = 30) { if (k <= 0) return; const q = P(mid(a, b), off, dirOf(a, b) + 90); A(prog(k, 0, .3), () => S(q[0], q[1], backOut(k), () => pill(s, 0, 0, size, bg, fg))); }
+function wedge(o, r, d0, d1, fill, stroke) { ctx.beginPath(); ctx.moveTo(o[0], o[1]); ctx.arc(o[0], o[1], r, -rad(d0), -rad(d1), d1 > d0); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 3; ctx.stroke(); } }
+function tri(pts, k, fill, stroke = C.ink, lw = 5) { if (k <= 0) return; A(k, () => poly(pts, fill, stroke, lw)); }
+function edges(pts, k, w = 5, col = C.ink) { const n = pts.length; for (let i = 0; i < n; i++) seg(pts[i], pts[(i + 1) % n], clamp(k * n - i), w, col); }
+/* n by m grid of cells on a parallelogram with corner o and edge vectors u (n cells) and v (m cells) */
+function gridP(o, u, v, n, m, col, w = 2) {
+  for (let i = 0; i <= n; i++) line([add(o, [u[0] * i / n, u[1] * i / n]), add(add(o, [u[0] * i / n, u[1] * i / n]), v)], w, col);
+  for (let j = 0; j <= m; j++) line([add(o, [v[0] * j / m, v[1] * j / m]), add(add(o, [v[0] * j / m, v[1] * j / m]), u)], w, col);
+}
+function ladder(t, t0, foot, h, u, kq) {
+  const W = 760, G = 760, F = [W - foot * u, G], Tp = [W, G - h * u];
+  A(prog(t, t0, .5), () => { line([[200, G], [880, G]], 5, C.ink); ctx.fillStyle = '#d9d3e6'; ctx.fillRect(W, G - 520, 40, 520); line([[W, G - 520], [W, G]], 5, C.ink); });
+  A(prog(t, t0 + .3, .5), () => { line([F, Tp], 12, ORANGE); for (let i = 1; i < 9; i++) { const p = mid(F, Tp, i / 9), q = P(p, 16, dirOf(F, Tp) + 90), r = P(p, 16, dirOf(F, Tp) - 90); line([q, r], 4, ORANGE); } });
+  return [F, Tp, [W, G]];
+}
+function idea(t) {
+  const t1 = T('idea1');
+  A(1 - prog(t, t1 - .3, .4), () => { const [F, Tp, Wb] = ladder(t, T('hook'), 7, 8, 50); A(prog(t, wt('hook', /measure/i), .4), () => lab('?', [Wb[0] + 70, (Tp[1] + Wb[1]) / 2], C.bad, 48)); });
+  const R = [380, 640], Bp = [620, 640], Tp = [380, 460];
+  A(prog(t, t1 - .1, .4), () => {
+    tri([R, Bp, Tp], 1, 'rgba(242,183,5,.35)', C.ink, 5); rA(R, 0, 22);
+    const th = wt('idea1', /hypotenuse/i), t2 = wt('idea2', /equals/i);
+    const t3s = wt('idea3', /three/i);
+    A(win(t, wt('idea1', /legs/i), t2, .3, .3), () => { lab('leg', [R[0] - 50, 550], C.accent, 30); lab('leg', [500, 680], C.accent, 30); });
+    A(win(t, th - .2, t2, .3, .3), () => sideLab('hypotenuse', Tp, Bp, 78, BLUE, 28));
+    A(win(t, t2 - .2, t3s, .3, .3), () => { lab('a', [R[0] - 32, 550], C.accent, 36); lab('b', [500, 676], C.accent, 36); sideLab('c', Tp, Bp, 32, BLUE, 36); });
+  });
+  const t3 = wt('idea3', /three/i), t25 = wt('idea3', /twenty/i);
+  A(prog(t, t3 - .2, .5), () => { ctx.fillStyle = 'rgba(107,63,196,.16)'; ctx.fillRect(200, 460, 180, 180); gridP([200, 460], [180, 0], [0, 180], 3, 3, C.accent, 2); lab('9', [290, 550], C.accent, 44); });
+  A(prog(t, wt('idea3', /four/i) - .2, .5), () => { ctx.fillStyle = 'rgba(107,63,196,.16)'; ctx.fillRect(380, 640, 240, 240); gridP([380, 640], [240, 0], [0, 240], 4, 4, C.accent, 2); lab('16', [500, 760], C.accent, 44); });
+  A(prog(t, t25 - .3, .5), () => { const q = [[380, 460], [620, 640], [800, 400], [560, 220]]; poly(q, 'rgba(47,111,214,.16)', null); gridP([380, 460], [240, 180], [180, -240], 5, 5, BLUE, 2); lab('25', [590, 430], BLUE, 48); });
+  pillAt('9 + 16 = 25', 790, 760, t, t25, 36, C.good, '#fff');
+}
+function why(t) {
+  const u = 90, a = 3, b = 4, s = 7, x0 = 195, y0 = 195, Q = (x, y) => [x0 + x * u, y0 + y * u];
+  const T1 = [[0, 0], [a, 0], [0, b]], T2 = [[s, 0], [a, 0], [s, a]], T3 = [[s, s], [b, s], [s, a]], T4 = [[0, s], [b, s], [0, b]];
+  const M = [[0, a], [0, 0], [-b, 0], [a, -b]], k = easeInOut(prog(t, wt('why3', /slide/i), 1.8));
+  A(prog(t, T('why1'), .4), () => { ctx.fillStyle = 'rgba(107,63,196,.14)'; ctx.fillRect(x0, y0, s * u, s * u); line([Q(0, 0), Q(s, 0), Q(s, s), Q(0, s), Q(0, 0)], 6, C.ink); });
+  const t4 = wt('why1', /four/i);
+  [T1, T2, T3, T4].forEach((tr, i) => A(prog(t, t4 + i * .2, .3), () => poly(tr.map(([x, y]) => Q(x + M[i][0] * k, y + M[i][1] * k)), 'rgba(242,183,5,.9)', C.ink, 4)));
+  A(prog(t, wt('why2', /squared/i) - .2, .4) * (1 - prog(t, wt('why3', /slide/i), .3)), () => lab('c²', Q(3.5, 3.5), BLUE, 60));
+  A(prog(k, .9, .1), () => { lab('a²', Q(1.5, 1.5), C.accent, 60); lab('b²', Q(5, 5), C.accent, 64); });
+  pillAt('a² + b² = c²', 510, 885, t, wt('why4', /equals/i), 40, C.good, '#fff');
+}
+function rt(R, h, v, k, labs, col = 'rgba(242,183,5,.35)') {
+  const Bp = [R[0] + h, R[1]], Tp = [R[0], R[1] - v];
+  A(k, () => { poly([R, Bp, Tp], col, C.ink, 4); rA(R, 0, 16); text(labs[0], R[0] - 24, R[1] - v / 2, 30, C.accent, 900); text(labs[1], R[0] + h / 2, R[1] + 30, 30, C.accent, 900); sideLab(labs[2], Tp, Bp, 28, BLUE, 30); });
+}
+function ex1(t) {
+  rt([110, 470], 220, 165, prog(t, wt('a2', /Three/i) - .2, .4), ['3', '4', '5']);
+  rt([400, 470], 240, 100, prog(t, wt('a2', /twelve/i) - .2, .4), ['5', '12', '13']);
+  rt([680, 470], 240, 128, prog(t, wt('a2', /fifteen/i) - .2, .4), ['8', '15', '17']);
+  textAt('3, 4, 5  × 2  →  6, 8, 10', 510, 620, t, wt('a3', /Double/i), 40, C.good, 900);
+  textAt('3, 4, 5  × 3  →  9, 12, 15', 510, 720, t, wt('a3', /Triple/i), 40, C.good, 900);
+}
+function ex2(t) {
+  const R = [280, 660], Bp = [760, 660], Tp = [280, 460];
+  tri([R, Bp, Tp], prog(t, T('b1'), .6), 'rgba(242,183,5,.35)', C.ink, 5); A(prog(t, T('b1'), .6), () => rA(R, 0, 22));
+  A(prog(t, wt('b1', /thirteen/i) - .2, .4), () => sideLab('13', Tp, Bp, 34, BLUE, 36));
+  A(prog(t, wt('b1', /five/i) - .2, .4), () => lab('5', [R[0] - 34, 560], C.accent, 36));
+  const t12 = wt('b3', /twelve/i);
+  A(win(t, wt('b1', /other/i), t12, .3, .2), () => lab('?', [520, 702], C.bad, 40));
+  A(prog(t, t12 - .1, .4), () => S(520, 706, pop(t, t12 - .1), () => pill('12', 0, 0, 32, C.good, '#fff')));
+  textAt('13² − 5² = 169 − 25 = 144', 510, 820, t, wt('b2', /Subtract/i), 40, C.ink, 900);
+}
+function yourTurn(t) {
+  const [F, Tp, Wb] = ladder(t, T('try'), 10, 24, 20);
+  A(prog(t, wt('try', /twenty/i) - .2, .4), () => sidePill('26', F, Tp, 44, 1, ORANGE, '#fff', 30));
+  A(prog(t, wt('try', /ten/i) - .2, .4), () => S((F[0] + Wb[0]) / 2, Wb[1] + 40, 1, () => pill('10', 0, 0, 30, C.accent, '#fff')));
+  const t24 = wt('ans2', /twenty/i);
+  A(win(t, wt('try2', /high/i), t24, .3, .2), () => lab('?', [Wb[0] + 80, (Tp[1] + Wb[1]) / 2], C.bad, 48));
+  A(prog(t, t24 - .1, .4), () => S(Wb[0] + 80, (Tp[1] + Wb[1]) / 2, pop(t, t24 - .1), () => pill('24', 0, 0, 34, C.good, '#fff')));
+  textAt('10, ?, 26  =  2 × (5, 12, 13)', 420, 860, t, wt('ans1', /double/i), 36, C.ink, 900);
+}
+const DRAW = { hook: idea, why1: why, a1: ex1, b1: ex2, try: yourTurn };
+
+window.renderAt = t => {
+  base(t);
+  SC.forEach((s, i) => { const f = DRAW[s.from]; if (!f) return; const a = alphaOf(i, t); if (a > 0) A(a, () => f(i === 0 && t < .3 ? E(s.from) - .05 : t)); });
+};
+const extra = [[wt('why3', /slide/i), 'whoosh'], [wt('why4', /equals/i), 'chime']];
+window.SFX = window.SFX.concat(extra.filter(([x]) => x > 0 && x < TL.duration).map(([x, kind]) => ({ t: +x.toFixed(3), kind }))).sort((a, b) => a.t - b.t);
+if (!new URLSearchParams(location.search).has('render')) window.renderAt(new URLSearchParams(location.search).has('t') ? +new URLSearchParams(location.search).get('t') : 8);
+})();
+</script>
+</body>
+</html>

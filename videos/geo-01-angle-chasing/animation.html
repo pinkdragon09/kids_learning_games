@@ -1,0 +1,215 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Angle Chasing: Find Every Angle from One · Geometry</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #15131c; }
+  body { display: grid; place-items: center; font-family: system-ui, sans-serif; }
+  canvas { width: 100vw; max-height: 100vh; aspect-ratio: 16 / 9; display: block; object-fit: contain; }
+  #play { position: fixed; inset: 0; margin: auto; width: 200px; height: 200px; border-radius: 50%; border: 0; background: #6b3fc4; color: #fff; font-size: 32px; font-weight: 800; cursor: pointer; box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+  body.render #play, body.playing #play { display: none; }
+  body.render { display: block; background: #fff; }
+  body.render canvas { width: 1920px; max-height: none; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<button id="play" type="button">▶ Play</button>
+<audio id="voice" src="audio/narration.wav" preload="auto"></audio>
+<script src="timeline.js"></script>
+<script src="lesson.js"></script>
+<script src="../tools/lesson-kit.js"></script>
+<script>
+/* Custom drawings for this video, layered over lesson-kit's cards. Cues come from Whisper word times. */
+(function () {
+const TL = window.TIMELINE, LS = window.LESSON, base = window.renderAt;
+const ctx = document.getElementById('c').getContext('2d');
+const C = { ink: '#1d1a2b', muted: '#5f5a70', accent: '#6b3fc4', soft: '#ece4fb', gold: '#f2b705', good: '#1a7f4b', bad: '#b3402e',
+  tape: '#f3c06b', tapeLine: '#d0922f', tapeEdge: '#a86f1c', core: '#c9c4d6', coreEdge: '#8a8598', paper: '#fbfaf4', paperLine: '#cfc9da', tube: '#c89b62' };
+const FONT = 'ui-rounded, "SF Pro Rounded", "Avenir Next", system-ui, sans-serif';
+const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+const T = id => L[id].start, E = id => L[id].end;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const prog = (t, t0, d) => d <= 0 ? (t >= t0 ? 1 : 0) : clamp((t - t0) / d);
+const lerp = (a, b, k) => a + (b - a) * k;
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const easeInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const backOut = x => { const c1 = 1.9, c3 = c1 + 1; return x <= 0 ? 0 : 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const pop = (t, t0, d = .45) => backOut(prog(t, t0, d));
+const win = (t, a, b, fi = .35, fo = .35) => Math.min(prog(t, a, fi), 1 - prog(t, b - fo, fo));
+function wt(id, re, n = 0, frac = 0) {
+  const ws = L[id].words, hits = re ? ws.filter(w => re.test(w.w.replace(/[^\w.%-]/g, ''))) : [];
+  return hits.length ? hits[Math.min(n, hits.length - 1)].t : L[id].start + frac * (L[id].end - L[id].start);
+}
+const PI2 = Math.PI * 2;
+function A(a, fn) { if (a <= .001) return; ctx.save(); ctx.globalAlpha *= clamp(a); fn(); ctx.restore(); }
+function S(x, y, s, fn) { if (s <= .001) return; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); fn(); ctx.restore(); }
+function text(s, x, y, size, color = C.ink, weight = 800, align = 'center') { ctx.font = `${weight} ${size}px ${FONT}`; ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y); }
+function tw(s, size, weight = 800) { ctx.font = `${weight} ${size}px ${FONT}`; return ctx.measureText(s).width; }
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+function pill(s, x, y, size, bg, fg) { const w = tw(s, size, 900) + size * 1.3, h = size * 1.75; rr(x - w / 2, y - h / 2, w, h, h / 2); ctx.fillStyle = bg; ctx.fill(); text(s, x, y + size * .04, size, fg, 900); }
+function line(pts, w, col, dash) { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.setLineDash(dash || []); ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); ctx.setLineDash([]); }
+function circle(x, y, r, fill, stroke, lw = 3) { ctx.beginPath(); ctx.arc(x, y, r, 0, PI2); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); } }
+function ring(x, y, R, r, fill) { ctx.beginPath(); ctx.arc(x, y, R, 0, PI2); ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, PI2, true); ctx.fillStyle = fill; ctx.fill(); }
+function arrowHead(x, y, ang, s, col) { ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-s, -s * .55); ctx.lineTo(-s, s * .55); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.restore(); }
+/* dimension line from x1 to x2 at height y, growing out from the middle */
+function dim(x1, x2, y, label, k, col = C.accent, labelDy = -34) {
+  if (k <= 0) return; const m = (x1 + x2) / 2, h = (x2 - x1) / 2 * easeOut(k);
+  line([[m - h, y], [m + h, y]], 4, col); arrowHead(m + h, y, 0, 18, col); arrowHead(m - h, y, Math.PI, 18, col);
+  A(prog(k, .5, .5), () => S(m, y + labelDy, pop(k, .4, .6), () => pill(label, 0, 0, 30, col, '#fff')));
+}
+/* a tape roll seen from the side: tape from radius r to R in layers, on a grey ring (or cardboard tube) */
+function roll(x, y, R, r, o = {}) {
+  const tape = o.paper ? C.paper : C.tape, ln = o.paper ? C.paperLine : C.tapeLine, edge = o.paper ? C.coreEdge : C.tapeEdge;
+  if (R > r + .5) { ring(x, y, R, r, tape); const n = o.layers || 12;
+    for (let i = 1; i < n; i++) { const p = r + (R - r) * i / n; if (p < R - 1) circle(x, y, p, null, ln, 1.6); }
+    circle(x, y, R, null, edge, 3); }
+  ring(x, y, r, r * .82, o.paper ? C.tube : C.core); circle(x, y, r, null, o.paper ? '#9c7442' : C.coreEdge, 3); circle(x, y, r * .82, null, o.paper ? '#9c7442' : C.coreEdge, 3);
+}
+function leader(x1, y1, x2, y2, label, k, bg = C.gold, fg = C.ink) {
+  if (k <= 0) return; line([[x1, y1], [lerp(x1, x2, easeOut(k)), lerp(y1, y2, easeOut(k))]], 3, C.ink); circle(x1, y1, 6, C.ink);
+  S(x2, y2, pop(k, .3, .5), () => pill(label, 0, 0, 28, bg, fg));
+}
+
+/* scene timing mirrors lesson-kit: each scene fades in at its first line and out at the next scene */
+const SC = LS.scenes.map(s => ({ from: s.from, t0: T(s.from) }));
+SC.forEach((s, i) => { s.t1 = i + 1 < SC.length ? SC[i + 1].t0 : TL.duration + 1; });
+const alphaOf = (i, t) => (LS.cover && i === 0 && t < SC[0].t0) ? 1 : win(t, SC[i].t0 - .2, SC[i].t1 + .05, .35, .3);
+const idx = id => SC.findIndex(s => s.from === id);
+
+/* shared extras for the AMC series */
+function poly(pts, fill, stroke, lw = 3) { ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.lineJoin = 'round'; ctx.stroke(); } }
+function dot(x, y, r = 8, col = C.ink) { circle(x, y, r, col); }
+function rightMark(x, y, ux, uy, vx, vy, s = 22, col = C.ink) { line([[x + ux * s, y + uy * s], [x + (ux + vx) * s, y + (uy + vy) * s], [x + vx * s, y + vy * s]], 3, col); }
+function cross(x, y, s, col = C.bad, w = 6) { line([[x - s, y - s], [x + s, y + s]], w, col); line([[x - s, y + s], [x + s, y - s]], w, col); }
+function tick(x, y, s, col = C.good, w = 7) { line([[x - s, y], [x - s * .3, y + s * .7], [x + s, y - s * .7]], w, col); }
+function grow(a, b, k) { return [lerp(a[0], b[0], easeOut(k)), lerp(a[1], b[1], easeOut(k))]; }
+function seg(a, b, k, w, col, dash) { if (k <= 0) return; line([a, grow(a, b, k)], w, col, dash); }
+function pillAt(s, x, y, t, t0, size = 32, bg = C.gold, fg = C.ink) { A(prog(t, t0 - .1, .35), () => S(x, y, pop(t, t0 - .1), () => pill(s, 0, 0, size, bg, fg))); }
+function textAt(s, x, y, t, t0, size = 32, col = C.ink, weight = 800, align = 'center') { A(prog(t, t0 - .1, .4), () => text(s, x, y, size, col, weight, align)); }
+function clipBox(x, y, w, h, fn) { ctx.save(); rr(x, y, w, h, 30); ctx.clip(); fn(); ctx.restore(); }
+
+/* geometry helpers: angles in degrees, counterclockwise from +x, screen y down */
+const BLUE = '#2f6fd6', ORANGE = '#e07a1f';
+const rad = d => d * Math.PI / 180;
+const P = (o, r, d) => [o[0] + r * Math.cos(rad(d)), o[1] - r * Math.sin(rad(d))];
+const dirOf = (a, b) => Math.atan2(a[1] - b[1], b[0] - a[0]) * 180 / Math.PI;
+const dist = (a, b) => Math.hypot(b[0] - a[0], b[1] - a[1]);
+const mid = (a, b, k = .5) => [lerp(a[0], b[0], k), lerp(a[1], b[1], k)];
+const add = (a, v) => [a[0] + v[0], a[1] + v[1]];
+function arcA(o, r, d0, d1, col = C.accent, k = 1, lw = 5, fillA = .2) {
+  if (k <= 0) return; const e = d0 + (d1 - d0) * easeOut(clamp(k)), ccw = d1 > d0;
+  ctx.beginPath(); ctx.moveTo(o[0], o[1]); ctx.arc(o[0], o[1], r, -rad(d0), -rad(e), ccw); ctx.closePath();
+  A(fillA, () => { ctx.fillStyle = col; ctx.fill(); });
+  ctx.beginPath(); ctx.arc(o[0], o[1], r, -rad(d0), -rad(e), ccw); ctx.strokeStyle = col; ctx.lineWidth = lw; ctx.stroke();
+}
+/* angle arc from d0 to d1 with a label just outside it */
+function angL(o, r, d0, d1, s, col, k, size = 30, lr = 0) {
+  arcA(o, r, d0, d1, col, k);
+  if (s && k > .4) A(prog(k, .4, .6), () => { const p = P(o, lr || r + 36, (d0 + d1) / 2); text(s, p[0], p[1], size, col, 900); });
+}
+/* the interior angle at V between rays to P1 and P2, as [d0, d1] with d1 > d0 */
+function span(V, P1, P2) { const d1 = dirOf(V, P1), d2 = dirOf(V, P2), df = ((d2 - d1) % 360 + 360) % 360; return df <= 180 ? [d1, d1 + df] : [d2, d2 + 360 - df]; }
+function angAt(V, P1, P2, r, s, col, k, size = 30, lr = 0) { const [a, b] = span(V, P1, P2); angL(V, r, a, b, s, col, k, size, lr); }
+function lineD(o, d, l1, l2, w = 5, col = C.ink, k = 1) { seg(P(o, l1, d + 180), P(o, l2, d), k, w, col); }
+function arrowMark(p, d, col = C.ink, s = 18) { arrowHead(p[0], p[1], -rad(d), s, col); }
+function lab(s, p, col = C.ink, size = 34) { text(s, p[0], p[1], size, col, 900); }
+function ptN(name, p, d, r = 34, col = C.ink) { dot(p[0], p[1], 7, col); const q = P(p, r, d); text(name, q[0], q[1], 32, col, 900); }
+function rA(o, d0, s = 24, col = C.ink) { const a = P(o, s, d0), b = P(o, s, d0 + 90), c = P(a, s, d0 + 90); line([a, c, b], 3, col); }
+function triFrom(Ap, Bp, a, b) { const c = dist(Ap, Bp) * Math.sin(rad(b)) / Math.sin(rad(a + b)); return P(Ap, c, dirOf(Ap, Bp) + a); }
+/* label beside segment ab, off pixels to its left (seen walking from a to b) */
+function sideLab(s, a, b, off, col = C.accent, size = 32) { const q = P(mid(a, b), off, dirOf(a, b) + 90); text(s, q[0], q[1], size, col, 900); }
+function sidePill(s, a, b, off, k, bg = C.accent, fg = '#fff', size = 30) { if (k <= 0) return; const q = P(mid(a, b), off, dirOf(a, b) + 90); A(prog(k, 0, .3), () => S(q[0], q[1], backOut(k), () => pill(s, 0, 0, size, bg, fg))); }
+function wedge(o, r, d0, d1, fill, stroke) { ctx.beginPath(); ctx.moveTo(o[0], o[1]); ctx.arc(o[0], o[1], r, -rad(d0), -rad(d1), d1 > d0); ctx.closePath(); ctx.fillStyle = fill; ctx.fill(); if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = 3; ctx.stroke(); } }
+function tri(pts, k, fill, stroke = C.ink, lw = 5) { if (k <= 0) return; A(k, () => poly(pts, fill, stroke, lw)); }
+function edges(pts, k, w = 5, col = C.ink) { const n = pts.length; for (let i = 0; i < n; i++) seg(pts[i], pts[(i + 1) % n], clamp(k * n - i), w, col); }
+/* n by m grid of cells on a parallelogram with corner o and edge vectors u (n cells) and v (m cells) */
+function gridP(o, u, v, n, m, col, w = 2) {
+  for (let i = 0; i <= n; i++) line([add(o, [u[0] * i / n, u[1] * i / n]), add(add(o, [u[0] * i / n, u[1] * i / n]), v)], w, col);
+  for (let j = 0; j <= m; j++) line([add(o, [v[0] * j / m, v[1] * j / m]), add(add(o, [v[0] * j / m, v[1] * j / m]), u)], w, col);
+}
+const Y1 = 330, Y2 = 630;
+/* two parallel streets and a road at angle td; returns the two crossings */
+function streets(t, t0, td, x1 = 500) {
+  const X1 = [x1, Y1], L = (Y2 - Y1) / Math.sin(rad(td)), X2 = P(X1, L, td + 180), k = prog(t, t0, .8);
+  seg([110, Y1], [910, Y1], k, 5, C.ink); seg([110, Y2], [910, Y2], k, 5, C.ink);
+  A(k, () => { [Y1, Y2].forEach(y => { arrowMark([820, y], 0, C.ink, 20); arrowMark([850, y], 0, C.ink, 20); }); });
+  seg(P(X1, L + 170, td + 180), P(X1, 170, td), prog(t, t0 + .4, .8), 6, BLUE);
+  return [X1, X2];
+}
+const Q4 = td => [[0, td], [td, 180], [180, 180 + td], [180 + td, 360]];
+function idea(t) {
+  const [X1, X2] = streets(t, T('hook'), 70), ta = wt('hook', /angle/i), te = wt('hook', /eight/i);
+  angL(X1, 62, 0, 70, '70°', C.gold, prog(t, ta - .2, .6), 30, 104);
+  A(win(t, te, T('idea2'), .3, .3), () => {
+    Q4(70).forEach(([a, b], i) => { if (i) { const p = P(X1, 70, (a + b) / 2); text('?', p[0], p[1], 34, C.bad, 900); } });
+    Q4(70).forEach(([a, b]) => { const p = P(X2, 70, (a + b) / 2); text('?', p[0], p[1], 34, C.bad, 900); }); });
+  const t2 = wt('idea2', /straight/i), t3 = wt('idea3', /opposite/i), t4 = wt('idea3', /Parallel/i);
+  A(win(t, t2 - .2, t3, .3, .3), () => { angL(X1, 50, 70, 180, '110°', C.accent, prog(t, t2 - .2, .6), 30, 90);
+    S(500, 860, pop(t, wt('idea2', /eighty/i)), () => pill('70° + 110° = 180°', 0, 0, 38, C.accent, '#fff')); });
+  A(win(t, t3 - .2, t4, .3, .3), () => { angL(X1, 62, 180, 250, '70°', C.gold, prog(t, t3 - .2, .6), 30, 104);
+    S(500, 860, pop(t, t3), () => pill('opposite angles are equal', 0, 0, 36, C.gold, C.ink)); });
+  A(prog(t, t4 - .2, .4), () => { angL(X2, 62, 0, 70, '70°', C.gold, prog(t, t4 - .2, .6), 30, 104);
+    S(500, 860, pop(t, t4), () => pill('parallel lines copy angles', 0, 0, 36, C.good, '#fff')); });
+}
+function why(t) {
+  const O = [500, 430], t4 = wt('why4', /Slide/i);
+  A(1 - prog(t, t4 - .4, .4), () => {
+    lineD(O, 30, 330, 330, 6, C.ink); lineD(O, 150, 330, 330, 6, C.ink); dot(...O, 8);
+    const tt = wt('why1', /top/i), tl = wt('why1', /left/i), tb = wt('why2', /bottom/i);
+    angL(O, 80, 30, 150, 'top', C.gold, prog(t, tt - .2, .6), 30, 122);
+    angL(O, 60, 150, 210, 'left', C.accent, prog(t, tl - .2, .6), 30, 112);
+    angL(O, 80, 210, 330, 'bottom', C.gold, prog(t, tb - .2, .6), 30, 122);
+    pillAt('top + left = 180°', 500, 720, t, wt('why1', /straight/i), 34, C.accent, '#fff');
+    pillAt('bottom + left = 180°', 500, 800, t, wt('why2', /straight/i), 34, C.accent, '#fff');
+    pillAt('top = bottom', 500, 880, t, wt('why3', /equal/i), 36, C.good, '#fff');
+  });
+  A(prog(t, t4 - .2, .4), () => {
+    const [X1, X2] = streets(t, t4 - .3, 60, 560), k = easeInOut(prog(t, t4 + .4, 2.2)), M = mid(X1, X2, k);
+    angL(X1, 62, 0, 60, '60°', C.gold, 1, 30, 104);
+    A(.9, () => { line([[M[0] - 150, M[1]], [M[0] + 150, M[1]]], 4, C.gold, [10, 8]); });
+    angL(M, 62, 0, 60, '', C.gold, 1);
+    A(prog(k, .98, .02), () => { angL(X2, 62, 0, 60, '60°', C.gold, 1, 30, 104); S(500, 860, pop(t, t4 + 2.6), () => pill('the angle is copied', 0, 0, 36, C.good, '#fff')); });
+  });
+}
+function ex1(t) {
+  const O = [500, 470];
+  lineD(O, 0, 360, 360, 6, C.ink, prog(t, T('a1'), .6)); lineD(O, 40, 330, 330, 6, BLUE, prog(t, T('a1') + .3, .6));
+  angL(O, 80, 0, 40, '40°', C.gold, prog(t, wt('a1', /forty/i) - .2, .6), 30, 128);
+  angL(O, 60, 40, 180, '140°', C.accent, prog(t, wt('a2', /hundred/i, 1) - .2, .6), 30, 104);
+  const t3 = wt('a3', /match/i);
+  angL(O, 80, 180, 220, '40°', C.gold, prog(t, t3 - .2, .6), 30, 128);
+  angL(O, 60, 220, 360, '140°', C.accent, prog(t, t3 + .3, .6), 30, 104);
+}
+function ex2(t) {
+  const [X1, X2] = streets(t, T('b1'), 70);
+  angL(X1, 62, 0, 70, '70°', C.gold, prog(t, wt('b1', /seventy/i) - .2, .6), 30, 104);
+  angL(X2, 62, 0, 70, '70°', C.gold, prog(t, wt('b2', /seventy/i) - .2, .6), 30, 104);
+  angL(X2, 50, 70, 180, '110°', C.accent, prog(t, wt('b3', /hundred/i) - .2, .6), 30, 92);
+  const t8 = wt('b3', /eight/i);
+  [[X1, 70, 180, 1], [X1, 180, 250, 0], [X1, 250, 360, 1], [X2, 180, 250, 0], [X2, 250, 360, 1]].forEach(([X, a, b, big], i) =>
+    angL(X, big ? 50 : 62, a, b, big ? '110°' : '70°', big ? C.accent : C.gold, prog(t, t8 - .3 + i * .15, .5), 30, big ? 92 : 104));
+}
+function yourTurn(t) {
+  const [X1, X2] = streets(t, T('try'), 115);
+  angL(X1, 50, 0, 115, '115°', C.gold, prog(t, wt('try', /fifteen/i) - .2, .6), 30, 92);
+  const tq = wt('try2', /bottom/i), t1 = wt('ans1', /fifteen/i);
+  A(win(t, tq, t1, .3, .3), () => Q4(115).forEach(([a, b]) => { const p = P(X2, 66, (a + b) / 2); text('?', p[0], p[1], 34, C.bad, 900); }));
+  angL(X2, 50, 0, 115, '115°', C.gold, prog(t, t1 - .2, .6), 30, 92);
+  angL(X2, 62, 115, 180, '65°', C.good, prog(t, wt('ans2', /sixty/i) - .2, .6), 30, 104);
+}
+const DRAW = { hook: idea, why1: why, a1: ex1, b1: ex2, try: yourTurn };
+
+window.renderAt = t => {
+  base(t);
+  SC.forEach((s, i) => { const f = DRAW[s.from]; if (!f) return; const a = alphaOf(i, t); if (a > 0) A(a, () => f(i === 0 && t < .3 ? E(s.from) - .05 : t)); });
+};
+const extra = [[wt('why4', /Slide/i), 'whoosh'], [wt('b3', /eight/i), 'sparkle']];
+window.SFX = window.SFX.concat(extra.filter(([x]) => x > 0 && x < TL.duration).map(([x, kind]) => ({ t: +x.toFixed(3), kind }))).sort((a, b) => a.t - b.t);
+if (!new URLSearchParams(location.search).has('render')) window.renderAt(new URLSearchParams(location.search).has('t') ? +new URLSearchParams(location.search).get('t') : 8);
+})();
+</script>
+</body>
+</html>

@@ -1,0 +1,117 @@
+{
+ "title": "How Many Digits in 4⁵ × 5¹⁰?",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "How many digits are in four to the fifth, times five to the tenth? You don't need to multiply it out."
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty eleven A M C eight. We multiply four to the fifth by five to the tenth."
+  },
+  {
+   "id": "q2",
+   "text": "That's five fours multiplied together, times ten fives multiplied together."
+  },
+  {
+   "id": "q3",
+   "text": "How many digits does the product have? The choices are eight, nine, ten, eleven, or twelve."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "Multiplying it out by hand would take a long time, and it's easy to slip. The numbers get huge fast."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. Every two times a five makes a ten. And tens are easy to count."
+  },
+  {
+   "id": "strat4",
+   "text": "Write everything with twos and fives. Four is two times two."
+  },
+  {
+   "id": "strat5",
+   "text": "Then pair each two with a five. Each pair adds one zero to the end. Zeros are easy to count."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Four to the fifth is two to the tenth, because each four is two twos. Five fours give ten twos."
+  },
+  {
+   "id": "s2",
+   "text": "Next, step two. Now we have ten twos and ten fives. That's ten pairs. Every two has a partner."
+  },
+  {
+   "id": "s3",
+   "text": "Each pair makes ten, so the product is ten to the tenth."
+  },
+  {
+   "id": "s4",
+   "text": "Then, step three. Ten to the tenth is a one followed by ten zeros. That's eleven digits. Answer D."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check with real numbers. Four to the fifth is one thousand twenty four. That's also two to the tenth."
+  },
+  {
+   "id": "chk2",
+   "text": "Five to the tenth is nine million, seven hundred sixty five thousand, six hundred twenty five."
+  },
+  {
+   "id": "chk3",
+   "text": "Multiply them, and you get exactly ten billion, a one with ten zeros. That's eleven digits. It checks out!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: counting ten digits for ten to the tenth. Don't forget the leading one."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: adding the exponents, five plus ten, and guessing fifteen digits. Pair the twos and fives instead."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. How many digits are in eight cubed, times five to the tenth?"
+  },
+  {
+   "id": "try2",
+   "text": "Now, try pairing the twos and fives again. Watch out for a leftover."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, eight cubed is two to the ninth. Nine twos pair with nine fives, leaving one five."
+  },
+  {
+   "id": "ans2",
+   "text": "So, the product is five times ten to the ninth. That's a five followed by nine zeros, ten digits."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. To count the digits of a product, pair twos with fives. Each pair makes a ten."
+  },
+  {
+   "id": "recap2",
+   "text": "Now, any leftover factors sit in front of the zeros. Count those digits too, like the five in your turn."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

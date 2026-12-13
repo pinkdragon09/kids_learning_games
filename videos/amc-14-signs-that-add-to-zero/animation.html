@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>a + b + c = 0: What Can This Sign Sum Be? · AMC 8 tutorial</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #15131c; }
+  body { display: grid; place-items: center; font-family: system-ui, sans-serif; }
+  canvas { width: 100vw; max-height: 100vh; aspect-ratio: 16 / 9; display: block; object-fit: contain; }
+  #play { position: fixed; inset: 0; margin: auto; width: 200px; height: 200px; border-radius: 50%; border: 0; background: #6b3fc4; color: #fff; font-size: 32px; font-weight: 800; cursor: pointer; box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+  body.render #play, body.playing #play { display: none; }
+  body.render { display: block; background: #fff; }
+  body.render canvas { width: 1920px; max-height: none; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<button id="play" type="button">▶ Play</button>
+<audio id="voice" src="audio/narration.wav" preload="auto"></audio>
+<script src="timeline.js"></script>
+<script src="lesson.js"></script>
+<script src="../tools/lesson-kit.js"></script>
+<script>
+/* Custom drawings for this video, layered over lesson-kit's cards. Cues come from Whisper word times. */
+(function () {
+const TL = window.TIMELINE, LS = window.LESSON, base = window.renderAt;
+const ctx = document.getElementById('c').getContext('2d');
+const C = { ink: '#1d1a2b', muted: '#5f5a70', accent: '#6b3fc4', soft: '#ece4fb', gold: '#f2b705', good: '#1a7f4b', bad: '#b3402e',
+  tape: '#f3c06b', tapeLine: '#d0922f', tapeEdge: '#a86f1c', core: '#c9c4d6', coreEdge: '#8a8598', paper: '#fbfaf4', paperLine: '#cfc9da', tube: '#c89b62' };
+const FONT = 'ui-rounded, "SF Pro Rounded", "Avenir Next", system-ui, sans-serif';
+const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+const T = id => L[id].start, E = id => L[id].end;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const prog = (t, t0, d) => d <= 0 ? (t >= t0 ? 1 : 0) : clamp((t - t0) / d);
+const lerp = (a, b, k) => a + (b - a) * k;
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const easeInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const backOut = x => { const c1 = 1.9, c3 = c1 + 1; return x <= 0 ? 0 : 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const pop = (t, t0, d = .45) => backOut(prog(t, t0, d));
+const win = (t, a, b, fi = .35, fo = .35) => Math.min(prog(t, a, fi), 1 - prog(t, b - fo, fo));
+function wt(id, re, n = 0, frac = 0) {
+  const ws = L[id].words, hits = re ? ws.filter(w => re.test(w.w.replace(/[^\w.%-]/g, ''))) : [];
+  return hits.length ? hits[Math.min(n, hits.length - 1)].t : L[id].start + frac * (L[id].end - L[id].start);
+}
+const PI2 = Math.PI * 2;
+function A(a, fn) { if (a <= .001) return; ctx.save(); ctx.globalAlpha *= clamp(a); fn(); ctx.restore(); }
+function S(x, y, s, fn) { if (s <= .001) return; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); fn(); ctx.restore(); }
+function text(s, x, y, size, color = C.ink, weight = 800, align = 'center') { ctx.font = `${weight} ${size}px ${FONT}`; ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y); }
+function tw(s, size, weight = 800) { ctx.font = `${weight} ${size}px ${FONT}`; return ctx.measureText(s).width; }
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+function pill(s, x, y, size, bg, fg) { const w = tw(s, size, 900) + size * 1.3, h = size * 1.75; rr(x - w / 2, y - h / 2, w, h, h / 2); ctx.fillStyle = bg; ctx.fill(); text(s, x, y + size * .04, size, fg, 900); }
+function line(pts, w, col, dash) { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.setLineDash(dash || []); ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); ctx.setLineDash([]); }
+function circle(x, y, r, fill, stroke, lw = 3) { ctx.beginPath(); ctx.arc(x, y, r, 0, PI2); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); } }
+function ring(x, y, R, r, fill) { ctx.beginPath(); ctx.arc(x, y, R, 0, PI2); ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, PI2, true); ctx.fillStyle = fill; ctx.fill(); }
+function arrowHead(x, y, ang, s, col) { ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-s, -s * .55); ctx.lineTo(-s, s * .55); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.restore(); }
+/* dimension line from x1 to x2 at height y, growing out from the middle */
+function dim(x1, x2, y, label, k, col = C.accent, labelDy = -34) {
+  if (k <= 0) return; const m = (x1 + x2) / 2, h = (x2 - x1) / 2 * easeOut(k);
+  line([[m - h, y], [m + h, y]], 4, col); arrowHead(m + h, y, 0, 18, col); arrowHead(m - h, y, Math.PI, 18, col);
+  A(prog(k, .5, .5), () => S(m, y + labelDy, pop(k, .4, .6), () => pill(label, 0, 0, 30, col, '#fff')));
+}
+/* a tape roll seen from the side: tape from radius r to R in layers, on a grey ring (or cardboard tube) */
+function roll(x, y, R, r, o = {}) {
+  const tape = o.paper ? C.paper : C.tape, ln = o.paper ? C.paperLine : C.tapeLine, edge = o.paper ? C.coreEdge : C.tapeEdge;
+  if (R > r + .5) { ring(x, y, R, r, tape); const n = o.layers || 12;
+    for (let i = 1; i < n; i++) { const p = r + (R - r) * i / n; if (p < R - 1) circle(x, y, p, null, ln, 1.6); }
+    circle(x, y, R, null, edge, 3); }
+  ring(x, y, r, r * .82, o.paper ? C.tube : C.core); circle(x, y, r, null, o.paper ? '#9c7442' : C.coreEdge, 3); circle(x, y, r * .82, null, o.paper ? '#9c7442' : C.coreEdge, 3);
+}
+function leader(x1, y1, x2, y2, label, k, bg = C.gold, fg = C.ink) {
+  if (k <= 0) return; line([[x1, y1], [lerp(x1, x2, easeOut(k)), lerp(y1, y2, easeOut(k))]], 3, C.ink); circle(x1, y1, 6, C.ink);
+  S(x2, y2, pop(k, .3, .5), () => pill(label, 0, 0, 28, bg, fg));
+}
+
+/* scene timing mirrors lesson-kit: each scene fades in at its first line and out at the next scene */
+const SC = LS.scenes.map(s => ({ from: s.from, t0: T(s.from) }));
+SC.forEach((s, i) => { s.t1 = i + 1 < SC.length ? SC[i + 1].t0 : TL.duration + 1; });
+const alphaOf = (i, t) => (LS.cover && i === 0 && t < SC[0].t0) ? 1 : win(t, SC[i].t0 - .2, SC[i].t1 + .05, .35, .3);
+const idx = id => SC.findIndex(s => s.from === id);
+
+/* shared extras for the AMC series */
+function poly(pts, fill, stroke, lw = 3) { ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.lineJoin = 'round'; ctx.stroke(); } }
+function dot(x, y, r = 8, col = C.ink) { circle(x, y, r, col); }
+function rightMark(x, y, ux, uy, vx, vy, s = 22, col = C.ink) { line([[x + ux * s, y + uy * s], [x + (ux + vx) * s, y + (uy + vy) * s], [x + vx * s, y + vy * s]], 3, col); }
+function cross(x, y, s, col = C.bad, w = 6) { line([[x - s, y - s], [x + s, y + s]], w, col); line([[x - s, y + s], [x + s, y - s]], w, col); }
+function tick(x, y, s, col = C.good, w = 7) { line([[x - s, y], [x - s * .3, y + s * .7], [x + s, y - s * .7]], w, col); }
+function grow(a, b, k) { return [lerp(a[0], b[0], easeOut(k)), lerp(a[1], b[1], easeOut(k))]; }
+function seg(a, b, k, w, col, dash) { if (k <= 0) return; line([a, grow(a, b, k)], w, col, dash); }
+function pillAt(s, x, y, t, t0, size = 32, bg = C.gold, fg = C.ink) { A(prog(t, t0 - .1, .35), () => S(x, y, pop(t, t0 - .1), () => pill(s, 0, 0, size, bg, fg))); }
+function textAt(s, x, y, t, t0, size = 32, col = C.ink, weight = 800, align = 'center') { A(prog(t, t0 - .1, .4), () => text(s, x, y, size, col, weight, align)); }
+function clipBox(x, y, w, h, fn) { ctx.save(); rr(x, y, w, h, 30); ctx.clip(); fn(); ctx.restore(); }
+
+function frac(n, d, x, y, s, col = C.ink) { const w = Math.max(tw(n, s, 900), tw(d, s, 900)) + 14; text(n, x, y - s * .58, s, col, 900); line([[x - w / 2, y], [x + w / 2, y]], 4, col); text(d, x, y + s * .62, s, col, 900); }
+function sumExpr(cx, y, s, vs, col = C.ink) { const ws = vs.map(v => tw(`|${v}|`, s, 900) + 14), pw = s * 1.2; let x = cx - (ws.reduce((a, b) => a + b, 0) + pw * (vs.length - 1)) / 2;
+  vs.forEach((v, i) => { frac(v, `|${v}|`, x + ws[i] / 2, y, s, col); x += ws[i]; if (i < vs.length - 1) { text('+', x + pw / 2, y, s, col, 900); x += pw; } }); }
+function challenge(t) {
+  textAt('a + b + c = 0', 510, 260, t, wt('hook', /zero/i), 64, C.ink, 900);
+  A(prog(t, wt('q2', /Add/i) - .2, .5), () => sumExpr(510, 440, 58, ['a', 'b', 'c', 'abc']));
+  textAt('= ?', 510, 590, t, wt('q3', /values/i), 64, C.bad, 900);
+}
+function strategy(t) {
+  A(win(t, T('strat2'), T('strat3') + .3, .3, .4), () => { ['1, 2, −3', '5, −1, −4', '−7, 2, 5', '0.5, 3, −3.5', '−10, 4, 6', '…'].forEach((s, i) => text(s, 450 + (i % 3) * 500, 290 + Math.floor(i / 3) * 90, 44, i === 5 ? C.bad : C.muted, 900)); });
+  A(win(t, wt('strat3', /actually/i) - .3, T('strat4') + .2, .3, .3), () => S(960, 330, pop(t, wt('strat3', /actually/i) - .3), () => pill('What does a/|a| tell us?', 0, 0, 52, C.gold, C.ink)));
+  A(prog(t, T('strat4'), .4), () => { line([[250, 400], [1150, 400]], 4, C.ink); line([[700, 385], [700, 415]], 4, C.ink); text('0', 700, 445, 30, C.ink, 900);
+    A(prog(t, wt('strat4', /positive/i) - .2, .4), () => { circle(950, 400, 14, C.good); S(950, 300, 1, () => pill('a/|a| = 1', 0, 0, 36, C.good, '#fff')); });
+    A(prog(t, wt('strat4', /negative/i) - .2, .4), () => { circle(420, 400, 14, C.bad); S(420, 300, 1, () => pill('a/|a| = −1', 0, 0, 36, C.bad, '#fff')); }); });
+  const t5 = wt('strat5', /patterns/i);
+  [['+ + +', 0], ['− − −', 0], ['+ + −', 1], ['− − +', 1]].forEach(([s, ok], i) => A(prog(t, t5 - .2 + i * .25, .4), () => { const y = 260 + i * 80; text(s, 1480, y, 48, ok ? C.ink : C.muted, 900); if (ok) tick(1620, y, 20); else cross(1620, y, 20); }));
+}
+function solution(t) {
+  const cols = [200, 420, 640, 830], hd = ['signs', 'first three', 'abc/|abc|', 'total'];
+  A(prog(t, wt('s3', /positives/i) - .3, .4), () => hd.forEach((h, i) => text(h, cols[i], 250, 28, C.muted, 900)));
+  const row = (y, cells) => cells.forEach(([s, t0, col], i) => A(prog(t, t0 - .2, .3), () => text(s, cols[i], y, 46, col || C.ink, 900)));
+  row(350, [['+ + −', wt('s3', /positives/i)], ['1', wt('s3', /which/i)], ['−1', wt('s4', /minus/i)], ['0', wt('s4', /zero/i), C.good]]);
+  row(460, [['− − +', wt('s5', /negatives/i)], ['−1', wt('s5', /minus/i)], ['+1', wt('s5', /adding/i)], ['0', wt('s5', /Zero/i), C.good]]);
+  A(prog(t, wt('s1', /positive/i) - .2, .3), () => { text('+ + +', 330, 640, 44, C.muted, 900); cross(440, 640, 18); });
+  A(prog(t, wt('s1', /negative/i) - .2, .3), () => { text('− − −', 640, 640, 44, C.muted, 900); cross(750, 640, 18); });
+  textAt('can’t add to 0', 510, 700, t, wt('s1', /negative/i), 28, C.muted, 800);
+  pillAt('always 0', 510, 820, t, wt('s6', /zero/i), 46, C.good, '#fff');
+}
+function sCheck(t) {
+  textAt('a, b, c = 1, 2, −3', 510, 250, t, wt('chk1', /one/i), 46, C.ink, 900);
+  textAt('abc = −6  →  −1', 510, 320, t, wt('chk2', /product/i), 32, C.muted, 800);
+  textAt('1 + 1 − 1 − 1 = 0', 510, 390, t, wt('chk2', /zero/i), 46, C.accent, 900);
+  textAt('a, b, c = −1, −2, 3', 510, 530, t, wt('chk3', /minus/i), 46, C.ink, 900);
+  textAt('abc = 6  →  +1', 510, 600, t, wt('chk3', /positive/i), 32, C.muted, 800);
+  textAt('−1 − 1 + 1 + 1 = 0', 510, 670, t, wt('chk4', /Zero/i), 46, C.accent, 900);
+  pillAt('0 both times  ✓', 510, 800, t, wt('chk4', /checks/i), 40, C.good, '#fff');
+}
+function yourTurn(t) {
+  textAt('x + y + z = 0', 510, 260, t, wt('try', /zero/i), 60, C.ink, 900);
+  A(prog(t, wt('try2', /values/i) - .2, .5), () => sumExpr(510, 420, 58, ['x', 'y', 'z']));
+  textAt('= ?', 510, 560, t, wt('try2', /take/i), 56, C.bad, 900);
+  textAt('+ + −  →  1 + 1 − 1 = 1', 510, 650, t, wt('ans1', /positives/i), 38, C.accent, 900);
+  textAt('− − +  →  −1 − 1 + 1 = −1', 510, 720, t, wt('ans1', /negatives/i), 38, C.accent, 900);
+  pillAt('1 or −1', 510, 830, t, wt('ans2', /possible/i), 46, C.good, '#fff');
+}
+const DRAW = { hook: challenge, strat1: strategy, s1: solution, chk1: sCheck, try: yourTurn };
+
+window.renderAt = t => {
+  base(t);
+  SC.forEach((s, i) => { const f = DRAW[s.from]; if (!f) return; const a = alphaOf(i, t); if (a > 0) A(a, () => f(t)); });
+};
+const extra = [[wt('strat3', /actually/i), 'pop'], [wt('strat5', /patterns/i), 'whoosh']];
+window.SFX = window.SFX.concat(extra.filter(([x]) => x > 0 && x < TL.duration).map(([x, kind]) => ({ t: +x.toFixed(3), kind }))).sort((a, b) => a.t - b.t);
+if (!new URLSearchParams(location.search).has('render')) window.renderAt(new URLSearchParams(location.search).has('t') ? +new URLSearchParams(location.search).get('t') : 8);
+})();
+</script>
+</body>
+</html>

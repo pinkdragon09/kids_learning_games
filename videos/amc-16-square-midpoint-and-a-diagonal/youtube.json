@@ -1,0 +1,20 @@
+{
+  "title": "A Square, a Midpoint and a Diagonal: Find the Area | AMC 8 2018 Problem 22, Strategy First",
+  "description": "Competition math (AMC 8, grades 6 to 8): 2018 AMC 8 Problem 22, solved strategy first.\nThe big idea: locate F first. Triangles FEC and FBA are similar with ratio 1 : 2, so F is ⅓ of a side above CD. Then FEC is 1/12 of the square, AFED is ½ − 1/12 = 5/12, and 45 ÷ 5/12 = 108.\n\nCHAPTERS\n0:00 The challenge\n0:26 Strategy first: similar triangles give the ratios\n0:51 Worked solution\n1:23 Check it another way\n1:40 Common mistakes\n1:52 Your turn (pause and try)\n2:17 Recap\n\nThe strategy, an animated step-by-step solution, a second way to check the answer, common mistakes, and a new problem to try yourself.\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nProblem from the 2018 AMC 8. AMC problems are copyright the Mathematical Association of America (MAA). This channel is not affiliated with or endorsed by the MAA.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#AMC8 #CompetitionMath #MiddleSchoolMath",
+  "tags": [
+    "AMC 8",
+    "AMC 8 2018",
+    "AMC 8 problem 22",
+    "competition math",
+    "geometry",
+    "similar triangles",
+    "squares",
+    "area",
+    "ratios",
+    "coordinates",
+    "middle school math",
+    "step by step"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

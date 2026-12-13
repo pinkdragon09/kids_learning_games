@@ -1,0 +1,391 @@
+1
+00:00:00,600 --> 00:00:02,620
+A trapezoid with two slanted sides and
+
+2
+00:00:02,620 --> 00:00:03,340
+only one height.
+
+3
+00:00:03,760 --> 00:00:05,380
+Can you find its area without knowing
+
+4
+00:00:05,380 --> 00:00:06,060
+the bottom side?
+
+5
+00:00:06,829 --> 00:00:08,688
+This one is from the twenty eleven
+
+6
+00:00:08,688 --> 00:00:09,378
+A M C eight.
+
+7
+00:00:09,378 --> 00:00:10,811
+Quadrilateral A B C D is a
+
+8
+00:00:10,811 --> 00:00:12,670
+trapezoid, with A B along the top.
+
+9
+00:00:13,170 --> 00:00:14,738
+The top side A B is fifty.
+
+10
+00:00:14,738 --> 00:00:16,306
+The slanted sides are A D,
+
+11
+00:00:16,306 --> 00:00:17,351
+fifteen, and B C,
+
+12
+00:00:17,351 --> 00:00:19,093
+twenty. The height is twelve.
+
+13
+00:00:19,593 --> 00:00:21,233
+What is the area of the trapezoid?
+
+14
+00:00:21,233 --> 00:00:22,593
+The choices are six hundred,
+
+15
+00:00:22,593 --> 00:00:23,811
+six fifty, seven hundred,
+
+16
+00:00:23,811 --> 00:00:25,311
+seven fifty, and eight hundred.
+
+17
+00:00:25,811 --> 00:00:27,451
+Now, before we calculate anything,
+
+18
+00:00:27,811 --> 00:00:28,271
+let's think.
+
+19
+00:00:28,511 --> 00:00:29,451
+What makes this problem hard?
+
+20
+00:00:30,149 --> 00:00:32,574
+A trapezoid's area needs both parallel sides,
+
+21
+00:00:32,574 --> 00:00:33,682
+but the bottom side,
+
+22
+00:00:33,682 --> 00:00:34,789
+D C, is never given.
+
+23
+00:00:35,289 --> 00:00:36,766
+So let's draw helpful lines.
+
+24
+00:00:36,766 --> 00:00:38,294
+Drop a height from A and from
+
+25
+00:00:38,294 --> 00:00:40,178
+B, straight down to the bottom side.
+
+26
+00:00:40,678 --> 00:00:42,974
+Now the trapezoid splits into a rectangle
+
+27
+00:00:42,974 --> 00:00:44,341
+and two right triangles,
+
+28
+00:00:44,341 --> 00:00:46,473
+with slanted sides fifteen and twenty,
+
+29
+00:00:46,473 --> 00:00:47,512
+and height twelve.
+
+30
+00:00:48,012 --> 00:00:50,532
+Those right triangles are Pythagorean triples in
+
+31
+00:00:50,532 --> 00:00:52,512
+disguise. They'll hand us the bottom side.
+
+32
+00:00:53,261 --> 00:00:53,961
+Okay, step one.
+
+33
+00:00:54,201 --> 00:00:54,901
+Drop the two heights.
+
+34
+00:00:55,441 --> 00:00:56,761
+The middle piece is a rectangle,
+
+35
+00:00:56,981 --> 00:00:58,241
+fifty wide and twelve tall.
+
+36
+00:00:58,914 --> 00:00:59,974
+Next, step two.
+
+37
+00:01:00,334 --> 00:01:01,834
+The left triangle has a long side
+
+38
+00:01:01,834 --> 00:01:03,234
+of fifteen and a height of twelve.
+
+39
+00:01:04,017 --> 00:01:06,117
+Twelve and fifteen are three times four
+
+40
+00:01:06,117 --> 00:01:06,497
+and five.
+
+41
+00:01:06,657 --> 00:01:07,717
+So it's a scaled three,
+
+42
+00:01:07,777 --> 00:01:09,837
+four, five triangle, and its bottom is nine.
+
+43
+00:01:10,594 --> 00:01:12,174
+The right triangle has a long side
+
+44
+00:01:12,174 --> 00:01:13,714
+of twenty and a height of twelve.
+
+45
+00:01:14,034 --> 00:01:15,034
+That's four times three,
+
+46
+00:01:15,094 --> 00:01:16,694
+four, five, so its bottom is sixteen.
+
+47
+00:01:17,499 --> 00:01:18,396
+Then, step three.
+
+48
+00:01:18,396 --> 00:01:20,139
+The bottom side is nine plus fifty
+
+49
+00:01:20,139 --> 00:01:21,982
+plus sixteen, which is seventy five.
+
+50
+00:01:22,482 --> 00:01:24,032
+The area is the average of the
+
+51
+00:01:24,032 --> 00:01:25,932
+two parallel sides, times the height.
+
+52
+00:01:25,932 --> 00:01:27,932
+Fifty and seventy five average to sixty
+
+53
+00:01:27,932 --> 00:01:28,732
+two and a half.
+
+54
+00:01:29,232 --> 00:01:30,974
+Sixty two and a half times twelve
+
+55
+00:01:30,974 --> 00:01:32,203
+is seven hundred fifty.
+
+56
+00:01:32,203 --> 00:01:32,715
+Answer D.
+
+57
+00:01:33,215 --> 00:01:35,175
+Now, let's check by adding up the
+
+58
+00:01:35,175 --> 00:01:35,695
+three pieces.
+
+59
+00:01:36,534 --> 00:01:38,590
+The rectangle is fifty times twelve,
+
+60
+00:01:38,590 --> 00:01:39,813
+which is six hundred.
+
+61
+00:01:40,313 --> 00:01:41,901
+The left triangle is half of nine
+
+62
+00:01:41,901 --> 00:01:43,116
+times twelve, fifty four.
+
+63
+00:01:43,116 --> 00:01:44,657
+The right one is half of sixteen
+
+64
+00:01:44,657 --> 00:01:45,872
+times twelve, ninety six.
+
+65
+00:01:46,372 --> 00:01:48,205
+Six hundred plus fifty four plus ninety
+
+66
+00:01:48,205 --> 00:01:49,488
+six is seven hundred fifty.
+
+67
+00:01:49,488 --> 00:01:50,175
+It checks out!
+
+68
+00:01:50,675 --> 00:01:52,775
+A common mistake: using a slanted side
+
+69
+00:01:52,775 --> 00:01:53,135
+as a height.
+
+70
+00:01:53,415 --> 00:01:54,815
+Fifteen and twenty don't go straight up,
+
+71
+00:01:54,815 --> 00:01:55,615
+so they can't be heights.
+
+72
+00:01:56,445 --> 00:01:57,845
+Another trap: forgetting the triangles.
+
+73
+00:01:57,845 --> 00:02:00,205
+Fifty times twelve is six hundred,
+
+74
+00:02:00,205 --> 00:02:01,265
+which is answer A,
+
+75
+00:02:01,265 --> 00:02:02,265
+but that's only the rectangle.
+
+76
+00:02:03,234 --> 00:02:04,118
+Now, your turn.
+
+77
+00:02:04,118 --> 00:02:05,776
+A trapezoid has a top side of
+
+78
+00:02:05,776 --> 00:02:07,433
+thirty and a height of eight.
+
+79
+00:02:07,932 --> 00:02:09,953
+Its slanted sides are ten and seventeen,
+
+80
+00:02:10,192 --> 00:02:10,893
+both leaning outward.
+
+81
+00:02:11,312 --> 00:02:12,013
+What is its area?
+
+82
+00:02:12,740 --> 00:02:14,680
+Pause the video now and try it yourself!
+
+83
+00:02:20,010 --> 00:02:21,650
+Okay, the triangles are six,
+
+84
+00:02:21,850 --> 00:02:23,550
+eight, ten and eight,
+
+85
+00:02:23,810 --> 00:02:24,850
+fifteen, seventeen.
+
+86
+00:02:25,330 --> 00:02:27,130
+So the bottom pieces are six and fifteen.
+
+87
+00:02:27,954 --> 00:02:29,158
+The bottom is fifty one.
+
+88
+00:02:29,158 --> 00:02:30,844
+The area is thirty plus fifty one,
+
+89
+00:02:30,844 --> 00:02:32,240
+divided by two, times eight.
+
+90
+00:02:32,240 --> 00:02:33,878
+That's three hundred twenty four.
+
+91
+00:02:34,378 --> 00:02:35,038
+Let's recap.
+
+92
+00:02:35,278 --> 00:02:36,818
+When a trapezoid has slanted sides,
+
+93
+00:02:37,058 --> 00:02:37,738
+drop the heights.
+
+94
+00:02:38,158 --> 00:02:40,798
+Right triangles appear, and they're often Pythagorean triples.
+
+95
+00:02:41,678 --> 00:02:42,638
+Now, want more?
+
+96
+00:02:43,078 --> 00:02:44,878
+Practice free in Algebra Arcade,
+
+97
+00:02:44,878 --> 00:02:46,518
+and find more geometry lessons on our
+
+98
+00:02:46,518 --> 00:02:47,998
+channel. The link is in the description!

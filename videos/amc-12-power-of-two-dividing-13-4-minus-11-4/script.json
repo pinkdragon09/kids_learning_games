@@ -1,0 +1,125 @@
+{
+ "title": "The Largest Power of 2 Dividing 13⁴ − 11⁴",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Thirteen to the fourth, minus eleven to the fourth. What's the biggest power of two that divides it?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty sixteen A M C eight."
+  },
+  {
+   "id": "q2",
+   "text": "What is the largest power of two that divides thirteen to the fourth minus eleven to the fourth?"
+  },
+  {
+   "id": "q3",
+   "text": "The choices are eight, sixteen, thirty two, sixty four, or one hundred twenty eight."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "We could compute both powers, subtract, and keep halving. Big numbers mean lots of chances for a slip."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. Instead of computing first, can we factor first?"
+  },
+  {
+   "id": "strat4",
+   "text": "A difference of squares factors: big squared minus small squared is big minus small, times big plus small."
+  },
+  {
+   "id": "strat5",
+   "text": "Then each small factor is easy to check for twos. We just count them up."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Thirteen to the fourth minus eleven to the fourth is a difference of squares."
+  },
+  {
+   "id": "s2",
+   "text": "It factors as thirteen squared minus eleven squared, times thirteen squared plus eleven squared."
+  },
+  {
+   "id": "s3",
+   "text": "Next, step two. Factor again. Thirteen squared minus eleven squared is two times twenty four."
+  },
+  {
+   "id": "s4",
+   "text": "And thirteen squared plus eleven squared is one sixty nine plus one twenty one, which is two ninety."
+  },
+  {
+   "id": "s5",
+   "text": "Then, step three. Count the twos. Two has one, twenty four has three, and two ninety has one."
+  },
+  {
+   "id": "s6",
+   "text": "One plus three plus one is five twos. So the answer is two to the fifth, thirty two. Answer C."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check by computing. Thirteen to the fourth is twenty eight thousand, five hundred sixty one."
+  },
+  {
+   "id": "chk2",
+   "text": "Eleven to the fourth is fourteen thousand, six hundred forty one. The difference is thirteen thousand, nine hundred twenty."
+  },
+  {
+   "id": "chk3",
+   "text": "That's thirty two times four hundred thirty five, and four thirty five is odd."
+  },
+  {
+   "id": "chk4",
+   "text": "So there are exactly five twos. Same answer!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: forgetting that two ninety is even. Then you count only four twos and pick sixteen, answer B."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: thinking twenty four has two twos. It's eight times three, so it has three."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. What is the largest power of two that divides nine to the fourth minus seven to the fourth?"
+  },
+  {
+   "id": "try2",
+   "text": "Now, factor first, then count the twos."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, it's two, times sixteen, times one hundred thirty. That's one two, plus four, plus one."
+  },
+  {
+   "id": "ans2",
+   "text": "So, six twos in all. The answer is two to the sixth, sixty four."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. Before you compute something huge, try to factor it. Small factors are easy to read."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

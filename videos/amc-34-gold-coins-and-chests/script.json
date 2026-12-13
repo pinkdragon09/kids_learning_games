@@ -1,0 +1,121 @@
+{
+ "title": "Gold Coins and Treasure Chests: Count Two Ways",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Nine coins per chest leaves two chests empty. Six coins per chest leaves three coins over. How many coins are there?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty seventeen A M C eight. I have some gold coins and some empty treasure chests."
+  },
+  {
+   "id": "q2",
+   "text": "Putting nine coins in each chest leaves two chests empty. Putting six coins in each chest leaves three coins left over."
+  },
+  {
+   "id": "q3",
+   "text": "How many gold coins did I have? The choices are nine, twenty seven, forty five, sixty three, or eighty one."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "There are two setups, and we don't know the number of chests or coins. It's easy to mix them up."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. Both setups use the same coins. Count the coins two ways and set them equal."
+  },
+  {
+   "id": "strat4",
+   "text": "Call the number of chests c. Write the coin total for each setup using c."
+  },
+  {
+   "id": "strat5",
+   "text": "Same coins, two expressions. Setting them equal gives us c."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. With nine per chest, two chests are empty, so c minus two chests are filled. That's nine times c minus two coins."
+  },
+  {
+   "id": "s2",
+   "text": "With six per chest, every chest is filled, plus three extra coins. That's six c plus three coins."
+  },
+  {
+   "id": "s3",
+   "text": "Next, step two. Set them equal. Nine c minus eighteen equals six c plus three."
+  },
+  {
+   "id": "s4",
+   "text": "So three c equals twenty one, and c is seven chests."
+  },
+  {
+   "id": "s5",
+   "text": "Then, step three. Six times seven plus three is forty five coins. Answer C."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check both setups with forty five coins and seven chests."
+  },
+  {
+   "id": "chk2",
+   "text": "Forty five divided by nine fills five chests. Seven minus five leaves two empty. Good!"
+  },
+  {
+   "id": "chk3",
+   "text": "Six times seven is forty two, leaving three coins over. It checks out!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: writing nine c instead of nine times c minus two. That forgets the empty chests."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: stopping at seven. That's the number of chests, but the question asks for coins."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Putting eight coins in each chest leaves one chest empty."
+  },
+  {
+   "id": "try2",
+   "text": "Now, putting six coins in each chest leaves four coins over. How many coins are there?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, eight times c minus one equals six c plus four. So two c is twelve, and c is six."
+  },
+  {
+   "id": "ans2",
+   "text": "So, there are six times six plus four, which is forty coins."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. When the same amount is described two ways, write both and set them equal."
+  },
+  {
+   "id": "recap2",
+   "text": "Now, always check what the question asks for. Here it was coins, not chests."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

@@ -1,0 +1,343 @@
+1
+00:00:00,600 --> 00:00:02,540
+How many different numbers x make x
+
+2
+00:00:02,540 --> 00:00:03,840
+squared minus five, all squared,
+
+3
+00:00:03,840 --> 00:00:04,480
+equal sixteen?
+
+4
+00:00:05,297 --> 00:00:07,495
+This one is from the twenty nineteen
+
+5
+00:00:07,495 --> 00:00:08,267
+A M C eight.
+
+6
+00:00:08,267 --> 00:00:10,287
+We want real numbers x that solve
+
+7
+00:00:10,287 --> 00:00:11,119
+one equation.
+
+8
+00:00:11,619 --> 00:00:13,359
+The equation is x squared minus five,
+
+9
+00:00:13,519 --> 00:00:14,680
+all squared, equals sixteen.
+
+10
+00:00:15,380 --> 00:00:18,100
+Now, how many different real numbers x
+
+11
+00:00:18,100 --> 00:00:20,000
+work? The choices are zero,
+
+12
+00:00:20,200 --> 00:00:22,200
+one, two, four, or eight.
+
+13
+00:00:22,845 --> 00:00:24,485
+Now, before we calculate anything,
+
+14
+00:00:24,845 --> 00:00:25,305
+let's think.
+
+15
+00:00:25,545 --> 00:00:26,485
+What makes this problem hard?
+
+16
+00:00:27,183 --> 00:00:28,843
+Expanding the square gives a messy fourth
+
+17
+00:00:28,843 --> 00:00:29,523
+power equation.
+
+18
+00:00:29,823 --> 00:00:30,783
+That's hard to solve directly.
+
+19
+00:00:31,566 --> 00:00:32,766
+So let's change the question.
+
+20
+00:00:33,026 --> 00:00:34,286
+Peel the equation one layer at a
+
+21
+00:00:34,286 --> 00:00:35,626
+time, from the outside in.
+
+22
+00:00:36,316 --> 00:00:37,416
+The outside layer says:
+
+23
+00:00:37,416 --> 00:00:39,096
+something squared is sixteen.
+
+24
+00:00:39,476 --> 00:00:40,796
+So that something is four,
+
+25
+00:00:40,796 --> 00:00:41,716
+or negative four.
+
+26
+00:00:42,390 --> 00:00:43,550
+Each answer gives a new,
+
+27
+00:00:43,670 --> 00:00:44,490
+simpler equation.
+
+28
+00:00:44,990 --> 00:00:46,690
+Then peel again, and don't forget the negatives.
+
+29
+00:00:47,617 --> 00:00:48,437
+Okay, step one.
+
+30
+00:00:48,717 --> 00:00:49,937
+Since the square is sixteen,
+
+31
+00:00:50,137 --> 00:00:51,537
+x squared minus five is four,
+
+32
+00:00:51,537 --> 00:00:52,377
+or negative four.
+
+33
+00:00:53,054 --> 00:00:54,454
+Next, step two.
+
+34
+00:00:54,934 --> 00:00:56,674
+If x squared minus five is four,
+
+35
+00:00:57,074 --> 00:00:58,234
+then x squared is nine.
+
+36
+00:00:58,574 --> 00:01:00,374
+So x is three or negative three.
+
+37
+00:01:01,071 --> 00:01:02,611
+If x squared minus five is negative
+
+38
+00:01:02,611 --> 00:01:04,291
+four, then x squared is one.
+
+39
+00:01:04,591 --> 00:01:06,051
+So x is one or negative one.
+
+40
+00:01:06,703 --> 00:01:07,803
+Then, step three.
+
+41
+00:01:08,023 --> 00:01:08,983
+That's four different numbers:
+
+42
+00:01:09,163 --> 00:01:10,243
+negative three, negative one,
+
+43
+00:01:10,283 --> 00:01:10,863
+one, and three.
+
+44
+00:01:11,143 --> 00:01:11,843
+Answer D.
+
+45
+00:01:12,775 --> 00:01:14,575
+Now, let's check by plugging in.
+
+46
+00:01:14,575 --> 00:01:15,795
+For x equals three,
+
+47
+00:01:15,975 --> 00:01:17,175
+nine minus five is four,
+
+48
+00:01:17,395 --> 00:01:18,495
+and four squared is sixteen.
+
+49
+00:01:19,323 --> 00:01:20,163
+For x equals one,
+
+50
+00:01:20,303 --> 00:01:21,503
+one minus five is negative four,
+
+51
+00:01:21,863 --> 00:01:23,263
+and negative four squared is also sixteen.
+
+52
+00:01:24,084 --> 00:01:25,204
+The negatives work the same way,
+
+53
+00:01:25,204 --> 00:01:26,544
+since squaring removes the sign.
+
+54
+00:01:26,764 --> 00:01:27,444
+All four check out!
+
+55
+00:01:28,135 --> 00:01:30,569
+A common mistake: forgetting that negative four
+
+56
+00:01:30,569 --> 00:01:31,836
+squared is also sixteen.
+
+57
+00:01:31,836 --> 00:01:33,459
+Then you only find two answers.
+
+58
+00:01:33,959 --> 00:01:36,150
+Another trap: forgetting negative x.
+
+59
+00:01:36,150 --> 00:01:37,453
+If x squared is nine,
+
+60
+00:01:37,453 --> 00:01:39,467
+x can be three or negative three.
+
+61
+00:01:39,967 --> 00:01:40,787
+Now, your turn.
+
+62
+00:01:41,207 --> 00:01:42,967
+How many different numbers x make x
+
+63
+00:01:42,967 --> 00:01:44,387
+squared minus four, all squared,
+
+64
+00:01:44,387 --> 00:01:45,167
+equal sixteen?
+
+65
+00:01:45,956 --> 00:01:48,116
+Now, careful: watch what happens at each layer.
+
+66
+00:01:48,897 --> 00:01:50,837
+Pause the video now and try it yourself!
+
+67
+00:01:56,167 --> 00:01:57,987
+Okay, x squared minus four is four
+
+68
+00:01:57,987 --> 00:01:58,927
+or negative four.
+
+69
+00:01:59,207 --> 00:02:00,067
+So x squared is eight,
+
+70
+00:02:00,067 --> 00:02:01,327
+or x squared is zero.
+
+71
+00:02:02,049 --> 00:02:04,049
+So, x squared equals eight gives two
+
+72
+00:02:04,049 --> 00:02:05,929
+answers, but x squared equals zero gives
+
+73
+00:02:05,929 --> 00:02:06,549
+only zero.
+
+74
+00:02:06,889 --> 00:02:07,669
+That's three numbers.
+
+75
+00:02:08,556 --> 00:02:09,076
+Let's recap.
+
+76
+00:02:09,476 --> 00:02:10,656
+To solve a nested equation,
+
+77
+00:02:10,936 --> 00:02:12,256
+peel it one layer at a time.
+
+78
+00:02:12,536 --> 00:02:14,036
+Keep both signs at every square.
+
+79
+00:02:14,823 --> 00:02:16,423
+Now, notice that zero has only one
+
+80
+00:02:16,423 --> 00:02:16,943
+square root.
+
+81
+00:02:17,183 --> 00:02:18,643
+That's why your turn had three answers,
+
+82
+00:02:18,883 --> 00:02:19,283
+not four.
+
+83
+00:02:19,967 --> 00:02:21,027
+Now, want more?
+
+84
+00:02:21,427 --> 00:02:23,187
+Practice free in Algebra Arcade,
+
+85
+00:02:23,187 --> 00:02:25,127
+and find more competition problems on our
+
+86
+00:02:25,127 --> 00:02:26,687
+channel. The link is in the description!

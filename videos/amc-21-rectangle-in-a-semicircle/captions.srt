@@ -1,0 +1,375 @@
+1
+00:00:00,600 --> 00:00:02,980
+A rectangle fits snugly inside a semicircle.
+
+2
+00:00:03,220 --> 00:00:03,840
+We know its base,
+
+3
+00:00:04,060 --> 00:00:04,660
+but not its height.
+
+4
+00:00:05,160 --> 00:00:05,980
+Can we find its area?
+
+5
+00:00:06,707 --> 00:00:08,723
+This one is from the twenty twenty
+
+6
+00:00:08,723 --> 00:00:09,471
+A M C eight.
+
+7
+00:00:09,471 --> 00:00:11,199
+Rectangle A B C D sits inside
+
+8
+00:00:11,199 --> 00:00:13,042
+a semicircle with diameter F E.
+
+9
+00:00:13,542 --> 00:00:14,613
+D A is sixteen,
+
+10
+00:00:14,613 --> 00:00:15,951
+and F D and A E are
+
+11
+00:00:15,951 --> 00:00:16,687
+each nine.
+
+12
+00:00:16,687 --> 00:00:19,029
+What is the area of the rectangle?
+
+13
+00:00:19,529 --> 00:00:20,881
+The choices are two forty,
+
+14
+00:00:20,881 --> 00:00:22,483
+two forty eight, two fifty six,
+
+15
+00:00:22,483 --> 00:00:24,286
+two sixty four, or two seventy two.
+
+16
+00:00:24,786 --> 00:00:26,426
+Now, before we calculate anything,
+
+17
+00:00:26,786 --> 00:00:27,246
+let's think.
+
+18
+00:00:27,486 --> 00:00:28,426
+What makes this problem hard?
+
+19
+00:00:29,124 --> 00:00:30,024
+The height isn't given,
+
+20
+00:00:30,024 --> 00:00:31,804
+and nothing in the picture seems to
+
+21
+00:00:31,804 --> 00:00:32,564
+connect to it directly.
+
+22
+00:00:33,439 --> 00:00:34,599
+So let's change the question.
+
+23
+00:00:34,979 --> 00:00:36,339
+What length do we know everywhere on
+
+24
+00:00:36,339 --> 00:00:36,659
+a circle?
+
+25
+00:00:37,039 --> 00:00:37,319
+The radius!
+
+26
+00:00:38,188 --> 00:00:39,648
+Draw a radius from the center to
+
+27
+00:00:39,648 --> 00:00:40,228
+corner B.
+
+28
+00:00:40,668 --> 00:00:42,748
+It's the slanted side of a right triangle.
+
+29
+00:00:43,495 --> 00:00:45,195
+The other two sides are half the
+
+30
+00:00:45,195 --> 00:00:46,155
+base and the height.
+
+31
+00:00:46,575 --> 00:00:48,415
+So the Pythagorean theorem finds the height.
+
+32
+00:00:49,139 --> 00:00:49,882
+Okay, step one.
+
+33
+00:00:49,882 --> 00:00:51,692
+The diameter is nine plus sixteen plus
+
+34
+00:00:51,692 --> 00:00:52,991
+nine, which is thirty four.
+
+35
+00:00:52,991 --> 00:00:54,291
+So the radius is seventeen.
+
+36
+00:00:54,791 --> 00:00:55,805
+Next, step two.
+
+37
+00:00:55,805 --> 00:00:57,706
+The center O is the middle of
+
+38
+00:00:57,706 --> 00:00:58,974
+D A, so O A is half
+
+39
+00:00:58,974 --> 00:01:00,748
+of sixteen, which is eight.
+
+40
+00:01:01,248 --> 00:01:03,048
+Triangle O A B has a right
+
+41
+00:01:03,048 --> 00:01:03,848
+angle at A.
+
+42
+00:01:03,848 --> 00:01:05,581
+Its slanted side O B is a
+
+43
+00:01:05,581 --> 00:01:06,847
+radius, seventeen.
+
+44
+00:01:07,347 --> 00:01:09,286
+So A B squared is seventeen squared
+
+45
+00:01:09,286 --> 00:01:10,416
+minus eight squared.
+
+46
+00:01:10,416 --> 00:01:12,624
+That's two eighty nine minus sixty four,
+
+47
+00:01:12,624 --> 00:01:13,701
+or two twenty five.
+
+48
+00:01:14,201 --> 00:01:15,374
+Then, step three.
+
+49
+00:01:15,374 --> 00:01:16,417
+A B is fifteen.
+
+50
+00:01:16,417 --> 00:01:18,699
+The area is sixteen times fifteen,
+
+51
+00:01:18,699 --> 00:01:20,002
+which is two forty.
+
+52
+00:01:20,002 --> 00:01:20,654
+Answer A.
+
+53
+00:01:21,154 --> 00:01:23,128
+Now, let's check another way.
+
+54
+00:01:23,128 --> 00:01:25,629
+Reflect the semicircle to make a full
+
+55
+00:01:25,629 --> 00:01:27,472
+circle. Then A B is half of
+
+56
+00:01:27,472 --> 00:01:28,064
+a chord.
+
+57
+00:01:28,564 --> 00:01:30,136
+Where two chords cross,
+
+58
+00:01:30,136 --> 00:01:32,692
+the pieces multiply to the same thing.
+
+59
+00:01:32,692 --> 00:01:34,264
+So A B times A B equals
+
+60
+00:01:34,264 --> 00:01:35,247
+F A times A E.
+
+61
+00:01:35,747 --> 00:01:37,316
+F A is twenty five and A
+
+62
+00:01:37,316 --> 00:01:38,006
+E is nine.
+
+63
+00:01:38,006 --> 00:01:40,328
+Twenty five times nine is two twenty
+
+64
+00:01:40,328 --> 00:01:41,896
+five, so A B is fifteen.
+
+65
+00:01:41,896 --> 00:01:42,712
+Same answer!
+
+66
+00:01:43,212 --> 00:01:45,010
+A common mistake: using the radius,
+
+67
+00:01:45,010 --> 00:01:46,308
+seventeen, as the height.
+
+68
+00:01:46,308 --> 00:01:47,707
+That gives two seventy two,
+
+69
+00:01:47,707 --> 00:01:48,206
+answer E.
+
+70
+00:01:48,706 --> 00:01:50,522
+Another trap: using all of D A,
+
+71
+00:01:50,522 --> 00:01:51,998
+sixteen, in the triangle.
+
+72
+00:01:51,998 --> 00:01:53,645
+The center is in the middle,
+
+73
+00:01:53,645 --> 00:01:55,234
+so the short side is eight.
+
+74
+00:01:55,734 --> 00:01:56,562
+Now, your turn.
+
+75
+00:01:56,562 --> 00:01:58,478
+A rectangle with base twelve sits in
+
+76
+00:01:58,478 --> 00:02:00,393
+a semicircle, with four more on each
+
+77
+00:02:00,393 --> 00:02:01,325
+side of the base.
+
+78
+00:02:01,825 --> 00:02:03,785
+Now, what is the area of the rectangle?
+
+79
+00:02:04,616 --> 00:02:06,556
+Pause the video now and try it yourself!
+
+80
+00:02:11,887 --> 00:02:13,467
+Okay, the diameter is twenty,
+
+81
+00:02:13,687 --> 00:02:14,607
+so the radius is ten.
+
+82
+00:02:14,947 --> 00:02:15,947
+Half the base is six.
+
+83
+00:02:16,717 --> 00:02:17,697
+So, the height is eight,
+
+84
+00:02:17,697 --> 00:02:18,897
+from six, eight, ten.
+
+85
+00:02:18,897 --> 00:02:20,677
+The area is twelve times eight,
+
+86
+00:02:20,677 --> 00:02:21,897
+which is ninety six.
+
+87
+00:02:22,799 --> 00:02:23,499
+Let's recap.
+
+88
+00:02:23,919 --> 00:02:25,719
+In circle problems, draw a radius to
+
+89
+00:02:25,719 --> 00:02:26,719
+every point you care about.
+
+90
+00:02:27,119 --> 00:02:28,719
+Each radius is a length you already know.
+
+91
+00:02:29,404 --> 00:02:30,464
+Now, want more?
+
+92
+00:02:30,864 --> 00:02:32,624
+Practice free in Algebra Arcade,
+
+93
+00:02:32,624 --> 00:02:34,564
+and find more competition problems on our
+
+94
+00:02:34,564 --> 00:02:36,124
+channel. The link is in the description!

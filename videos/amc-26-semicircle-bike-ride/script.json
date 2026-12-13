@@ -1,0 +1,121 @@
+{
+ "title": "Biking Semicircles Down a Closed Mile of Highway",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A highway is closed, so Robert rides his bike in wavy semicircles all the way down it. How long does the ride take?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty fourteen A M C eight. A straight one mile stretch of highway, forty feet wide, is closed."
+  },
+  {
+   "id": "q2",
+   "text": "Robert rides along it on a path made of semicircles, as shown. He rides at five miles per hour."
+  },
+  {
+   "id": "q3",
+   "text": "How many hours will it take him to cover the one mile stretch? Look at the five choices on screen."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "Counting every semicircle and adding up feet sounds like a lot of work with big numbers."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. How does one semicircle compare with the straight path under it?"
+  },
+  {
+   "id": "strat4",
+   "text": "A semicircle is half a circle, so its length is pi over two times its diameter. That's true for every one."
+  },
+  {
+   "id": "strat5",
+   "text": "So the whole wavy path is pi over two times the straight mile. No need to count the semicircles!"
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. The road is forty feet wide, so each semicircle has radius twenty feet and covers forty feet of road."
+  },
+  {
+   "id": "s2",
+   "text": "Its length is pi times twenty, which is twenty pi feet. That's pi over two times the forty feet it covers."
+  },
+  {
+   "id": "s3",
+   "text": "Next, step two. Since every semicircle stretches by pi over two, the whole path is pi over two miles."
+  },
+  {
+   "id": "s4",
+   "text": "Then, step three. Time is distance divided by speed. Pi over two, divided by five, is pi over ten hours."
+  },
+  {
+   "id": "s5",
+   "text": "So the ride takes pi over ten hours. Answer B."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check by counting. One mile is fifty two eighty feet. Each semicircle covers forty feet, so there are one hundred thirty two."
+  },
+  {
+   "id": "chk2",
+   "text": "Each is twenty pi feet long, so the path is twenty six forty pi feet. That's half of fifty two eighty, times pi."
+  },
+  {
+   "id": "chk3",
+   "text": "So the path is pi over two miles, and the time is pi over ten hours. Same answer!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: using the straight mile. At five miles per hour, that's one fifth of an hour, which isn't a choice."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: using full circles instead of semicircles. That doubles the distance, giving pi over five, answer C."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Someone rides semicircles down a closed road that is three miles long."
+  },
+  {
+   "id": "try2",
+   "text": "Now, they ride at six miles per hour. How many hours does it take?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, the wavy path is pi over two times three miles, which is three pi over two miles."
+  },
+  {
+   "id": "ans2",
+   "text": "So, the time is three pi over two, divided by six. That's pi over four hours."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. When a path repeats a shape, compare one piece with the straight line under it. Then scale up."
+  },
+  {
+   "id": "recap2",
+   "text": "Now, notice the road's width didn't change the answer. Any size semicircles stretch the path by pi over two."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

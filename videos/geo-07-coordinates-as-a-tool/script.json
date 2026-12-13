@@ -1,0 +1,113 @@
+{
+ "title": "Coordinates: Turn Geometry into Subtraction",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Some geometry problems get much easier the moment you put them on a grid. Let's turn shapes into numbers."
+  },
+  {
+   "id": "idea1",
+   "text": "Every point gets an address, an x coordinate and a y coordinate. Go over first, then up."
+  },
+  {
+   "id": "idea2",
+   "text": "On the grid, a flat length or an upright length is easy. Just subtract the coordinates."
+  },
+  {
+   "id": "idea3",
+   "text": "And a slanted length? Draw the right triangle underneath it, then use the Pythagorean theorem."
+  },
+  {
+   "id": "why1",
+   "text": "Now, why does that work? Take two points. The first is at one, one, and the second is at four, five."
+  },
+  {
+   "id": "why2",
+   "text": "Go across from the first point, then up. Across is four minus one, three. Up is five minus one, four."
+  },
+  {
+   "id": "why3",
+   "text": "Across and up meet at a right angle. So the slanted distance is the hypotenuse of that right triangle."
+  },
+  {
+   "id": "why4",
+   "text": "Three, four, five! The distance is five. Every slanted length on a grid hides a right triangle like this."
+  },
+  {
+   "id": "a1",
+   "text": "Example one. A rectangle's bottom left corner is at two, one. Its top right corner is at eight, five. What is its area?"
+  },
+  {
+   "id": "a2",
+   "text": "The width is eight minus two, which is six. The height is five minus one, which is four."
+  },
+  {
+   "id": "a3",
+   "text": "So the area is six times four, twenty four. No ruler needed, just subtraction."
+  },
+  {
+   "id": "a4",
+   "text": "Now, the perimeter is just as easy. Six plus four plus six plus four is twenty."
+  },
+  {
+   "id": "b1",
+   "text": "Example two. How far apart are the point negative two, negative three and the point four, five?"
+  },
+  {
+   "id": "b2",
+   "text": "Across is four minus negative two, which is six. Up is five minus negative three, which is eight."
+  },
+  {
+   "id": "b2b",
+   "text": "Notice the negatives. Subtracting a negative is the same as adding, so across is really four plus two."
+  },
+  {
+   "id": "b3",
+   "text": "Six, eight, ten is a doubled three, four, five triangle. So the distance is ten."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: mixing up the order. The x coordinate always comes first, then y. Over, then up."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: adding the across and up lengths. Six plus eight is fourteen, but the straight path is only ten."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Find the distance from the point one, two to the point six, fourteen."
+  },
+  {
+   "id": "try2",
+   "text": "Now, draw the right triangle underneath, and look for a triple you know."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, across is six minus one, which is five. Up is fourteen minus two, which is twelve."
+  },
+  {
+   "id": "ans2",
+   "text": "Five, twelve, thirteen! The distance is thirteen."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. Put the shape on a grid. Subtract for flat and upright lengths, and use a right triangle for slanted ones."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more geometry lessons on our channel. The link is in the description!"
+  }
+ ]
+}

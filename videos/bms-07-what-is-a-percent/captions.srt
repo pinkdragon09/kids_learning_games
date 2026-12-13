@@ -1,0 +1,91 @@
+1
+00:00:00,600 --> 00:00:01,801
+What does percent mean?
+
+2
+00:00:01,801 --> 00:00:03,251
+It's just a fancy way to say
+
+3
+00:00:03,251 --> 00:00:04,252
+out of one hundred.
+
+4
+00:00:04,652 --> 00:00:06,393
+Here's a grid of one hundred squares.
+
+5
+00:00:06,393 --> 00:00:08,134
+Let's color twenty five of them gold.
+
+6
+00:00:08,534 --> 00:00:09,669
+That's twenty five percent.
+
+7
+00:00:09,669 --> 00:00:11,047
+Twenty five out of every hundred.
+
+8
+00:00:11,447 --> 00:00:12,876
+Fifty percent is half the grid.
+
+9
+00:00:12,876 --> 00:00:14,663
+One hundred percent is the whole thing,
+
+10
+00:00:14,663 --> 00:00:15,601
+every single square.
+
+11
+00:00:16,001 --> 00:00:17,041
+Now, a quick trick.
+
+12
+00:00:17,401 --> 00:00:18,481
+Ten percent of any number?
+
+13
+00:00:18,601 --> 00:00:19,441
+Just divide it by ten.
+
+14
+00:00:20,034 --> 00:00:20,713
+Your turn!
+
+15
+00:00:20,713 --> 00:00:23,121
+What is ten percent of eighty dollars?
+
+16
+00:00:26,721 --> 00:00:27,672
+Eight dollars!
+
+17
+00:00:27,672 --> 00:00:29,701
+Eighty divided by ten is eight.
+
+18
+00:00:30,101 --> 00:00:31,742
+Percent means out of one hundred.
+
+19
+00:00:31,742 --> 00:00:32,851
+Fifty percent is half,
+
+20
+00:00:32,851 --> 00:00:34,299
+and ten percent is one tenth.
+
+21
+00:00:34,699 --> 00:00:35,099
+Want more?
+
+22
+00:00:35,379 --> 00:00:36,959
+Practice free in Algebra Arcade.
+
+23
+00:00:37,079 --> 00:00:38,039
+The link is in the description!

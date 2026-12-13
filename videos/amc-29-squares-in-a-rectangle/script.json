@@ -1,0 +1,125 @@
+{
+ "title": "Three Squares in a 3322 × 2020 Rectangle",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Three squares and two rectangles fit together into one big rectangle. Can we find the middle square?"
+  },
+  {
+   "id": "q1",
+   "text": "Now, here's the problem, from the twenty twenty A M C eight. Two rectangles and three squares form a big rectangle."
+  },
+  {
+   "id": "q2",
+   "text": "The big rectangle is thirty three twenty two units wide and twenty twenty units high."
+  },
+  {
+   "id": "q3",
+   "text": "What is the side length of the middle square, S two? The choices are on screen."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "There are lots of unknown lengths: three squares and two rectangles. It looks like too many to solve."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. Name just a few lengths, then chase the others across the picture."
+  },
+  {
+   "id": "strat4",
+   "text": "Call the middle square's side s. Call the bottom rectangle's height p, and the top rectangle's height q."
+  },
+  {
+   "id": "strat5",
+   "text": "Now every other length can be written with s, p, and q. Then compare the width and the height."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. The left square's side is s plus q, since it matches the middle square and the top rectangle."
+  },
+  {
+   "id": "s2",
+   "text": "The right square's side is p plus s, since it matches the bottom rectangle and the middle square."
+  },
+  {
+   "id": "s3",
+   "text": "Next, step two. The height is p plus s plus q, and that's twenty twenty."
+  },
+  {
+   "id": "s4",
+   "text": "The width is the three squares side by side: s plus q, then s, then p plus s."
+  },
+  {
+   "id": "s5",
+   "text": "That's two s, plus p plus s plus q. So the width is two s plus twenty twenty."
+  },
+  {
+   "id": "s6",
+   "text": "Now, step three. Two s plus twenty twenty is thirty three twenty two. So two s is thirteen hundred two."
+  },
+  {
+   "id": "s7",
+   "text": "So s is six fifty one. Answer A."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check with real numbers. Pick p as seven hundred, so q is six sixty nine."
+  },
+  {
+   "id": "chk2",
+   "text": "The left square is thirteen twenty, and the right square is thirteen fifty one. Add six fifty one in the middle."
+  },
+  {
+   "id": "chk3",
+   "text": "Thirteen twenty plus six fifty one plus thirteen fifty one is thirty three twenty two. It checks out!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: assuming the two rectangles have the same height. Nothing says so, and we never needed it."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: subtracting twenty twenty from thirty three twenty two and stopping. That gives two s, not s."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. The same layout forms a rectangle one thousand units wide and seven hundred units high."
+  },
+  {
+   "id": "try2",
+   "text": "Now, what is the side of the middle square?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, the width is two s plus the height. So two s plus seven hundred is one thousand."
+  },
+  {
+   "id": "ans2",
+   "text": "So, two s is three hundred, and s is one fifty."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. With many unknown lengths, name a few, chase the rest, then compare two ways to measure."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

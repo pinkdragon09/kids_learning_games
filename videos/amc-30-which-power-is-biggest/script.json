@@ -1,0 +1,121 @@
+{
+ "title": "Put 10^8, 5^12 and 2^24 in Order",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Ten to the eighth, five to the twelfth, and two to the twenty fourth. Which is biggest, and which is smallest?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty ten A M C eight. We need to put three numbers in order."
+  },
+  {
+   "id": "q2",
+   "text": "The numbers are ten to the eighth, five to the twelfth, and two to the twenty fourth."
+  },
+  {
+   "id": "q3",
+   "text": "Which ordering is correct? The five choices are on screen."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "Both the bases and the exponents are different. A bigger base doesn't help if the exponent is smaller."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. Can we rewrite them all with the same exponent?"
+  },
+  {
+   "id": "strat4",
+   "text": "Eight, twelve, and twenty four are all multiples of four. So let's make every exponent four."
+  },
+  {
+   "id": "strat5",
+   "text": "Once the exponents match, we just compare the bases. The bigger base wins."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Ten to the eighth is ten squared, to the fourth. That's one hundred to the fourth."
+  },
+  {
+   "id": "s2",
+   "text": "Next, step two. Five to the twelfth is five cubed, to the fourth. That's one twenty five to the fourth."
+  },
+  {
+   "id": "s3",
+   "text": "Then, step three. Two to the twenty fourth is two to the sixth, to the fourth. That's sixty four to the fourth."
+  },
+  {
+   "id": "s4",
+   "text": "Now compare sixty four, one hundred, and one twenty five. Two to the twenty fourth is smallest, then ten to the eighth."
+  },
+  {
+   "id": "s5",
+   "text": "Five to the twelfth is biggest. Answer A."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check with real values. Two to the twenty fourth is about sixteen point eight million."
+  },
+  {
+   "id": "chk2",
+   "text": "Ten to the eighth is one hundred million. Five to the twelfth is about two hundred forty four million."
+  },
+  {
+   "id": "chk3",
+   "text": "Same order: two to the twenty fourth, then ten to the eighth, then five to the twelfth. It checks out!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: looking only at the exponents. Twenty four is biggest, but two to the twenty fourth is the smallest."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: looking only at the bases. Ten is the biggest base, but ten to the eighth lands in the middle."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Put these in order: three to the twentieth, two to the thirtieth, and five to the tenth."
+  },
+  {
+   "id": "try2",
+   "text": "Now, which is smallest, and which is biggest?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, make every exponent ten. That's nine to the tenth, eight to the tenth, and five to the tenth."
+  },
+  {
+   "id": "ans2",
+   "text": "So, five to the tenth is smallest, then two to the thirtieth, and three to the twentieth is biggest."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. To compare powers, make the exponents match. Then the bigger base wins."
+  },
+  {
+   "id": "recap2",
+   "text": "Now, you could also match the bases instead, when they share a factor. Pick whichever is easier."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

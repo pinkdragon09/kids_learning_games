@@ -1,0 +1,311 @@
+1
+00:00:00,600 --> 00:00:02,080
+How tall is a tree you can't
+
+2
+00:00:02,080 --> 00:00:04,020
+climb? A short pole and two shadows
+
+3
+00:00:04,020 --> 00:00:05,740
+can tell you, thanks to similar triangles.
+
+4
+00:00:06,620 --> 00:00:08,403
+Two triangles are similar when they have
+
+5
+00:00:08,403 --> 00:00:09,404
+the same three angles.
+
+6
+00:00:09,404 --> 00:00:10,448
+They're the same shape,
+
+7
+00:00:10,448 --> 00:00:11,448
+just a different size.
+
+8
+00:00:11,948 --> 00:00:13,448
+Then every side is multiplied by the
+
+9
+00:00:13,448 --> 00:00:15,008
+same number, called the scale factor.
+
+10
+00:00:15,328 --> 00:00:16,348
+If one side doubles,
+
+11
+00:00:16,588 --> 00:00:17,288
+every side doubles.
+
+12
+00:00:18,096 --> 00:00:20,136
+So matching sides make equal ratios.
+
+13
+00:00:20,396 --> 00:00:22,116
+Small side over big side is the
+
+14
+00:00:22,116 --> 00:00:22,856
+same for every pair.
+
+15
+00:00:23,543 --> 00:00:25,180
+Now, why does the same shape mean
+
+16
+00:00:25,180 --> 00:00:25,951
+the same scale?
+
+17
+00:00:25,951 --> 00:00:27,685
+Draw a triangle, then a line across
+
+18
+00:00:27,685 --> 00:00:29,033
+it, parallel to the bottom.
+
+19
+00:00:29,533 --> 00:00:31,513
+The parallel line copies the bottom angles.
+
+20
+00:00:31,513 --> 00:00:33,333
+So the small top triangle has the
+
+21
+00:00:33,333 --> 00:00:34,713
+same three angles as the big one.
+
+22
+00:00:35,351 --> 00:00:37,791
+Now, zoom the small triangle up from
+
+23
+00:00:37,791 --> 00:00:38,551
+the top corner.
+
+24
+00:00:38,811 --> 00:00:40,411
+It grows until it fits the big
+
+25
+00:00:40,411 --> 00:00:41,371
+triangle exactly.
+
+26
+00:00:42,301 --> 00:00:44,701
+Zooming stretches every length by the same
+
+27
+00:00:44,701 --> 00:00:47,281
+factor. That's why matching sides keep the
+
+28
+00:00:47,281 --> 00:00:47,981
+same ratio.
+
+29
+00:00:48,798 --> 00:00:49,398
+Example one.
+
+30
+00:00:49,618 --> 00:00:51,138
+A small triangle has sides three,
+
+31
+00:00:51,198 --> 00:00:51,778
+four, and five.
+
+32
+00:00:52,238 --> 00:00:53,398
+In a similar big triangle,
+
+33
+00:00:53,518 --> 00:00:54,538
+the shortest side is nine.
+
+34
+00:00:55,392 --> 00:00:56,512
+Nine over three is three,
+
+35
+00:00:56,632 --> 00:00:57,992
+so the scale factor is three.
+
+36
+00:00:58,152 --> 00:00:59,092
+Every side triples.
+
+37
+00:00:59,872 --> 00:01:01,912
+So the other sides are four times
+
+38
+00:01:01,912 --> 00:01:03,852
+three, twelve, and five times three, fifteen.
+
+39
+00:01:04,694 --> 00:01:06,179
+Example two, the tree.
+
+40
+00:01:06,179 --> 00:01:08,181
+A pole two meters tall casts a
+
+41
+00:01:08,181 --> 00:01:09,473
+three meter shadow.
+
+42
+00:01:09,473 --> 00:01:11,862
+The tree's shadow is fifteen meters.
+
+43
+00:01:12,362 --> 00:01:13,802
+The sun's rays hit both at the
+
+44
+00:01:13,802 --> 00:01:15,882
+same angle, and both stand straight up.
+
+45
+00:01:16,162 --> 00:01:17,342
+So the two triangles are similar.
+
+46
+00:01:18,105 --> 00:01:19,965
+The tree's shadow is five times longer,
+
+47
+00:01:20,125 --> 00:01:21,505
+so the tree is five times taller.
+
+48
+00:01:21,965 --> 00:01:23,245
+Five times two is ten meters.
+
+49
+00:01:24,112 --> 00:01:26,152
+A common mistake: matching the wrong sides.
+
+50
+00:01:26,572 --> 00:01:28,472
+Always pair sides across from equal angles,
+
+51
+00:01:28,632 --> 00:01:29,452
+like shortest with shortest.
+
+52
+00:01:30,291 --> 00:01:31,871
+Another trap: area.
+
+53
+00:01:32,131 --> 00:01:33,371
+If every side doubles,
+
+54
+00:01:33,531 --> 00:01:34,831
+the area doesn't just double.
+
+55
+00:01:34,971 --> 00:01:36,131
+It grows two times two,
+
+56
+00:01:36,231 --> 00:01:37,051
+which is four times.
+
+57
+00:01:38,004 --> 00:01:39,004
+Now, your turn.
+
+58
+00:01:39,564 --> 00:01:41,344
+A fence post one meter tall casts
+
+59
+00:01:41,344 --> 00:01:42,764
+a shadow two meters long.
+
+60
+00:01:43,499 --> 00:01:44,379
+At the same moment,
+
+61
+00:01:44,539 --> 00:01:46,099
+a tall pole with a flag casts
+
+62
+00:01:46,099 --> 00:01:47,739
+a shadow fourteen meters long.
+
+63
+00:01:48,419 --> 00:01:49,319
+How tall is that pole?
+
+64
+00:01:50,073 --> 00:01:52,013
+Pause the video now and try it yourself!
+
+65
+00:01:57,343 --> 00:01:59,143
+Okay, the shadows give a scale factor
+
+66
+00:01:59,143 --> 00:02:00,543
+of fourteen over two,
+
+67
+00:02:00,703 --> 00:02:01,243
+which is seven.
+
+68
+00:02:01,985 --> 00:02:03,685
+So the tall pole is seven times
+
+69
+00:02:03,685 --> 00:02:04,545
+taller than the post.
+
+70
+00:02:04,885 --> 00:02:06,205
+It's seven meters tall.
+
+71
+00:02:06,949 --> 00:02:07,569
+Let's recap.
+
+72
+00:02:07,969 --> 00:02:09,569
+Same angles means similar triangles.
+
+73
+00:02:09,829 --> 00:02:11,369
+Find the scale factor from one matching
+
+74
+00:02:11,369 --> 00:02:13,049
+pair, then use it on every side.
+
+75
+00:02:13,745 --> 00:02:14,705
+Now, want more?
+
+76
+00:02:15,145 --> 00:02:16,945
+Practice free in Algebra Arcade,
+
+77
+00:02:16,945 --> 00:02:18,585
+and find more geometry lessons on our
+
+78
+00:02:18,585 --> 00:02:20,065
+channel. The link is in the description!

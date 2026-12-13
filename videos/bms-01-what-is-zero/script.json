@@ -1,0 +1,49 @@
+{
+ "title": "What Is Zero?",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.4,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "What is zero? It looks like nothing, but it has two big jobs."
+  },
+  {
+   "id": "s1",
+   "text": "Job one: zero means nothing there. Eat all three cookies, and you have zero left."
+  },
+  {
+   "id": "s2",
+   "text": "Job two: zero holds a place. In three hundred five, the zero says there are no tens."
+  },
+  {
+   "id": "s3",
+   "text": "Take it out, and you get thirty five. A totally different number!"
+  },
+  {
+   "id": "s4",
+   "text": "Now, add zero, and nothing changes. Multiply by zero, and you always get zero."
+  },
+  {
+   "id": "pause",
+   "text": "Your turn! What is seven hundred times zero, plus four?",
+   "after": 3.6
+  },
+  {
+   "id": "answer",
+   "text": "It's four! Seven hundred times zero is zero. Then add four."
+  },
+  {
+   "id": "recap",
+   "text": "Zero means nothing there, and it holds a place. Small number, big job!"
+  },
+  {
+   "id": "cta",
+   "text": "Want more? Practice free in Algebra Arcade. The link is in the description!"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+  "title": "Can 10001 Be Two Primes? | AMC 8 2011 Problem 24, Strategy First",
+  "description": "Competition math (AMC 8, grades 6 to 8): 2011 AMC 8 Problem 24, solved strategy first.\nThe big idea: 10001 is odd, and an odd number is always odd + even. The only even prime is 2, so the split would have to be 2 + 9999, and 9999 = 9 × 1111 isn't prime.\n\nCHAPTERS\n0:00 The challenge\n0:17 Strategy first: check odd and even first\n0:44 Worked solution\n1:15 Check it another way\n1:35 Common mistakes\n1:49 Your turn (pause and try)\n2:14 Recap\n\nThe strategy, an animated step-by-step solution, a second way to check the answer, common mistakes, and a new problem to try yourself.\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nProblem from the 2011 AMC 8. AMC problems are copyright the Mathematical Association of America (MAA). This channel is not affiliated with or endorsed by the MAA.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#AMC8 #CompetitionMath #MiddleSchoolMath",
+  "tags": [
+    "AMC 8",
+    "AMC 8 2011",
+    "AMC 8 problem 24",
+    "competition math",
+    "number theory",
+    "prime numbers",
+    "parity",
+    "odd and even",
+    "divisibility",
+    "problem solving",
+    "middle school math",
+    "step by step"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

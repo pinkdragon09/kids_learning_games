@@ -1,0 +1,125 @@
+{
+ "title": "Can 10001 Be Two Primes?",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Here's a number: ten thousand and one. Can it be split into two prime numbers? There are over a thousand primes to try."
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty eleven A M C eight."
+  },
+  {
+   "id": "q2",
+   "text": "In how many ways can the number ten thousand and one be written as the sum of two primes?"
+  },
+  {
+   "id": "q3",
+   "text": "The choices are zero, one, two, three, or four."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "There are more than a thousand primes below ten thousand. Testing every pair would take forever."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. Before asking which primes, ask a simpler question: odd or even?"
+  },
+  {
+   "id": "strat4",
+   "text": "Look at ten thousand and one. It's odd, and an odd number is always an odd plus an even, never two odds or two evens."
+  },
+  {
+   "id": "strat5",
+   "text": "And there's only one even prime, the number two. So one of the two primes must be two."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Ten thousand and one is odd, so one of the two numbers must be even."
+  },
+  {
+   "id": "s2",
+   "text": "Next, step two. The only even prime is two. Every bigger even number divides by two, so it isn't prime."
+  },
+  {
+   "id": "s3",
+   "text": "So the other number must be ten thousand and one, minus two. That's nine thousand nine hundred ninety nine."
+  },
+  {
+   "id": "s4",
+   "text": "Then, step three. Is that prime? Its digits add up to thirty six, so it divides by nine."
+  },
+  {
+   "id": "s5",
+   "text": "Indeed, nine thousand nine hundred ninety nine is nine times eleven hundred eleven. It's not prime."
+  },
+  {
+   "id": "s6",
+   "text": "So there are zero ways. Answer A."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check the odd and even idea on a small number, like eleven."
+  },
+  {
+   "id": "chk2",
+   "text": "Eleven splits as two plus nine, three plus eight, four plus seven, or five plus six. Each has one odd, one even."
+  },
+  {
+   "id": "chk3",
+   "text": "Only two plus nine uses the even prime, and nine isn't prime. So eleven can't be two primes either."
+  },
+  {
+   "id": "chk4",
+   "text": "But thirteen is two plus eleven, and both are prime. The same quick test finds that right away."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking any big number splits into two primes. That's a famous guess about even numbers, not odd ones."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: calling nine thousand nine hundred ninety nine prime because it looks unusual. Always test small divisors like three and nine."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. In how many ways can two thousand twenty nine be written as the sum of two primes?"
+  },
+  {
+   "id": "try2",
+   "text": "Now, you may use this fact: two thousand twenty seven is a prime number."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, two thousand twenty nine is odd, so one prime must be two. The other is two thousand twenty seven."
+  },
+  {
+   "id": "ans2",
+   "text": "That one is prime, so there's exactly one way."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. Before testing lots of cases, check odd and even. Parity can rule out almost everything at once."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

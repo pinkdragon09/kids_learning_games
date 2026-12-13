@@ -1,0 +1,117 @@
+{
+ "title": "When Does the Faster Runner Lap the Slower One?",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Annie runs a little faster than Bonnie around the same track. How many laps until Annie passes her?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty sixteen A M C eight. Annie and Bonnie run laps around a four hundred meter track."
+  },
+  {
+   "id": "q2",
+   "text": "They start at the same time and place. Annie runs twenty five percent faster than Bonnie."
+  },
+  {
+   "id": "q3",
+   "text": "How many laps will Annie have run when she first passes Bonnie? Look at the five choices on screen."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "Tracking both runners meter by meter, all the way around the oval, would be confusing."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. When does Annie pass Bonnie? When she's exactly one full lap ahead."
+  },
+  {
+   "id": "strat4",
+   "text": "Twenty five percent faster means that for every four laps Bonnie runs, Annie runs five."
+  },
+  {
+   "id": "strat5",
+   "text": "So we just ask: when is Annie's lead a whole lap? Watch how the lead grows."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Each time Bonnie runs one lap, Annie runs one and a quarter laps."
+  },
+  {
+   "id": "s2",
+   "text": "So Annie gains a quarter of a lap for every lap Bonnie runs."
+  },
+  {
+   "id": "s3",
+   "text": "Next, step two. To gain one full lap, Annie needs four of those quarters. So Bonnie runs four laps."
+  },
+  {
+   "id": "s4",
+   "text": "Then, step three. In that time, Annie runs four laps plus one more, which is five laps. Answer D."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check with meters. Say Bonnie runs four hundred meters a minute, so Annie runs five hundred."
+  },
+  {
+   "id": "chk2",
+   "text": "Annie gains one hundred meters each minute. A full lap is four hundred meters, so that takes four minutes."
+  },
+  {
+   "id": "chk3",
+   "text": "In four minutes, Annie runs two thousand meters, which is five laps. Same answer!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: answering four. That's how many laps Bonnie has run, not Annie."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: answering one and a quarter. After one of Bonnie's laps, Annie is only a quarter lap ahead."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Two runners start together, and one runs fifty percent faster than the other."
+  },
+  {
+   "id": "try2",
+   "text": "Now, how many laps has the faster runner run when she first passes the slower one?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, the faster runner gains half a lap for every lap the slower one runs. Two laps give a full lap's lead."
+  },
+  {
+   "id": "ans2",
+   "text": "So, the slower runner runs two laps, and the faster runner runs three."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. To find when one runner laps another, track the lead. Passing means one full lap ahead."
+  },
+  {
+   "id": "recap2",
+   "text": "Now, notice the size of the track didn't matter at all. Only the ratio of the speeds did."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

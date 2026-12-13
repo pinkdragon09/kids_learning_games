@@ -1,0 +1,117 @@
+{
+ "title": "Order 5/19, 7/21 and 9/23 Without a Calculator",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Five over nineteen, seven over twenty one, and nine over twenty three. Can you order them without a calculator?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty twelve A M C eight. We need to order three fractions from smallest to largest."
+  },
+  {
+   "id": "q2",
+   "text": "The fractions are five over nineteen, seven over twenty one, and nine over twenty three."
+  },
+  {
+   "id": "q3",
+   "text": "Which ordering is correct? Look at the five choices on screen."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "A common denominator here means huge numbers. Nineteen times twenty one times twenty three is messy."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. Compare each fraction to one simple benchmark, instead of to each other."
+  },
+  {
+   "id": "strat4",
+   "text": "Seven over twenty one is exactly one third. That makes one third a great benchmark."
+  },
+  {
+   "id": "strat5",
+   "text": "For each fraction, ask: is the bottom more or less than three times the top?"
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Five over nineteen: three times five is fifteen, and nineteen is bigger. So it's less than one third."
+  },
+  {
+   "id": "s2",
+   "text": "Next, step two. Seven over twenty one: three times seven is twenty one. It equals one third exactly."
+  },
+  {
+   "id": "s3",
+   "text": "Then, step three. Nine over twenty three: three times nine is twenty seven, and twenty three is smaller. So it's more than one third."
+  },
+  {
+   "id": "s4",
+   "text": "So the order is five over nineteen, then seven over twenty one, then nine over twenty three. Answer B."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check with decimals. Five divided by nineteen is about zero point two six."
+  },
+  {
+   "id": "chk2",
+   "text": "Seven over twenty one is about zero point three three. Nine over twenty three is about zero point three nine."
+  },
+  {
+   "id": "chk3",
+   "text": "Same order, from smallest to largest. It checks out!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: comparing only the bottoms. Nineteen is smallest, so five over nineteen looks biggest. That's answer A, and it's wrong."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: cross multiplying every pair. It works, but it's slow and easy to slip on."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Put these in order: six over thirteen, seven over fourteen, and nine over seventeen."
+  },
+  {
+   "id": "try2",
+   "text": "Now, look for a benchmark. Which simple fraction is close to all three?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, use one half. Six over thirteen is less than half, and seven over fourteen is exactly half."
+  },
+  {
+   "id": "ans2",
+   "text": "So, nine over seventeen is more than half. The order is six over thirteen, seven over fourteen, nine over seventeen."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. To compare tricky fractions, compare each one to a simple benchmark, like one third or one half."
+  },
+  {
+   "id": "recap2",
+   "text": "Now, look for a fraction that simplifies. Here, seven over twenty one handed us the benchmark."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

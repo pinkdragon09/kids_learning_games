@@ -1,0 +1,331 @@
+1
+00:00:00,600 --> 00:00:02,400
+A two digit number equals the product
+
+2
+00:00:02,400 --> 00:00:03,880
+of its digits plus the sum of
+
+3
+00:00:03,880 --> 00:00:04,320
+its digits.
+
+4
+00:00:04,560 --> 00:00:05,460
+What's its units digit?
+
+5
+00:00:06,175 --> 00:00:07,917
+This one is from the twenty fourteen
+
+6
+00:00:07,917 --> 00:00:08,529
+A M C eight.
+
+7
+00:00:08,529 --> 00:00:09,848
+We have a two digit number.
+
+8
+00:00:10,348 --> 00:00:12,468
+Multiply its digits, then add the sum
+
+9
+00:00:12,468 --> 00:00:13,028
+of its digits.
+
+10
+00:00:13,408 --> 00:00:14,708
+The result is the number itself.
+
+11
+00:00:15,444 --> 00:00:17,004
+What is the units digit of the
+
+12
+00:00:17,004 --> 00:00:18,404
+number? The choices are one,
+
+13
+00:00:18,504 --> 00:00:20,044
+three, five, seven, or nine.
+
+14
+00:00:20,750 --> 00:00:22,390
+Now, before we calculate anything,
+
+15
+00:00:22,750 --> 00:00:23,210
+let's think.
+
+16
+00:00:23,450 --> 00:00:24,390
+What makes this problem hard?
+
+17
+00:00:25,088 --> 00:00:26,756
+We could test all ninety two digit
+
+18
+00:00:26,756 --> 00:00:27,994
+numbers, but that's slow.
+
+19
+00:00:27,994 --> 00:00:30,186
+And it wouldn't explain why the answer works.
+
+20
+00:00:30,686 --> 00:00:31,706
+So let's change the question.
+
+21
+00:00:31,986 --> 00:00:32,886
+Write the number with letters,
+
+22
+00:00:32,886 --> 00:00:33,906
+using place value.
+
+23
+00:00:34,635 --> 00:00:36,409
+If the tens digit is a and
+
+24
+00:00:36,409 --> 00:00:37,855
+the units digit is b,
+
+25
+00:00:37,855 --> 00:00:39,695
+the number is ten a plus b.
+
+26
+00:00:40,195 --> 00:00:41,635
+Now the sentence becomes an equation.
+
+27
+00:00:42,015 --> 00:00:43,695
+Simplify it, and the answer falls out.
+
+28
+00:00:44,319 --> 00:00:45,119
+Okay, step one.
+
+29
+00:00:45,359 --> 00:00:46,899
+The product of the digits is a
+
+30
+00:00:46,899 --> 00:00:47,479
+times b.
+
+31
+00:00:47,719 --> 00:00:48,899
+The sum is a plus b.
+
+32
+00:00:49,219 --> 00:00:49,979
+Now add them together.
+
+33
+00:00:50,721 --> 00:00:52,661
+So ten a plus b equals a
+
+34
+00:00:52,661 --> 00:00:53,721
+b, plus a, plus b.
+
+35
+00:00:54,437 --> 00:00:55,484
+Next, step two.
+
+36
+00:00:55,484 --> 00:00:57,708
+Subtract a and b from both sides.
+
+37
+00:00:57,708 --> 00:00:59,736
+That leaves nine a equals a b.
+
+38
+00:01:00,236 --> 00:01:01,196
+Then, step three.
+
+39
+00:01:01,336 --> 00:01:02,836
+Divide both sides by a.
+
+40
+00:01:03,256 --> 00:01:04,216
+So b equals nine,
+
+41
+00:01:04,216 --> 00:01:05,436
+no matter what a is.
+
+42
+00:01:05,816 --> 00:01:06,456
+Answer E.
+
+43
+00:01:07,212 --> 00:01:09,001
+Now, let's check with thirty nine.
+
+44
+00:01:09,001 --> 00:01:11,200
+The product of the digits is twenty seven.
+
+45
+00:01:11,700 --> 00:01:13,583
+The sum of the digits is twelve.
+
+46
+00:01:13,583 --> 00:01:15,922
+Twenty seven plus twelve is thirty nine.
+
+47
+00:01:15,922 --> 00:01:16,493
+It works!
+
+48
+00:01:16,993 --> 00:01:19,039
+Any two digit number ending in nine
+
+49
+00:01:19,039 --> 00:01:20,176
+works the same way.
+
+50
+00:01:20,176 --> 00:01:21,995
+Try fifty nine, or ninety nine.
+
+51
+00:01:21,995 --> 00:01:22,848
+It checks out!
+
+52
+00:01:23,348 --> 00:01:25,228
+A common mistake: checking only a few
+
+53
+00:01:25,228 --> 00:01:26,328
+numbers, then stopping.
+
+54
+00:01:26,808 --> 00:01:28,588
+Algebra shows the pattern for all of them.
+
+55
+00:01:29,249 --> 00:01:31,189
+Another trap: writing the number as a
+
+56
+00:01:31,189 --> 00:01:31,669
+plus b.
+
+57
+00:01:32,009 --> 00:01:33,709
+The tens digit is worth ten times
+
+58
+00:01:33,709 --> 00:01:33,989
+as much.
+
+59
+00:01:34,790 --> 00:01:35,870
+Now, your turn.
+
+60
+00:01:36,430 --> 00:01:38,290
+A two digit number is seven times
+
+61
+00:01:38,290 --> 00:01:39,190
+the sum of its digits.
+
+62
+00:01:40,104 --> 00:01:42,164
+Now, how many such numbers are there?
+
+63
+00:01:42,504 --> 00:01:44,144
+Use ten a plus b again.
+
+64
+00:01:44,925 --> 00:01:46,865
+Pause the video now and try it yourself!
+
+65
+00:01:52,195 --> 00:01:54,283
+Okay, ten a plus b equals seven
+
+66
+00:01:54,283 --> 00:01:55,327
+a plus seven b.
+
+67
+00:01:55,327 --> 00:01:56,959
+So three a equals six b,
+
+68
+00:01:56,959 --> 00:01:58,003
+and a is two b.
+
+69
+00:01:58,503 --> 00:02:00,314
+So, the numbers are twenty one,
+
+70
+00:02:00,314 --> 00:02:01,672
+forty two, sixty three,
+
+71
+00:02:01,672 --> 00:02:02,634
+and eighty four.
+
+72
+00:02:02,634 --> 00:02:03,823
+That's four numbers.
+
+73
+00:02:04,323 --> 00:02:05,022
+Let's recap.
+
+74
+00:02:05,022 --> 00:02:07,226
+For digit puzzles, write the number with
+
+75
+00:02:07,226 --> 00:02:08,946
+place value, like ten a plus b.
+
+76
+00:02:08,946 --> 00:02:09,752
+Then simplify.
+
+77
+00:02:10,252 --> 00:02:11,892
+Now, notice how letters let you check
+
+78
+00:02:11,892 --> 00:02:12,832
+every number at once.
+
+79
+00:02:13,212 --> 00:02:14,252
+That's the power of algebra.
+
+80
+00:02:15,077 --> 00:02:16,137
+Now, want more?
+
+81
+00:02:16,537 --> 00:02:18,297
+Practice free in Algebra Arcade,
+
+82
+00:02:18,297 --> 00:02:20,237
+and find more competition problems on our
+
+83
+00:02:20,237 --> 00:02:21,797
+channel. The link is in the description!

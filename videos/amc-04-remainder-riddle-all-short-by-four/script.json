@@ -1,0 +1,125 @@
+{
+ "title": "The Remainder Riddle: All Short by Four",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Three different remainders, all at once. Checking numbers one by one would take forever. Is there a shortcut?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty eighteen A M C eight. We want positive numbers with three digits."
+  },
+  {
+   "id": "q2",
+   "text": "Divided by six, the remainder is two. Divided by nine, it's five. And divided by eleven, it's seven."
+  },
+  {
+   "id": "q3",
+   "text": "How many three digit numbers do all three? The choices are one, two, three, four, or five."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "Three different remainders. Testing hundreds of numbers against three conditions, one at a time, would take forever."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. Look at each remainder next to its divisor. How far short is it?"
+  },
+  {
+   "id": "strat4",
+   "text": "Two is four short of six. Five is four short of nine. Seven is four short of eleven. They're all four short!"
+  },
+  {
+   "id": "strat5",
+   "text": "So if we add four to our number, it divides evenly by six, by nine, and by eleven."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Call the number n. Then n plus four is a multiple of six, nine, and eleven."
+  },
+  {
+   "id": "s2",
+   "text": "Next, step two. The smallest number that all three divide is their least common multiple."
+  },
+  {
+   "id": "s3",
+   "text": "Six and nine share a three, so together they need eighteen. Eighteen times eleven is one hundred ninety eight."
+  },
+  {
+   "id": "s4",
+   "text": "So n plus four is a multiple of one hundred ninety eight. That makes n four less than a multiple."
+  },
+  {
+   "id": "s5",
+   "text": "Then, step three. List them: one ninety four, three ninety two, five ninety, then seven eighty eight, and nine eighty six."
+  },
+  {
+   "id": "s6",
+   "text": "The next one would be eleven eighty four, which has four digits. So there are five numbers. Answer E."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check one of them the slow way. Take one hundred ninety four."
+  },
+  {
+   "id": "chk2",
+   "text": "Divided by six, it's thirty two with remainder two. Divided by nine, it's twenty one with remainder five."
+  },
+  {
+   "id": "chk3",
+   "text": "Divided by eleven, it's seventeen with remainder seven. All three remainders match!"
+  },
+  {
+   "id": "chk4",
+   "text": "Each next number adds one ninety eight, and all three divisors go into that. So the remainders never change."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: multiplying six, nine, and eleven to get five ninety four. That skips numbers and finds only one."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: forgetting to subtract four. Multiples of one ninety eight leave remainder zero, not the ones we need."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Divided by four, a number leaves three. Divided by five, it leaves four. Divided by six, it leaves five."
+  },
+  {
+   "id": "try2",
+   "text": "Now, how many three digit numbers do all three?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, every remainder is one short, so n plus one is a multiple of four, five, and six. That means a multiple of sixty."
+  },
+  {
+   "id": "ans2",
+   "text": "So n is one nineteen, one seventy nine, and so on, up to nine fifty nine. That's fifteen numbers."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. When remainders look messy, compare each one to its divisor. A shared gap turns them into one multiple."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

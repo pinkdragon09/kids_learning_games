@@ -1,0 +1,121 @@
+{
+ "title": "252 Cans, 100 Customers: the Biggest Median",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A store sold two hundred fifty two cans to one hundred customers. How big can the median be?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty fourteen A M C eight. A store sold two hundred fifty two cans of soda to one hundred customers."
+  },
+  {
+   "id": "q2",
+   "text": "Every customer bought at least one can."
+  },
+  {
+   "id": "q3",
+   "text": "What is the largest possible median number of cans per customer? Look at the five choices on screen."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "There are countless ways to split up the cans. We can't try them all."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. Line the customers up from fewest cans to most. The median lives in the middle."
+  },
+  {
+   "id": "strat4",
+   "text": "With one hundred customers, the median is the average of the fiftieth and fifty first customers."
+  },
+  {
+   "id": "strat5",
+   "text": "To push the middle up, give the bottom as little as possible, and don't waste cans at the top."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. The first forty nine customers buy just one can each. That uses forty nine cans."
+  },
+  {
+   "id": "s2",
+   "text": "That leaves two hundred three cans for the last fifty one customers."
+  },
+  {
+   "id": "s3",
+   "text": "Next, step two. If all fifty one bought four, that's two hundred four cans. One too many!"
+  },
+  {
+   "id": "s4",
+   "text": "So the fiftieth customer buys three, and the other fifty buy four. That's exactly two hundred three."
+  },
+  {
+   "id": "s5",
+   "text": "Then, step three. The median is the average of three and four, which is three point five. Answer C."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check the total. Forty nine customers buy one, one buys three, and fifty buy four."
+  },
+  {
+   "id": "chk2",
+   "text": "Now, forty nine plus three plus two hundred is two hundred fifty two. Every can is counted."
+  },
+  {
+   "id": "chk3",
+   "text": "Could the median be four? Then the last fifty one need two hundred four cans. Not enough. It checks out!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: dividing the cans by the customers. That's the mean, about two and a half, not the biggest median."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: giving the top customers lots of cans. Extra cans above the median are wasted."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Ten customers buy thirty nine cans, and everyone buys at least one."
+  },
+  {
+   "id": "try2",
+   "text": "Now, what is the largest possible median?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, the first four buy one each. That leaves thirty five cans for the last six."
+  },
+  {
+   "id": "ans2",
+   "text": "So, give the fifth customer five, and the last five customers six each. The median is five point five."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. To make the middle as big as possible, starve the bottom and waste nothing at the top."
+  },
+  {
+   "id": "recap2",
+   "text": "Now, remember: with an even count, the median is the average of the two middle values."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

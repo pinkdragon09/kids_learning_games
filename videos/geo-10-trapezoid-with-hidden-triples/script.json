@@ -1,0 +1,129 @@
+{
+ "title": "A Trapezoid Hiding Two Right Triangles",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A trapezoid with two slanted sides and only one height. Can you find its area without knowing the bottom side?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty eleven A M C eight. Quadrilateral A B C D is a trapezoid, with A B along the top."
+  },
+  {
+   "id": "q2",
+   "text": "The top side A B is fifty. The slanted sides are A D, fifteen, and B C, twenty. The height is twelve."
+  },
+  {
+   "id": "q3",
+   "text": "What is the area of the trapezoid? The choices are six hundred, six fifty, seven hundred, seven fifty, and eight hundred."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "A trapezoid's area needs both parallel sides, but the bottom side, D C, is never given."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's draw helpful lines. Drop a height from A and from B, straight down to the bottom side."
+  },
+  {
+   "id": "strat4",
+   "text": "Now the trapezoid splits into a rectangle and two right triangles, with slanted sides fifteen and twenty, and height twelve."
+  },
+  {
+   "id": "strat5",
+   "text": "Those right triangles are Pythagorean triples in disguise. They'll hand us the bottom side."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Drop the two heights. The middle piece is a rectangle, fifty wide and twelve tall."
+  },
+  {
+   "id": "s2",
+   "text": "Next, step two. The left triangle has a long side of fifteen and a height of twelve."
+  },
+  {
+   "id": "s3",
+   "text": "Twelve and fifteen are three times four and five. So it's a scaled three, four, five triangle, and its bottom is nine."
+  },
+  {
+   "id": "s4",
+   "text": "The right triangle has a long side of twenty and a height of twelve. That's four times three, four, five, so its bottom is sixteen."
+  },
+  {
+   "id": "s5",
+   "text": "Then, step three. The bottom side is nine plus fifty plus sixteen, which is seventy five."
+  },
+  {
+   "id": "s6",
+   "text": "The area is the average of the two parallel sides, times the height. Fifty and seventy five average to sixty two and a half."
+  },
+  {
+   "id": "s7",
+   "text": "Sixty two and a half times twelve is seven hundred fifty. Answer D."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check by adding up the three pieces."
+  },
+  {
+   "id": "chk2",
+   "text": "The rectangle is fifty times twelve, which is six hundred."
+  },
+  {
+   "id": "chk3",
+   "text": "The left triangle is half of nine times twelve, fifty four. The right one is half of sixteen times twelve, ninety six."
+  },
+  {
+   "id": "chk4",
+   "text": "Six hundred plus fifty four plus ninety six is seven hundred fifty. It checks out!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: using a slanted side as a height. Fifteen and twenty don't go straight up, so they can't be heights."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: forgetting the triangles. Fifty times twelve is six hundred, which is answer A, but that's only the rectangle."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A trapezoid has a top side of thirty and a height of eight."
+  },
+  {
+   "id": "try2",
+   "text": "Its slanted sides are ten and seventeen, both leaning outward. What is its area?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, the triangles are six, eight, ten and eight, fifteen, seventeen. So the bottom pieces are six and fifteen."
+  },
+  {
+   "id": "ans2",
+   "text": "The bottom is fifty one. The area is thirty plus fifty one, divided by two, times eight. That's three hundred twenty four."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. When a trapezoid has slanted sides, drop the heights. Right triangles appear, and they're often Pythagorean triples."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more geometry lessons on our channel. The link is in the description!"
+  }
+ ]
+}

@@ -1,0 +1,111 @@
+1
+00:00:00,600 --> 00:00:02,286
+What does two to the tenth mean?
+
+2
+00:00:02,286 --> 00:00:04,228
+And why is it more than one thousand?
+
+3
+00:00:04,628 --> 00:00:06,108
+A power is repeated multiplication.
+
+4
+00:00:06,848 --> 00:00:08,848
+Two to the third means two times
+
+5
+00:00:08,848 --> 00:00:10,008
+two times two.
+
+6
+00:00:10,632 --> 00:00:11,812
+The big number is the base.
+
+7
+00:00:12,152 --> 00:00:14,032
+The small raised number says how many copies.
+
+8
+00:00:14,778 --> 00:00:16,658
+Careful: two to the third is eight,
+
+9
+00:00:16,958 --> 00:00:17,618
+not six.
+
+10
+00:00:18,158 --> 00:00:19,518
+It's not two times three!
+
+11
+00:00:20,256 --> 00:00:21,376
+Now watch powers grow.
+
+12
+00:00:21,676 --> 00:00:22,376
+Start with two.
+
+13
+00:00:22,676 --> 00:00:23,996
+Then four, eight, sixteen.
+
+14
+00:00:24,476 --> 00:00:25,496
+Doubling every time.
+
+15
+00:00:26,065 --> 00:00:27,052
+By two to the tenth,
+
+16
+00:00:27,052 --> 00:00:28,744
+you reach one thousand twenty four!
+
+17
+00:00:29,144 --> 00:00:29,724
+Your turn!
+
+18
+00:00:30,224 --> 00:00:31,384
+What is three to the fourth?
+
+19
+00:00:35,271 --> 00:00:35,887
+Eighty one!
+
+20
+00:00:35,887 --> 00:00:37,272
+Three times three is nine.
+
+21
+00:00:37,272 --> 00:00:38,657
+Times three, twenty seven.
+
+22
+00:00:38,657 --> 00:00:39,940
+Times three, eighty one.
+
+23
+00:00:40,340 --> 00:00:42,640
+A power multiplies the base by itself,
+
+24
+00:00:42,860 --> 00:00:43,780
+again and again.
+
+25
+00:00:43,960 --> 00:00:44,820
+It grows fast!
+
+26
+00:00:45,622 --> 00:00:46,022
+Want more?
+
+27
+00:00:46,302 --> 00:00:47,882
+Practice free in Algebra Arcade.
+
+28
+00:00:48,002 --> 00:00:48,962
+The link is in the description!

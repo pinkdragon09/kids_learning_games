@@ -1,0 +1,20 @@
+{
+  "title": "252 Cans, 100 Customers: the Biggest Median | AMC 8 2014 Problem 24, Strategy First",
+  "description": "Competition math (AMC 8, grades 6 to 8): 2014 AMC 8 Problem 24, solved strategy first.\nThe big idea: the median of 100 numbers is the average of the 50th and 51st. Give the first 49 customers 1 can each (49 cans), leaving 203 for 51 customers. All 51 at 4 would need 204, so the 50th gets 3 and the rest get 4: median (3 + 4)/2 = 3.5.\n\nCHAPTERS\n0:00 The challenge\n0:01 Strategy first: starve the bottom, waste nothing at the top\n0:02 Worked solution\n0:03 Check it another way\n0:04 Common mistakes\n0:05 Your turn (pause and try)\n0:06 Recap\n\nThe strategy, an animated step-by-step solution, a second way to check the answer, common mistakes, and a new problem to try yourself.\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nProblem from the 2014 AMC 8. AMC problems are copyright the Mathematical Association of America (MAA). This channel is not affiliated with or endorsed by the MAA.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#AMC8 #CompetitionMath #MiddleSchoolMath",
+  "tags": [
+    "AMC 8",
+    "AMC 8 2014",
+    "AMC 8 problem 24",
+    "competition math",
+    "statistics",
+    "median",
+    "optimization",
+    "averages",
+    "data",
+    "problem solving",
+    "middle school math",
+    "step by step"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

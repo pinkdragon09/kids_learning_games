@@ -1,0 +1,121 @@
+{
+ "title": "5 Different Awards, 3 Students, Everyone Gets One",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Five different awards, three students, and nobody leaves empty handed. How many ways can the awards go out?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty twenty A M C eight. Five different awards are given to three students."
+  },
+  {
+   "id": "q2",
+   "text": "Each student gets at least one award. In how many different ways can the awards be given out?"
+  },
+  {
+   "id": "q3",
+   "text": "The choices are one twenty, one fifty, one eighty, two ten, or two forty."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "Tracking every award one at a time, while making sure nobody is left out, gets tangled fast."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. What shapes can the split take? How many awards does each student get?"
+  },
+  {
+   "id": "strat4",
+   "text": "Five awards, three students, at least one each. The only shapes are three, one, one, and two, two, one."
+  },
+  {
+   "id": "strat5",
+   "text": "Count each shape separately, then add. Each shape is a short, clean count."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Shape three, one, one. Choose who gets three: three ways. Choose their three awards: ten ways."
+  },
+  {
+   "id": "s2",
+   "text": "The last two awards go to the other two students, one each, in two ways. Three times ten times two is sixty."
+  },
+  {
+   "id": "s3",
+   "text": "Next, step two. Shape two, two, one. Choose who gets just one award: three ways. Choose that award: five ways."
+  },
+  {
+   "id": "s4",
+   "text": "Split the last four awards into pairs for the other two students. That's six ways. Three times five times six is ninety."
+  },
+  {
+   "id": "s5",
+   "text": "Then, step three. Add the shapes. Sixty plus ninety is one hundred fifty. Answer B."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check another way. With no rules, each award can go to any of three students. That's two forty three ways."
+  },
+  {
+   "id": "chk2",
+   "text": "Now remove the ways where someone gets nothing. Leaving one student out gives thirty two ways, for each of three students."
+  },
+  {
+   "id": "chk3",
+   "text": "Now, cases where one student gets everything were removed twice, so add those three back."
+  },
+  {
+   "id": "chk4",
+   "text": "Two forty three, minus ninety six, plus three, is one hundred fifty. Same answer!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: counting only one shape. Three, one, one alone gives sixty, which isn't even a choice."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: treating the awards as identical. They're different, so who gets which award matters."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Four different prizes go to two kids, and each kid gets at least one."
+  },
+  {
+   "id": "try2",
+   "text": "Now, in how many ways can the prizes be given out?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, the shapes are three and one, which gives eight ways, and two and two, which gives six ways."
+  },
+  {
+   "id": "ans2",
+   "text": "So, there are fourteen ways in all."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. When a count has a rule like at least one, sort the cases by shape. Count each shape, then add."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

@@ -1,0 +1,331 @@
+1
+00:00:00,600 --> 00:00:01,745
+Six numbers in a row add up
+
+2
+00:00:01,745 --> 00:00:02,808
+to two thousand thirteen.
+
+3
+00:00:02,808 --> 00:00:03,790
+What's the biggest one?
+
+4
+00:00:03,790 --> 00:00:04,853
+There's no need to guess.
+
+5
+00:00:05,353 --> 00:00:07,480
+This one is from the twenty thirteen
+
+6
+00:00:07,480 --> 00:00:08,227
+A M C eight.
+
+7
+00:00:08,227 --> 00:00:10,756
+Six consecutive positive integers add up to
+
+8
+00:00:10,756 --> 00:00:12,078
+two thousand thirteen.
+
+9
+00:00:12,578 --> 00:00:14,023
+What is the largest of the six?
+
+10
+00:00:14,023 --> 00:00:15,785
+The choices run from three thirty five
+
+11
+00:00:15,785 --> 00:00:16,643
+up to three fifty.
+
+12
+00:00:17,143 --> 00:00:18,783
+Now, before we calculate anything,
+
+13
+00:00:19,143 --> 00:00:19,603
+let's think.
+
+14
+00:00:19,843 --> 00:00:20,783
+What makes this problem hard?
+
+15
+00:00:21,481 --> 00:00:23,121
+We could call the smallest one n
+
+16
+00:00:23,121 --> 00:00:24,441
+and build a long equation.
+
+17
+00:00:24,761 --> 00:00:26,261
+That works, but it's easy to slip.
+
+18
+00:00:26,952 --> 00:00:27,732
+So let's change the question.
+
+19
+00:00:28,052 --> 00:00:29,412
+Instead of starting at the ends,
+
+20
+00:00:29,412 --> 00:00:30,632
+start from the middle.
+
+21
+00:00:30,792 --> 00:00:31,332
+What's the average?
+
+22
+00:00:32,247 --> 00:00:34,217
+Numbers in a row are balanced around
+
+23
+00:00:34,217 --> 00:00:34,963
+their middle.
+
+24
+00:00:34,963 --> 00:00:36,134
+If you even them out,
+
+25
+00:00:36,134 --> 00:00:37,732
+every one equals the average.
+
+26
+00:00:38,232 --> 00:00:39,872
+So divide the total by six to
+
+27
+00:00:39,872 --> 00:00:41,752
+find the center, then count outward.
+
+28
+00:00:42,515 --> 00:00:43,258
+Okay, step one.
+
+29
+00:00:43,258 --> 00:00:45,116
+Two thousand thirteen divided by six is
+
+30
+00:00:45,116 --> 00:00:46,881
+three hundred thirty five and a half.
+
+31
+00:00:47,381 --> 00:00:48,721
+Next, step two.
+
+32
+00:00:49,241 --> 00:00:51,141
+With six numbers, the center falls halfway
+
+33
+00:00:51,141 --> 00:00:52,701
+between the third and fourth numbers.
+
+34
+00:00:53,514 --> 00:00:55,605
+So the third number is three thirty
+
+35
+00:00:55,605 --> 00:00:58,045
+five, and the fourth is three thirty six.
+
+36
+00:00:58,545 --> 00:00:59,483
+Then, step three.
+
+37
+00:00:59,483 --> 00:01:01,358
+Count up two more from three thirty
+
+38
+00:01:01,358 --> 00:01:02,660
+six: three thirty seven,
+
+39
+00:01:02,660 --> 00:01:03,962
+then three thirty eight.
+
+40
+00:01:04,462 --> 00:01:06,735
+The six numbers are three thirty three
+
+41
+00:01:06,735 --> 00:01:08,368
+through three thirty eight.
+
+42
+00:01:08,368 --> 00:01:10,408
+The largest is three thirty eight.
+
+43
+00:01:10,408 --> 00:01:10,991
+Answer B.
+
+44
+00:01:11,491 --> 00:01:12,978
+Now, let's check by adding them in
+
+45
+00:01:12,978 --> 00:01:14,549
+pairs. The first and last make three
+
+46
+00:01:14,549 --> 00:01:16,163
+thirty three plus three thirty eight.
+
+47
+00:01:16,663 --> 00:01:17,850
+That's six seventy one.
+
+48
+00:01:17,850 --> 00:01:19,483
+Every pair, from the outside in,
+
+49
+00:01:19,483 --> 00:01:20,967
+also adds to six seventy one.
+
+50
+00:01:21,467 --> 00:01:22,730
+There are three pairs,
+
+51
+00:01:22,730 --> 00:01:24,652
+and three times six seventy one is
+
+52
+00:01:24,652 --> 00:01:25,915
+two thousand thirteen.
+
+53
+00:01:25,915 --> 00:01:26,739
+It checks out!
+
+54
+00:01:27,239 --> 00:01:29,252
+A common mistake: dividing by six and
+
+55
+00:01:29,252 --> 00:01:31,370
+stopping. Three thirty five is near the
+
+56
+00:01:31,370 --> 00:01:32,695
+middle, not the largest.
+
+57
+00:01:32,695 --> 00:01:33,595
+That's answer A.
+
+58
+00:01:34,095 --> 00:01:36,202
+Another trap: counting up three from three
+
+59
+00:01:36,202 --> 00:01:36,790
+thirty six.
+
+60
+00:01:36,790 --> 00:01:38,260
+That gives three thirty nine,
+
+61
+00:01:38,260 --> 00:01:39,583
+which isn't even a choice.
+
+62
+00:01:40,083 --> 00:01:40,980
+Now, your turn.
+
+63
+00:01:40,980 --> 00:01:43,279
+Five consecutive whole numbers add up to
+
+64
+00:01:43,279 --> 00:01:44,737
+two thousand twenty five.
+
+65
+00:01:45,237 --> 00:01:46,877
+Now, what is the largest of the five?
+
+66
+00:01:47,600 --> 00:01:49,540
+Pause the video now and try it yourself!
+
+67
+00:01:54,870 --> 00:01:56,929
+Okay, two thousand twenty five divided by
+
+68
+00:01:56,929 --> 00:01:58,253
+five is four hundred five.
+
+69
+00:01:58,253 --> 00:02:00,312
+With five numbers, that's the middle one.
+
+70
+00:02:00,812 --> 00:02:01,804
+So, count up two:
+
+71
+00:02:01,804 --> 00:02:03,734
+the largest is four hundred seven.
+
+72
+00:02:04,234 --> 00:02:04,874
+Let's recap.
+
+73
+00:02:05,194 --> 00:02:06,154
+For numbers in a row,
+
+74
+00:02:06,334 --> 00:02:07,154
+start from the middle.
+
+75
+00:02:07,354 --> 00:02:09,034
+The average sits right at the center.
+
+76
+00:02:09,780 --> 00:02:11,240
+Now, this works for any count of
+
+77
+00:02:11,240 --> 00:02:12,040
+numbers in a row,
+
+78
+00:02:12,300 --> 00:02:12,960
+odd or even.
+
+79
+00:02:13,220 --> 00:02:14,100
+Just find the center first.
+
+80
+00:02:14,909 --> 00:02:15,969
+Now, want more?
+
+81
+00:02:16,369 --> 00:02:18,129
+Practice free in Algebra Arcade,
+
+82
+00:02:18,129 --> 00:02:20,069
+and find more competition problems on our
+
+83
+00:02:20,069 --> 00:02:21,629
+channel. The link is in the description!

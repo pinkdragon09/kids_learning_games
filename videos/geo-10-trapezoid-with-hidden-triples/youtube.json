@@ -1,0 +1,19 @@
+{
+  "title": "A Trapezoid Hiding Two Right Triangles | 2011 AMC 8 Problem 20, Geometry Step by Step",
+  "description": "Geometry problem solving (grades 6 to 8): 2011 AMC 8 Problem 20, solved step by step.\nThe big idea: dropping the two heights splits the trapezoid into a rectangle and two right triangles, 9-12-15 and 12-16-20, so the bottom side is 9 + 50 + 16 = 75 and the area is 750.\n\nCHAPTERS\n0:00 The challenge\n0:25 Strategy first: drop the heights, find the triples\n0:52 Worked solution\n1:32 Check it another way\n1:50 Common mistakes\n2:02 Your turn (pause and try)\n2:34 Recap\n\nBuilds on the concept videos “The Pythagorean Theorem, Seen with Squares” and “Draw One Helpful Line: A Geometry Strategy” in this geometry series.\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nProblem from the 2011 AMC 8. AMC problems are copyright the Mathematical Association of America (MAA). This channel is not affiliated with or endorsed by the MAA. The solution, diagrams and the Your Turn problem are our own.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#Geometry #AMC8 #CompetitionMath",
+  "tags": [
+    "geometry",
+    "AMC 8 2011",
+    "AMC 8 problem 20",
+    "trapezoid",
+    "area",
+    "Pythagorean triples",
+    "right triangles",
+    "altitude",
+    "competition math",
+    "middle school math",
+    "step by step"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

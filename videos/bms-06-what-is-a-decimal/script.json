@@ -1,0 +1,49 @@
+{
+ "title": "What Is a Decimal?",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.4,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "What does the dot in three point five mean? It's a tiny wall between wholes and parts."
+  },
+  {
+   "id": "s1",
+   "text": "Left of the dot are whole things. Right of the dot are pieces of one."
+  },
+  {
+   "id": "s2",
+   "text": "The first spot after the dot is tenths. Cut one whole into ten equal parts."
+  },
+  {
+   "id": "s3",
+   "text": "So three point five is three wholes and five tenths. That's three and a half!"
+  },
+  {
+   "id": "m1",
+   "text": "Careful: zero point five is bigger than zero point one five. Compare the tenths first."
+  },
+  {
+   "id": "pause",
+   "text": "Your turn! Which is bigger, zero point seven, or zero point six five?",
+   "after": 3.6
+  },
+  {
+   "id": "answer",
+   "text": "Zero point seven! Seven tenths is more than six tenths."
+  },
+  {
+   "id": "recap",
+   "text": "The dot splits wholes from parts. Each spot to the right is ten times smaller."
+  },
+  {
+   "id": "cta",
+   "text": "Want more? Practice free in Algebra Arcade. The link is in the description!"
+  }
+ ]
+}

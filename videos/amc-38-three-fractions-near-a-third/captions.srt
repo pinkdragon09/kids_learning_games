@@ -1,0 +1,331 @@
+1
+00:00:00,600 --> 00:00:02,749
+Five over nineteen, seven over twenty one,
+
+2
+00:00:02,749 --> 00:00:04,148
+and nine over twenty three.
+
+3
+00:00:04,148 --> 00:00:06,197
+Can you order them without a calculator?
+
+4
+00:00:06,697 --> 00:00:08,784
+This one is from the twenty twelve
+
+5
+00:00:08,784 --> 00:00:09,560
+A M C eight.
+
+6
+00:00:09,560 --> 00:00:11,826
+We need to order three fractions from
+
+7
+00:00:11,826 --> 00:00:13,078
+smallest to largest.
+
+8
+00:00:13,578 --> 00:00:15,386
+The fractions are five over nineteen,
+
+9
+00:00:15,386 --> 00:00:16,480
+seven over twenty one,
+
+10
+00:00:16,480 --> 00:00:17,812
+and nine over twenty three.
+
+11
+00:00:18,312 --> 00:00:19,492
+Which ordering is correct?
+
+12
+00:00:19,912 --> 00:00:21,432
+Look at the five choices on screen.
+
+13
+00:00:22,235 --> 00:00:23,875
+Now, before we calculate anything,
+
+14
+00:00:24,235 --> 00:00:24,695
+let's think.
+
+15
+00:00:24,935 --> 00:00:25,875
+What makes this problem hard?
+
+16
+00:00:26,573 --> 00:00:28,887
+A common denominator here means huge numbers.
+
+17
+00:00:28,887 --> 00:00:31,150
+Nineteen times twenty one times twenty three
+
+18
+00:00:31,150 --> 00:00:31,653
+is messy.
+
+19
+00:00:32,153 --> 00:00:33,593
+So let's change the question.
+
+20
+00:00:33,913 --> 00:00:36,153
+Compare each fraction to one simple benchmark,
+
+21
+00:00:36,153 --> 00:00:37,133
+instead of to each other.
+
+22
+00:00:37,828 --> 00:00:39,534
+Seven over twenty one is exactly one
+
+23
+00:00:39,534 --> 00:00:41,701
+third. That makes one third a great benchmark.
+
+24
+00:00:42,201 --> 00:00:43,561
+For each fraction, ask:
+
+25
+00:00:43,561 --> 00:00:45,121
+is the bottom more or less than
+
+26
+00:00:45,121 --> 00:00:46,021
+three times the top?
+
+27
+00:00:46,636 --> 00:00:47,476
+Okay, step one.
+
+28
+00:00:47,836 --> 00:00:49,756
+Five over nineteen: three times five is
+
+29
+00:00:49,756 --> 00:00:51,176
+fifteen, and nineteen is bigger.
+
+30
+00:00:51,356 --> 00:00:52,396
+So it's less than one third.
+
+31
+00:00:53,135 --> 00:00:53,998
+Next, step two.
+
+32
+00:00:53,998 --> 00:00:55,239
+Seven over twenty one:
+
+33
+00:00:55,239 --> 00:00:57,019
+three times seven is twenty one.
+
+34
+00:00:57,019 --> 00:00:58,584
+It equals one third exactly.
+
+35
+00:00:59,084 --> 00:01:00,098
+Then, step three.
+
+36
+00:01:00,098 --> 00:01:01,449
+Nine over twenty three:
+
+37
+00:01:01,449 --> 00:01:03,363
+three times nine is twenty seven,
+
+38
+00:01:03,363 --> 00:01:04,996
+and twenty three is smaller.
+
+39
+00:01:04,996 --> 00:01:06,629
+So it's more than one third.
+
+40
+00:01:07,129 --> 00:01:09,073
+So the order is five over nineteen,
+
+41
+00:01:09,073 --> 00:01:10,586
+then seven over twenty one,
+
+42
+00:01:10,586 --> 00:01:12,152
+then nine over twenty three.
+
+43
+00:01:12,152 --> 00:01:12,692
+Answer B.
+
+44
+00:01:13,192 --> 00:01:14,758
+Now, let's check with decimals.
+
+45
+00:01:14,758 --> 00:01:16,666
+Five divided by nineteen is about zero
+
+46
+00:01:16,666 --> 00:01:17,400
+point two six.
+
+47
+00:01:17,900 --> 00:01:19,327
+Seven over twenty one is about zero
+
+48
+00:01:19,327 --> 00:01:20,080
+point three three.
+
+49
+00:01:20,080 --> 00:01:21,547
+Nine over twenty three is about zero
+
+50
+00:01:21,547 --> 00:01:22,261
+point three nine.
+
+51
+00:01:22,761 --> 00:01:24,461
+Same order, from smallest to largest.
+
+52
+00:01:24,661 --> 00:01:25,241
+It checks out!
+
+53
+00:01:25,973 --> 00:01:27,993
+A common mistake: comparing only the bottoms.
+
+54
+00:01:28,433 --> 00:01:30,293
+Nineteen is smallest, so five over nineteen
+
+55
+00:01:30,293 --> 00:01:30,813
+looks biggest.
+
+56
+00:01:31,213 --> 00:01:32,453
+That's answer A, and it's wrong.
+
+57
+00:01:33,153 --> 00:01:35,533
+Another trap: cross multiplying every pair.
+
+58
+00:01:35,933 --> 00:01:37,353
+It works, but it's slow and easy
+
+59
+00:01:37,353 --> 00:01:37,873
+to slip on.
+
+60
+00:01:38,514 --> 00:01:39,434
+Now, your turn.
+
+61
+00:01:39,614 --> 00:01:40,254
+Put these in order:
+
+62
+00:01:40,454 --> 00:01:42,214
+six over thirteen, seven over fourteen,
+
+63
+00:01:42,394 --> 00:01:43,214
+and nine over seventeen.
+
+64
+00:01:44,026 --> 00:01:45,166
+Now, look for a benchmark.
+
+65
+00:01:45,606 --> 00:01:47,266
+Which simple fraction is close to all three?
+
+66
+00:01:47,951 --> 00:01:49,891
+Pause the video now and try it yourself!
+
+67
+00:01:55,221 --> 00:01:55,961
+Okay, use one half.
+
+68
+00:01:56,241 --> 00:01:57,701
+Six over thirteen is less than half,
+
+69
+00:01:57,701 --> 00:01:59,541
+and seven over fourteen is exactly half.
+
+70
+00:02:00,197 --> 00:02:02,097
+So, nine over seventeen is more than
+
+71
+00:02:02,097 --> 00:02:04,237
+half. The order is six over thirteen,
+
+72
+00:02:04,457 --> 00:02:06,357
+seven over fourteen, nine over seventeen.
+
+73
+00:02:07,143 --> 00:02:07,783
+Let's recap.
+
+74
+00:02:08,163 --> 00:02:09,343
+To compare tricky fractions,
+
+75
+00:02:09,763 --> 00:02:11,523
+compare each one to a simple benchmark,
+
+76
+00:02:11,863 --> 00:02:13,263
+like one third or one half.
+
+77
+00:02:13,995 --> 00:02:16,312
+Now, look for a fraction that simplifies.
+
+78
+00:02:16,312 --> 00:02:18,408
+Here, seven over twenty one handed us
+
+79
+00:02:18,408 --> 00:02:19,236
+the benchmark.
+
+80
+00:02:19,736 --> 00:02:20,796
+Now, want more?
+
+81
+00:02:21,196 --> 00:02:22,956
+Practice free in Algebra Arcade,
+
+82
+00:02:22,956 --> 00:02:24,896
+and find more competition problems on our
+
+83
+00:02:24,896 --> 00:02:26,456
+channel. The link is in the description!

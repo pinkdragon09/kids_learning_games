@@ -1,0 +1,20 @@
+{
+  "title": "The Remainder Riddle: All Short by Four | AMC 8 2018 Problem 21, Strategy First",
+  "description": "Competition math (AMC 8, grades 6 to 8): 2018 AMC 8 Problem 21, solved strategy first.\nThe big idea: each remainder is exactly 4 short of its divisor (2 = 6 − 4, 5 = 9 − 4, 7 = 11 − 4), so n + 4 is a multiple of 6, 9 and 11, which means a multiple of 198.\n\nCHAPTERS\n0:00 The challenge\n0:22 Strategy first: look at how short each remainder is\n0:48 Worked solution\n1:22 Check it another way\n1:42 Common mistakes\n1:56 Your turn (pause and try)\n2:27 Recap\n\nThe strategy, an animated step-by-step solution, a second way to check the answer, common mistakes, and a new problem to try yourself.\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nProblem from the 2018 AMC 8. AMC problems are copyright the Mathematical Association of America (MAA). This channel is not affiliated with or endorsed by the MAA.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#AMC8 #CompetitionMath #MiddleSchoolMath",
+  "tags": [
+    "AMC 8",
+    "AMC 8 2018",
+    "AMC 8 problem 21",
+    "competition math",
+    "number theory",
+    "remainders",
+    "least common multiple",
+    "LCM",
+    "divisibility",
+    "modular arithmetic",
+    "middle school math",
+    "step by step"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

@@ -1,0 +1,105 @@
+{
+ "title": "Circle Angles: Inscribed Angles and Tangents",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Slide the corner of an angle around a circle, keeping its two ends fixed. Watch closely. The angle never changes size!"
+  },
+  {
+   "id": "idea1",
+   "text": "A central angle has its corner at the center of the circle. It's the same size as the arc it cuts off."
+  },
+  {
+   "id": "idea2",
+   "text": "An inscribed angle has its corner on the circle itself. It's always half of the arc it cuts off."
+  },
+  {
+   "id": "idea3",
+   "text": "And one more rule. A tangent line touches the circle at one point, and it meets the radius there at a right angle."
+  },
+  {
+   "id": "why1",
+   "text": "Now, why half? Start with the easy case, where one side of the inscribed angle passes through the center."
+  },
+  {
+   "id": "why2",
+   "text": "Draw a radius to the other point. Two radii make an isosceles triangle, so its base angles are equal. Call each one x."
+  },
+  {
+   "id": "why3",
+   "text": "The central angle is an exterior angle of that triangle. So it equals x plus x, which is two x."
+  },
+  {
+   "id": "why4",
+   "text": "So the inscribed angle is half of the central angle, and half of its arc. Other cases split into two of these."
+  },
+  {
+   "id": "a1",
+   "text": "Example one. An inscribed angle cuts off an arc of one hundred degrees. How big is the angle?"
+  },
+  {
+   "id": "a2",
+   "text": "It's half the arc, so the angle is fifty degrees. Any corner on the same side of the circle gives fifty degrees too."
+  },
+  {
+   "id": "a3",
+   "text": "Here's a famous special case. An angle that cuts off a half circle is half of one hundred eighty. That's a right angle!"
+  },
+  {
+   "id": "b1",
+   "text": "Example two. A line touches a circle at point T. The center is O, and point P is on the tangent line."
+  },
+  {
+   "id": "b2",
+   "text": "Angle T O P is fifty five degrees. Now, what is angle O P T?"
+  },
+  {
+   "id": "b3",
+   "text": "The radius meets the tangent at a right angle. So angle O P T is ninety minus fifty five, which is thirty five degrees."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: making the inscribed angle equal to its arc. Only a central angle equals its arc. An inscribed angle is half."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: missing the right angle at a tangent point. Whenever you see a tangent, draw the radius to that point."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Points A, B, C are on a circle. Arc A B, away from C, is one hundred forty degrees."
+  },
+  {
+   "id": "try2",
+   "text": "Now, how big is angle A C B?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, angle A C B has its corner on the circle, so it's an inscribed angle. It's half of its arc."
+  },
+  {
+   "id": "ans2",
+   "text": "Half of one hundred forty is seventy. So angle A C B is seventy degrees."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. Inscribed angles are half their arcs, a half circle gives a right angle, and a tangent is perpendicular to the radius."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more geometry lessons on our channel. The link is in the description!"
+  }
+ ]
+}

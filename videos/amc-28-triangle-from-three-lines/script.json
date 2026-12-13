@@ -1,0 +1,121 @@
+{
+ "title": "The Triangle Formed by Three Lines: Find the Area",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Three straight lines cross to make a triangle. What is its area?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty nineteen A M C eight. Three lines are given by their equations."
+  },
+  {
+   "id": "q2",
+   "text": "They are y equals five, y equals one plus x, and y equals one minus x."
+  },
+  {
+   "id": "q3",
+   "text": "What is the area of the triangle they form? The choices are four, eight, ten, twelve, or sixteen."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "Working only with equations, it's hard to see which points matter, or which side is the base."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. Sketch the lines first. Then read off the base and the height."
+  },
+  {
+   "id": "strat4",
+   "text": "Y equals five is a flat line. The other two lines cross where x is zero, at y equals one."
+  },
+  {
+   "id": "strat5",
+   "text": "The flat line makes a perfect base, and the height is just the straight drop to the bottom corner."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Find where y equals one plus x meets y equals five. That's at x equals four."
+  },
+  {
+   "id": "s2",
+   "text": "By symmetry, y equals one minus x meets y equals five at x equals negative four."
+  },
+  {
+   "id": "s3",
+   "text": "Next, step two. The base runs from negative four to four. That's eight units long."
+  },
+  {
+   "id": "s4",
+   "text": "The bottom corner is at y equals one, so the height is five minus one, which is four."
+  },
+  {
+   "id": "s5",
+   "text": "Then, step three. The area is one half, times eight, times four. That's sixteen. Answer E."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check another way. Draw a box around the triangle: eight wide and four tall, with area thirty two."
+  },
+  {
+   "id": "chk2",
+   "text": "Two right triangles are left over, each with legs four and four. Each one has area eight."
+  },
+  {
+   "id": "chk3",
+   "text": "Thirty two minus eight minus eight is sixteen. Same answer!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: forgetting the one half. Eight times four is thirty two, which isn't even a choice."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: using only half the base, four, from the middle to one side. That gives eight, answer B."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. The lines are y equals nine, y equals two x plus one, and y equals one minus two x."
+  },
+  {
+   "id": "try2",
+   "text": "Now, what is the area of the triangle they form?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, the slanted lines meet y equals nine at x equals four and negative four. The base is eight."
+  },
+  {
+   "id": "ans2",
+   "text": "So, the height is nine minus one, which is eight. The area is one half times eight times eight, thirty two."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. With lines and equations, sketch first. The picture shows you the base and the height."
+  },
+  {
+   "id": "recap2",
+   "text": "Now, notice how a flat line like y equals five makes the base easy to measure. Look for one like it."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

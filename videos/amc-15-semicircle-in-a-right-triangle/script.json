@@ -1,0 +1,125 @@
+{
+ "title": "The Radius of a Semicircle in a 5-12-13 Triangle",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A semicircle sits snugly inside a right triangle, touching two sides. How big is its radius?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty seventeen A M C eight. In right triangle A B C, the right angle is at C."
+  },
+  {
+   "id": "q2",
+   "text": "A C is twelve and B C is five. A semicircle on side A C touches the other two sides."
+  },
+  {
+   "id": "q3",
+   "text": "What is its radius? The choices are fractions, from seven sixths up to sixty thirteenths."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "Finding the center directly takes coordinates or tricky angle facts. That's a lot of work."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. Can we find the triangle's area in two different ways?"
+  },
+  {
+   "id": "strat4",
+   "text": "Draw a line from B to the center. It cuts the triangle into two pieces, and the radius is the height of both."
+  },
+  {
+   "id": "strat5",
+   "text": "Add the two pieces' areas, set that equal to the whole area, and solve for the radius."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. The hypotenuse A B is thirteen, from the five, twelve, thirteen right triangle."
+  },
+  {
+   "id": "s2",
+   "text": "The whole triangle has area half of five times twelve, which is thirty."
+  },
+  {
+   "id": "s3",
+   "text": "Next, step two. Call the center O. Triangles O B C and O B A have bases five and thirteen, and both have height r."
+  },
+  {
+   "id": "s4",
+   "text": "So their areas add up to half of five r, plus half of thirteen r. That's nine r."
+  },
+  {
+   "id": "s5",
+   "text": "Then, step three. Nine r equals thirty, so r is thirty divided by nine, which is ten thirds."
+  },
+  {
+   "id": "s6",
+   "text": "The radius is ten thirds. Answer D."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check with tangent lengths. From B, both tangent segments are equal, so each is five."
+  },
+  {
+   "id": "chk2",
+   "text": "That leaves eight from A to where the semicircle touches the hypotenuse."
+  },
+  {
+   "id": "chk3",
+   "text": "The radius meets the hypotenuse at a right angle. So twelve minus r, squared, equals eight squared plus r squared."
+  },
+  {
+   "id": "chk4",
+   "text": "That gives twenty four r equals eighty, so r is ten thirds. Same answer!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: using the height from C to the hypotenuse. That's sixty thirteenths, answer E, but it isn't the radius."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: forgetting the second piece. Half of five r equals thirty gives twelve, which is far too big."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A right triangle has legs eight and six, with a semicircle on the leg of length eight."
+  },
+  {
+   "id": "try2",
+   "text": "Now, the semicircle touches the other two sides. What is its radius?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, the hypotenuse is ten, and the area is twenty four. The two pieces give half of six r plus half of ten r."
+  },
+  {
+   "id": "ans2",
+   "text": "That's eight r equals twenty four, so the radius is three."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. When a length is hard to find, write an area two ways. The unknown often falls right out."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

@@ -1,0 +1,359 @@
+1
+00:00:00,600 --> 00:00:03,312
+Ninety eight factorial plus ninety nine factorial
+
+2
+00:00:03,312 --> 00:00:04,831
+plus one hundred factorial.
+
+3
+00:00:04,831 --> 00:00:06,242
+How many fives divide it?
+
+4
+00:00:06,742 --> 00:00:08,934
+This one is from the twenty seventeen
+
+5
+00:00:08,934 --> 00:00:09,683
+A M C eight.
+
+6
+00:00:09,683 --> 00:00:11,817
+M factorial means the product of the
+
+7
+00:00:11,817 --> 00:00:13,490
+whole numbers from one to M.
+
+8
+00:00:13,990 --> 00:00:15,710
+What is the largest n for which
+
+9
+00:00:15,710 --> 00:00:17,592
+five to the n divides ninety eight
+
+10
+00:00:17,592 --> 00:00:19,688
+factorial, plus ninety nine factorial,
+
+11
+00:00:19,688 --> 00:00:21,193
+plus one hundred factorial?
+
+12
+00:00:21,693 --> 00:00:23,274
+The choices are twenty three,
+
+13
+00:00:23,274 --> 00:00:24,644
+twenty four, twenty five,
+
+14
+00:00:24,644 --> 00:00:26,172
+twenty six, or twenty seven.
+
+15
+00:00:26,672 --> 00:00:28,312
+Now, before we calculate anything,
+
+16
+00:00:28,672 --> 00:00:29,132
+let's think.
+
+17
+00:00:29,372 --> 00:00:30,312
+What makes this problem hard?
+
+18
+00:00:31,010 --> 00:00:32,350
+Counting fives in a sum is tricky.
+
+19
+00:00:32,650 --> 00:00:34,030
+The fives in each term don't simply
+
+20
+00:00:34,030 --> 00:00:35,330
+add when you add the terms.
+
+21
+00:00:36,199 --> 00:00:37,039
+So let's change the question.
+
+22
+00:00:37,359 --> 00:00:38,979
+What do all three terms have in common?
+
+23
+00:00:39,694 --> 00:00:41,678
+Each one contains ninety eight factorial.
+
+24
+00:00:41,678 --> 00:00:43,237
+Pull it out, and the sum becomes
+
+25
+00:00:43,237 --> 00:00:43,757
+a product.
+
+26
+00:00:44,257 --> 00:00:46,237
+In a product, the fives do add
+
+27
+00:00:46,237 --> 00:00:48,097
+up. Count the fives in each factor.
+
+28
+00:00:48,916 --> 00:00:49,710
+Okay, step one.
+
+29
+00:00:49,710 --> 00:00:51,845
+Ninety nine factorial is ninety nine times
+
+30
+00:00:51,845 --> 00:00:53,036
+ninety eight factorial.
+
+31
+00:00:53,036 --> 00:00:55,468
+One hundred factorial is one hundred times that.
+
+32
+00:00:55,968 --> 00:00:57,847
+So the sum is ninety eight factorial,
+
+33
+00:00:57,847 --> 00:00:59,775
+times one plus ninety nine plus ninety
+
+34
+00:00:59,775 --> 00:01:00,468
+nine hundred.
+
+35
+00:01:00,468 --> 00:01:01,506
+That's ten thousand.
+
+36
+00:01:02,006 --> 00:01:02,821
+Next, step two.
+
+37
+00:01:02,821 --> 00:01:05,011
+Count the fives in ninety eight factorial.
+
+38
+00:01:05,011 --> 00:01:07,047
+Nineteen numbers up to ninety eight are
+
+39
+00:01:07,047 --> 00:01:08,015
+multiples of five.
+
+40
+00:01:08,515 --> 00:01:09,686
+And twenty five, fifty,
+
+41
+00:01:09,686 --> 00:01:11,443
+and seventy five each give an extra
+
+42
+00:01:11,443 --> 00:01:13,102
+five. That's nineteen plus three,
+
+43
+00:01:13,102 --> 00:01:13,834
+or twenty two.
+
+44
+00:01:14,334 --> 00:01:15,414
+Then, step three.
+
+45
+00:01:15,734 --> 00:01:17,274
+Ten thousand is ten to the fourth,
+
+46
+00:01:17,374 --> 00:01:18,634
+so it has four more fives.
+
+47
+00:01:19,278 --> 00:01:21,213
+Twenty two plus four is twenty six.
+
+48
+00:01:21,213 --> 00:01:21,751
+Answer D.
+
+49
+00:01:22,251 --> 00:01:24,191
+Now, let's check the factoring trick on
+
+50
+00:01:24,191 --> 00:01:25,451
+a small case: three factorial,
+
+51
+00:01:25,451 --> 00:01:27,531
+plus four factorial, plus five factorial.
+
+52
+00:01:28,360 --> 00:01:30,092
+Directly, that's six plus twenty four plus
+
+53
+00:01:30,092 --> 00:01:32,026
+one hundred twenty, which is one hundred fifty.
+
+54
+00:01:32,526 --> 00:01:34,564
+Now, pull out three factorial instead.
+
+55
+00:01:34,564 --> 00:01:36,810
+That's three factorial times one plus four
+
+56
+00:01:36,810 --> 00:01:37,490
+plus twenty.
+
+57
+00:01:37,490 --> 00:01:39,057
+That's six times twenty five,
+
+58
+00:01:39,057 --> 00:01:39,893
+also one fifty.
+
+59
+00:01:40,393 --> 00:01:42,133
+Same number, and now the two fives
+
+60
+00:01:42,133 --> 00:01:42,653
+are easy to see.
+
+61
+00:01:42,773 --> 00:01:43,173
+The trick works!
+
+62
+00:01:44,202 --> 00:01:46,116
+A common mistake: counting the fives in
+
+63
+00:01:46,116 --> 00:01:47,503
+one hundred factorial alone.
+
+64
+00:01:47,503 --> 00:01:48,652
+That gives twenty four,
+
+65
+00:01:48,652 --> 00:01:49,130
+answer B.
+
+66
+00:01:49,630 --> 00:01:51,728
+Another trap: forgetting that twenty five,
+
+67
+00:01:51,728 --> 00:01:53,582
+fifty, and seventy five each hold two
+
+68
+00:01:53,582 --> 00:01:55,339
+fives. Then you'd get twenty three,
+
+69
+00:01:55,339 --> 00:01:55,827
+answer A.
+
+70
+00:01:56,327 --> 00:01:57,168
+Now, your turn.
+
+71
+00:01:57,168 --> 00:01:58,850
+What is the largest n for which
+
+72
+00:01:58,850 --> 00:02:00,690
+five to the n divides twenty three
+
+73
+00:02:00,690 --> 00:02:02,688
+factorial plus twenty four factorial?
+
+74
+00:02:03,188 --> 00:02:05,108
+Now, pull out the common factor first.
+
+75
+00:02:05,933 --> 00:02:07,873
+Pause the video now and try it yourself!
+
+76
+00:02:13,203 --> 00:02:14,880
+Okay, the sum is twenty three factorial
+
+77
+00:02:14,880 --> 00:02:16,054
+times one plus twenty four,
+
+78
+00:02:16,054 --> 00:02:16,976
+which is twenty five.
+
+79
+00:02:17,476 --> 00:02:19,402
+Twenty three factorial has four fives,
+
+80
+00:02:19,402 --> 00:02:20,884
+and twenty five has two more.
+
+81
+00:02:20,884 --> 00:02:21,526
+So n is six.
+
+82
+00:02:22,026 --> 00:02:22,646
+Let's recap.
+
+83
+00:02:22,946 --> 00:02:24,486
+When terms share a big common piece,
+
+84
+00:02:24,766 --> 00:02:25,486
+factor it out.
+
+85
+00:02:25,666 --> 00:02:26,706
+A sum becomes a product,
+
+86
+00:02:26,706 --> 00:02:28,026
+and products are easy to count.
+
+87
+00:02:28,642 --> 00:02:29,702
+Now, want more?
+
+88
+00:02:30,102 --> 00:02:31,862
+Practice free in Algebra Arcade,
+
+89
+00:02:31,862 --> 00:02:33,802
+and find more competition problems on our
+
+90
+00:02:33,802 --> 00:02:35,362
+channel. The link is in the description!

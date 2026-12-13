@@ -1,0 +1,351 @@
+1
+00:00:00,600 --> 00:00:02,213
+Twenty four apples, three friends,
+
+2
+00:00:02,213 --> 00:00:03,735
+and everyone needs at least two.
+
+3
+00:00:03,735 --> 00:00:05,302
+How many ways can they be shared?
+
+4
+00:00:05,802 --> 00:00:07,483
+This one is from the twenty nineteen
+
+5
+00:00:07,483 --> 00:00:08,074
+A M C eight.
+
+6
+00:00:08,074 --> 00:00:09,801
+Alice has twenty four apples to share
+
+7
+00:00:09,801 --> 00:00:10,801
+with Becky and Chris.
+
+8
+00:00:11,301 --> 00:00:12,907
+Each of the three must end up
+
+9
+00:00:12,907 --> 00:00:14,299
+with at least two apples.
+
+10
+00:00:14,299 --> 00:00:16,012
+In how many ways can the apples
+
+11
+00:00:16,012 --> 00:00:16,601
+be shared?
+
+12
+00:00:17,101 --> 00:00:18,932
+The choices are one hundred five,
+
+13
+00:00:18,932 --> 00:00:21,194
+one hundred fourteen, one hundred ninety,
+
+14
+00:00:21,194 --> 00:00:23,456
+two hundred ten, or three hundred eighty.
+
+15
+00:00:23,956 --> 00:00:25,596
+Now, before we calculate anything,
+
+16
+00:00:25,956 --> 00:00:26,416
+let's think.
+
+17
+00:00:26,656 --> 00:00:27,596
+What makes this problem hard?
+
+18
+00:00:28,294 --> 00:00:30,259
+Listing every split, like two,
+
+19
+00:00:30,259 --> 00:00:31,718
+two, twenty, then two,
+
+20
+00:00:31,718 --> 00:00:34,634
+three, nineteen, would take a very long time.
+
+21
+00:00:35,134 --> 00:00:36,434
+So let's change the question.
+
+22
+00:00:36,714 --> 00:00:38,034
+First, hand out what's required.
+
+23
+00:00:38,474 --> 00:00:39,314
+Then count the free part.
+
+24
+00:00:39,941 --> 00:00:41,641
+Give everyone two apples right away.
+
+25
+00:00:41,981 --> 00:00:43,881
+That uses six, leaving eighteen apples to
+
+26
+00:00:43,881 --> 00:00:44,961
+share with no rules at all.
+
+27
+00:00:45,637 --> 00:00:47,417
+To share eighteen apples among three people,
+
+28
+00:00:47,757 --> 00:00:49,317
+line them up and drop in two dividers.
+
+29
+00:00:50,052 --> 00:00:50,872
+Okay, step one.
+
+30
+00:00:51,012 --> 00:00:52,412
+After giving two apples each,
+
+31
+00:00:52,832 --> 00:00:53,952
+eighteen apples are left,
+
+32
+00:00:53,952 --> 00:00:55,552
+and anyone can get any number.
+
+33
+00:00:56,261 --> 00:00:57,481
+Next, step two.
+
+34
+00:00:57,861 --> 00:00:59,181
+Put the eighteen apples in a row,
+
+35
+00:00:59,181 --> 00:01:00,281
+plus two dividers.
+
+36
+00:01:00,401 --> 00:01:01,521
+That's twenty spots in all.
+
+37
+00:01:02,193 --> 00:01:03,893
+Apples before the first divider go to
+
+38
+00:01:03,893 --> 00:01:05,433
+Alice, between them to Becky,
+
+39
+00:01:05,433 --> 00:01:07,053
+and after the second to Chris.
+
+40
+00:01:07,874 --> 00:01:08,694
+Then, step three.
+
+41
+00:01:09,014 --> 00:01:10,854
+Choose which two of the twenty spots
+
+42
+00:01:10,854 --> 00:01:11,854
+hold the dividers.
+
+43
+00:01:12,054 --> 00:01:13,274
+That's twenty times nineteen,
+
+44
+00:01:13,274 --> 00:01:14,114
+divided by two.
+
+45
+00:01:14,815 --> 00:01:16,941
+Twenty times nineteen is three eighty.
+
+46
+00:01:16,941 --> 00:01:18,904
+Half of that is one hundred ninety.
+
+47
+00:01:18,904 --> 00:01:19,449
+Answer C.
+
+48
+00:01:19,949 --> 00:01:22,569
+Now, let's check by fixing Alice's share.
+
+49
+00:01:22,949 --> 00:01:23,909
+If Alice has two,
+
+50
+00:01:24,269 --> 00:01:25,709
+Becky can have two up to twenty.
+
+51
+00:01:25,989 --> 00:01:26,949
+That's nineteen ways.
+
+52
+00:01:27,816 --> 00:01:28,736
+If Alice has three,
+
+53
+00:01:28,976 --> 00:01:29,836
+there are eighteen ways.
+
+54
+00:01:30,396 --> 00:01:32,496
+Each extra apple for Alice removes one way.
+
+55
+00:01:33,192 --> 00:01:34,552
+So the total is nineteen,
+
+56
+00:01:34,552 --> 00:01:36,292
+plus eighteen, plus seventeen,
+
+57
+00:01:36,292 --> 00:01:37,412
+all the way down to one.
+
+58
+00:01:38,144 --> 00:01:39,741
+That sum is nineteen times twenty,
+
+59
+00:01:39,741 --> 00:01:41,429
+divided by two, which is one hundred
+
+60
+00:01:41,429 --> 00:01:42,387
+ninety. Same answer!
+
+61
+00:01:42,887 --> 00:01:44,507
+A common mistake: forgetting to hand out
+
+62
+00:01:44,507 --> 00:01:45,687
+the six required apples first.
+
+63
+00:01:45,687 --> 00:01:47,367
+Then you'd count ways to share all
+
+64
+00:01:47,367 --> 00:01:47,927
+twenty four.
+
+65
+00:01:48,745 --> 00:01:50,305
+Another trap: treating two,
+
+66
+00:01:50,525 --> 00:01:51,465
+two, twenty and twenty,
+
+67
+00:01:51,485 --> 00:01:52,585
+two, two as the same.
+
+68
+00:01:52,885 --> 00:01:54,005
+It matters who gets what,
+
+69
+00:01:54,005 --> 00:01:54,665
+so they're different.
+
+70
+00:01:55,398 --> 00:01:56,518
+Now, your turn.
+
+71
+00:01:56,878 --> 00:01:58,678
+Share ten cookies among three kids,
+
+72
+00:01:58,678 --> 00:02:00,438
+so that each kid gets at least one.
+
+73
+00:02:01,100 --> 00:02:02,660
+Now, in how many ways can it
+
+74
+00:02:02,660 --> 00:02:02,960
+be done?
+
+75
+00:02:03,661 --> 00:02:05,601
+Pause the video now and try it yourself!
+
+76
+00:02:10,931 --> 00:02:12,891
+Okay, give each kid one cookie first.
+
+77
+00:02:13,311 --> 00:02:15,471
+That leaves seven, plus two dividers,
+
+78
+00:02:15,531 --> 00:02:16,271
+which is nine spots.
+
+79
+00:02:17,160 --> 00:02:18,913
+So, choose two of the nine spots:
+
+80
+00:02:18,913 --> 00:02:20,665
+nine times eight, divided by two,
+
+81
+00:02:20,665 --> 00:02:21,696
+is thirty six ways.
+
+82
+00:02:22,196 --> 00:02:22,836
+Let's recap.
+
+83
+00:02:23,316 --> 00:02:24,716
+Hand out what's required first.
+
+84
+00:02:25,196 --> 00:02:27,296
+Then count the free part with dividers.
+
+85
+00:02:28,017 --> 00:02:29,077
+Now, want more?
+
+86
+00:02:29,477 --> 00:02:31,237
+Practice free in Algebra Arcade,
+
+87
+00:02:31,237 --> 00:02:33,177
+and find more competition problems on our
+
+88
+00:02:33,177 --> 00:02:34,737
+channel. The link is in the description!

@@ -1,0 +1,121 @@
+{
+ "title": "Hui's Four Days of Reading: Work Backwards",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Hui reads a book over four days, with a strange rule each day. How many pages does the book have?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty ten A M C eight. On day one, Hui reads one fifth of the pages, plus twelve more."
+  },
+  {
+   "id": "q2",
+   "text": "On day two, she reads one fourth of what's left, plus fifteen. On day three, one third of what's left, plus eighteen."
+  },
+  {
+   "id": "q3",
+   "text": "Then sixty two pages are left for day four. How many pages are in the book? Look at the choices on screen."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "Going forward, every step depends on a number we don't know yet. The fractions pile up."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. Start at the end, where we know the number, and work backwards."
+  },
+  {
+   "id": "strat4",
+   "text": "Each day, undo the plus part first, then undo the fraction."
+  },
+  {
+   "id": "strat5",
+   "text": "If she reads one third, two thirds is left. So we can grow the pages back, one day at a time."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Undo day three. Sixty two plus eighteen is eighty, and that's two thirds of the pages she had."
+  },
+  {
+   "id": "s2",
+   "text": "So before day three, she had one hundred twenty pages."
+  },
+  {
+   "id": "s3",
+   "text": "Next, step two. Undo day two. One twenty plus fifteen is one thirty five, which is three fourths. So she had one eighty."
+  },
+  {
+   "id": "s4",
+   "text": "Then, step three. Undo day one. One eighty plus twelve is one ninety two, which is four fifths of the book."
+  },
+  {
+   "id": "s5",
+   "text": "So the book has two hundred forty pages. Answer C."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check going forward. Day one: one fifth of two forty is forty eight, plus twelve is sixty. One eighty left."
+  },
+  {
+   "id": "chk2",
+   "text": "Day two: forty five plus fifteen is sixty, leaving one twenty. Day three: forty plus eighteen is fifty eight."
+  },
+  {
+   "id": "chk3",
+   "text": "One twenty minus fifty eight is sixty two. It checks out!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: undoing the fraction before the plus part. That undoes the steps in the wrong order."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: taking each fraction of the whole book. Each day's fraction is of what's left."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. On day one, Mia reads half her book plus five pages."
+  },
+  {
+   "id": "try2",
+   "text": "Now, on day two she reads half of what's left plus five, and ten pages remain. How long is the book?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, undo day two. Ten plus five is fifteen, which is half. So she had thirty."
+  },
+  {
+   "id": "ans2",
+   "text": "So, undo day one. Thirty plus five is thirty five, which is half. The book has seventy pages."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. When you know the end, work backwards. Undo the last step first."
+  },
+  {
+   "id": "recap2",
+   "text": "Now, when you undo a step, undo the plus part first, then the fraction."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

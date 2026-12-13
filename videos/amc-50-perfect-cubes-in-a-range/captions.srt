@@ -1,0 +1,371 @@
+1
+00:00:00,600 --> 00:00:02,900
+How many perfect cubes lie between two
+
+2
+00:00:02,900 --> 00:00:03,980
+to the eighth plus one,
+
+3
+00:00:03,980 --> 00:00:05,900
+and two to the eighteenth plus one?
+
+4
+00:00:06,593 --> 00:00:08,348
+This one is from the twenty eighteen
+
+5
+00:00:08,348 --> 00:00:08,964
+A M C eight.
+
+6
+00:00:08,964 --> 00:00:10,576
+We want to count perfect cubes in
+
+7
+00:00:10,576 --> 00:00:11,003
+a range.
+
+8
+00:00:11,503 --> 00:00:13,023
+The range starts at two to the
+
+9
+00:00:13,023 --> 00:00:14,903
+eighth plus one, and ends at two
+
+10
+00:00:14,903 --> 00:00:16,043
+to the eighteenth plus one,
+
+11
+00:00:16,123 --> 00:00:16,963
+including both ends.
+
+12
+00:00:17,748 --> 00:00:19,604
+How many perfect cubes are in that
+
+13
+00:00:19,604 --> 00:00:21,142
+range? The choices are four,
+
+14
+00:00:21,142 --> 00:00:22,415
+nine, ten, fifty seven,
+
+15
+00:00:22,415 --> 00:00:23,263
+or fifty eight.
+
+16
+00:00:23,763 --> 00:00:25,403
+Now, before we calculate anything,
+
+17
+00:00:25,763 --> 00:00:26,223
+let's think.
+
+18
+00:00:26,463 --> 00:00:27,403
+What makes this problem hard?
+
+19
+00:00:28,101 --> 00:00:29,546
+Listing cubes one by one,
+
+20
+00:00:29,546 --> 00:00:31,770
+up to about two hundred sixty thousand,
+
+21
+00:00:31,770 --> 00:00:32,882
+would take forever.
+
+22
+00:00:33,382 --> 00:00:34,622
+So let's change the question.
+
+23
+00:00:34,802 --> 00:00:35,782
+Count the cube roots instead.
+
+24
+00:00:35,962 --> 00:00:37,122
+Those are just whole numbers in a row.
+
+25
+00:00:37,793 --> 00:00:39,413
+Find the smallest cube root that fits,
+
+26
+00:00:39,413 --> 00:00:40,353
+and the largest.
+
+27
+00:00:40,813 --> 00:00:42,513
+Then count the whole numbers between them.
+
+28
+00:00:43,218 --> 00:00:43,998
+And look for a shortcut.
+
+29
+00:00:44,318 --> 00:00:45,598
+Two to the eighteenth is already a
+
+30
+00:00:45,598 --> 00:00:46,118
+perfect cube.
+
+31
+00:00:46,861 --> 00:00:47,781
+Okay, step one.
+
+32
+00:00:48,041 --> 00:00:49,421
+Two to the eighth plus one is
+
+33
+00:00:49,421 --> 00:00:50,221
+two fifty seven.
+
+34
+00:00:50,741 --> 00:00:52,161
+Six cubed is two sixteen,
+
+35
+00:00:52,481 --> 00:00:52,841
+too small.
+
+36
+00:00:53,635 --> 00:00:55,410
+Seven cubed is three forty three,
+
+37
+00:00:55,410 --> 00:00:56,037
+which fits.
+
+38
+00:00:56,037 --> 00:00:57,916
+So the smallest cube root is seven.
+
+39
+00:00:58,416 --> 00:00:59,336
+Next, step two.
+
+40
+00:00:59,336 --> 00:01:01,176
+Two to the eighteenth is two to
+
+41
+00:01:01,176 --> 00:01:02,211
+the sixth, cubed.
+
+42
+00:01:02,211 --> 00:01:03,649
+That's sixty four cubed.
+
+43
+00:01:04,149 --> 00:01:05,957
+Sixty four cubed is just below two
+
+44
+00:01:05,957 --> 00:01:07,403
+to the eighteenth plus one.
+
+45
+00:01:07,403 --> 00:01:09,469
+So the largest cube root is sixty four.
+
+46
+00:01:09,969 --> 00:01:11,018
+Then, step three.
+
+47
+00:01:11,018 --> 00:01:12,532
+From seven to sixty four,
+
+48
+00:01:12,532 --> 00:01:14,338
+that's sixty four minus seven,
+
+49
+00:01:14,338 --> 00:01:14,920
+plus one.
+
+50
+00:01:14,920 --> 00:01:15,678
+Fifty eight.
+
+51
+00:01:15,678 --> 00:01:16,260
+Answer E.
+
+52
+00:01:16,760 --> 00:01:18,162
+Now, let's check the ends.
+
+53
+00:01:18,162 --> 00:01:19,926
+Seven cubed is three forty three,
+
+54
+00:01:19,926 --> 00:01:21,328
+which is inside the range.
+
+55
+00:01:21,828 --> 00:01:23,716
+Sixty five cubed is about two hundred
+
+56
+00:01:23,716 --> 00:01:24,859
+seventy five thousand.
+
+57
+00:01:24,859 --> 00:01:25,902
+That's past the end.
+
+58
+00:01:26,402 --> 00:01:28,247
+Now, the cube roots run from seven
+
+59
+00:01:28,247 --> 00:01:29,037
+to sixty four.
+
+60
+00:01:29,037 --> 00:01:30,513
+That's fifty eight numbers.
+
+61
+00:01:30,513 --> 00:01:31,304
+It checks out!
+
+62
+00:01:31,804 --> 00:01:34,421
+A common mistake: subtracting sixty four minus
+
+63
+00:01:34,421 --> 00:01:36,369
+seven and stopping at fifty seven.
+
+64
+00:01:36,369 --> 00:01:37,316
+Count both ends!
+
+65
+00:01:37,816 --> 00:01:39,436
+Another trap: missing that two to the
+
+66
+00:01:39,436 --> 00:01:40,776
+eighteenth is a perfect cube.
+
+67
+00:01:41,256 --> 00:01:42,556
+Then the top end is hard to find.
+
+68
+00:01:43,261 --> 00:01:44,181
+Now, your turn.
+
+69
+00:01:44,361 --> 00:01:45,961
+How many perfect squares lie between two
+
+70
+00:01:45,961 --> 00:01:46,961
+to the sixth plus one,
+
+71
+00:01:46,961 --> 00:01:48,441
+and two to the twelfth plus one?
+
+72
+00:01:49,088 --> 00:01:50,428
+Now, count the square roots,
+
+73
+00:01:50,428 --> 00:01:51,488
+and include both ends.
+
+74
+00:01:52,291 --> 00:01:54,231
+Pause the video now and try it yourself!
+
+75
+00:01:59,561 --> 00:02:00,814
+Okay, two to the sixth plus one
+
+76
+00:02:00,814 --> 00:02:01,402
+is sixty five.
+
+77
+00:02:01,402 --> 00:02:02,498
+Nine squared is eighty one,
+
+78
+00:02:02,498 --> 00:02:03,595
+the first square that fits.
+
+79
+00:02:04,095 --> 00:02:05,741
+So, two to the twelfth is sixty
+
+80
+00:02:05,741 --> 00:02:06,460
+four squared.
+
+81
+00:02:06,460 --> 00:02:07,746
+From nine to sixty four,
+
+82
+00:02:07,746 --> 00:02:09,083
+that's fifty six squares.
+
+83
+00:02:09,583 --> 00:02:10,243
+Let's recap.
+
+84
+00:02:10,623 --> 00:02:12,163
+To count perfect powers in a range,
+
+85
+00:02:12,343 --> 00:02:13,363
+count their roots instead.
+
+86
+00:02:13,683 --> 00:02:14,583
+Include both ends.
+
+87
+00:02:15,409 --> 00:02:17,049
+Now, remember: from a to b,
+
+88
+00:02:17,389 --> 00:02:19,629
+including both, there are b minus a
+
+89
+00:02:19,629 --> 00:02:20,329
+plus one numbers.
+
+90
+00:02:21,094 --> 00:02:22,154
+Now, want more?
+
+91
+00:02:22,554 --> 00:02:24,314
+Practice free in Algebra Arcade,
+
+92
+00:02:24,314 --> 00:02:26,254
+and find more competition problems on our
+
+93
+00:02:26,254 --> 00:02:27,814
+channel. The link is in the description!

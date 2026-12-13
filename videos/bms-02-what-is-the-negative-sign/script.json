@@ -1,0 +1,49 @@
+{
+ "title": "What Does a Negative Sign Mean?",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.4,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "What does the little dash in negative five really mean? Picture a number line."
+  },
+  {
+   "id": "s1",
+   "text": "Zero sits in the middle. Positive numbers go right. Negative numbers go left, below zero."
+  },
+  {
+   "id": "s2",
+   "text": "So negative five means five steps to the left of zero."
+  },
+  {
+   "id": "s3",
+   "text": "Now, think of a thermometer. Ten below zero is negative ten degrees. Brr!"
+  },
+  {
+   "id": "m1",
+   "text": "Careful: negative ten is less than negative two. It's farther left, and colder."
+  },
+  {
+   "id": "pause",
+   "text": "Your turn! Start at two and go five steps left. Where do you land?",
+   "after": 3.6
+  },
+  {
+   "id": "answer",
+   "text": "Negative three! Two steps reach zero, then three more steps past it."
+  },
+  {
+   "id": "recap",
+   "text": "The negative sign means below zero, on the left side of the number line."
+  },
+  {
+   "id": "cta",
+   "text": "Want more? Practice free in Algebra Arcade. The link is in the description!"
+  }
+ ]
+}

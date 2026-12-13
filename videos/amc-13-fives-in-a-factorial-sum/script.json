@@ -1,0 +1,125 @@
+{
+ "title": "How Many 5s Divide 98! + 99! + 100!?",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Ninety eight factorial plus ninety nine factorial plus one hundred factorial. How many fives divide it?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty seventeen A M C eight. M factorial means the product of the whole numbers from one to M."
+  },
+  {
+   "id": "q2",
+   "text": "What is the largest n for which five to the n divides ninety eight factorial, plus ninety nine factorial, plus one hundred factorial?"
+  },
+  {
+   "id": "q3",
+   "text": "The choices are twenty three, twenty four, twenty five, twenty six, or twenty seven."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "Counting fives in a sum is tricky. The fives in each term don't simply add when you add the terms."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. What do all three terms have in common?"
+  },
+  {
+   "id": "strat4",
+   "text": "Each one contains ninety eight factorial. Pull it out, and the sum becomes a product."
+  },
+  {
+   "id": "strat5",
+   "text": "In a product, the fives do add up. Count the fives in each factor."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Ninety nine factorial is ninety nine times ninety eight factorial. One hundred factorial is one hundred times that."
+  },
+  {
+   "id": "s2",
+   "text": "So the sum is ninety eight factorial, times one plus ninety nine plus ninety nine hundred. That's ten thousand."
+  },
+  {
+   "id": "s3",
+   "text": "Next, step two. Count the fives in ninety eight factorial. Nineteen numbers up to ninety eight are multiples of five."
+  },
+  {
+   "id": "s4",
+   "text": "And twenty five, fifty, and seventy five each give an extra five. That's nineteen plus three, or twenty two."
+  },
+  {
+   "id": "s5",
+   "text": "Then, step three. Ten thousand is ten to the fourth, so it has four more fives."
+  },
+  {
+   "id": "s6",
+   "text": "Twenty two plus four is twenty six. Answer D."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check the factoring trick on a small case: three factorial, plus four factorial, plus five factorial."
+  },
+  {
+   "id": "chk2",
+   "text": "Directly, that's six plus twenty four plus one hundred twenty, which is one hundred fifty."
+  },
+  {
+   "id": "chk3",
+   "text": "Now, pull out three factorial instead. That's three factorial times one plus four plus twenty. That's six times twenty five, also one fifty."
+  },
+  {
+   "id": "chk4",
+   "text": "Same number, and now the two fives are easy to see. The trick works!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: counting the fives in one hundred factorial alone. That gives twenty four, answer B."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: forgetting that twenty five, fifty, and seventy five each hold two fives. Then you'd get twenty three, answer A."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. What is the largest n for which five to the n divides twenty three factorial plus twenty four factorial?"
+  },
+  {
+   "id": "try2",
+   "text": "Now, pull out the common factor first."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, the sum is twenty three factorial times one plus twenty four, which is twenty five."
+  },
+  {
+   "id": "ans2",
+   "text": "Twenty three factorial has four fives, and twenty five has two more. So n is six."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. When terms share a big common piece, factor it out. A sum becomes a product, and products are easy to count."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

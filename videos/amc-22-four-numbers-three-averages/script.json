@@ -1,0 +1,121 @@
+{
+ "title": "Four Numbers, Three Averages: Find the Ends",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Four numbers in a row, and we only know the averages of neighbors. Can we find the average of the first and last?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty twenty two A M C eight. Four numbers are written in a row."
+  },
+  {
+   "id": "q2",
+   "text": "The average of the first two is twenty one. The middle two average twenty six. The last two average thirty."
+  },
+  {
+   "id": "q3",
+   "text": "What is the average of the first and last numbers? The choices are twenty four, twenty five, twenty six, twenty seven, or twenty eight."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "There are four unknown numbers, and only three facts. We can't find each number on its own."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. Instead of averages, work with sums. Sums add and subtract nicely."
+  },
+  {
+   "id": "strat4",
+   "text": "An average of twenty one for two numbers means their sum is forty two. Every average becomes a sum."
+  },
+  {
+   "id": "strat5",
+   "text": "Then we don't need the single numbers at all. We just combine the sums."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. The first two add to forty two. The middle two add to fifty two. The last two add to sixty."
+  },
+  {
+   "id": "s2",
+   "text": "Next, step two. Add the first sum and the last sum. That's forty two plus sixty, which is one hundred two."
+  },
+  {
+   "id": "s3",
+   "text": "That total counts all four numbers. Take away the middle two, fifty two, and one hundred two minus fifty two is fifty."
+  },
+  {
+   "id": "s4",
+   "text": "Then, step three. Fifty is the sum of the first and last numbers. Their average is half of that, twenty five."
+  },
+  {
+   "id": "s5",
+   "text": "So the answer is twenty five. Answer B."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check with real numbers. Pick the second number to be twenty. Then the first is twenty two."
+  },
+  {
+   "id": "chk2",
+   "text": "The third is fifty two minus twenty, which is thirty two. The fourth is sixty minus thirty two, which is twenty eight."
+  },
+  {
+   "id": "chk3",
+   "text": "Twenty two and twenty eight average to twenty five. It checks out! Any starting pick gives the same answer."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: averaging the three averages. That gives about twenty five and two thirds, which isn't even a choice."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: picking twenty six, the middle average. The middle pair alone tells us nothing about the ends."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Four numbers are in a row. The first two average ten, and the middle two average fourteen."
+  },
+  {
+   "id": "try2",
+   "text": "Now, the last two average seventeen. What is the average of the first and last?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, the sums are twenty, twenty eight, and thirty four. Twenty plus thirty four, minus twenty eight, is twenty six."
+  },
+  {
+   "id": "ans2",
+   "text": "So, the average of the first and last is thirteen."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. When a problem gives averages, turn them into sums. Sums are easy to add and subtract."
+  },
+  {
+   "id": "recap2",
+   "text": "Now, notice we never found the four numbers. Sometimes you don't need every piece to answer the question."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

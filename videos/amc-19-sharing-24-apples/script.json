@@ -1,0 +1,121 @@
+{
+ "title": "Sharing 24 Apples, at Least 2 Each",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Twenty four apples, three friends, and everyone needs at least two. How many ways can they be shared?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty nineteen A M C eight. Alice has twenty four apples to share with Becky and Chris."
+  },
+  {
+   "id": "q2",
+   "text": "Each of the three must end up with at least two apples. In how many ways can the apples be shared?"
+  },
+  {
+   "id": "q3",
+   "text": "The choices are one hundred five, one hundred fourteen, one hundred ninety, two hundred ten, or three hundred eighty."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "Listing every split, like two, two, twenty, then two, three, nineteen, would take a very long time."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. First, hand out what's required. Then count the free part."
+  },
+  {
+   "id": "strat4",
+   "text": "Give everyone two apples right away. That uses six, leaving eighteen apples to share with no rules at all."
+  },
+  {
+   "id": "strat5",
+   "text": "To share eighteen apples among three people, line them up and drop in two dividers."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. After giving two apples each, eighteen apples are left, and anyone can get any number."
+  },
+  {
+   "id": "s2",
+   "text": "Next, step two. Put the eighteen apples in a row, plus two dividers. That's twenty spots in all."
+  },
+  {
+   "id": "s3",
+   "text": "Apples before the first divider go to Alice, between them to Becky, and after the second to Chris."
+  },
+  {
+   "id": "s4",
+   "text": "Then, step three. Choose which two of the twenty spots hold the dividers. That's twenty times nineteen, divided by two."
+  },
+  {
+   "id": "s5",
+   "text": "Twenty times nineteen is three eighty. Half of that is one hundred ninety. Answer C."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check by fixing Alice's share. If Alice has two, Becky can have two up to twenty. That's nineteen ways."
+  },
+  {
+   "id": "chk2",
+   "text": "If Alice has three, there are eighteen ways. Each extra apple for Alice removes one way."
+  },
+  {
+   "id": "chk3",
+   "text": "So the total is nineteen, plus eighteen, plus seventeen, all the way down to one."
+  },
+  {
+   "id": "chk4",
+   "text": "That sum is nineteen times twenty, divided by two, which is one hundred ninety. Same answer!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: forgetting to hand out the six required apples first. Then you'd count ways to share all twenty four."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: treating two, two, twenty and twenty, two, two as the same. It matters who gets what, so they're different."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Share ten cookies among three kids, so that each kid gets at least one."
+  },
+  {
+   "id": "try2",
+   "text": "Now, in how many ways can it be done?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, give each kid one cookie first. That leaves seven, plus two dividers, which is nine spots."
+  },
+  {
+   "id": "ans2",
+   "text": "So, choose two of the nine spots: nine times eight, divided by two, is thirty six ways."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. Hand out what's required first. Then count the free part with dividers."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

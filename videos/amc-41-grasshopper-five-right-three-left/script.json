@@ -1,0 +1,117 @@
+{
+ "title": "Five Right or Three Left: Fewest Jumps to 2023",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A grasshopper jumps five pads right or three pads left. What's the fewest jumps to go two thousand twenty three pads right?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty twenty three A M C eight. Greta Grasshopper sits on a long line of lily pads."
+  },
+  {
+   "id": "q2",
+   "text": "Each jump goes five pads to the right, or three pads to the left."
+  },
+  {
+   "id": "q3",
+   "text": "Now, what is the fewest jumps to reach the pad two thousand twenty three to the right? Look at the choices on screen."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "Simulating the jumps one at a time would take hundreds of steps."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. The order of the jumps doesn't matter. Only how many of each kind."
+  },
+  {
+   "id": "strat4",
+   "text": "Five times the right jumps, minus three times the left jumps, must equal two thousand twenty three."
+  },
+  {
+   "id": "strat5",
+   "text": "To use few jumps, make as few left jumps as possible."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. With no left jumps, the right jumps must cover two thousand twenty three. But that's not a multiple of five."
+  },
+  {
+   "id": "s2",
+   "text": "Next, step two. Each left jump adds three more pads that the right jumps must cover. Try one, two, three, four."
+  },
+  {
+   "id": "s3",
+   "text": "With four left jumps, the right jumps cover two thousand thirty five. That's four hundred seven jumps of five."
+  },
+  {
+   "id": "s4",
+   "text": "Then, step three. Four hundred seven plus four is four hundred eleven jumps. Answer D."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check. Four hundred seven jumps right is two thousand thirty five pads."
+  },
+  {
+   "id": "chk2",
+   "text": "Four jumps left is twelve pads back. Two thousand thirty five minus twelve is two thousand twenty three."
+  },
+  {
+   "id": "chk3",
+   "text": "And with one, two, or three left jumps, the total isn't a multiple of five. It checks out!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: dividing by five and rounding to four hundred five. Those jumps don't land exactly."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: pairing a right jump with a left jump to move two pads. That wastes hundreds of jumps."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A frog jumps four pads right or three pads left."
+  },
+  {
+   "id": "try2",
+   "text": "Now, what is the fewest jumps to land exactly fifty pads to the right?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, zero or one left jump doesn't work. With two left jumps, the right jumps must cover fifty six."
+  },
+  {
+   "id": "ans2",
+   "text": "So, that's fourteen right jumps plus two left jumps, which is sixteen jumps."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. When order doesn't matter, just count each kind of move. Then use as few backward moves as possible."
+  },
+  {
+   "id": "recap2",
+   "text": "Now, the key test was divisibility. The right jumps had to cover a multiple of five."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

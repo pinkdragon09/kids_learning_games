@@ -1,0 +1,121 @@
+{
+ "title": "Nine Cards, Three Groups, Equal Sums",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Split cards one through nine into three groups of three, with equal sums. How many ways?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty twenty three A M C eight. Alina has nine cards, numbered one through nine."
+  },
+  {
+   "id": "q2",
+   "text": "She splits them into three groups of three cards. Every group must have the same sum."
+  },
+  {
+   "id": "q3",
+   "text": "In how many ways can she do this? The choices are zero, one, two, three, or four."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "There are hundreds of ways to split nine cards. Trying them randomly is hopeless."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. First find the target sum. Then place the biggest card first."
+  },
+  {
+   "id": "strat4",
+   "text": "One through nine adds up to forty five. Three equal groups means each group sums to fifteen."
+  },
+  {
+   "id": "strat5",
+   "text": "The nine card is the hardest to place. Its two partners must add up to six."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Nine needs partners adding to six: one and five, or two and four."
+  },
+  {
+   "id": "s2",
+   "text": "Next, step two. Case one: nine, one, five. Now eight needs partners adding to seven. Three and four is the only option left."
+  },
+  {
+   "id": "s3",
+   "text": "That leaves two, six, and seven, which also add to fifteen. That's one way!"
+  },
+  {
+   "id": "s4",
+   "text": "Then, step three. Case two: nine, two, four. Eight needs seven: one and six works. Then three, five, seven is left."
+  },
+  {
+   "id": "s5",
+   "text": "Each case gives exactly one split. That's two ways. Answer C."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check the first split: nine one five, eight three four, and two six seven."
+  },
+  {
+   "id": "chk2",
+   "text": "The second split: nine two four, eight one six, and three five seven. Every group is fifteen."
+  },
+  {
+   "id": "chk3",
+   "text": "And nine's partners can only be one and five, or two and four. So there are no others. It checks out!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: counting the same groups in a different order as a new way. The groups aren't labeled."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: starting with the small cards. The big cards have the fewest choices, so place them first."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Split cards one through six into two groups of three, with equal sums."
+  },
+  {
+   "id": "try2",
+   "text": "Now, how many ways can it be done?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, first find the target. One through six adds up to twenty one."
+  },
+  {
+   "id": "ans2",
+   "text": "So, twenty one is odd, so it can't split into two equal whole numbers. There are zero ways!"
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. For equal groups, find the target sum first. Then place the most limited piece, the biggest card."
+  },
+  {
+   "id": "recap2",
+   "text": "Now, notice the target check can even show there's no way at all."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

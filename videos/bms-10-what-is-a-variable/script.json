@@ -1,0 +1,49 @@
+{
+ "title": "Why Are There Letters in Math?",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.4,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Why do letters show up in math? A letter can stand for a mystery number."
+  },
+  {
+   "id": "s1",
+   "text": "Picture a box with a number hidden inside. Box plus three equals seven."
+  },
+  {
+   "id": "s2",
+   "text": "In math, we write the box as a letter, like x. So x plus three equals seven."
+  },
+  {
+   "id": "s3",
+   "text": "What's in the box? Four, because four plus three is seven. So x is four."
+  },
+  {
+   "id": "m1",
+   "text": "Careful: x can be a different number in a different problem."
+  },
+  {
+   "id": "pause",
+   "text": "Your turn! If two times n equals ten, what is n?",
+   "after": 3.6
+  },
+  {
+   "id": "answer",
+   "text": "Five! Two times five is ten, so n is five."
+  },
+  {
+   "id": "recap",
+   "text": "A variable is a letter that stands for a number. Your job is to find it!"
+  },
+  {
+   "id": "cta",
+   "text": "Want more? Practice free in Algebra Arcade. The link is in the description!"
+  }
+ ]
+}

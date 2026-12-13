@@ -1,0 +1,20 @@
+{
+  "title": "Up, Then Down by the Same Percent: Ends at 84% | AMC 8 2019 Problem 22, Strategy First",
+  "description": "Competition math (AMC 8, grades 6 to 8): 2019 AMC 8 Problem 22, solved strategy first.\nThe big idea: up p% multiplies by (1 + p) and down p% multiplies by (1 − p). So (1 + p)(1 − p) = 1 − p² = 0.84, which gives p² = 0.16 and p = 0.4: 40%.\n\nCHAPTERS\n0:00 The challenge\n0:24 Strategy first: multipliers, not percents\n0:49 Worked solution\n1:13 Check it another way\n1:27 Common mistakes\n1:39 Your turn (pause and try)\n2:02 Recap\n\nThe strategy, an animated step-by-step solution, a second way to check the answer, common mistakes, and a new problem to try yourself.\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nProblem from the 2019 AMC 8. AMC problems are copyright the Mathematical Association of America (MAA). This channel is not affiliated with or endorsed by the MAA.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#AMC8 #CompetitionMath #MiddleSchoolMath",
+  "tags": [
+    "AMC 8",
+    "AMC 8 2019",
+    "AMC 8 problem 22",
+    "competition math",
+    "percents",
+    "multipliers",
+    "algebra",
+    "difference of squares",
+    "word problems",
+    "money",
+    "middle school math",
+    "step by step"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

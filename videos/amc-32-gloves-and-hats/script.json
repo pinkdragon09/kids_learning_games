@@ -1,0 +1,117 @@
+{
+ "title": "Gloves and Hats: the Fewest Wearing Both",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Two fifths of a room wear gloves, and three fourths wear hats. What's the fewest people who must wear both?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty ten A M C eight. In a room, two fifths of the people are wearing gloves."
+  },
+  {
+   "id": "q2",
+   "text": "Three fourths of the people are wearing hats. Some people may wear both, or neither."
+  },
+  {
+   "id": "q3",
+   "text": "What is the smallest number of people wearing both a hat and a glove? The choices are three, five, eight, fifteen, or twenty."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "We don't even know how many people are in the room. And the overlap changes depending on who wears what."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. First, how small can the room be? Then, how far apart can the two groups slide?"
+  },
+  {
+   "id": "strat4",
+   "text": "Two fifths and three fourths of the room must both be whole numbers. So the room size is a multiple of twenty."
+  },
+  {
+   "id": "strat5",
+   "text": "To keep the overlap small, push the glove wearers to one end of the line and the hat wearers to the other."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Try the smallest room, twenty people. Two fifths of twenty is eight people with gloves."
+  },
+  {
+   "id": "s2",
+   "text": "Three fourths of twenty is fifteen people with hats."
+  },
+  {
+   "id": "s3",
+   "text": "Next, step two. Eight plus fifteen is twenty three. But there are only twenty people."
+  },
+  {
+   "id": "s4",
+   "text": "So at least three people must be counted twice. They wear both a hat and a glove."
+  },
+  {
+   "id": "s5",
+   "text": "Then, step three. A bigger room only makes the overlap bigger, so the minimum is three. Answer A."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check that three really works. Give three people both a hat and gloves."
+  },
+  {
+   "id": "chk2",
+   "text": "Five more wear only gloves, and twelve more wear only hats. That's three plus five plus twelve, twenty people."
+  },
+  {
+   "id": "chk3",
+   "text": "Gloves: three plus five is eight. Hats: three plus twelve is fifteen. It checks out!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: multiplying two fifths by three fourths. That assumes the groups are mixed evenly, and it's not the minimum."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: picking eight, where every glove wearer also wears a hat. That's the most overlap, not the least."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. In a class, two thirds of the students wear glasses, and three fourths wear sneakers."
+  },
+  {
+   "id": "try2",
+   "text": "Now, what is the fewest students who must wear both?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, the smallest class is twelve. Eight wear glasses and nine wear sneakers."
+  },
+  {
+   "id": "ans2",
+   "text": "So, eight plus nine is seventeen, which is five more than twelve. At least five wear both."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. To find the smallest overlap, push the groups apart. Whatever doesn't fit must overlap."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

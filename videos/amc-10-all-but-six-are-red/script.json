@@ -1,0 +1,117 @@
+{
+ "title": "All but Six Are Red: How Many Marbles?",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A jar of marbles: all but six are red, all but eight are green, all but four are blue. How many marbles are there?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty twelve A M C eight. A jar holds red, green, and blue marbles."
+  },
+  {
+   "id": "q2",
+   "text": "All but six are red. All but eight are green. And all but four are blue."
+  },
+  {
+   "id": "q3",
+   "text": "How many marbles are in the jar? The choices are six, eight, nine, ten, or twelve."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "We could guess and check how many of each color, but juggling three unknowns at once is a lot."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. What does all but six are red really tell us?"
+  },
+  {
+   "id": "strat4",
+   "text": "It means the green and blue marbles add up to six. Each clue is the total of the other two colors."
+  },
+  {
+   "id": "strat5",
+   "text": "So add all three clues. Every color gets counted exactly twice."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Write each clue as a pair. Green plus blue is six. Red plus blue is eight. Red plus green is four."
+  },
+  {
+   "id": "s2",
+   "text": "Next, step two. Add all three clues. Six plus eight plus four is eighteen."
+  },
+  {
+   "id": "s3",
+   "text": "In that sum, every color shows up twice. So eighteen is twice the total number of marbles."
+  },
+  {
+   "id": "s4",
+   "text": "Then, step three. Half of eighteen is nine. There are nine marbles. Answer C."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check by finding each color. There are nine marbles, and all but six are red, so three are red."
+  },
+  {
+   "id": "chk2",
+   "text": "All but eight are green, so one is green. All but four are blue, so five are blue."
+  },
+  {
+   "id": "chk3",
+   "text": "Three plus one plus five is nine. It checks out!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: adding six, eight, and four, and stopping at eighteen. Every marble got counted twice, so halve it."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: reading all but six are red as six red marbles. It means six marbles are not red."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A pet shop has only cats, dogs, and fish."
+  },
+  {
+   "id": "try2",
+   "text": "Now, all but nine are cats, all but seven are dogs, and all but ten are fish. How many pets are there?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, add the clues. Nine plus seven plus ten is twenty six, and that counts every pet twice."
+  },
+  {
+   "id": "ans2",
+   "text": "So, there are thirteen pets."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. When each clue leaves something out, add them all. Everything gets counted the same number of times."
+  },
+  {
+   "id": "recap2",
+   "text": "Now, next time you see the words all but, ask what is left out. That is usually where the clue hides."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

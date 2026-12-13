@@ -1,0 +1,125 @@
+{
+ "title": "Calls Every 3, 4 and 5 Days: How Many Quiet Days?",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Three grandchildren call every three, four, and five days. On how many days of the year does Grandma get no call?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty seventeen A M C eight. Mrs. Sanders has three grandchildren who call her."
+  },
+  {
+   "id": "q2",
+   "text": "One calls every three days, one every four days, and one every five days. All three called on December thirty first."
+  },
+  {
+   "id": "q3",
+   "text": "On how many days of the next year did nobody call? Look at the choices on screen."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "Checking all three hundred sixty five days one by one would take forever, and the calls overlap."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. Count the days with a call, then subtract from the whole year."
+  },
+  {
+   "id": "strat4",
+   "text": "To count call days, add each grandchild's calls. Then fix the days we counted twice, or three times."
+  },
+  {
+   "id": "strat5",
+   "text": "Subtract the days two people call. Then add back the days all three call."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. The year has three sixty five days. Calls every three days happen one twenty one times."
+  },
+  {
+   "id": "s2",
+   "text": "Calls every four days happen ninety one times, and calls every five days happen seventy three times."
+  },
+  {
+   "id": "s3",
+   "text": "Next, step two. Pairs call together every twelve, fifteen, or twenty days. That's thirty, twenty four, and eighteen days."
+  },
+  {
+   "id": "s4",
+   "text": "All three call together every sixty days. That's six days."
+  },
+  {
+   "id": "s5",
+   "text": "Then, step three. One twenty one plus ninety one plus seventy three is two eighty five. Minus seventy two, plus six, is two nineteen."
+  },
+  {
+   "id": "s6",
+   "text": "So three sixty five minus two nineteen is one forty six days with no call. Answer D."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check with one sixty day block. Call days are twenty plus fifteen plus twelve."
+  },
+  {
+   "id": "chk2",
+   "text": "Subtract five, four, and three for pairs, and add one for all three. That's thirty six call days."
+  },
+  {
+   "id": "chk3",
+   "text": "So twenty four quiet days per sixty. Six blocks give one forty four, and the last five days add two more. It checks out!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: subtracting the pair days but forgetting to add back the triple days. That gives one fifty two, answer E."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: just adding the three counts. Days with two calls get counted twice."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. In a thirty day month, one friend calls every two days, and another every three days."
+  },
+  {
+   "id": "try2",
+   "text": "Now, on how many days does nobody call?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, fifteen days plus ten days, minus five days when both call, is twenty call days."
+  },
+  {
+   "id": "ans2",
+   "text": "So, thirty minus twenty leaves ten quiet days."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. To count days with no call, count the call days and subtract. Add, subtract the overlaps, then add back the triple."
+  },
+  {
+   "id": "recap2",
+   "text": "Now, this add and subtract method has a name: inclusion exclusion."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

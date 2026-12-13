@@ -1,0 +1,91 @@
+1
+00:00:00,600 --> 00:00:01,420
+What is a fraction?
+
+2
+00:00:01,940 --> 00:00:03,260
+It's a way to split one whole
+
+3
+00:00:03,260 --> 00:00:04,080
+into equal parts.
+
+4
+00:00:04,798 --> 00:00:06,438
+Cut a chocolate bar into four equal
+
+5
+00:00:06,438 --> 00:00:08,598
+pieces. Each piece is one fourth.
+
+6
+00:00:09,315 --> 00:00:10,755
+The bottom number says how many equal
+
+7
+00:00:10,755 --> 00:00:12,715
+parts. The top says how many you take.
+
+8
+00:00:13,327 --> 00:00:14,907
+Take three pieces, and you have three
+
+9
+00:00:14,907 --> 00:00:15,527
+fourths of the bar.
+
+10
+00:00:16,125 --> 00:00:17,785
+Careful: the parts must be equal.
+
+11
+00:00:18,225 --> 00:00:20,005
+Two uneven pieces are not halves!
+
+12
+00:00:20,831 --> 00:00:21,251
+Your turn!
+
+13
+00:00:21,591 --> 00:00:22,871
+A bar has eight equal pieces.
+
+14
+00:00:23,051 --> 00:00:23,651
+You eat two.
+
+15
+00:00:23,971 --> 00:00:24,871
+What fraction is that?
+
+16
+00:00:28,694 --> 00:00:29,754
+Two eighths!
+
+17
+00:00:29,754 --> 00:00:31,474
+And that's the same amount as one fourth.
+
+18
+00:00:32,153 --> 00:00:33,673
+A fraction is equal parts of a
+
+19
+00:00:33,673 --> 00:00:35,073
+whole. Bottom: the parts.
+
+20
+00:00:35,393 --> 00:00:36,593
+Top: how many you take.
+
+21
+00:00:37,197 --> 00:00:37,597
+Want more?
+
+22
+00:00:37,877 --> 00:00:39,457
+Practice free in Algebra Arcade.
+
+23
+00:00:39,577 --> 00:00:40,537
+The link is in the description!

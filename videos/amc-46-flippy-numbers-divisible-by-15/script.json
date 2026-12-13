@@ -1,0 +1,121 @@
+{
+ "title": "Flippy Numbers Divisible by 15",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A flippy number alternates two digits, like three seven three seven three. How many five digit flippy numbers divide by fifteen?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty twenty A M C eight. A number is flippy if its digits alternate between two different digits."
+  },
+  {
+   "id": "q2",
+   "text": "Now, for example, two zero two zero is flippy, but three eight eight three is not."
+  },
+  {
+   "id": "q3",
+   "text": "How many five digit flippy numbers are divisible by fifteen? Look at the choices on screen."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "There are lots of five digit flippy numbers. Testing each one for fifteen is slow."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. Fifteen is three times five. Use the rule for five first, then the rule for three."
+  },
+  {
+   "id": "strat4",
+   "text": "A five digit flippy number looks like a b a b a. It starts and ends with the same digit."
+  },
+  {
+   "id": "strat5",
+   "text": "That's the key. The last digit is also the first digit, so it can't be zero."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Divisible by five means the last digit is zero or five. It can't be zero, so it's five."
+  },
+  {
+   "id": "s2",
+   "text": "So the number looks like five, b, five, b, five."
+  },
+  {
+   "id": "s3",
+   "text": "Next, step two. Divisible by three means the digit sum is too. That sum is fifteen plus two b."
+  },
+  {
+   "id": "s4",
+   "text": "Now, fifteen is already a multiple of three, so two b must be too. So b is zero, three, six, or nine."
+  },
+  {
+   "id": "s5",
+   "text": "Then, step three. The digit b can't be five, and none of these are five. So there are four numbers. Answer B."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's list them. Five zero five zero five, five three five three five, five six five six five, and five nine five nine five."
+  },
+  {
+   "id": "chk2",
+   "text": "Each ends in five, so each divides by five. Their digit sums are fifteen, twenty one, twenty seven, and thirty three."
+  },
+  {
+   "id": "chk3",
+   "text": "All four sums divide by three. It checks out!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: allowing the last digit to be zero. Then the number would start with zero, too."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: forgetting zero as the middle digit. Five zero five zero five is flippy, and it works."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. How many three digit flippy numbers are divisible by fifteen?"
+  },
+  {
+   "id": "try2",
+   "text": "Now, use the same two rules, one at a time."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, the number is five, b, five. The digit sum is ten plus b, so b is two, five, or eight."
+  },
+  {
+   "id": "ans2",
+   "text": "So, b can't be five, which leaves five two five and five eight five. That's two numbers."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. For a big divisor, split it into simple rules, and apply them one at a time."
+  },
+  {
+   "id": "recap2",
+   "text": "Now, notice the strongest clue came from the shape: the first and last digits match."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

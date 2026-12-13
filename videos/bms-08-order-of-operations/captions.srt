@@ -1,0 +1,95 @@
+1
+00:00:00,600 --> 00:00:02,400
+What is two plus three times four?
+
+2
+00:00:02,580 --> 00:00:03,480
+Is it twenty, or fourteen?
+
+3
+00:00:04,123 --> 00:00:04,883
+Math has an order,
+
+4
+00:00:04,883 --> 00:00:06,323
+so everyone gets the same answer.
+
+5
+00:00:07,189 --> 00:00:09,289
+Multiply and divide before you add and subtract.
+
+6
+00:00:10,066 --> 00:00:11,946
+So three times four comes first.
+
+7
+00:00:12,326 --> 00:00:12,866
+That's twelve.
+
+8
+00:00:13,226 --> 00:00:14,906
+Then two plus twelve is fourteen.
+
+9
+00:00:15,613 --> 00:00:16,293
+Want to add first?
+
+10
+00:00:16,773 --> 00:00:17,233
+Use parentheses.
+
+11
+00:00:17,813 --> 00:00:19,613
+Whatever is inside them always goes first.
+
+12
+00:00:20,310 --> 00:00:21,650
+Two plus three, in parentheses,
+
+13
+00:00:21,650 --> 00:00:22,450
+times four.
+
+14
+00:00:22,730 --> 00:00:23,510
+Now it really is twenty.
+
+15
+00:00:24,089 --> 00:00:24,689
+Your turn!
+
+16
+00:00:25,069 --> 00:00:27,269
+What is ten minus two times three?
+
+17
+00:00:31,081 --> 00:00:32,961
+Four! Two times three is six.
+
+18
+00:00:33,201 --> 00:00:34,841
+Then ten minus six is four.
+
+19
+00:00:35,420 --> 00:00:36,360
+Parentheses first.
+
+20
+00:00:36,860 --> 00:00:37,920
+Then multiply and divide.
+
+21
+00:00:38,300 --> 00:00:39,280
+Then add and subtract.
+
+22
+00:00:40,146 --> 00:00:40,546
+Want more?
+
+23
+00:00:40,826 --> 00:00:42,406
+Practice free in Algebra Arcade.
+
+24
+00:00:42,527 --> 00:00:43,487
+The link is in the description!

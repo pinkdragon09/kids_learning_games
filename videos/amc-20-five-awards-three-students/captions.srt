@@ -1,0 +1,359 @@
+1
+00:00:00,600 --> 00:00:02,521
+Five different awards, three students,
+
+2
+00:00:02,521 --> 00:00:04,098
+and nobody leaves empty handed.
+
+3
+00:00:04,098 --> 00:00:05,921
+How many ways can the awards go out?
+
+4
+00:00:06,421 --> 00:00:08,444
+This one is from the twenty twenty
+
+5
+00:00:08,444 --> 00:00:09,195
+A M C eight.
+
+6
+00:00:09,195 --> 00:00:12,143
+Five different awards are given to three students.
+
+7
+00:00:12,643 --> 00:00:14,323
+Each student gets at least one award.
+
+8
+00:00:14,703 --> 00:00:15,983
+In how many different ways can the
+
+9
+00:00:15,983 --> 00:00:16,863
+awards be given out?
+
+10
+00:00:17,625 --> 00:00:18,918
+The choices are one twenty,
+
+11
+00:00:18,918 --> 00:00:19,980
+one fifty, one eighty,
+
+12
+00:00:19,980 --> 00:00:21,042
+two ten, or two forty.
+
+13
+00:00:21,542 --> 00:00:23,182
+Now, before we calculate anything,
+
+14
+00:00:23,542 --> 00:00:24,002
+let's think.
+
+15
+00:00:24,242 --> 00:00:25,182
+What makes this problem hard?
+
+16
+00:00:25,880 --> 00:00:27,800
+Tracking every award one at a time,
+
+17
+00:00:27,800 --> 00:00:29,320
+while making sure nobody is left out,
+
+18
+00:00:29,320 --> 00:00:30,260
+gets tangled fast.
+
+19
+00:00:31,107 --> 00:00:32,287
+So let's change the question.
+
+20
+00:00:32,807 --> 00:00:34,007
+What shapes can the split take?
+
+21
+00:00:34,407 --> 00:00:36,007
+How many awards does each student get?
+
+22
+00:00:36,740 --> 00:00:38,220
+Five awards, three students,
+
+23
+00:00:38,700 --> 00:00:39,720
+at least one each.
+
+24
+00:00:39,940 --> 00:00:40,960
+The only shapes are three,
+
+25
+00:00:40,980 --> 00:00:42,080
+one, one, and two,
+
+26
+00:00:42,160 --> 00:00:42,560
+two, one.
+
+27
+00:00:43,238 --> 00:00:44,378
+Count each shape separately,
+
+28
+00:00:44,677 --> 00:00:45,198
+then add.
+
+29
+00:00:45,518 --> 00:00:46,717
+Each shape is a short,
+
+30
+00:00:46,857 --> 00:00:47,537
+clean count.
+
+31
+00:00:48,321 --> 00:00:49,047
+Okay, step one.
+
+32
+00:00:49,047 --> 00:00:50,090
+Shape three, one, one.
+
+33
+00:00:50,090 --> 00:00:51,133
+Choose who gets three:
+
+34
+00:00:51,133 --> 00:00:51,677
+three ways.
+
+35
+00:00:51,677 --> 00:00:52,901
+Choose their three awards:
+
+36
+00:00:52,901 --> 00:00:53,355
+ten ways.
+
+37
+00:00:53,854 --> 00:00:55,294
+The last two awards go to the
+
+38
+00:00:55,294 --> 00:00:56,454
+other two students, one each,
+
+39
+00:00:56,594 --> 00:00:57,134
+in two ways.
+
+40
+00:00:57,654 --> 00:00:59,254
+Three times ten times two is sixty.
+
+41
+00:01:00,006 --> 00:01:00,846
+Next, step two.
+
+42
+00:01:01,186 --> 00:01:02,166
+Shape two, two, one.
+
+43
+00:01:02,386 --> 00:01:03,566
+Choose who gets just one award:
+
+44
+00:01:03,566 --> 00:01:04,166
+three ways.
+
+45
+00:01:04,446 --> 00:01:05,526
+Choose that award: five ways.
+
+46
+00:01:06,306 --> 00:01:07,966
+Split the last four awards into pairs
+
+47
+00:01:07,966 --> 00:01:09,206
+for the other two students.
+
+48
+00:01:09,506 --> 00:01:10,326
+That's six ways.
+
+49
+00:01:10,726 --> 00:01:12,386
+Three times five times six is ninety.
+
+50
+00:01:13,159 --> 00:01:14,205
+Then, step three.
+
+51
+00:01:14,205 --> 00:01:15,135
+Add the shapes.
+
+52
+00:01:15,135 --> 00:01:17,461
+Sixty plus ninety is one hundred fifty.
+
+53
+00:01:17,461 --> 00:01:18,042
+Answer B.
+
+54
+00:01:18,542 --> 00:01:20,222
+Now, let's check another way.
+
+55
+00:01:20,222 --> 00:01:22,071
+With no rules, each award can go
+
+56
+00:01:22,071 --> 00:01:23,527
+to any of three students.
+
+57
+00:01:23,527 --> 00:01:25,151
+That's two forty three ways.
+
+58
+00:01:25,651 --> 00:01:27,428
+Now remove the ways where someone gets
+
+59
+00:01:27,428 --> 00:01:29,523
+nothing. Leaving one student out gives thirty
+
+60
+00:01:29,523 --> 00:01:31,254
+two ways, for each of three students.
+
+61
+00:01:31,754 --> 00:01:33,714
+Now, cases where one student gets everything
+
+62
+00:01:33,714 --> 00:01:35,675
+were removed twice, so add those three back.
+
+63
+00:01:36,175 --> 00:01:38,187
+Two forty three, minus ninety six,
+
+64
+00:01:38,187 --> 00:01:40,142
+plus three, is one hundred fifty.
+
+65
+00:01:40,142 --> 00:01:40,889
+Same answer!
+
+66
+00:01:41,389 --> 00:01:43,249
+A common mistake: counting only one shape.
+
+67
+00:01:43,589 --> 00:01:45,429
+Three, one, one alone gives sixty,
+
+68
+00:01:45,589 --> 00:01:46,449
+which isn't even a choice.
+
+69
+00:01:47,356 --> 00:01:49,556
+Another trap: treating the awards as identical.
+
+70
+00:01:49,816 --> 00:01:51,876
+They're different, so who gets which award matters.
+
+71
+00:01:52,709 --> 00:01:53,809
+Now, your turn.
+
+72
+00:01:54,289 --> 00:01:55,849
+Four different prizes go to two kids,
+
+73
+00:01:56,069 --> 00:01:57,369
+and each kid gets at least one.
+
+74
+00:01:58,049 --> 00:01:59,889
+Now, in how many ways can the
+
+75
+00:01:59,889 --> 00:02:00,949
+prizes be given out?
+
+76
+00:02:01,713 --> 00:02:03,653
+Pause the video now and try it yourself!
+
+77
+00:02:08,983 --> 00:02:10,843
+Okay, the shapes are three and one,
+
+78
+00:02:11,063 --> 00:02:12,043
+which gives eight ways,
+
+79
+00:02:12,323 --> 00:02:13,603
+and two and two,
+
+80
+00:02:13,683 --> 00:02:14,563
+which gives six ways.
+
+81
+00:02:15,503 --> 00:02:17,003
+So, there are fourteen ways in all.
+
+82
+00:02:17,647 --> 00:02:18,307
+Let's recap.
+
+83
+00:02:18,547 --> 00:02:19,727
+When a count has a rule like
+
+84
+00:02:19,727 --> 00:02:21,347
+at least one, sort the cases by
+
+85
+00:02:21,347 --> 00:02:22,467
+shape. Count each shape,
+
+86
+00:02:22,647 --> 00:02:23,227
+then add.
+
+87
+00:02:23,747 --> 00:02:24,807
+Now, want more?
+
+88
+00:02:25,207 --> 00:02:26,967
+Practice free in Algebra Arcade,
+
+89
+00:02:26,967 --> 00:02:28,907
+and find more competition problems on our
+
+90
+00:02:28,907 --> 00:02:30,467
+channel. The link is in the description!

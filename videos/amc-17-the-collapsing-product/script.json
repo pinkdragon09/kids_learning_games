@@ -1,0 +1,121 @@
+{
+ "title": "98 Fractions That Collapse to 50/99",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Ninety eight fractions multiplied together, each one just under one. What does the whole product equal?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty nineteen A M C eight. Each factor is k times k plus two, over k plus one squared."
+  },
+  {
+   "id": "q2",
+   "text": "It starts with one times three over two times two, and ends with ninety eight times one hundred over ninety nine times ninety nine."
+  },
+  {
+   "id": "q3",
+   "text": "What is the value of the product? Look at the five choices on screen."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "Multiplying ninety eight fractions one by one would take forever, and the numbers get huge."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. Can we split each factor so that neighbors cancel?"
+  },
+  {
+   "id": "strat4",
+   "text": "Each factor is k over k plus one, times k plus two over k plus one. That gives two chains of fractions."
+  },
+  {
+   "id": "strat5",
+   "text": "In each chain, every top number cancels a bottom number next door. Almost everything disappears."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. The first chain is one half, times two thirds, times three fourths, and so on, up to ninety eight over ninety nine."
+  },
+  {
+   "id": "s2",
+   "text": "Each top cancels the bottom before it. Only the first top and the last bottom survive: one over ninety nine."
+  },
+  {
+   "id": "s3",
+   "text": "Next, step two. The second chain is three halves, times four thirds, and so on, up to one hundred over ninety nine."
+  },
+  {
+   "id": "s4",
+   "text": "Again, neighbors cancel. Only one hundred on top and two on the bottom survive. That's fifty."
+  },
+  {
+   "id": "s5",
+   "text": "Then, step three. Multiply the chains: one over ninety nine, times fifty, is fifty over ninety nine."
+  },
+  {
+   "id": "s6",
+   "text": "So the product is fifty over ninety nine. Answer B."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check the shortcut on a short product: just the first two factors."
+  },
+  {
+   "id": "chk2",
+   "text": "Three fourths times eight over nine is twenty four over thirty six, which is two thirds."
+  },
+  {
+   "id": "chk3",
+   "text": "The shortcut says one over three, times four over two. That's also two thirds. It checks out!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: thinking the product is close to one because every factor is. Tiny shortfalls pile up to about one half."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: looking only at the last factor, ninety eight hundred over ninety eight hundred one. That's answer C."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Use the same kind of product, but stop at nine times eleven over ten times ten."
+  },
+  {
+   "id": "try2",
+   "text": "Now, what does the product equal?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, the first chain collapses to one over ten. The second chain collapses to eleven over two."
+  },
+  {
+   "id": "ans2",
+   "text": "So, the product is eleven over twenty."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. When a long product looks scary, split each piece so that neighbors cancel. Then watch it collapse."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

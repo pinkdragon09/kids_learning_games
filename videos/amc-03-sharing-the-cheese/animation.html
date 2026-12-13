@@ -1,0 +1,180 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Who Eats the Most Cheese? · AMC 8 tutorial</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #15131c; }
+  body { display: grid; place-items: center; font-family: system-ui, sans-serif; }
+  canvas { width: 100vw; max-height: 100vh; aspect-ratio: 16 / 9; display: block; object-fit: contain; }
+  #play { position: fixed; inset: 0; margin: auto; width: 200px; height: 200px; border-radius: 50%; border: 0; background: #6b3fc4; color: #fff; font-size: 32px; font-weight: 800; cursor: pointer; box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+  body.render #play, body.playing #play { display: none; }
+  body.render { display: block; background: #fff; }
+  body.render canvas { width: 1920px; max-height: none; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<button id="play" type="button">▶ Play</button>
+<audio id="voice" src="audio/narration.wav" preload="auto"></audio>
+<script src="timeline.js"></script>
+<script src="lesson.js"></script>
+<script src="../tools/lesson-kit.js"></script>
+<script>
+/* Custom drawings for this video, layered over lesson-kit's cards. Cues come from Whisper word times. */
+(function () {
+const TL = window.TIMELINE, LS = window.LESSON, base = window.renderAt;
+const ctx = document.getElementById('c').getContext('2d');
+const C = { ink: '#1d1a2b', muted: '#5f5a70', accent: '#6b3fc4', soft: '#ece4fb', gold: '#f2b705', good: '#1a7f4b', bad: '#b3402e',
+  tape: '#f3c06b', tapeLine: '#d0922f', tapeEdge: '#a86f1c', core: '#c9c4d6', coreEdge: '#8a8598', paper: '#fbfaf4', paperLine: '#cfc9da', tube: '#c89b62' };
+const FONT = 'ui-rounded, "SF Pro Rounded", "Avenir Next", system-ui, sans-serif';
+const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+const T = id => L[id].start, E = id => L[id].end;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const prog = (t, t0, d) => d <= 0 ? (t >= t0 ? 1 : 0) : clamp((t - t0) / d);
+const lerp = (a, b, k) => a + (b - a) * k;
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const easeInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const backOut = x => { const c1 = 1.9, c3 = c1 + 1; return x <= 0 ? 0 : 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const pop = (t, t0, d = .45) => backOut(prog(t, t0, d));
+const win = (t, a, b, fi = .35, fo = .35) => Math.min(prog(t, a, fi), 1 - prog(t, b - fo, fo));
+function wt(id, re, n = 0, frac = 0) {
+  const ws = L[id].words, hits = re ? ws.filter(w => re.test(w.w.replace(/[^\w.%-]/g, ''))) : [];
+  return hits.length ? hits[Math.min(n, hits.length - 1)].t : L[id].start + frac * (L[id].end - L[id].start);
+}
+const PI2 = Math.PI * 2;
+function A(a, fn) { if (a <= .001) return; ctx.save(); ctx.globalAlpha *= clamp(a); fn(); ctx.restore(); }
+function S(x, y, s, fn) { if (s <= .001) return; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); fn(); ctx.restore(); }
+function text(s, x, y, size, color = C.ink, weight = 800, align = 'center') { ctx.font = `${weight} ${size}px ${FONT}`; ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y); }
+function tw(s, size, weight = 800) { ctx.font = `${weight} ${size}px ${FONT}`; return ctx.measureText(s).width; }
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+function pill(s, x, y, size, bg, fg) { const w = tw(s, size, 900) + size * 1.3, h = size * 1.75; rr(x - w / 2, y - h / 2, w, h, h / 2); ctx.fillStyle = bg; ctx.fill(); text(s, x, y + size * .04, size, fg, 900); }
+function line(pts, w, col, dash) { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.setLineDash(dash || []); ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); ctx.setLineDash([]); }
+function circle(x, y, r, fill, stroke, lw = 3) { ctx.beginPath(); ctx.arc(x, y, r, 0, PI2); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); } }
+function ring(x, y, R, r, fill) { ctx.beginPath(); ctx.arc(x, y, R, 0, PI2); ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, PI2, true); ctx.fillStyle = fill; ctx.fill(); }
+function arrowHead(x, y, ang, s, col) { ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-s, -s * .55); ctx.lineTo(-s, s * .55); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.restore(); }
+/* dimension line from x1 to x2 at height y, growing out from the middle */
+function dim(x1, x2, y, label, k, col = C.accent, labelDy = -34) {
+  if (k <= 0) return; const m = (x1 + x2) / 2, h = (x2 - x1) / 2 * easeOut(k);
+  line([[m - h, y], [m + h, y]], 4, col); arrowHead(m + h, y, 0, 18, col); arrowHead(m - h, y, Math.PI, 18, col);
+  A(prog(k, .5, .5), () => S(m, y + labelDy, pop(k, .4, .6), () => pill(label, 0, 0, 30, col, '#fff')));
+}
+/* a tape roll seen from the side: tape from radius r to R in layers, on a grey ring (or cardboard tube) */
+function roll(x, y, R, r, o = {}) {
+  const tape = o.paper ? C.paper : C.tape, ln = o.paper ? C.paperLine : C.tapeLine, edge = o.paper ? C.coreEdge : C.tapeEdge;
+  if (R > r + .5) { ring(x, y, R, r, tape); const n = o.layers || 12;
+    for (let i = 1; i < n; i++) { const p = r + (R - r) * i / n; if (p < R - 1) circle(x, y, p, null, ln, 1.6); }
+    circle(x, y, R, null, edge, 3); }
+  ring(x, y, r, r * .82, o.paper ? C.tube : C.core); circle(x, y, r, null, o.paper ? '#9c7442' : C.coreEdge, 3); circle(x, y, r * .82, null, o.paper ? '#9c7442' : C.coreEdge, 3);
+}
+function leader(x1, y1, x2, y2, label, k, bg = C.gold, fg = C.ink) {
+  if (k <= 0) return; line([[x1, y1], [lerp(x1, x2, easeOut(k)), lerp(y1, y2, easeOut(k))]], 3, C.ink); circle(x1, y1, 6, C.ink);
+  S(x2, y2, pop(k, .3, .5), () => pill(label, 0, 0, 28, bg, fg));
+}
+
+/* scene timing mirrors lesson-kit: each scene fades in at its first line and out at the next scene */
+const SC = LS.scenes.map(s => ({ from: s.from, t0: T(s.from) }));
+SC.forEach((s, i) => { s.t1 = i + 1 < SC.length ? SC[i + 1].t0 : TL.duration + 1; });
+const alphaOf = (i, t) => (LS.cover && i === 0 && t < SC[0].t0) ? 1 : win(t, SC[i].t0 - .2, SC[i].t1 + .05, .35, .3);
+const idx = id => SC.findIndex(s => s.from === id);
+
+/* shared extras for the AMC series */
+function poly(pts, fill, stroke, lw = 3) { ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.lineJoin = 'round'; ctx.stroke(); } }
+function dot(x, y, r = 8, col = C.ink) { circle(x, y, r, col); }
+function rightMark(x, y, ux, uy, vx, vy, s = 22, col = C.ink) { line([[x + ux * s, y + uy * s], [x + (ux + vx) * s, y + (uy + vy) * s], [x + vx * s, y + vy * s]], 3, col); }
+function cross(x, y, s, col = C.bad, w = 6) { line([[x - s, y - s], [x + s, y + s]], w, col); line([[x - s, y + s], [x + s, y - s]], w, col); }
+function tick(x, y, s, col = C.good, w = 7) { line([[x - s, y], [x - s * .3, y + s * .7], [x + s, y - s * .7]], w, col); }
+function grow(a, b, k) { return [lerp(a[0], b[0], easeOut(k)), lerp(a[1], b[1], easeOut(k))]; }
+function seg(a, b, k, w, col, dash) { if (k <= 0) return; line([a, grow(a, b, k)], w, col, dash); }
+function pillAt(s, x, y, t, t0, size = 32, bg = C.gold, fg = C.ink) { A(prog(t, t0 - .1, .35), () => S(x, y, pop(t, t0 - .1), () => pill(s, 0, 0, size, bg, fg))); }
+function textAt(s, x, y, t, t0, size = 32, col = C.ink, weight = 800, align = 'center') { A(prog(t, t0 - .1, .4), () => text(s, x, y, size, col, weight, align)); }
+function clipBox(x, y, w, h, fn) { ctx.save(); rr(x, y, w, h, 30); ctx.clip(); fn(); ctx.restore(); }
+
+const PC = ['#6b3fc4', '#3b7ddd', '#e09a12'], PN = ['Sarika', 'Dev', 'Rajiv'];
+const CHEESE = '#ffe08a', CHEDGE = '#d9a521';
+function cheese(x, y, w, h) { rr(x, y, w, h, 12); ctx.fillStyle = CHEESE; ctx.fill(); ctx.strokeStyle = CHEDGE; ctx.lineWidth = 4; ctx.stroke();
+  ctx.fillStyle = 'rgba(217,165,33,.35)'; [[.15, .3, .07], [.42, .7, .05], [.7, .35, .06], [.88, .72, .04]].forEach(([a, b, c]) => { ctx.beginPath(); ctx.arc(x + a * w, y + b * h, c * h * 2.2, 0, PI2); ctx.fill(); }); }
+/* eaten pieces from the left: piece i has width w / 2^(i+1), coloured by its eater; n may be fractional */
+function eaten(x, y, w, h, n) { let x0 = x, pw = w / 2;
+  for (let i = 0; i < Math.ceil(n) && pw > .3; i++) { const k = clamp(n - i); rr(x0, y, Math.max(1, pw * easeOut(k)), h, Math.min(10, pw / 3)); ctx.fillStyle = PC[i % 3]; ctx.fill(); x0 += pw; pw /= 2; } }
+function avatar(x, y, i, s = 1) { S(x, y, s, () => { circle(0, 0, 40, PC[i], '#fff', 4); text(PN[i][0], 0, 2, 40, '#fff', 900); text(PN[i], 0, 66, 26, C.ink, 800); }); }
+function challenge(t) {
+  [0, 1, 2].forEach(i => avatar(250 + i * 260, 280, i, pop(t, wt('q1', new RegExp(PN[i], 'i')) - .2)));
+  cheese(110, 470, 800, 140);
+  const n = prog(t, wt('q2', /Sarika/i) - .1, .6) + prog(t, wt('q2', /Dev/i) - .1, .6) + prog(t, wt('q2', /Rajiv/i) - .1, .6) + 4 * prog(t, wt('q2', /back/i), 1.6);
+  eaten(110, 470, 800, 140, n);
+  A(prog(t, wt('q2', /Sarika/i), .4), () => text('1/2', 310, 660, 30, PC[0], 900));
+  A(prog(t, wt('q2', /Dev/i), .4), () => text('1/4', 710, 660, 30, PC[1], 900));
+  A(prog(t, wt('q2', /Rajiv/i), .4), () => text('1/8', 860, 660, 26, PC[2], 900));
+  pillAt('Sarika’s total = ?', 510, 790, t, wt('q3', /fraction/i), 36, C.bad, '#fff');
+}
+function strategy(t) {
+  const x = 120, y = 230, w = 1680, h = 90;
+  cheese(x, y, w, h);
+  const n = 30 * prog(t, T('strat2'), E('strat2') - T('strat2'));
+  eaten(x, y, w, h, Math.max(n, prog(t, T('strat3'), .1) * 30));
+  A(win(t, T('strat2') + .5, T('strat3') + .2, .3, .4), () => text('1/2 + 1/16 + 1/128 + 1/1024 + …   forever?', 960, 400, 44, C.bad, 900));
+  const t3 = wt('strat3', /round/i);
+  A(prog(t, t3 - .2, .5), () => { line([[x, y - 16], [x, y - 30], [x + w * 7 / 8, y - 30], [x + w * 7 / 8, y - 16]], 4, C.ink); S(x + w * 7 / 16, y - 52, pop(t, t3 - .2), () => pill('one round', 0, 0, 28, C.gold, C.ink)); });
+  const t4 = wt('strat4', /ratio/i), k4 = prog(t, wt('strat4', /twice/i) - .3, .6);
+  A(k4, () => { [[x + w / 4, '4'], [x + w * 5 / 8, '2'], [x + w * 13 / 16, '1']].forEach(([cx, s], i) => text(s, cx, y + h / 2, 44, '#fff', 900)); });
+  // the next round, blown up to the same size: the same picture again
+  const kz = prog(t, t4 - .2, .9);
+  if (kz > 0) A(kz, () => { const yy = 420, ww = lerp(w / 8, 1260, easeOut(kz)), xx = lerp(x + w * 7 / 8, 330, easeOut(kz));
+    cheese(xx, yy, ww, 80); eaten(xx, yy, ww, 80, 3); [[1 / 4, '4'], [5 / 8, '2'], [13 / 16, '1']].forEach(([f, s]) => text(s, xx + ww * f, yy + 40, 40 * kz, '#fff', 900));
+    text('next round, zoomed in', xx + ww / 2, yy + 120, 28, C.muted, 800); });
+  pillAt('every round  4 : 2 : 1', 1660, 560, t, wt('strat5', /four/i), 32, C.good, '#fff');
+}
+function solution(t) {
+  const x = 110, y = 250, w = 800, h = 120;
+  cheese(x, y, w, h);
+  const n = prog(t, wt('s1', /half/i) - .1, .6) + prog(t, wt('s2', /quarter/i) - .1, .6) + prog(t, wt('s2', /eighth/i) - .1, .6);
+  eaten(x, y, w, h, n);
+  textAt('4/8', x + w / 4, y + h + 36, t, wt('s1', /half/i), 32, PC[0], 900);
+  textAt('2/8', x + w * 5 / 8, y + h + 36, t, wt('s2', /quarter/i), 32, PC[1], 900);
+  textAt('1/8', x + w * 13 / 16, y + h + 36, t, wt('s2', /eighth/i), 28, PC[2], 900);
+  const t4 = wt('s4', /same/i), kz = prog(t, wt('s4', /round/i) - .2, .9);
+  if (kz > 0) A(kz, () => { const yy = 480, ww = lerp(w / 8, 560, easeOut(kz)), xx = lerp(x + w * 7 / 8, 230, easeOut(kz));
+    line([[x + w * 7 / 8, y + h], [xx, yy]], 2, C.muted, [6, 6]); line([[x + w, y + h], [xx + ww, yy]], 2, C.muted, [6, 6]);
+    cheese(xx, yy, ww, 80); eaten(xx, yy, ww, 80, 3 * prog(t, t4 - .2, .8)); });
+  textAt('same 4 : 2 : 1', 510, 600, t, t4, 30, C.ink, 900);
+  const t6 = wt('s6', /seven/i), k6 = prog(t, wt('s5', /block/i) - .2, .8);
+  if (k6 > 0) for (let i = 0; i < 7; i++) { const c = i < 4 ? 0 : i < 6 ? 1 : 2, bx = 145 + i * 105;
+    A(prog(k6, i / 9, .3), () => { rr(bx, 680, 90, 90, 14); ctx.fillStyle = PC[c]; ctx.fill(); text(PN[c][0], bx + 45, 727, 40, '#fff', 900); }); }
+  pillAt('Sarika: 4 of 7 parts = 4/7', 510, 860, t, wt('s7', /four/i), 36, C.good, '#fff');
+  A(prog(t, t6 - .1, .4) * (1 - prog(t, wt('s7', /four/i) - .1, .3)), () => text('4 + 2 + 1 = 7 parts', 510, 860, 34, C.ink, 900));
+}
+function sCheck(t) {
+  const x0 = 120, x1 = 900, v0 = .45, v1 = .6, X = v => lerp(x0, x1, (v - v0) / (v1 - v0)), y = 560;
+  line([[x0, y], [x1, y]], 4, C.ink); [.45, .5, .55, .6].forEach(v => { line([[X(v), y - 12], [X(v), y + 12]], 3, C.ink); text(v.toFixed(2), X(v), y + 42, 26, C.muted, 800); });
+  const t4 = wt('chk4', /sevenths/i);
+  A(prog(t, t4 - .2, .4), () => { line([[X(4 / 7), y - 150], [X(4 / 7), y + 10]], 5, C.gold, [10, 8]); S(X(4 / 7) + 20, y - 180, 1, () => pill('4/7 ≈ 0.571', 0, 0, 28, C.gold, C.ink)); });
+  const pts = [[1 / 2, '1/2', wt('chk1', /half/i)], [9 / 16, '+ 1/16', wt('chk3', /nine/i)], [73 / 128, '+ 1/128', wt('chk4', /tiny/i)], [585 / 1024, '', wt('chk4', /gap/i)]];
+  pts.forEach(([v, s, t0], i) => A(prog(t, t0 - .2, .4), () => { circle(X(v), y, 12, C.accent, '#fff', 3); if (s) text(s, X(v) - (i === 2 ? 10 : 0), y - 40 - i * 34, 28, C.accent, 900); }));
+  textAt('9/16 = 0.5625', 510, 330, t, wt('chk3', /nine/i), 34, C.ink, 900);
+  pillAt('approaching 4/7  ✓', 510, 800, t, wt('chk4', /checks/i), 36, C.good, '#fff');
+}
+function yourTurn(t) {
+  const cx = 510, cy = 520, R = 270, cols = [PC[0], PC[1]];
+  circle(cx, cy, R, '#f6c86b', '#c9882a', 6); circle(cx, cy, R - 22, '#e8584a', null);
+  const n = 2 * prog(t, wt('try', /half/i) - .2, 1.4) + 7 * prog(t, T('ans1'), 2.4);
+  let a0 = -Math.PI / 2, sw = Math.PI;
+  for (let i = 0; i < Math.ceil(n) && sw > .002; i++) { const k = easeOut(clamp(n - i)); ctx.beginPath(); ctx.moveTo(cx, cy); ctx.arc(cx, cy, R - 22, a0, a0 + sw * k); ctx.closePath(); ctx.fillStyle = cols[i % 2]; ctx.fill(); a0 += sw; sw /= 2; }
+  A(prog(t, wt('try', /friends/i) - .1, .4), () => { text('friend 1', 210, 230, 30, PC[0], 900); text('friend 2', 810, 230, 30, PC[1], 900); });
+  pillAt('2 : 1 every round', cx, 860, t, wt('ans1', /ratio/i), 32, C.gold, C.ink);
+  A(prog(t, wt('ans2', /thirds/i) - .1, .4), () => S(cx, cy, pop(t, wt('ans2', /thirds/i) - .1), () => pill('2/3', 0, 0, 56, C.good, '#fff')));
+}
+const DRAW = { hook: challenge, strat1: strategy, s1: solution, chk1: sCheck, try: yourTurn };
+
+window.renderAt = t => {
+  base(t);
+  SC.forEach((s, i) => { const f = DRAW[s.from]; if (!f) return; const a = alphaOf(i, t); if (a > 0) A(a, () => f(t)); });
+};
+const extra = [[wt('strat3', /round/i), 'pop'], [wt('strat4', /ratio/i), 'whoosh']];
+window.SFX = window.SFX.concat(extra.filter(([x]) => x > 0 && x < TL.duration).map(([x, kind]) => ({ t: +x.toFixed(3), kind }))).sort((a, b) => a.t - b.t);
+if (!new URLSearchParams(location.search).has('render')) window.renderAt(new URLSearchParams(location.search).has('t') ? +new URLSearchParams(location.search).get('t') : 8);
+})();
+</script>
+</body>
+</html>

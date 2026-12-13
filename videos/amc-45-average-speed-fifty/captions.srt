@@ -1,0 +1,323 @@
+1
+00:00:00,600 --> 00:00:02,813
+Drive fifteen miles at thirty miles per
+
+2
+00:00:02,813 --> 00:00:04,529
+hour. How far at fifty five to
+
+3
+00:00:04,529 --> 00:00:06,410
+average fifty for the whole trip?
+
+4
+00:00:06,910 --> 00:00:08,820
+This one is from the twenty nineteen
+
+5
+00:00:08,820 --> 00:00:09,491
+A M C eight.
+
+6
+00:00:09,491 --> 00:00:11,453
+A driver goes fifteen miles at thirty
+
+7
+00:00:11,453 --> 00:00:12,279
+miles per hour.
+
+8
+00:00:12,779 --> 00:00:14,479
+Then he drives more miles at fifty
+
+9
+00:00:14,479 --> 00:00:15,499
+five miles per hour.
+
+10
+00:00:15,999 --> 00:00:17,599
+How many more miles does he need,
+
+11
+00:00:17,599 --> 00:00:19,179
+to average fifty miles per hour for
+
+12
+00:00:19,179 --> 00:00:19,679
+the whole trip?
+
+13
+00:00:20,299 --> 00:00:21,359
+Look at the choices on screen.
+
+14
+00:00:22,142 --> 00:00:23,782
+Now, before we calculate anything,
+
+15
+00:00:24,142 --> 00:00:24,602
+let's think.
+
+16
+00:00:24,842 --> 00:00:25,782
+What makes this problem hard?
+
+17
+00:00:26,480 --> 00:00:27,860
+It's tempting to average the speeds.
+
+18
+00:00:28,340 --> 00:00:29,700
+But that ignores how long he drives
+
+19
+00:00:29,700 --> 00:00:30,400
+at each speed.
+
+20
+00:00:31,179 --> 00:00:32,239
+So let's change the question.
+
+21
+00:00:32,579 --> 00:00:35,079
+Average speed means total distance divided by
+
+22
+00:00:35,079 --> 00:00:35,579
+total time.
+
+23
+00:00:36,234 --> 00:00:37,774
+Write the time for each part.
+
+24
+00:00:38,114 --> 00:00:39,214
+Then the whole trip must take the
+
+25
+00:00:39,214 --> 00:00:40,694
+total distance divided by fifty.
+
+26
+00:00:41,454 --> 00:00:42,914
+Same time, written two ways.
+
+27
+00:00:43,254 --> 00:00:44,354
+Set them equal and solve.
+
+28
+00:00:45,147 --> 00:00:45,887
+Okay, step one.
+
+29
+00:00:46,007 --> 00:00:47,427
+Fifteen miles at thirty miles per hour
+
+30
+00:00:47,427 --> 00:00:48,187
+takes half an hour.
+
+31
+00:00:48,854 --> 00:00:50,461
+Call the extra distance d.
+
+32
+00:00:50,461 --> 00:00:52,426
+At fifty five, that takes d over
+
+33
+00:00:52,426 --> 00:00:53,497
+fifty five hours.
+
+34
+00:00:53,997 --> 00:00:55,217
+Next, step two.
+
+35
+00:00:55,517 --> 00:00:57,277
+At fifty overall, the whole trip takes
+
+36
+00:00:57,277 --> 00:00:58,997
+fifteen plus d, over fifty hours.
+
+37
+00:00:59,819 --> 00:01:01,871
+Set them equal, and multiply by five
+
+38
+00:01:01,871 --> 00:01:03,313
+fifty to clear fractions.
+
+39
+00:01:03,313 --> 00:01:05,476
+Eleven times fifteen plus d equals two
+
+40
+00:01:05,476 --> 00:01:06,863
+seventy five plus ten d.
+
+41
+00:01:07,363 --> 00:01:08,463
+Then, step three.
+
+42
+00:01:08,463 --> 00:01:10,662
+One sixty five plus eleven d equals
+
+43
+00:01:10,662 --> 00:01:12,434
+two seventy five plus ten d.
+
+44
+00:01:12,434 --> 00:01:13,961
+So d is one hundred ten.
+
+45
+00:01:13,961 --> 00:01:14,572
+Answer D.
+
+46
+00:01:15,072 --> 00:01:16,292
+Now, let's check.
+
+47
+00:01:16,292 --> 00:01:18,732
+One hundred ten miles at fifty five
+
+48
+00:01:18,732 --> 00:01:20,901
+miles per hour takes two hours.
+
+49
+00:01:21,401 --> 00:01:23,285
+Total distance is one twenty five miles.
+
+50
+00:01:23,285 --> 00:01:24,940
+Total time is two and a half hours.
+
+51
+00:01:25,440 --> 00:01:27,238
+One twenty five divided by two and
+
+52
+00:01:27,238 --> 00:01:28,111
+a half is fifty.
+
+53
+00:01:28,111 --> 00:01:28,881
+It checks out!
+
+54
+00:01:29,381 --> 00:01:31,441
+A common mistake: averaging the two speeds.
+
+55
+00:01:31,801 --> 00:01:33,181
+Speeds must be weighted by time,
+
+56
+00:01:33,321 --> 00:01:34,521
+not just added and halved.
+
+57
+00:01:35,127 --> 00:01:37,047
+Another trap: forgetting that the slow first
+
+58
+00:01:37,047 --> 00:01:38,347
+part takes a whole half hour.
+
+59
+00:01:38,787 --> 00:01:40,167
+That time has to be made up.
+
+60
+00:01:40,773 --> 00:01:41,893
+Now, your turn.
+
+61
+00:01:42,213 --> 00:01:44,253
+Drive twenty miles at forty miles per hour.
+
+62
+00:01:44,941 --> 00:01:47,181
+Now, how many more miles at sixty
+
+63
+00:01:47,181 --> 00:01:49,741
+miles per hour will make the average fifty?
+
+64
+00:01:50,569 --> 00:01:52,509
+Pause the video now and try it yourself!
+
+65
+00:01:57,839 --> 00:01:59,699
+Okay, the first part takes half an
+
+66
+00:01:59,699 --> 00:02:01,559
+hour. The rest takes d over sixty,
+
+67
+00:02:01,899 --> 00:02:03,339
+and the whole trip takes twenty plus
+
+68
+00:02:03,339 --> 00:02:04,259
+d, over fifty.
+
+69
+00:02:05,015 --> 00:02:07,255
+So, solving gives d equals thirty.
+
+70
+00:02:07,655 --> 00:02:09,475
+Fifty miles in one hour is fifty
+
+71
+00:02:09,475 --> 00:02:10,175
+miles per hour.
+
+72
+00:02:11,001 --> 00:02:11,521
+Let's recap.
+
+73
+00:02:11,881 --> 00:02:14,021
+Average speed is total distance divided by
+
+74
+00:02:14,021 --> 00:02:14,541
+total time.
+
+75
+00:02:14,681 --> 00:02:15,801
+Never just average the speeds.
+
+76
+00:02:16,660 --> 00:02:18,540
+Now, write the total time two ways,
+
+77
+00:02:18,540 --> 00:02:19,420
+and set them equal.
+
+78
+00:02:20,215 --> 00:02:21,275
+Now, want more?
+
+79
+00:02:21,675 --> 00:02:23,435
+Practice free in Algebra Arcade,
+
+80
+00:02:23,435 --> 00:02:25,375
+and find more competition problems on our
+
+81
+00:02:25,375 --> 00:02:26,935
+channel. The link is in the description!

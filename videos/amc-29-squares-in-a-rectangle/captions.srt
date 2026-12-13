@@ -1,0 +1,343 @@
+1
+00:00:00,600 --> 00:00:03,080
+Three squares and two rectangles fit together
+
+2
+00:00:03,080 --> 00:00:04,820
+into one big rectangle.
+
+3
+00:00:05,260 --> 00:00:06,560
+Can we find the middle square?
+
+4
+00:00:07,355 --> 00:00:08,547
+Now, here's the problem,
+
+5
+00:00:08,547 --> 00:00:09,929
+from the twenty twenty A M C
+
+6
+00:00:09,929 --> 00:00:12,074
+eight. Two rectangles and three squares form
+
+7
+00:00:12,074 --> 00:00:12,884
+a big rectangle.
+
+8
+00:00:13,384 --> 00:00:15,290
+The big rectangle is thirty three twenty
+
+9
+00:00:15,290 --> 00:00:17,383
+two units wide and twenty twenty units high.
+
+10
+00:00:17,883 --> 00:00:19,463
+What is the side length of the
+
+11
+00:00:19,463 --> 00:00:20,584
+middle square, S two?
+
+12
+00:00:20,584 --> 00:00:21,960
+The choices are on screen.
+
+13
+00:00:22,460 --> 00:00:24,100
+Now, before we calculate anything,
+
+14
+00:00:24,460 --> 00:00:24,920
+let's think.
+
+15
+00:00:25,160 --> 00:00:26,100
+What makes this problem hard?
+
+16
+00:00:26,798 --> 00:00:28,298
+There are lots of unknown lengths:
+
+17
+00:00:28,638 --> 00:00:30,258
+three squares and two rectangles.
+
+18
+00:00:30,598 --> 00:00:31,718
+It looks like too many to solve.
+
+19
+00:00:32,426 --> 00:00:33,406
+So let's change the question.
+
+20
+00:00:33,726 --> 00:00:34,486
+Name just a few lengths,
+
+21
+00:00:34,646 --> 00:00:36,006
+then chase the others across the picture.
+
+22
+00:00:36,726 --> 00:00:38,306
+Call the middle square's side s.
+
+23
+00:00:38,626 --> 00:00:40,306
+Call the bottom rectangle's height p,
+
+24
+00:00:40,306 --> 00:00:42,106
+and the top rectangle's height q.
+
+25
+00:00:42,846 --> 00:00:44,637
+Now every other length can be written
+
+26
+00:00:44,637 --> 00:00:45,486
+with s, p, and q.
+
+27
+00:00:45,486 --> 00:00:47,324
+Then compare the width and the height.
+
+28
+00:00:47,824 --> 00:00:48,564
+Okay, step one.
+
+29
+00:00:48,724 --> 00:00:50,304
+The left square's side is s plus
+
+30
+00:00:50,304 --> 00:00:51,944
+q, since it matches the middle square
+
+31
+00:00:51,944 --> 00:00:52,904
+and the top rectangle.
+
+32
+00:00:53,759 --> 00:00:55,359
+The right square's side is p plus
+
+33
+00:00:55,359 --> 00:00:57,379
+s, since it matches the bottom rectangle
+
+34
+00:00:57,379 --> 00:00:58,259
+and the middle square.
+
+35
+00:00:59,001 --> 00:01:00,112
+Next, step two.
+
+36
+00:01:00,112 --> 00:01:02,056
+The height is p plus s plus
+
+37
+00:01:02,056 --> 00:01:04,069
+q, and that's twenty twenty.
+
+38
+00:01:04,569 --> 00:01:06,309
+The width is the three squares side
+
+39
+00:01:06,309 --> 00:01:07,849
+by side: s plus q,
+
+40
+00:01:08,109 --> 00:01:09,589
+then s, then p plus s.
+
+41
+00:01:10,305 --> 00:01:11,863
+That's two s, plus p plus s
+
+42
+00:01:11,863 --> 00:01:12,309
+plus q.
+
+43
+00:01:12,309 --> 00:01:13,811
+So the width is two s plus
+
+44
+00:01:13,811 --> 00:01:14,646
+twenty twenty.
+
+45
+00:01:15,146 --> 00:01:15,989
+Now, step three.
+
+46
+00:01:15,989 --> 00:01:17,726
+Two s plus twenty twenty is thirty
+
+47
+00:01:17,726 --> 00:01:18,619
+three twenty two.
+
+48
+00:01:18,619 --> 00:01:20,306
+So two s is thirteen hundred two.
+
+49
+00:01:20,806 --> 00:01:22,895
+So s is six fifty one.
+
+50
+00:01:22,895 --> 00:01:23,803
+Answer A.
+
+51
+00:01:24,303 --> 00:01:26,477
+Now, let's check with real numbers.
+
+52
+00:01:26,477 --> 00:01:27,986
+Pick p as seven hundred,
+
+53
+00:01:27,986 --> 00:01:29,435
+so q is six sixty nine.
+
+54
+00:01:29,935 --> 00:01:31,781
+The left square is thirteen twenty,
+
+55
+00:01:31,781 --> 00:01:33,781
+and the right square is thirteen fifty
+
+56
+00:01:33,781 --> 00:01:35,730
+one. Add six fifty one in the middle.
+
+57
+00:01:36,230 --> 00:01:38,441
+Thirteen twenty plus six fifty one plus
+
+58
+00:01:38,441 --> 00:01:40,762
+thirteen fifty one is thirty three twenty
+
+59
+00:01:40,762 --> 00:01:41,867
+two. It checks out!
+
+60
+00:01:42,367 --> 00:01:44,407
+A common mistake: assuming the two rectangles
+
+61
+00:01:44,407 --> 00:01:45,127
+have the same height.
+
+62
+00:01:45,427 --> 00:01:47,247
+Nothing says so, and we never needed it.
+
+63
+00:01:47,858 --> 00:01:50,584
+Another trap: subtracting twenty twenty from thirty
+
+64
+00:01:50,584 --> 00:01:52,209
+three twenty two and stopping.
+
+65
+00:01:52,209 --> 00:01:53,152
+That gives two s,
+
+66
+00:01:53,152 --> 00:01:53,519
+not s.
+
+67
+00:01:54,019 --> 00:01:54,812
+Now, your turn.
+
+68
+00:01:54,812 --> 00:01:56,697
+The same layout forms a rectangle one
+
+69
+00:01:56,697 --> 00:01:59,176
+thousand units wide and seven hundred units high.
+
+70
+00:01:59,676 --> 00:02:01,236
+Now, what is the side of the
+
+71
+00:02:01,236 --> 00:02:01,696
+middle square?
+
+72
+00:02:02,467 --> 00:02:04,407
+Pause the video now and try it yourself!
+
+73
+00:02:09,737 --> 00:02:11,212
+Okay, the width is two s plus
+
+74
+00:02:11,212 --> 00:02:11,802
+the height.
+
+75
+00:02:11,802 --> 00:02:13,326
+So two s plus seven hundred is
+
+76
+00:02:13,326 --> 00:02:14,014
+one thousand.
+
+77
+00:02:14,514 --> 00:02:16,453
+So, two s is three hundred,
+
+78
+00:02:16,453 --> 00:02:17,838
+and s is one fifty.
+
+79
+00:02:18,338 --> 00:02:18,958
+Let's recap.
+
+80
+00:02:19,278 --> 00:02:20,438
+With many unknown lengths,
+
+81
+00:02:20,598 --> 00:02:22,178
+name a few, chase the rest,
+
+82
+00:02:22,318 --> 00:02:23,918
+then compare two ways to measure.
+
+83
+00:02:24,708 --> 00:02:25,768
+Now, want more?
+
+84
+00:02:26,168 --> 00:02:27,928
+Practice free in Algebra Arcade,
+
+85
+00:02:27,928 --> 00:02:29,868
+and find more competition problems on our
+
+86
+00:02:29,868 --> 00:02:31,428
+channel. The link is in the description!

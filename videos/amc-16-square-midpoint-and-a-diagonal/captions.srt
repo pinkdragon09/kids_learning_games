@@ -1,0 +1,359 @@
+1
+00:00:00,600 --> 00:00:01,944
+A square, a diagonal,
+
+2
+00:00:01,944 --> 00:00:03,531
+and a line to a midpoint.
+
+3
+00:00:03,531 --> 00:00:05,424
+One piece has area forty five.
+
+4
+00:00:05,424 --> 00:00:06,829
+How big is the square?
+
+5
+00:00:07,329 --> 00:00:09,706
+This one is from the twenty eighteen
+
+6
+00:00:09,706 --> 00:00:10,541
+A M C eight.
+
+7
+00:00:10,541 --> 00:00:12,339
+E is the midpoint of side C
+
+8
+00:00:12,339 --> 00:00:13,688
+D of square A B C D.
+
+9
+00:00:14,188 --> 00:00:16,279
+Segment B E meets diagonal A C
+
+10
+00:00:16,279 --> 00:00:17,088
+at point F.
+
+11
+00:00:17,088 --> 00:00:19,179
+Quadrilateral A F E D has area
+
+12
+00:00:19,179 --> 00:00:19,988
+forty five.
+
+13
+00:00:20,488 --> 00:00:22,049
+What is the area of the square?
+
+14
+00:00:22,049 --> 00:00:23,464
+The choices are one hundred,
+
+15
+00:00:23,464 --> 00:00:24,732
+one oh eight, one twenty,
+
+16
+00:00:24,732 --> 00:00:26,488
+one thirty five, or one forty four.
+
+17
+00:00:26,988 --> 00:00:28,628
+Now, before we calculate anything,
+
+18
+00:00:28,988 --> 00:00:29,448
+let's think.
+
+19
+00:00:29,688 --> 00:00:30,628
+What makes this problem hard?
+
+20
+00:00:31,326 --> 00:00:32,829
+Quadrilateral A F E D is an
+
+21
+00:00:32,829 --> 00:00:33,419
+odd shape.
+
+22
+00:00:33,419 --> 00:00:35,566
+There's no simple formula for its area.
+
+23
+00:00:36,066 --> 00:00:37,226
+So let's change the question.
+
+24
+00:00:37,566 --> 00:00:38,586
+Where exactly is F?
+
+25
+00:00:38,806 --> 00:00:39,926
+Look for similar triangles.
+
+26
+00:00:40,842 --> 00:00:42,466
+Triangles F E C and F B
+
+27
+00:00:42,466 --> 00:00:44,089
+A have the same angles.
+
+28
+00:00:44,089 --> 00:00:45,713
+And E C is half of A B.
+
+29
+00:00:46,213 --> 00:00:47,713
+So F is twice as far from
+
+30
+00:00:47,713 --> 00:00:48,713
+A B as from C D.
+
+31
+00:00:48,953 --> 00:00:50,713
+That turns every area into a fraction
+
+32
+00:00:50,713 --> 00:00:51,153
+of the square.
+
+33
+00:00:51,908 --> 00:00:52,906
+Okay, step one.
+
+34
+00:00:52,906 --> 00:00:54,341
+Since E C is half of A
+
+35
+00:00:54,341 --> 00:00:55,776
+B, F splits A C in the
+
+36
+00:00:55,776 --> 00:00:56,899
+ratio two to one.
+
+37
+00:00:57,399 --> 00:00:59,310
+So F's height above side C D
+
+38
+00:00:59,310 --> 00:01:01,023
+is one third of the side.
+
+39
+00:01:01,523 --> 00:01:02,498
+Next, step two.
+
+40
+00:01:02,498 --> 00:01:04,143
+Triangle A C D is half the
+
+41
+00:01:04,143 --> 00:01:06,093
+square. Triangle F E C has base
+
+42
+00:01:06,093 --> 00:01:08,165
+half a side and height one third.
+
+43
+00:01:08,665 --> 00:01:10,583
+That makes triangle F E C one
+
+44
+00:01:10,583 --> 00:01:12,053
+twelfth of the square.
+
+45
+00:01:12,053 --> 00:01:13,204
+So A F E D is one
+
+46
+00:01:13,204 --> 00:01:14,738
+half minus one twelfth.
+
+47
+00:01:15,238 --> 00:01:16,070
+Then, step three.
+
+48
+00:01:16,070 --> 00:01:17,733
+That's five twelfths of the square,
+
+49
+00:01:17,733 --> 00:01:18,934
+and it equals forty five.
+
+50
+00:01:19,434 --> 00:01:20,665
+So one twelfth is nine,
+
+51
+00:01:20,665 --> 00:01:22,512
+and the whole square is one hundred
+
+52
+00:01:22,512 --> 00:01:23,384
+eight. Answer B.
+
+53
+00:01:23,884 --> 00:01:25,555
+Now, let's check with a grid.
+
+54
+00:01:25,555 --> 00:01:26,614
+Make the side six,
+
+55
+00:01:26,614 --> 00:01:28,619
+so the square's area is thirty six.
+
+56
+00:01:29,119 --> 00:01:31,022
+Then F sits two units above C
+
+57
+00:01:31,022 --> 00:01:32,735
+D. Triangle A D E has area
+
+58
+00:01:32,735 --> 00:01:34,575
+nine, and triangle A E F has
+
+59
+00:01:34,575 --> 00:01:35,209
+area six.
+
+60
+00:01:35,709 --> 00:01:36,866
+So A F E D is fifteen
+
+61
+00:01:36,866 --> 00:01:37,865
+out of thirty six,
+
+62
+00:01:37,865 --> 00:01:39,126
+which is five twelfths.
+
+63
+00:01:39,126 --> 00:01:39,915
+It checks out!
+
+64
+00:01:40,415 --> 00:01:41,972
+A common mistake: assuming F is the
+
+65
+00:01:41,972 --> 00:01:42,924
+center of the square.
+
+66
+00:01:42,924 --> 00:01:44,438
+Then the shape is three eighths of
+
+67
+00:01:44,438 --> 00:01:45,779
+the square, giving one twenty,
+
+68
+00:01:45,779 --> 00:01:46,212
+answer C.
+
+69
+00:01:46,712 --> 00:01:48,440
+Another trap: taking A F E D
+
+70
+00:01:48,440 --> 00:01:49,631
+as half the square.
+
+71
+00:01:49,631 --> 00:01:52,372
+That gives ninety, which isn't even a choice.
+
+72
+00:01:52,872 --> 00:01:53,792
+Now, your turn.
+
+73
+00:01:54,072 --> 00:01:56,092
+Same square, same points E and F.
+
+74
+00:01:56,780 --> 00:01:58,345
+Now, triangle A B F has area
+
+75
+00:01:58,345 --> 00:02:00,503
+twenty. What is the area of the square?
+
+76
+00:02:01,003 --> 00:02:02,943
+Pause the video now and try it yourself!
+
+77
+00:02:08,274 --> 00:02:09,894
+Okay, F is two thirds of a
+
+78
+00:02:09,894 --> 00:02:10,854
+side below A B.
+
+79
+00:02:10,854 --> 00:02:12,414
+So triangle A B F is half
+
+80
+00:02:12,414 --> 00:02:13,914
+a side times two thirds.
+
+81
+00:02:14,414 --> 00:02:15,414
+That's one third of the square.
+
+82
+00:02:15,574 --> 00:02:16,634
+So the square has area sixty.
+
+83
+00:02:17,482 --> 00:02:17,922
+Let's recap.
+
+84
+00:02:18,322 --> 00:02:19,402
+When a point sits where two lines
+
+85
+00:02:19,402 --> 00:02:21,002
+cross, look for similar triangles.
+
+86
+00:02:21,262 --> 00:02:22,422
+Their ratio tells you where it is.
+
+87
+00:02:23,182 --> 00:02:24,242
+Now, want more?
+
+88
+00:02:24,642 --> 00:02:26,402
+Practice free in Algebra Arcade,
+
+89
+00:02:26,402 --> 00:02:28,342
+and find more competition problems on our
+
+90
+00:02:28,342 --> 00:02:29,902
+channel. The link is in the description!

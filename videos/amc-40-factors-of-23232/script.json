@@ -1,0 +1,121 @@
+{
+ "title": "How Many Factors Does 23,232 Have?",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "How many positive factors does twenty three thousand, two hundred thirty two have? Listing them would take forever."
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty eighteen A M C eight. We want to count the factors of one number."
+  },
+  {
+   "id": "q2",
+   "text": "The number is twenty three thousand, two hundred thirty two."
+  },
+  {
+   "id": "q3",
+   "text": "How many positive factors does it have? The choices are nine, twelve, twenty eight, thirty six, or forty two."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "Listing factors one by one is slow, and it's easy to miss some."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. Break the number into primes. Every factor is just a choice of how many of each prime."
+  },
+  {
+   "id": "strat4",
+   "text": "Now, for each prime, choose how many copies to use, from zero up to all of them."
+  },
+  {
+   "id": "strat5",
+   "text": "Multiply the number of choices for each prime. That's the number of factors."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. The number is even. Halve it six times, and we reach three sixty three."
+  },
+  {
+   "id": "s2",
+   "text": "Next, step two. Three sixty three is three times one twenty one, and one twenty one is eleven squared."
+  },
+  {
+   "id": "s3",
+   "text": "So the number is two to the sixth, times three, times eleven squared."
+  },
+  {
+   "id": "s4",
+   "text": "Then, step three. Choices for two: seven. Choices for three: two. Choices for eleven: three."
+  },
+  {
+   "id": "s5",
+   "text": "Seven times two times three is forty two factors. Answer E."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check the method on a small number, twelve."
+  },
+  {
+   "id": "chk2",
+   "text": "Twelve is two squared times three. That's three choices times two choices, which is six."
+  },
+  {
+   "id": "chk3",
+   "text": "The factors of twelve are one, two, three, four, six, and twelve. Six of them! It checks out."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: multiplying the exponents, six times one times two. That gives twelve, answer B."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: forgetting the zero choice. Using none of a prime counts too, so add one to each exponent."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. How many positive factors does fifteen hundred eighty four have?"
+  },
+  {
+   "id": "try2",
+   "text": "Now, start by breaking it into primes."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, fifteen eighty four is two to the fourth, times three squared, times eleven."
+  },
+  {
+   "id": "ans2",
+   "text": "So, the count is five times three times two, which is thirty factors."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. To count factors, break the number into primes. Add one to each exponent, then multiply."
+  },
+  {
+   "id": "recap2",
+   "text": "Now, remember the plus one is for choosing zero copies of a prime."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

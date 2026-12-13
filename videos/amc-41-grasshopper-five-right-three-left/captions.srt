@@ -1,0 +1,323 @@
+1
+00:00:00,600 --> 00:00:02,451
+A grasshopper jumps five pads right or
+
+2
+00:00:02,451 --> 00:00:03,258
+three pads left.
+
+3
+00:00:03,258 --> 00:00:04,872
+What's the fewest jumps to go two
+
+4
+00:00:04,872 --> 00:00:06,486
+thousand twenty three pads right?
+
+5
+00:00:06,986 --> 00:00:08,778
+This one is from the twenty twenty
+
+6
+00:00:08,778 --> 00:00:09,751
+three A M C eight.
+
+7
+00:00:09,751 --> 00:00:11,697
+Greta Grasshopper sits on a long line
+
+8
+00:00:11,697 --> 00:00:12,414
+of lily pads.
+
+9
+00:00:12,914 --> 00:00:14,434
+Each jump goes five pads to the
+
+10
+00:00:14,434 --> 00:00:15,854
+right, or three pads to the left.
+
+11
+00:00:16,563 --> 00:00:18,205
+Now, what is the fewest jumps to
+
+12
+00:00:18,205 --> 00:00:20,196
+reach the pad two thousand twenty three
+
+13
+00:00:20,196 --> 00:00:20,892
+to the right?
+
+14
+00:00:20,892 --> 00:00:22,435
+Look at the choices on screen.
+
+15
+00:00:22,935 --> 00:00:24,575
+Now, before we calculate anything,
+
+16
+00:00:24,935 --> 00:00:25,395
+let's think.
+
+17
+00:00:25,635 --> 00:00:26,575
+What makes this problem hard?
+
+18
+00:00:27,273 --> 00:00:28,793
+Simulating the jumps one at a time
+
+19
+00:00:28,793 --> 00:00:29,853
+would take hundreds of steps.
+
+20
+00:00:30,673 --> 00:00:32,233
+So let's change the question.
+
+21
+00:00:32,573 --> 00:00:33,893
+The order of the jumps doesn't matter.
+
+22
+00:00:34,033 --> 00:00:35,353
+Only how many of each kind.
+
+23
+00:00:36,120 --> 00:00:37,418
+Five times the right jumps,
+
+24
+00:00:37,418 --> 00:00:38,995
+minus three times the left jumps,
+
+25
+00:00:38,995 --> 00:00:40,757
+must equal two thousand twenty three.
+
+26
+00:00:41,257 --> 00:00:42,157
+To use few jumps,
+
+27
+00:00:42,397 --> 00:00:43,957
+make as few left jumps as possible.
+
+28
+00:00:44,736 --> 00:00:45,553
+Okay, step one.
+
+29
+00:00:45,553 --> 00:00:46,575
+With no left jumps,
+
+30
+00:00:46,575 --> 00:00:48,618
+the right jumps must cover two thousand
+
+31
+00:00:48,618 --> 00:00:49,333
+twenty three.
+
+32
+00:00:49,333 --> 00:00:51,121
+But that's not a multiple of five.
+
+33
+00:00:51,622 --> 00:00:52,722
+Next, step two.
+
+34
+00:00:53,162 --> 00:00:54,902
+Each left jump adds three more pads
+
+35
+00:00:54,902 --> 00:00:56,201
+that the right jumps must cover.
+
+36
+00:00:56,502 --> 00:00:58,442
+Try one, two, three, four.
+
+37
+00:00:59,169 --> 00:01:00,275
+With four left jumps,
+
+38
+00:01:00,275 --> 00:01:02,386
+the right jumps cover two thousand thirty
+
+39
+00:01:02,386 --> 00:01:04,748
+five. That's four hundred seven jumps of five.
+
+40
+00:01:05,248 --> 00:01:06,243
+Then, step three.
+
+41
+00:01:06,243 --> 00:01:08,289
+Four hundred seven plus four is four
+
+42
+00:01:08,289 --> 00:01:09,505
+hundred eleven jumps.
+
+43
+00:01:09,505 --> 00:01:10,058
+Answer D.
+
+44
+00:01:10,558 --> 00:01:11,851
+Now, let's check.
+
+45
+00:01:11,851 --> 00:01:14,579
+Four hundred seven jumps right is two
+
+46
+00:01:14,579 --> 00:01:16,518
+thousand thirty five pads.
+
+47
+00:01:17,018 --> 00:01:18,669
+Four jumps left is twelve pads back.
+
+48
+00:01:18,669 --> 00:01:20,498
+Two thousand thirty five minus twelve is
+
+49
+00:01:20,498 --> 00:01:21,703
+two thousand twenty three.
+
+50
+00:01:22,203 --> 00:01:23,203
+And with one, two,
+
+51
+00:01:23,383 --> 00:01:24,123
+or three left jumps,
+
+52
+00:01:24,263 --> 00:01:25,503
+the total isn't a multiple of five.
+
+53
+00:01:25,643 --> 00:01:26,123
+It checks out!
+
+54
+00:01:26,747 --> 00:01:28,580
+A common mistake: dividing by five and
+
+55
+00:01:28,580 --> 00:01:30,036
+rounding to four hundred five.
+
+56
+00:01:30,036 --> 00:01:31,540
+Those jumps don't land exactly.
+
+57
+00:01:32,040 --> 00:01:34,240
+Another trap: pairing a right jump with
+
+58
+00:01:34,240 --> 00:01:35,940
+a left jump to move two pads.
+
+59
+00:01:36,340 --> 00:01:37,960
+That wastes hundreds of jumps.
+
+60
+00:01:38,787 --> 00:01:39,727
+Now, your turn.
+
+61
+00:01:40,087 --> 00:01:41,647
+A frog jumps four pads right or
+
+62
+00:01:41,647 --> 00:01:42,367
+three pads left.
+
+63
+00:01:43,119 --> 00:01:45,199
+Now, what is the fewest jumps to
+
+64
+00:01:45,199 --> 00:01:47,239
+land exactly fifty pads to the right?
+
+65
+00:01:47,900 --> 00:01:49,840
+Pause the video now and try it yourself!
+
+66
+00:01:55,170 --> 00:01:56,906
+Okay, zero or one left jump doesn't
+
+67
+00:01:56,906 --> 00:01:58,208
+work. With two left jumps,
+
+68
+00:01:58,208 --> 00:02:00,040
+the right jumps must cover fifty six.
+
+69
+00:02:00,540 --> 00:02:02,600
+So, that's fourteen right jumps plus two
+
+70
+00:02:02,600 --> 00:02:04,060
+left jumps, which is sixteen jumps.
+
+71
+00:02:04,844 --> 00:02:05,384
+Let's recap.
+
+72
+00:02:05,864 --> 00:02:06,744
+When order doesn't matter,
+
+73
+00:02:06,904 --> 00:02:07,924
+just count each kind of move.
+
+74
+00:02:08,264 --> 00:02:10,164
+Then use as few backward moves as possible.
+
+75
+00:02:10,934 --> 00:02:12,634
+Now, the key test was divisibility.
+
+76
+00:02:12,794 --> 00:02:13,814
+The right jumps had to cover a
+
+77
+00:02:13,814 --> 00:02:14,514
+multiple of five.
+
+78
+00:02:15,301 --> 00:02:16,361
+Now, want more?
+
+79
+00:02:16,761 --> 00:02:18,521
+Practice free in Algebra Arcade,
+
+80
+00:02:18,521 --> 00:02:20,461
+and find more competition problems on our
+
+81
+00:02:20,461 --> 00:02:22,021
+channel. The link is in the description!

@@ -1,0 +1,367 @@
+1
+00:00:00,600 --> 00:00:01,940
+Three numbers add up to zero.
+
+2
+00:00:02,320 --> 00:00:03,740
+Then we build a strange sum from
+
+3
+00:00:03,740 --> 00:00:04,300
+their signs.
+
+4
+00:00:04,740 --> 00:00:05,780
+What values can it take?
+
+5
+00:00:06,466 --> 00:00:08,618
+This one is from the twenty seventeen
+
+6
+00:00:08,618 --> 00:00:09,354
+A M C eight.
+
+7
+00:00:09,354 --> 00:00:10,373
+The numbers a, b,
+
+8
+00:00:10,373 --> 00:00:11,449
+and c are nonzero,
+
+9
+00:00:11,449 --> 00:00:12,865
+and they add up to zero.
+
+10
+00:00:13,365 --> 00:00:15,225
+Add a over the absolute value of
+
+11
+00:00:15,225 --> 00:00:16,725
+a, the same for b and c,
+
+12
+00:00:17,205 --> 00:00:19,245
+and a b c over its absolute value.
+
+13
+00:00:20,032 --> 00:00:21,472
+What are the possible values of this
+
+14
+00:00:21,472 --> 00:00:23,472
+sum? Look at the five choices on screen.
+
+15
+00:00:24,243 --> 00:00:25,883
+Now, before we calculate anything,
+
+16
+00:00:26,243 --> 00:00:26,703
+let's think.
+
+17
+00:00:26,943 --> 00:00:27,883
+What makes this problem hard?
+
+18
+00:00:28,581 --> 00:00:30,061
+There are endless choices for a,
+
+19
+00:00:30,101 --> 00:00:30,461
+b, and c.
+
+20
+00:00:30,561 --> 00:00:31,401
+We can't try them all.
+
+21
+00:00:32,055 --> 00:00:33,455
+So let's change the question.
+
+22
+00:00:33,995 --> 00:00:35,835
+What does a over the absolute value
+
+23
+00:00:35,835 --> 00:00:37,395
+of a actually tell us?
+
+24
+00:00:38,126 --> 00:00:39,006
+It's just the sign.
+
+25
+00:00:39,166 --> 00:00:40,706
+It equals one if a is positive,
+
+26
+00:00:40,706 --> 00:00:42,426
+and minus one if a is negative.
+
+27
+00:00:43,268 --> 00:00:44,608
+So only the signs matter.
+
+28
+00:00:44,828 --> 00:00:45,868
+And there are only a few sign
+
+29
+00:00:45,868 --> 00:00:46,568
+patterns to check.
+
+30
+00:00:47,159 --> 00:00:47,939
+Okay, step one.
+
+31
+00:00:48,319 --> 00:00:49,399
+Since the sum is zero,
+
+32
+00:00:49,619 --> 00:00:50,899
+the numbers can't all be positive,
+
+33
+00:00:50,899 --> 00:00:52,059
+and they can't all be negative.
+
+34
+00:00:52,900 --> 00:00:54,800
+So either two are positive and one
+
+35
+00:00:54,800 --> 00:00:56,200
+is negative, or two are negative and
+
+36
+00:00:56,200 --> 00:00:56,760
+one is positive.
+
+37
+00:00:57,714 --> 00:00:58,754
+Next, step two.
+
+38
+00:00:58,994 --> 00:01:00,274
+Two positives and one negative:
+
+39
+00:01:00,514 --> 00:01:01,774
+the first three terms give one plus
+
+40
+00:01:01,774 --> 00:01:03,114
+one minus one, which is one.
+
+41
+00:01:03,749 --> 00:01:05,461
+The product a b c is negative,
+
+42
+00:01:05,461 --> 00:01:07,174
+so the last term is minus one.
+
+43
+00:01:07,174 --> 00:01:08,444
+One minus one is zero.
+
+44
+00:01:08,944 --> 00:01:09,824
+Then, step three.
+
+45
+00:01:10,044 --> 00:01:11,264
+Two negatives and one positive:
+
+46
+00:01:11,504 --> 00:01:12,724
+the first three give minus one.
+
+47
+00:01:12,864 --> 00:01:13,684
+The product is positive,
+
+48
+00:01:13,764 --> 00:01:14,304
+adding one.
+
+49
+00:01:14,564 --> 00:01:15,084
+Zero again.
+
+50
+00:01:15,797 --> 00:01:16,877
+Both cases give zero,
+
+51
+00:01:17,217 --> 00:01:18,937
+so zero is the only possible value.
+
+52
+00:01:19,337 --> 00:01:20,137
+Answer A.
+
+53
+00:01:20,859 --> 00:01:22,319
+Now, let's check with real numbers.
+
+54
+00:01:22,719 --> 00:01:24,519
+Try one, two, and minus three.
+
+55
+00:01:24,879 --> 00:01:25,619
+They add to zero.
+
+56
+00:01:26,328 --> 00:01:27,708
+The signs give one plus one minus
+
+57
+00:01:27,708 --> 00:01:28,788
+one, and the product,
+
+58
+00:01:28,788 --> 00:01:30,348
+minus six, gives minus one.
+
+59
+00:01:30,708 --> 00:01:31,428
+Total: zero.
+
+60
+00:01:32,143 --> 00:01:33,124
+Now try minus one,
+
+61
+00:01:33,223 --> 00:01:34,163
+minus two, and three.
+
+62
+00:01:34,423 --> 00:01:35,943
+That's minus one minus one plus one,
+
+63
+00:01:35,963 --> 00:01:37,404
+plus one for the positive product.
+
+64
+00:01:38,132 --> 00:01:38,712
+Zero again.
+
+65
+00:01:38,912 --> 00:01:39,492
+It checks out!
+
+66
+00:01:40,326 --> 00:01:42,566
+A common mistake: treating each fraction as
+
+67
+00:01:42,566 --> 00:01:44,006
+one. That gives four,
+
+68
+00:01:44,266 --> 00:01:45,626
+but the numbers can't all be positive.
+
+69
+00:01:46,452 --> 00:01:48,560
+Another trap: forgetting the last term.
+
+70
+00:01:48,560 --> 00:01:50,352
+The first three alone give one or
+
+71
+00:01:50,352 --> 00:01:51,933
+minus one, which is answer B.
+
+72
+00:01:52,433 --> 00:01:53,377
+Now, your turn.
+
+73
+00:01:53,377 --> 00:01:54,439
+The numbers x, y,
+
+74
+00:01:54,439 --> 00:01:55,559
+and z are nonzero,
+
+75
+00:01:55,559 --> 00:01:57,034
+and they add up to zero.
+
+76
+00:01:57,534 --> 00:01:59,254
+Now, what values can x over the
+
+77
+00:01:59,254 --> 00:02:00,334
+absolute value of x,
+
+78
+00:02:00,334 --> 00:02:01,874
+plus the same for y and z, take?
+
+79
+00:02:02,593 --> 00:02:04,533
+Pause the video now and try it yourself!
+
+80
+00:02:09,863 --> 00:02:11,523
+Okay, the signs are two positives and
+
+81
+00:02:11,523 --> 00:02:13,343
+a negative, or two negatives and a positive.
+
+82
+00:02:14,128 --> 00:02:15,268
+So the sum is one,
+
+83
+00:02:15,268 --> 00:02:16,328
+or minus one.
+
+84
+00:02:16,548 --> 00:02:17,608
+Both values are possible.
+
+85
+00:02:18,386 --> 00:02:19,026
+Let's recap.
+
+86
+00:02:19,286 --> 00:02:20,666
+When a problem has endless cases,
+
+87
+00:02:20,886 --> 00:02:21,846
+find what really matters.
+
+88
+00:02:22,286 --> 00:02:23,786
+Here, only the signs mattered.
+
+89
+00:02:24,446 --> 00:02:25,506
+Now, want more?
+
+90
+00:02:25,906 --> 00:02:27,666
+Practice free in Algebra Arcade,
+
+91
+00:02:27,666 --> 00:02:29,606
+and find more competition problems on our
+
+92
+00:02:29,606 --> 00:02:31,166
+channel. The link is in the description!

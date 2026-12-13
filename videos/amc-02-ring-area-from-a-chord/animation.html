@@ -1,0 +1,174 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Area Between Two Circles from One Chord · AMC 8 tutorial</title>
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  html, body { margin: 0; height: 100%; background: #15131c; }
+  body { display: grid; place-items: center; font-family: system-ui, sans-serif; }
+  canvas { width: 100vw; max-height: 100vh; aspect-ratio: 16 / 9; display: block; object-fit: contain; }
+  #play { position: fixed; inset: 0; margin: auto; width: 200px; height: 200px; border-radius: 50%; border: 0; background: #6b3fc4; color: #fff; font-size: 32px; font-weight: 800; cursor: pointer; box-shadow: 0 12px 40px rgba(0,0,0,.4); }
+  body.render #play, body.playing #play { display: none; }
+  body.render { display: block; background: #fff; }
+  body.render canvas { width: 1920px; max-height: none; }
+</style>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<button id="play" type="button">▶ Play</button>
+<audio id="voice" src="audio/narration.wav" preload="auto"></audio>
+<script src="timeline.js"></script>
+<script src="lesson.js"></script>
+<script src="../tools/lesson-kit.js"></script>
+<script>
+/* Custom drawings for this video, layered over lesson-kit's cards. Cues come from Whisper word times. */
+(function () {
+const TL = window.TIMELINE, LS = window.LESSON, base = window.renderAt;
+const ctx = document.getElementById('c').getContext('2d');
+const C = { ink: '#1d1a2b', muted: '#5f5a70', accent: '#6b3fc4', soft: '#ece4fb', gold: '#f2b705', good: '#1a7f4b', bad: '#b3402e',
+  tape: '#f3c06b', tapeLine: '#d0922f', tapeEdge: '#a86f1c', core: '#c9c4d6', coreEdge: '#8a8598', paper: '#fbfaf4', paperLine: '#cfc9da', tube: '#c89b62' };
+const FONT = 'ui-rounded, "SF Pro Rounded", "Avenir Next", system-ui, sans-serif';
+const L = Object.fromEntries(TL.lines.map(l => [l.id, l]));
+const T = id => L[id].start, E = id => L[id].end;
+const clamp = (x, a = 0, b = 1) => Math.max(a, Math.min(b, x));
+const prog = (t, t0, d) => d <= 0 ? (t >= t0 ? 1 : 0) : clamp((t - t0) / d);
+const lerp = (a, b, k) => a + (b - a) * k;
+const easeOut = x => 1 - Math.pow(1 - x, 3);
+const easeInOut = x => x < .5 ? 4 * x * x * x : 1 - Math.pow(-2 * x + 2, 3) / 2;
+const backOut = x => { const c1 = 1.9, c3 = c1 + 1; return x <= 0 ? 0 : 1 + c3 * Math.pow(x - 1, 3) + c1 * Math.pow(x - 1, 2); };
+const pop = (t, t0, d = .45) => backOut(prog(t, t0, d));
+const win = (t, a, b, fi = .35, fo = .35) => Math.min(prog(t, a, fi), 1 - prog(t, b - fo, fo));
+function wt(id, re, n = 0, frac = 0) {
+  const ws = L[id].words, hits = re ? ws.filter(w => re.test(w.w.replace(/[^\w.%-]/g, ''))) : [];
+  return hits.length ? hits[Math.min(n, hits.length - 1)].t : L[id].start + frac * (L[id].end - L[id].start);
+}
+const PI2 = Math.PI * 2;
+function A(a, fn) { if (a <= .001) return; ctx.save(); ctx.globalAlpha *= clamp(a); fn(); ctx.restore(); }
+function S(x, y, s, fn) { if (s <= .001) return; ctx.save(); ctx.translate(x, y); ctx.scale(s, s); fn(); ctx.restore(); }
+function text(s, x, y, size, color = C.ink, weight = 800, align = 'center') { ctx.font = `${weight} ${size}px ${FONT}`; ctx.fillStyle = color; ctx.textAlign = align; ctx.textBaseline = 'middle'; ctx.fillText(s, x, y); }
+function tw(s, size, weight = 800) { ctx.font = `${weight} ${size}px ${FONT}`; return ctx.measureText(s).width; }
+function rr(x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.arcTo(x + w, y, x + w, y + h, r); ctx.arcTo(x + w, y + h, x, y + h, r); ctx.arcTo(x, y + h, x, y, r); ctx.arcTo(x, y, x + w, y, r); ctx.closePath(); }
+function pill(s, x, y, size, bg, fg) { const w = tw(s, size, 900) + size * 1.3, h = size * 1.75; rr(x - w / 2, y - h / 2, w, h, h / 2); ctx.fillStyle = bg; ctx.fill(); text(s, x, y + size * .04, size, fg, 900); }
+function line(pts, w, col, dash) { ctx.strokeStyle = col; ctx.lineWidth = w; ctx.lineCap = 'round'; ctx.lineJoin = 'round'; ctx.setLineDash(dash || []); ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.stroke(); ctx.setLineDash([]); }
+function circle(x, y, r, fill, stroke, lw = 3) { ctx.beginPath(); ctx.arc(x, y, r, 0, PI2); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.stroke(); } }
+function ring(x, y, R, r, fill) { ctx.beginPath(); ctx.arc(x, y, R, 0, PI2); ctx.moveTo(x + r, y); ctx.arc(x, y, r, 0, PI2, true); ctx.fillStyle = fill; ctx.fill(); }
+function arrowHead(x, y, ang, s, col) { ctx.save(); ctx.translate(x, y); ctx.rotate(ang); ctx.beginPath(); ctx.moveTo(0, 0); ctx.lineTo(-s, -s * .55); ctx.lineTo(-s, s * .55); ctx.closePath(); ctx.fillStyle = col; ctx.fill(); ctx.restore(); }
+/* dimension line from x1 to x2 at height y, growing out from the middle */
+function dim(x1, x2, y, label, k, col = C.accent, labelDy = -34) {
+  if (k <= 0) return; const m = (x1 + x2) / 2, h = (x2 - x1) / 2 * easeOut(k);
+  line([[m - h, y], [m + h, y]], 4, col); arrowHead(m + h, y, 0, 18, col); arrowHead(m - h, y, Math.PI, 18, col);
+  A(prog(k, .5, .5), () => S(m, y + labelDy, pop(k, .4, .6), () => pill(label, 0, 0, 30, col, '#fff')));
+}
+/* a tape roll seen from the side: tape from radius r to R in layers, on a grey ring (or cardboard tube) */
+function roll(x, y, R, r, o = {}) {
+  const tape = o.paper ? C.paper : C.tape, ln = o.paper ? C.paperLine : C.tapeLine, edge = o.paper ? C.coreEdge : C.tapeEdge;
+  if (R > r + .5) { ring(x, y, R, r, tape); const n = o.layers || 12;
+    for (let i = 1; i < n; i++) { const p = r + (R - r) * i / n; if (p < R - 1) circle(x, y, p, null, ln, 1.6); }
+    circle(x, y, R, null, edge, 3); }
+  ring(x, y, r, r * .82, o.paper ? C.tube : C.core); circle(x, y, r, null, o.paper ? '#9c7442' : C.coreEdge, 3); circle(x, y, r * .82, null, o.paper ? '#9c7442' : C.coreEdge, 3);
+}
+function leader(x1, y1, x2, y2, label, k, bg = C.gold, fg = C.ink) {
+  if (k <= 0) return; line([[x1, y1], [lerp(x1, x2, easeOut(k)), lerp(y1, y2, easeOut(k))]], 3, C.ink); circle(x1, y1, 6, C.ink);
+  S(x2, y2, pop(k, .3, .5), () => pill(label, 0, 0, 28, bg, fg));
+}
+
+/* scene timing mirrors lesson-kit: each scene fades in at its first line and out at the next scene */
+const SC = LS.scenes.map(s => ({ from: s.from, t0: T(s.from) }));
+SC.forEach((s, i) => { s.t1 = i + 1 < SC.length ? SC[i + 1].t0 : TL.duration + 1; });
+const alphaOf = (i, t) => (LS.cover && i === 0 && t < SC[0].t0) ? 1 : win(t, SC[i].t0 - .2, SC[i].t1 + .05, .35, .3);
+const idx = id => SC.findIndex(s => s.from === id);
+
+/* shared extras for the AMC series */
+function poly(pts, fill, stroke, lw = 3) { ctx.beginPath(); pts.forEach(([x, y], i) => i ? ctx.lineTo(x, y) : ctx.moveTo(x, y)); ctx.closePath(); if (fill) { ctx.fillStyle = fill; ctx.fill(); } if (stroke) { ctx.strokeStyle = stroke; ctx.lineWidth = lw; ctx.lineJoin = 'round'; ctx.stroke(); } }
+function dot(x, y, r = 8, col = C.ink) { circle(x, y, r, col); }
+function rightMark(x, y, ux, uy, vx, vy, s = 22, col = C.ink) { line([[x + ux * s, y + uy * s], [x + (ux + vx) * s, y + (uy + vy) * s], [x + vx * s, y + vy * s]], 3, col); }
+function cross(x, y, s, col = C.bad, w = 6) { line([[x - s, y - s], [x + s, y + s]], w, col); line([[x - s, y + s], [x + s, y - s]], w, col); }
+function tick(x, y, s, col = C.good, w = 7) { line([[x - s, y], [x - s * .3, y + s * .7], [x + s, y - s * .7]], w, col); }
+function grow(a, b, k) { return [lerp(a[0], b[0], easeOut(k)), lerp(a[1], b[1], easeOut(k))]; }
+function seg(a, b, k, w, col, dash) { if (k <= 0) return; line([a, grow(a, b, k)], w, col, dash); }
+function pillAt(s, x, y, t, t0, size = 32, bg = C.gold, fg = C.ink) { A(prog(t, t0 - .1, .35), () => S(x, y, pop(t, t0 - .1), () => pill(s, 0, 0, size, bg, fg))); }
+function textAt(s, x, y, t, t0, size = 32, col = C.ink, weight = 800, align = 'center') { A(prog(t, t0 - .1, .4), () => text(s, x, y, size, col, weight, align)); }
+function clipBox(x, y, w, h, fn) { ctx.save(); rr(x, y, w, h, 30); ctx.clip(); fn(); ctx.restore(); }
+
+const U = 28, O = [510, 480], Rr = 10 * U, rr_ = 6 * U;
+const B = [O[0], O[1] + rr_], Ap = [O[0] - 8 * U, O[1] + rr_], Dp = [O[0] + 8 * U, O[1] + rr_];
+function rings(cx, cy, R, r, shade) {
+  if (shade > 0) A(shade, () => ring(cx, cy, R, r, 'rgba(107,63,196,.16)'));
+  circle(cx, cy, R, null, C.ink, 4); circle(cx, cy, r, null, C.ink, 4); dot(cx, cy, 7);
+}
+function lab(s, x, y, col = C.ink, size = 34) { text(s, x, y, size, col, 900); }
+function challenge(t) {
+  rings(O[0], O[1], Rr, rr_, prog(t, wt('hook', /area/i) - .2, .6));
+  lab('C', O[0] + 26, O[1] - 22);
+  seg(Ap, Dp, prog(t, wt('q1', /Chord/i) - .1, .8), 5, C.accent);
+  A(prog(t, wt('q1', /touches/i) - .1, .4), () => { dot(...B, 8, C.accent); lab('B', B[0], B[1] + 34, C.accent); });
+  A(prog(t, wt('q1', /Chord/i) + .5, .4), () => { dot(...Ap, 8); dot(...Dp, 8); lab('A', Ap[0] - 30, Ap[1] + 26); lab('D', Dp[0] + 30, Dp[1] + 26); });
+  const k10 = prog(t, wt('q2', /ten/i) - .3, .7);
+  seg(O, Ap, k10, 5, C.gold);
+  A(prog(t, wt('q2', /ten/i), .4), () => S(lerp(O[0], Ap[0], .5) - 26, lerp(O[1], Ap[1], .5) - 18, pop(t, wt('q2', /ten/i)), () => pill('10', 0, 0, 30, C.gold, C.ink)));
+  dim(Ap[0], Dp[0], Ap[1] + 92, '16', prog(t, wt('q2', /sixteen/i) - .2, .7), C.accent, 40);
+  pillAt('area = ?', O[0], O[1] - (Rr + rr_) / 2, t, wt('q3', /area/i), 34, C.bad, '#fff');
+}
+function strategy(t) {
+  const u = 17, o = [330, 380], R = 10 * u, r = 6 * u, b = [o[0], o[1] + r], a = [o[0] - 8 * u, o[1] + r], d = [o[0] + 8 * u, o[1] + r];
+  rings(o[0], o[1], R, r, 1); line([a, d], 4, C.accent);
+  const a2 = win(t, T('strat2'), T('strat3') + .2, .3, .4);
+  A(a2, () => { line([o, [o[0] + r, o[1]]], 4, C.bad); text('r = ?', o[0] + r / 2, o[1] - 24, 30, C.bad, 900);
+    text('find r  →  area of each circle  →  subtract', 640, 330, 38, C.bad, 900, 'left');
+    text('several steps, and r is never given', 640, 390, 32, C.muted, 800, 'left'); });
+  const t3 = wt('strat3', /only/i);
+  A(win(t, t3 - .2, T('strat5') + 1.5, .3, .4), () => S(1250, 300, pop(t, t3 - .2), () => pill('We only need  R² − r²', 0, 0, 50, C.gold, C.ink)));
+  const t4 = wt('strat4', /triangle/i), k4 = prog(t, t4 - .2, .8);
+  if (k4 > 0) A(k4, () => { poly([o, a, b], 'rgba(242,183,5,.45)', C.ink, 3); rightMark(b[0], b[1], 0, -1, -1, 0, 16);
+    text('R', lerp(o[0], a[0], .5) - 18, lerp(o[1], a[1], .5) - 14, 28, C.ink, 900); text('r', o[0] + 14, (o[1] + b[1]) / 2, 28, C.ink, 900, 'left');
+    text('half chord', (a[0] + b[0]) / 2, b[1] + 30, 24, C.accent, 900); });
+  textAt('R² = r² + (half chord)²', 1250, 420, t, wt('strat4', /right/i, 1), 44, C.ink, 900);
+  pillAt('ring area = π × (half chord)²', 1250, 530, t, wt('strat5', /pi/i), 40, C.good, '#fff');
+}
+function solution(t) {
+  rings(O[0], O[1], Rr, rr_, 1); line([Ap, Dp], 5, C.accent); lab('C', O[0] + 26, O[1] - 22);
+  dot(...Ap, 8); dot(...Dp, 8); dot(...B, 8, C.accent); lab('A', Ap[0] - 30, Ap[1] + 26); lab('D', Dp[0] + 30, Dp[1] + 26); lab('B', B[0], B[1] + 34, C.accent);
+  const t2 = wt('s2', /radius/i), t3 = wt('s3', /eight/i), t4 = wt('s4', /triangle/i), t5 = wt('s5', /sixty/i), t6 = wt('s6', /sixty/i);
+  A(prog(t, t4 - .2, .6), () => poly([O, Ap, B], 'rgba(242,183,5,.4)', null));
+  seg(O, B, prog(t, t2 - .2, .6), 6, C.bad);
+  A(prog(t, t2 + .3, .4), () => { rightMark(B[0], B[1], 0, -1, -1, 0, 20, C.bad); text('r', O[0] + 16, (O[1] + B[1]) / 2, 32, C.bad, 900, 'left'); });
+  A(prog(t, t3 - .3, .5), () => { line([Ap, B], 9, C.accent); S((Ap[0] + B[0]) / 2, B[1] + 46, pop(t, t3 - .2), () => pill('8', 0, 0, 30, C.accent, '#fff')); });
+  A(prog(t, t4, .5), () => { line([O, Ap], 5, C.gold); S(lerp(O[0], Ap[0], .5) - 26, lerp(O[1], Ap[1], .5) - 18, 1, () => pill('10', 0, 0, 30, C.gold, C.ink)); });
+  A(win(t, T('s1'), t5, .3, .3), () => S(510, 860, pop(t, T('s1')), () => pill('ring = πR² − πr²', 0, 0, 36, C.accent, '#fff')));
+  A(win(t, t5 - .1, t6, .3, .3), () => S(510, 860, pop(t, t5 - .1), () => pill('R² − r² = 8² = 64', 0, 0, 36, C.gold, C.ink)));
+  A(prog(t, t6 - .1, .4), () => { ctx.save(); ctx.shadowColor = C.gold; ctx.shadowBlur = 26; circle(O[0], O[1], Rr + 4, null, C.gold, 7); ctx.restore();
+    S(510, 860, pop(t, t6 - .1), () => pill('ring area = 64π', 0, 0, 38, C.good, '#fff')); });
+}
+function sCheck(t) {
+  const k = 62, b = [700, 740], a = [b[0] - 8 * k, b[1]], c = [b[0], b[1] - 6 * k];
+  poly([a, b, c], 'rgba(242,183,5,.35)', C.ink, 5); rightMark(b[0], b[1], -1, 0, 0, -1, 26);
+  text('8', (a[0] + b[0]) / 2, b[1] + 36, 36, C.accent, 900); text('10', (a[0] + c[0]) / 2 - 28, (a[1] + c[1]) / 2 - 24, 36, C.ink, 900);
+  A(1 - prog(t, wt('chk2', /six/i, 1), .3), () => text('r = ?', c[0] + 22, (b[1] + c[1]) / 2, 36, C.bad, 900, 'left'));
+  A(prog(t, wt('chk2', /six/i, 1), .3), () => S(c[0] + 50, (b[1] + c[1]) / 2, pop(t, wt('chk2', /six/i, 1)), () => pill('6', 0, 0, 32, C.bad, '#fff')));
+  textAt('10² − 8² = 100 − 64 = 36', 420, 260, t, wt('chk2', /Ten/i), 34, C.ink, 900);
+  pillAt('100π − 36π = 64π  ✓', 510, 860, t, wt('chk4', /sixty/i), 38, C.good, '#fff');
+  A(prog(t, wt('chk3', /hundred/i) - .1, .4) * (1 - prog(t, wt('chk4', /sixty/i), .3)), () => text('big 100π   ·   small 36π', 510, 860, 34, C.accent, 900));
+}
+function yourTurn(t) {
+  const u = 20, o = [510, 470], R = 13 * u, r = 5 * u, b = [o[0], o[1] + r], a = [o[0] - 12 * u, o[1] + r], d = [o[0] + 12 * u, o[1] + r];
+  rings(o[0], o[1], R, r, 1); seg(a, d, prog(t, wt('try', /chord/i) - .1, .8), 5, C.accent); dot(...b, 7, C.accent);
+  dim(a[0], d[0], a[1] + 80, '24', prog(t, wt('try', /twenty/i) - .2, .7), C.accent, 40);
+  pillAt('area = ?', o[0], o[1] - (R + r) / 2, t, wt('try2', /area/i), 34, C.bad, '#fff');
+  const t1 = wt('ans1', /twelve/i);
+  A(prog(t, t1 - .2, .5), () => { poly([o, a, b], 'rgba(242,183,5,.45)', C.ink, 3); rightMark(b[0], b[1], 0, -1, -1, 0, 16); text('12', (a[0] + b[0]) / 2, b[1] - 26, 32, C.accent, 900); });
+  pillAt('144π', o[0], 860, t, wt('ans2', /hundred/i), 40, C.good, '#fff');
+}
+const DRAW = { hook: challenge, strat1: strategy, s1: solution, chk1: sCheck, try: yourTurn };
+
+window.renderAt = t => {
+  base(t);
+  SC.forEach((s, i) => { const f = DRAW[s.from]; if (!f) return; const a = alphaOf(i, t); if (a > 0) A(a, () => f(t)); });
+};
+const extra = [[wt('strat3', /only/i), 'pop'], [wt('strat4', /triangle/i), 'whoosh']];
+window.SFX = window.SFX.concat(extra.filter(([x]) => x > 0 && x < TL.duration).map(([x, kind]) => ({ t: +x.toFixed(3), kind }))).sort((a, b) => a.t - b.t);
+if (!new URLSearchParams(location.search).has('render')) window.renderAt(new URLSearchParams(location.search).has('t') ? +new URLSearchParams(location.search).get('t') : 8);
+})();
+</script>
+</body>
+</html>

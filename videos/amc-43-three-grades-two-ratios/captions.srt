@@ -1,0 +1,331 @@
+1
+00:00:00,600 --> 00:00:02,200
+Eighth graders to sixth graders is five
+
+2
+00:00:02,200 --> 00:00:02,560
+to three.
+
+3
+00:00:02,740 --> 00:00:04,060
+Eighth to seventh is eight to five.
+
+4
+00:00:04,340 --> 00:00:05,160
+What's the smallest group?
+
+5
+00:00:05,865 --> 00:00:08,354
+This one is from the twenty thirteen
+
+6
+00:00:08,354 --> 00:00:09,229
+A M C eight.
+
+7
+00:00:09,229 --> 00:00:12,190
+Students from three grades join a community
+
+8
+00:00:12,190 --> 00:00:13,939
+service project together.
+
+9
+00:00:14,439 --> 00:00:16,060
+Eighth graders to sixth graders is five
+
+10
+00:00:16,060 --> 00:00:16,420
+to three.
+
+11
+00:00:16,600 --> 00:00:18,359
+Eighth graders to seventh graders is eight
+
+12
+00:00:18,359 --> 00:00:18,659
+to five.
+
+13
+00:00:19,426 --> 00:00:21,526
+What is the smallest number of students
+
+14
+00:00:21,526 --> 00:00:23,066
+that could be in the project?
+
+15
+00:00:23,486 --> 00:00:24,626
+Look at the choices on screen.
+
+16
+00:00:25,390 --> 00:00:27,030
+Now, before we calculate anything,
+
+17
+00:00:27,390 --> 00:00:27,850
+let's think.
+
+18
+00:00:28,090 --> 00:00:29,030
+What makes this problem hard?
+
+19
+00:00:29,728 --> 00:00:31,728
+The two ratios use different numbers for
+
+20
+00:00:31,728 --> 00:00:32,328
+the eighth graders.
+
+21
+00:00:32,628 --> 00:00:33,388
+Five parts in one,
+
+22
+00:00:33,388 --> 00:00:34,428
+and eight parts in the other.
+
+23
+00:00:35,111 --> 00:00:36,291
+So let's change the question.
+
+24
+00:00:36,491 --> 00:00:38,591
+Rewrite both ratios so the eighth graders match.
+
+25
+00:00:39,380 --> 00:00:40,640
+The shared number must be a multiple
+
+26
+00:00:40,640 --> 00:00:41,600
+of five and of eight.
+
+27
+00:00:41,900 --> 00:00:42,820
+The smallest is forty.
+
+28
+00:00:43,565 --> 00:00:45,605
+Scale each ratio so the eighth graders
+
+29
+00:00:45,605 --> 00:00:46,325
+become forty.
+
+30
+00:00:46,825 --> 00:00:48,045
+Then add all three grades.
+
+31
+00:00:48,952 --> 00:00:49,852
+Okay, step one.
+
+32
+00:00:49,852 --> 00:00:51,426
+Five to three, times eight,
+
+33
+00:00:51,426 --> 00:00:52,832
+is forty to twenty four.
+
+34
+00:00:53,332 --> 00:00:54,368
+Next, step two.
+
+35
+00:00:54,368 --> 00:00:56,116
+Eight to five, times five,
+
+36
+00:00:56,116 --> 00:00:57,735
+is forty to twenty five.
+
+37
+00:00:58,235 --> 00:00:59,901
+So there are forty eighth graders,
+
+38
+00:00:59,901 --> 00:01:01,186
+twenty four sixth graders,
+
+39
+00:01:01,186 --> 00:01:02,756
+and twenty five seventh graders.
+
+40
+00:01:03,256 --> 00:01:04,124
+Then, step three.
+
+41
+00:01:04,124 --> 00:01:06,052
+Forty plus twenty four plus twenty five
+
+42
+00:01:06,052 --> 00:01:06,824
+is eighty nine.
+
+43
+00:01:06,824 --> 00:01:07,306
+Answer E.
+
+44
+00:01:07,806 --> 00:01:08,866
+Now, let's check.
+
+45
+00:01:08,866 --> 00:01:11,223
+Forty to twenty four simplifies to five
+
+46
+00:01:11,223 --> 00:01:12,165
+to three. Good.
+
+47
+00:01:12,665 --> 00:01:15,174
+Forty to twenty five simplifies to eight
+
+48
+00:01:15,174 --> 00:01:15,725
+to five.
+
+49
+00:01:15,725 --> 00:01:16,459
+Good again.
+
+50
+00:01:16,959 --> 00:01:18,159
+And the eighth graders must be a
+
+51
+00:01:18,159 --> 00:01:19,459
+multiple of both five and eight,
+
+52
+00:01:19,559 --> 00:01:20,439
+so forty is the smallest.
+
+53
+00:01:20,819 --> 00:01:21,679
+No smaller group works.
+
+54
+00:01:21,859 --> 00:01:22,339
+It checks out!
+
+55
+00:01:22,981 --> 00:01:24,721
+A common mistake: adding five plus three
+
+56
+00:01:24,721 --> 00:01:25,501
+plus eight plus five.
+
+57
+00:01:25,761 --> 00:01:27,021
+That counts the eighth graders twice.
+
+58
+00:01:27,876 --> 00:01:29,736
+Another trap: using five plus three plus
+
+59
+00:01:29,736 --> 00:01:31,716
+five. The two fives don't stand for
+
+60
+00:01:31,716 --> 00:01:32,456
+the same group size.
+
+61
+00:01:33,301 --> 00:01:34,121
+Now, your turn.
+
+62
+00:01:34,341 --> 00:01:35,661
+Cats to dogs is three to two,
+
+63
+00:01:35,661 --> 00:01:37,581
+and cats to birds is four to three.
+
+64
+00:01:38,278 --> 00:01:41,578
+Now, what's the smallest possible total number
+
+65
+00:01:41,578 --> 00:01:42,078
+of animals?
+
+66
+00:01:43,026 --> 00:01:44,966
+Pause the video now and try it yourself!
+
+67
+00:01:50,297 --> 00:01:51,837
+Okay, make the cats match.
+
+68
+00:01:52,197 --> 00:01:53,537
+Three and four both go into twelve.
+
+69
+00:01:53,797 --> 00:01:54,637
+So it's twelve to eight,
+
+70
+00:01:54,637 --> 00:01:55,417
+and twelve to nine.
+
+71
+00:01:56,087 --> 00:01:57,881
+So, twelve plus eight plus nine is
+
+72
+00:01:57,881 --> 00:01:58,957
+twenty nine animals.
+
+73
+00:01:59,457 --> 00:01:59,957
+Let's recap.
+
+74
+00:02:00,417 --> 00:02:01,757
+When two ratios share a group,
+
+75
+00:02:01,897 --> 00:02:03,357
+rewrite them so that group matches.
+
+76
+00:02:03,777 --> 00:02:04,997
+Use the least common multiple.
+
+77
+00:02:05,830 --> 00:02:07,990
+Now, after scaling, add all the parts
+
+78
+00:02:07,990 --> 00:02:09,090
+to get the smallest total.
+
+79
+00:02:09,630 --> 00:02:11,470
+Always double check by simplifying back.
+
+80
+00:02:12,097 --> 00:02:13,157
+Now, want more?
+
+81
+00:02:13,557 --> 00:02:15,317
+Practice free in Algebra Arcade,
+
+82
+00:02:15,317 --> 00:02:17,257
+and find more competition problems on our
+
+83
+00:02:17,257 --> 00:02:18,817
+channel. The link is in the description!

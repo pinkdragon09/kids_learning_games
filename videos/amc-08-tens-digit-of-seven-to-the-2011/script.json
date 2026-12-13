@@ -1,0 +1,121 @@
+{
+ "title": "The Tens Digit of 7 to the 2011th Power",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Seven to the power two thousand eleven has seventeen hundred digits. Can you find its tens digit without writing it out?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty eleven A M C eight. What is the tens digit of seven to the power two thousand eleven?"
+  },
+  {
+   "id": "q2",
+   "text": "The choices are zero, one, three, four, or seven."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "That number is far too big to write out. Multiplying by seven two thousand times is out of the question."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. The tens digit only depends on the last two digits. Do those repeat?"
+  },
+  {
+   "id": "strat4",
+   "text": "Multiply by seven, but keep only the last two digits each time: zero seven, forty nine, forty three, zero one."
+  },
+  {
+   "id": "strat5",
+   "text": "Then it's back to zero seven. The last two digits go around in a cycle of four."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Seven to the first ends in zero seven. Seven squared is forty nine."
+  },
+  {
+   "id": "s2",
+   "text": "And seven cubed is three hundred forty three, ending in forty three. Times seven again ends in zero one."
+  },
+  {
+   "id": "s3",
+   "text": "Next, step two. Zero one times seven is zero seven again, so the cycle has length four."
+  },
+  {
+   "id": "s4",
+   "text": "Then, step three. Divide the power by four. Two thousand eleven is four times five hundred two, plus three."
+  },
+  {
+   "id": "s5",
+   "text": "Remainder three puts us on the third spot in the cycle, which is forty three."
+  },
+  {
+   "id": "s6",
+   "text": "So seven to the power two thousand eleven ends in forty three. The tens digit is four. Answer D."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check the cycle on a power we can multiply out: seven to the seventh."
+  },
+  {
+   "id": "chk2",
+   "text": "Seven divided by four leaves three, so the cycle says it should end in forty three."
+  },
+  {
+   "id": "chk3",
+   "text": "Multiplying it out, seven to the seventh is eight hundred twenty three thousand, five hundred forty three."
+  },
+  {
+   "id": "chk4",
+   "text": "It ends in forty three, just like the cycle predicted. It checks out!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: using the cycle of last digits, seven, nine, three, one. That finds the units digit, three, which is answer C."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: landing on the wrong spot. Remainder three is the third spot, forty three, not the fourth spot, zero one."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Take forty three to the power two thousand twenty seven. What is its tens digit?"
+  },
+  {
+   "id": "try2",
+   "text": "Now, find the cycle of the last two digits first."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, the last two digits go forty three, forty nine, zero seven, zero one, then repeat. That's a cycle of four."
+  },
+  {
+   "id": "ans2",
+   "text": "Two thousand twenty seven leaves remainder three, so it ends in zero seven. The tens digit is zero."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. When a power is too big to compute, keep only the digits you need, and look for a cycle."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

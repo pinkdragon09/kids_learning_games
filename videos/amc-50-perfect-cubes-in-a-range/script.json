@@ -1,0 +1,121 @@
+{
+ "title": "How Many Perfect Cubes Between 2⁸ + 1 and 2¹⁸ + 1?",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "How many perfect cubes lie between two to the eighth plus one, and two to the eighteenth plus one?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty eighteen A M C eight. We want to count perfect cubes in a range."
+  },
+  {
+   "id": "q2",
+   "text": "The range starts at two to the eighth plus one, and ends at two to the eighteenth plus one, including both ends."
+  },
+  {
+   "id": "q3",
+   "text": "How many perfect cubes are in that range? The choices are four, nine, ten, fifty seven, or fifty eight."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "Listing cubes one by one, up to about two hundred sixty thousand, would take forever."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. Count the cube roots instead. Those are just whole numbers in a row."
+  },
+  {
+   "id": "strat4",
+   "text": "Find the smallest cube root that fits, and the largest. Then count the whole numbers between them."
+  },
+  {
+   "id": "strat5",
+   "text": "And look for a shortcut. Two to the eighteenth is already a perfect cube."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Two to the eighth plus one is two fifty seven. Six cubed is two sixteen, too small."
+  },
+  {
+   "id": "s2",
+   "text": "Seven cubed is three forty three, which fits. So the smallest cube root is seven."
+  },
+  {
+   "id": "s3",
+   "text": "Next, step two. Two to the eighteenth is two to the sixth, cubed. That's sixty four cubed."
+  },
+  {
+   "id": "s4",
+   "text": "Sixty four cubed is just below two to the eighteenth plus one. So the largest cube root is sixty four."
+  },
+  {
+   "id": "s5",
+   "text": "Then, step three. From seven to sixty four, that's sixty four minus seven, plus one. Fifty eight. Answer E."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check the ends. Seven cubed is three forty three, which is inside the range."
+  },
+  {
+   "id": "chk2",
+   "text": "Sixty five cubed is about two hundred seventy five thousand. That's past the end."
+  },
+  {
+   "id": "chk3",
+   "text": "Now, the cube roots run from seven to sixty four. That's fifty eight numbers. It checks out!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: subtracting sixty four minus seven and stopping at fifty seven. Count both ends!"
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: missing that two to the eighteenth is a perfect cube. Then the top end is hard to find."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. How many perfect squares lie between two to the sixth plus one, and two to the twelfth plus one?"
+  },
+  {
+   "id": "try2",
+   "text": "Now, count the square roots, and include both ends."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, two to the sixth plus one is sixty five. Nine squared is eighty one, the first square that fits."
+  },
+  {
+   "id": "ans2",
+   "text": "So, two to the twelfth is sixty four squared. From nine to sixty four, that's fifty six squares."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. To count perfect powers in a range, count their roots instead. Include both ends."
+  },
+  {
+   "id": "recap2",
+   "text": "Now, remember: from a to b, including both, there are b minus a plus one numbers."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

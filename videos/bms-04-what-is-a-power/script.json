@@ -1,0 +1,53 @@
+{
+ "title": "What Is a Power?",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.4,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "What does two to the tenth mean? And why is it more than one thousand?"
+  },
+  {
+   "id": "s1",
+   "text": "A power is repeated multiplication. Two to the third means two times two times two."
+  },
+  {
+   "id": "s2",
+   "text": "The big number is the base. The small raised number says how many copies."
+  },
+  {
+   "id": "m1",
+   "text": "Careful: two to the third is eight, not six. It's not two times three!"
+  },
+  {
+   "id": "s3",
+   "text": "Now watch powers grow. Start with two. Then four, eight, sixteen. Doubling every time."
+  },
+  {
+   "id": "s4",
+   "text": "By two to the tenth, you reach one thousand twenty four!"
+  },
+  {
+   "id": "pause",
+   "text": "Your turn! What is three to the fourth?",
+   "after": 3.6
+  },
+  {
+   "id": "answer",
+   "text": "Eighty one! Three times three is nine. Times three, twenty seven. Times three, eighty one."
+  },
+  {
+   "id": "recap",
+   "text": "A power multiplies the base by itself, again and again. It grows fast!"
+  },
+  {
+   "id": "cta",
+   "text": "Want more? Practice free in Algebra Arcade. The link is in the description!"
+  }
+ ]
+}

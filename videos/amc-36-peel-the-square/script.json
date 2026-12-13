@@ -1,0 +1,117 @@
+{
+ "title": "How Many x Solve (x² − 5)² = 16?",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "How many different numbers x make x squared minus five, all squared, equal sixteen?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty nineteen A M C eight. We want real numbers x that solve one equation."
+  },
+  {
+   "id": "q2",
+   "text": "The equation is x squared minus five, all squared, equals sixteen."
+  },
+  {
+   "id": "q3",
+   "text": "Now, how many different real numbers x work? The choices are zero, one, two, four, or eight."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "Expanding the square gives a messy fourth power equation. That's hard to solve directly."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. Peel the equation one layer at a time, from the outside in."
+  },
+  {
+   "id": "strat4",
+   "text": "The outside layer says: something squared is sixteen. So that something is four, or negative four."
+  },
+  {
+   "id": "strat5",
+   "text": "Each answer gives a new, simpler equation. Then peel again, and don't forget the negatives."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Since the square is sixteen, x squared minus five is four, or negative four."
+  },
+  {
+   "id": "s2",
+   "text": "Next, step two. If x squared minus five is four, then x squared is nine. So x is three or negative three."
+  },
+  {
+   "id": "s3",
+   "text": "If x squared minus five is negative four, then x squared is one. So x is one or negative one."
+  },
+  {
+   "id": "s4",
+   "text": "Then, step three. That's four different numbers: negative three, negative one, one, and three. Answer D."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check by plugging in. For x equals three, nine minus five is four, and four squared is sixteen."
+  },
+  {
+   "id": "chk2",
+   "text": "For x equals one, one minus five is negative four, and negative four squared is also sixteen."
+  },
+  {
+   "id": "chk3",
+   "text": "The negatives work the same way, since squaring removes the sign. All four check out!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: forgetting that negative four squared is also sixteen. Then you only find two answers."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: forgetting negative x. If x squared is nine, x can be three or negative three."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. How many different numbers x make x squared minus four, all squared, equal sixteen?"
+  },
+  {
+   "id": "try2",
+   "text": "Now, careful: watch what happens at each layer."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, x squared minus four is four or negative four. So x squared is eight, or x squared is zero."
+  },
+  {
+   "id": "ans2",
+   "text": "So, x squared equals eight gives two answers, but x squared equals zero gives only zero. That's three numbers."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. To solve a nested equation, peel it one layer at a time. Keep both signs at every square."
+  },
+  {
+   "id": "recap2",
+   "text": "Now, notice that zero has only one square root. That's why your turn had three answers, not four."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

@@ -1,0 +1,117 @@
+{
+ "title": "Two Dice Rolls: Is the First at Least the Second?",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Roll a die twice. What's the chance the first number is at least as big as the second?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty eleven A M C eight. A fair six sided die is rolled twice."
+  },
+  {
+   "id": "q2",
+   "text": "We want the first number to be greater than or equal to the second number."
+  },
+  {
+   "id": "q3",
+   "text": "Now, what is that probability? Think about it for a moment, then look at the five choices on screen."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "There are thirty six possible pairs. Checking every single one takes a long time."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. Split the pairs into three kinds: first bigger, second bigger, or a tie."
+  },
+  {
+   "id": "strat4",
+   "text": "First bigger and second bigger are mirror images. Swap the two rolls, and one kind turns into the other."
+  },
+  {
+   "id": "strat5",
+   "text": "So those two kinds are equally likely. We only need to count the ties."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. A tie means both rolls match. There are six ties out of thirty six, which is one sixth."
+  },
+  {
+   "id": "s2",
+   "text": "Next, step two. The other five sixths split evenly between first bigger and second bigger."
+  },
+  {
+   "id": "s3",
+   "text": "So the first roll wins with half of five sixths, which is five twelfths."
+  },
+  {
+   "id": "s4",
+   "text": "Then, step three. Add the ties: five twelfths plus two twelfths is seven twelfths. Answer D."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check by counting. Make a six by six grid of all the pairs."
+  },
+  {
+   "id": "chk2",
+   "text": "When the first roll is one, only one pair works. When it's two, two pairs work, and so on up to six."
+  },
+  {
+   "id": "chk3",
+   "text": "One plus two plus three plus four plus five plus six is twenty one. Twenty one over thirty six is seven twelfths!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: forgetting the ties. First strictly bigger is only five twelfths, answer B."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: guessing one half. The ties push the chance above one half."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Roll a fair four sided die twice, with faces one through four."
+  },
+  {
+   "id": "try2",
+   "text": "Now, what is the chance the first number is strictly bigger than the second?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, ties are four out of sixteen, which is one fourth. The other three fourths split evenly."
+  },
+  {
+   "id": "ans2",
+   "text": "So, the chance is half of three fourths, which is three eighths."
+  },
+  {
+   "id": "recap",
+   "text": "Okay, let's recap. When two cases are mirror images, they're equally likely. Count only what's left over, like the ties."
+  },
+  {
+   "id": "recap2",
+   "text": "Now, notice how symmetry turned a big counting job into one small count. Look for mirror images in other problems too."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

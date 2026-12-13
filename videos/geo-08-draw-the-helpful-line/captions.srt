@@ -1,0 +1,319 @@
+1
+00:00:00,600 --> 00:00:01,800
+Stuck on a geometry problem?
+
+2
+00:00:02,180 --> 00:00:04,060
+Often, one extra line turns a strange
+
+3
+00:00:04,060 --> 00:00:05,340
+shape into one you already know.
+
+4
+00:00:06,028 --> 00:00:06,748
+Here's the strategy.
+
+5
+00:00:07,108 --> 00:00:08,968
+Add one line that creates something familiar,
+
+6
+00:00:09,328 --> 00:00:10,148
+like a right triangle,
+
+7
+00:00:10,428 --> 00:00:12,108
+equal radii, or parallel lines.
+
+8
+00:00:12,867 --> 00:00:14,427
+The most helpful lines are a radius
+
+9
+00:00:14,427 --> 00:00:15,287
+to a special point,
+
+10
+00:00:15,627 --> 00:00:16,467
+a height straight down,
+
+11
+00:00:16,767 --> 00:00:18,427
+a diagonal, or a new parallel line.
+
+12
+00:00:19,063 --> 00:00:20,863
+So ask yourself, what shape do I
+
+13
+00:00:20,863 --> 00:00:21,903
+already know how to handle?
+
+14
+00:00:22,363 --> 00:00:23,663
+Then draw the line that makes it.
+
+15
+00:00:24,331 --> 00:00:25,851
+Now, why does one line help so
+
+16
+00:00:25,851 --> 00:00:27,631
+much? Here's a kite with diagonals of
+
+17
+00:00:27,631 --> 00:00:28,251
+eight and six.
+
+18
+00:00:28,611 --> 00:00:29,871
+Its slanted sides look tricky.
+
+19
+00:00:30,599 --> 00:00:31,939
+Draw the long diagonal.
+
+20
+00:00:32,439 --> 00:00:33,819
+Now the kite is two triangles,
+
+21
+00:00:33,819 --> 00:00:35,919
+and each one has a base of eight.
+
+22
+00:00:36,647 --> 00:00:38,367
+Each triangle's height is half of the
+
+23
+00:00:38,367 --> 00:00:39,547
+short diagonal, which is three.
+
+24
+00:00:39,687 --> 00:00:41,227
+So each triangle has an area of twelve.
+
+25
+00:00:42,078 --> 00:00:43,370
+Together that's twenty four.
+
+26
+00:00:43,370 --> 00:00:45,019
+One line turned a strange shape into
+
+27
+00:00:45,019 --> 00:00:46,401
+two triangles we already know.
+
+28
+00:00:46,901 --> 00:00:47,521
+Example one.
+
+29
+00:00:48,021 --> 00:00:49,721
+A rectangle has all four corners on
+
+30
+00:00:49,721 --> 00:00:50,081
+a circle.
+
+31
+00:00:50,381 --> 00:00:51,501
+Its sides are six and eight.
+
+32
+00:00:51,901 --> 00:00:52,501
+Let's find the radius.
+
+33
+00:00:53,361 --> 00:00:55,001
+Draw a diagonal of the rectangle.
+
+34
+00:00:55,401 --> 00:00:56,381
+It passes through the center,
+
+35
+00:00:56,581 --> 00:00:57,781
+so it's a diameter of the circle.
+
+36
+00:00:58,543 --> 00:01:00,343
+The diagonal is the long side of
+
+37
+00:01:00,343 --> 00:01:02,223
+a six, eight, ten triangle.
+
+38
+00:01:02,703 --> 00:01:03,823
+So the diameter is ten,
+
+39
+00:01:03,823 --> 00:01:05,183
+and the radius is five.
+
+40
+00:01:05,932 --> 00:01:06,572
+Example two.
+
+41
+00:01:07,052 --> 00:01:08,972
+A zigzag goes from one parallel line
+
+42
+00:01:08,972 --> 00:01:11,112
+to another, bending at a point P.
+
+43
+00:01:11,782 --> 00:01:13,002
+The top angle is thirty degrees,
+
+44
+00:01:13,002 --> 00:01:14,702
+and the bottom angle is forty degrees.
+
+45
+00:01:14,942 --> 00:01:16,022
+How big is the bend at P?
+
+46
+00:01:16,760 --> 00:01:18,540
+Draw a third parallel line through P.
+
+47
+00:01:18,900 --> 00:01:20,700
+It splits the bend into two copied
+
+48
+00:01:20,700 --> 00:01:22,180
+angles, thirty and forty.
+
+49
+00:01:22,580 --> 00:01:23,760
+So the bend is seventy degrees.
+
+50
+00:01:24,686 --> 00:01:26,506
+A common mistake: drawing lines that don't
+
+51
+00:01:26,506 --> 00:01:27,226
+make anything new.
+
+52
+00:01:27,606 --> 00:01:29,466
+Every extra line should create a shape
+
+53
+00:01:29,466 --> 00:01:29,866
+you know.
+
+54
+00:01:30,622 --> 00:01:32,482
+Another trap: trusting the picture.
+
+55
+00:01:32,982 --> 00:01:34,502
+A line may look like a diameter
+
+56
+00:01:34,502 --> 00:01:36,062
+or a height, so check why it
+
+57
+00:01:36,062 --> 00:01:36,682
+really is one.
+
+58
+00:01:37,345 --> 00:01:38,345
+Now, your turn.
+
+59
+00:01:38,665 --> 00:01:40,505
+A rectangle has all four corners on
+
+60
+00:01:40,505 --> 00:01:41,685
+a circle of radius thirteen.
+
+61
+00:01:42,125 --> 00:01:43,585
+One side of the rectangle is ten.
+
+62
+00:01:44,286 --> 00:01:46,266
+Now, how long is the other side?
+
+63
+00:01:46,586 --> 00:01:47,706
+Draw the helpful line first.
+
+64
+00:01:48,582 --> 00:01:50,522
+Pause the video now and try it yourself!
+
+65
+00:01:55,852 --> 00:01:56,969
+Okay, draw a diagonal.
+
+66
+00:01:56,969 --> 00:01:58,961
+It's a diameter, so it's twice thirteen,
+
+67
+00:01:58,961 --> 00:01:59,981
+which is twenty six.
+
+68
+00:02:00,481 --> 00:02:02,328
+Ten, twenty four, twenty six is a
+
+69
+00:02:02,328 --> 00:02:04,066
+doubled five, twelve, thirteen.
+
+70
+00:02:04,066 --> 00:02:05,750
+The other side is twenty four.
+
+71
+00:02:06,250 --> 00:02:06,670
+Let's recap.
+
+72
+00:02:07,170 --> 00:02:08,230
+When a shape looks strange,
+
+73
+00:02:08,430 --> 00:02:09,590
+add one helpful line,
+
+74
+00:02:09,830 --> 00:02:10,850
+a radius, a height,
+
+75
+00:02:11,050 --> 00:02:12,230
+a diagonal, or a parallel,
+
+76
+00:02:12,230 --> 00:02:13,370
+to make a familiar shape.
+
+77
+00:02:14,042 --> 00:02:15,002
+Now, want more?
+
+78
+00:02:15,442 --> 00:02:17,242
+Practice free in Algebra Arcade,
+
+79
+00:02:17,242 --> 00:02:18,882
+and find more geometry lessons on our
+
+80
+00:02:18,882 --> 00:02:20,362
+channel. The link is in the description!

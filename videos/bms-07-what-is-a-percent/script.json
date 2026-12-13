@@ -1,0 +1,49 @@
+{
+ "title": "What Is a Percent?",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.4,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "What does percent mean? It's just a fancy way to say out of one hundred."
+  },
+  {
+   "id": "s1",
+   "text": "Here's a grid of one hundred squares. Let's color twenty five of them gold."
+  },
+  {
+   "id": "s2",
+   "text": "That's twenty five percent. Twenty five out of every hundred."
+  },
+  {
+   "id": "s3",
+   "text": "Fifty percent is half the grid. One hundred percent is the whole thing, every single square."
+  },
+  {
+   "id": "s4",
+   "text": "Now, a quick trick. Ten percent of any number? Just divide it by ten."
+  },
+  {
+   "id": "pause",
+   "text": "Your turn! What is ten percent of eighty dollars?",
+   "after": 3.6
+  },
+  {
+   "id": "answer",
+   "text": "Eight dollars! Eighty divided by ten is eight."
+  },
+  {
+   "id": "recap",
+   "text": "Percent means out of one hundred. Fifty percent is half, and ten percent is one tenth."
+  },
+  {
+   "id": "cta",
+   "text": "Want more? Practice free in Algebra Arcade. The link is in the description!"
+  }
+ ]
+}

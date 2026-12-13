@@ -1,0 +1,20 @@
+{
+  "title": "How Far at 55 mph to Average 50? | AMC 8 2019 Problem 16, Strategy First",
+  "description": "Competition math (AMC 8, grades 6 to 8): 2019 AMC 8 Problem 16, solved strategy first.\nThe big idea: the first 15 miles at 30 mph take ½ hour. With d more miles at 55 mph, total time is ½ + d/55, and for a 50 mph average it must be (15 + d)/50. Setting them equal: 11(15 + d) = 275 + 10d, so d = 110.\n\nCHAPTERS\n0:00 The challenge\n0:21 Strategy first: average speed = total distance ÷ total time\n0:44 Worked solution\n1:14 Check it another way\n1:29 Common mistakes\n1:40 Your turn (pause and try)\n2:10 Recap\n\nThe strategy, an animated step-by-step solution, a second way to check the answer, common mistakes, and a new problem to try yourself.\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nProblem from the 2019 AMC 8. AMC problems are copyright the Mathematical Association of America (MAA). This channel is not affiliated with or endorsed by the MAA.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#AMC8 #CompetitionMath #MiddleSchoolMath",
+  "tags": [
+    "AMC 8",
+    "AMC 8 2019",
+    "AMC 8 problem 16",
+    "competition math",
+    "rates",
+    "average speed",
+    "distance rate time",
+    "equations",
+    "word problems",
+    "problem solving",
+    "middle school math",
+    "step by step"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

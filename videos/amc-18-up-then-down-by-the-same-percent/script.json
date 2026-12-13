@@ -1,0 +1,121 @@
+{
+ "title": "Up, Then Down by the Same Percent: Ends at 84%",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Here's a puzzle. A price goes up by some percent, then down by the same percent, ending at eighty four percent. What's the percent?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty nineteen A M C eight. A store raised a shirt's price by a certain percent."
+  },
+  {
+   "id": "q2",
+   "text": "Then it lowered the new price by the same percent. The final price was eighty four percent of the original."
+  },
+  {
+   "id": "q3",
+   "text": "By what percent was the price raised and lowered? The choices are sixteen, twenty, twenty eight, thirty six, or forty."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "It's tempting to work with percents directly. But up and down by the same percent don't cancel, so that gets confusing."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. What do you multiply the price by at each step?"
+  },
+  {
+   "id": "strat4",
+   "text": "Going up by p percent multiplies by one plus p. Going down multiplies by one minus p."
+  },
+  {
+   "id": "strat5",
+   "text": "So the final price is the original, times one plus p, times one minus p. Now it's one equation."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. One plus p, times one minus p, must equal zero point eight four."
+  },
+  {
+   "id": "s2",
+   "text": "Next, step two. That product is one minus p squared. It's a difference of squares."
+  },
+  {
+   "id": "s3",
+   "text": "So p squared equals one minus zero point eight four, which is zero point one six."
+  },
+  {
+   "id": "s4",
+   "text": "Then, step three. P is the square root of zero point one six, which is zero point four."
+  },
+  {
+   "id": "s5",
+   "text": "That's forty percent. Answer E."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check with real dollars. Start the shirt at one hundred dollars."
+  },
+  {
+   "id": "chk2",
+   "text": "Up forty percent makes it one hundred forty dollars. Then forty percent of that is fifty six dollars."
+  },
+  {
+   "id": "chk3",
+   "text": "One hundred forty minus fifty six is eighty four dollars. That's eighty four percent. It checks out!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: one hundred minus eighty four is sixteen, so guess sixteen percent. That's answer A, but it's far too small."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: splitting the drop, eight percent each way. Up eight then down eight loses less than one percent."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A price goes up by some percent, then down by the same percent."
+  },
+  {
+   "id": "try2",
+   "text": "Now, it ends at ninety one percent of the original. What was the percent?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, one minus p squared is zero point nine one, so p squared is zero point zero nine."
+  },
+  {
+   "id": "ans2",
+   "text": "So, p is zero point three, which is thirty percent."
+  },
+  {
+   "id": "recap",
+   "text": "Okay, let's recap. For percent changes, turn each step into a multiplier. Then multiply, and the algebra gets easy."
+  },
+  {
+   "id": "recap2",
+   "text": "Now, remember: up and then down by the same percent always ends a little lower than where you started."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

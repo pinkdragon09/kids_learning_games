@@ -1,0 +1,105 @@
+{
+ "title": "Draw One Helpful Line: A Geometry Strategy",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Stuck on a geometry problem? Often, one extra line turns a strange shape into one you already know."
+  },
+  {
+   "id": "idea1",
+   "text": "Here's the strategy. Add one line that creates something familiar, like a right triangle, equal radii, or parallel lines."
+  },
+  {
+   "id": "idea2",
+   "text": "The most helpful lines are a radius to a special point, a height straight down, a diagonal, or a new parallel line."
+  },
+  {
+   "id": "idea3",
+   "text": "So ask yourself, what shape do I already know how to handle? Then draw the line that makes it."
+  },
+  {
+   "id": "why1",
+   "text": "Now, why does one line help so much? Here's a kite with diagonals of eight and six. Its slanted sides look tricky."
+  },
+  {
+   "id": "why2",
+   "text": "Draw the long diagonal. Now the kite is two triangles, and each one has a base of eight."
+  },
+  {
+   "id": "why3",
+   "text": "Each triangle's height is half of the short diagonal, which is three. So each triangle has an area of twelve."
+  },
+  {
+   "id": "why4",
+   "text": "Together that's twenty four. One line turned a strange shape into two triangles we already know."
+  },
+  {
+   "id": "a1",
+   "text": "Example one. A rectangle has all four corners on a circle. Its sides are six and eight. Let's find the radius."
+  },
+  {
+   "id": "a2",
+   "text": "Draw a diagonal of the rectangle. It passes through the center, so it's a diameter of the circle."
+  },
+  {
+   "id": "a3",
+   "text": "The diagonal is the long side of a six, eight, ten triangle. So the diameter is ten, and the radius is five."
+  },
+  {
+   "id": "b1",
+   "text": "Example two. A zigzag goes from one parallel line to another, bending at a point P."
+  },
+  {
+   "id": "b2",
+   "text": "The top angle is thirty degrees, and the bottom angle is forty degrees. How big is the bend at P?"
+  },
+  {
+   "id": "b3",
+   "text": "Draw a third parallel line through P. It splits the bend into two copied angles, thirty and forty. So the bend is seventy degrees."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: drawing lines that don't make anything new. Every extra line should create a shape you know."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: trusting the picture. A line may look like a diameter or a height, so check why it really is one."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A rectangle has all four corners on a circle of radius thirteen. One side of the rectangle is ten."
+  },
+  {
+   "id": "try2",
+   "text": "Now, how long is the other side? Draw the helpful line first."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, draw a diagonal. It's a diameter, so it's twice thirteen, which is twenty six."
+  },
+  {
+   "id": "ans2",
+   "text": "Ten, twenty four, twenty six is a doubled five, twelve, thirteen. The other side is twenty four."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. When a shape looks strange, add one helpful line, a radius, a height, a diagonal, or a parallel, to make a familiar shape."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more geometry lessons on our channel. The link is in the description!"
+  }
+ ]
+}

@@ -1,0 +1,20 @@
+{
+  "title": "How Many 5s Divide 98! + 99! + 100!? | AMC 8 2017 Problem 19, Strategy First",
+  "description": "Competition math (AMC 8, grades 6 to 8): 2017 AMC 8 Problem 19, solved strategy first.\nThe big idea: fives in a sum don't simply add, but fives in a product do. Pull out 98!: the sum is 98! × (1 + 99 + 9900) = 98! × 10,000. 98! has 19 + 3 = 22 fives, and 10,000 has 4 more: 26.\n\nCHAPTERS\n0:00 The challenge\n0:26 Strategy first: factor out the common part\n0:48 Worked solution\n1:21 Check it another way\n1:43 Common mistakes\n1:56 Your turn (pause and try)\n2:21 Recap\n\nThe strategy, an animated step-by-step solution, a second way to check the answer, common mistakes, and a new problem to try yourself.\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nProblem from the 2017 AMC 8. AMC problems are copyright the Mathematical Association of America (MAA). This channel is not affiliated with or endorsed by the MAA.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#AMC8 #CompetitionMath #MiddleSchoolMath",
+  "tags": [
+    "AMC 8",
+    "AMC 8 2017",
+    "AMC 8 problem 19",
+    "competition math",
+    "number theory",
+    "factorials",
+    "factoring",
+    "prime factors",
+    "divisibility",
+    "exponents",
+    "middle school math",
+    "step by step"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

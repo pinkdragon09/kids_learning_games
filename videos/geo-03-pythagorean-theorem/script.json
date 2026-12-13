@@ -1,0 +1,105 @@
+{
+ "title": "The Pythagorean Theorem, Seen with Squares",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A ladder leans against a wall. How can you find a length you can't even measure? A right triangle holds the secret."
+  },
+  {
+   "id": "idea1",
+   "text": "In a right triangle, the two short sides are called legs. The longest side, across from the right angle, is the hypotenuse."
+  },
+  {
+   "id": "idea2",
+   "text": "The Pythagorean theorem says: A squared plus B squared equals C squared, where C is the hypotenuse."
+  },
+  {
+   "id": "idea3",
+   "text": "Now, for legs of three and four, nine plus sixteen is twenty five. So the hypotenuse is five."
+  },
+  {
+   "id": "why1",
+   "text": "Now, why does it work? Take four copies of the same right triangle, and fit them inside a big square."
+  },
+  {
+   "id": "why2",
+   "text": "Arranged like this, they leave a tilted square in the middle. Its side is the hypotenuse, so its area is C squared."
+  },
+  {
+   "id": "why3",
+   "text": "Now slide the triangles around inside the same big square. The empty space becomes two squares, A squared and B squared."
+  },
+  {
+   "id": "why4",
+   "text": "The big square and the triangles didn't change, so neither did the empty space. A squared plus B squared equals C squared."
+  },
+  {
+   "id": "a1",
+   "text": "Example one. Some right triangles have whole number sides. They're called Pythagorean triples. Let's meet the famous ones."
+  },
+  {
+   "id": "a2",
+   "text": "Three, four, five. Then five, twelve, thirteen. And eight, fifteen, seventeen. Contest problems use them all the time."
+  },
+  {
+   "id": "a3",
+   "text": "Multiples work too. Double three, four, five to get six, eight, ten. Triple it for nine, twelve, fifteen."
+  },
+  {
+   "id": "b1",
+   "text": "Example two. A right triangle has a hypotenuse of thirteen and one leg of five. Let's find the other leg."
+  },
+  {
+   "id": "b2",
+   "text": "Now, thirteen squared is one hundred sixty nine. Five squared is twenty five. Subtract to get one hundred forty four."
+  },
+  {
+   "id": "b3",
+   "text": "The square root of one hundred forty four is twelve. Or just spot the triple: five, twelve, thirteen!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: squaring the legs but treating the longest side like a leg. C must be the side across from the right angle."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: forgetting to square. Three plus four is seven, but the hypotenuse is five. Square first, then add."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A ladder twenty six feet long leans against a wall. Its foot is ten feet from the wall."
+  },
+  {
+   "id": "try2",
+   "text": "Now, how high up the wall does the ladder reach?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, ten and twenty six are double five and thirteen. It's a doubled five, twelve, thirteen triangle."
+  },
+  {
+   "id": "ans2",
+   "text": "So the height is double twelve. The ladder reaches twenty four feet up the wall."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. In a right triangle, A squared plus B squared equals C squared. Learn the triples to spot answers fast."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more geometry lessons on our channel. The link is in the description!"
+  }
+ ]
+}

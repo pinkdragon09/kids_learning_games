@@ -1,0 +1,20 @@
+{
+  "title": "a + b + c = 0: What Can This Sign Sum Be? | AMC 8 2017 Problem 21, Strategy First",
+  "description": "Competition math (AMC 8, grades 6 to 8): 2017 AMC 8 Problem 21, solved strategy first.\nThe big idea: a/|a| is just the sign of a, 1 or −1. Since a + b + c = 0, the signs are + + − or − − +. Each case gives 0, so 0 is the only value.\n\nCHAPTERS\n0:00 The challenge\n0:23 Strategy first: split into sign cases\n0:46 Worked solution\n1:20 Check it another way\n1:40 Common mistakes\n1:52 Your turn (pause and try)\n2:18 Recap\n\nThe strategy, an animated step-by-step solution, a second way to check the answer, common mistakes, and a new problem to try yourself.\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nProblem from the 2017 AMC 8. AMC problems are copyright the Mathematical Association of America (MAA). This channel is not affiliated with or endorsed by the MAA.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#AMC8 #CompetitionMath #MiddleSchoolMath",
+  "tags": [
+    "AMC 8",
+    "AMC 8 2017",
+    "AMC 8 problem 21",
+    "competition math",
+    "algebra",
+    "absolute value",
+    "casework",
+    "signs",
+    "logic",
+    "problem solving",
+    "middle school math",
+    "step by step"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

@@ -1,0 +1,117 @@
+{
+ "title": "A Ball Rolling on Semicircles: Follow the Center",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A ball rolls along a wavy track of three half circles. How far does the center of the ball travel?"
+  },
+  {
+   "id": "q1",
+   "text": "Here's the problem, from the twenty thirteen A M C eight. A ball four inches across rolls along a track of three semicircles."
+  },
+  {
+   "id": "q2",
+   "text": "Their radii are one hundred, sixty, and eighty inches. The ball stays on the track and never slips."
+  },
+  {
+   "id": "q3",
+   "text": "How far does the center of the ball travel from A to B? Look at the five choices on screen."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "It's tempting to just measure the track. But the question asks about the center of the ball, not the track."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. Where exactly is the center of the ball as it rolls?"
+  },
+  {
+   "id": "strat4",
+   "text": "The center always stays two inches from the track. So it moves along its own semicircles."
+  },
+  {
+   "id": "strat5",
+   "text": "In a dip, the center is closer to the arc's middle, so its radius shrinks by two. Over a hump, it grows by two."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. The first arc is a dip of radius one hundred. The center rides on radius ninety eight."
+  },
+  {
+   "id": "s2",
+   "text": "Next, step two. The middle arc is a hump of radius sixty. The center rides on radius sixty two."
+  },
+  {
+   "id": "s3",
+   "text": "Then, step three. The last arc is a dip of radius eighty. The center rides on radius seventy eight."
+  },
+  {
+   "id": "s4",
+   "text": "A semicircle of radius r has length pi times r. So the total is pi times ninety eight plus sixty two plus seventy eight."
+  },
+  {
+   "id": "s5",
+   "text": "That's two hundred thirty eight pi. Answer A."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check another way. The track itself is pi times one hundred plus sixty plus eighty, which is two forty pi."
+  },
+  {
+   "id": "chk2",
+   "text": "The center loses two pi in each dip and gains two pi on the hump. That's minus two pi overall."
+  },
+  {
+   "id": "chk3",
+   "text": "Two forty pi minus two pi is two thirty eight pi. Same answer!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: measuring the track itself. That gives two forty pi, answer B."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: adding two to every radius. That gives two forty six pi, which isn't a choice."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A ball six inches across rolls through two dips, with radii fifty and thirty inches."
+  },
+  {
+   "id": "try2",
+   "text": "Now, how far does the center of the ball travel?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, the ball's radius is three, so each dip shrinks by three. The center rides on radii forty seven and twenty seven."
+  },
+  {
+   "id": "ans2",
+   "text": "So, the center travels pi times seventy four, which is seventy four pi inches."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. When something rolls, follow its center. The center's path tells you the true distance."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

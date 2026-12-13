@@ -1,0 +1,20 @@
+{
+  "title": "How Many Digits in 4⁵ × 5¹⁰? | AMC 8 2011 Problem 15, Strategy First",
+  "description": "Competition math (AMC 8, grades 6 to 8): 2011 AMC 8 Problem 15, solved strategy first.\nThe big idea: 4⁵ = 2¹⁰, so the product is 2¹⁰ × 5¹⁰ = (2 × 5)¹⁰ = 10¹⁰: a 1 followed by ten zeros, which is 11 digits.\n\nCHAPTERS\n0:00 The challenge\n0:20 Strategy first: pair each 2 with a 5 to make a 10\n0:45 Worked solution\n1:06 Check it another way\n1:22 Common mistakes\n1:34 Your turn (pause and try)\n2:00 Recap\n\nThe strategy, an animated step-by-step solution, a second way to check the answer, common mistakes, and a new problem to try yourself.\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nProblem from the 2011 AMC 8. AMC problems are copyright the Mathematical Association of America (MAA). This channel is not affiliated with or endorsed by the MAA.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#AMC8 #CompetitionMath #MiddleSchoolMath",
+  "tags": [
+    "AMC 8",
+    "AMC 8 2011",
+    "AMC 8 problem 15",
+    "competition math",
+    "exponents",
+    "powers of ten",
+    "factoring",
+    "digits",
+    "number sense",
+    "problem solving",
+    "middle school math",
+    "step by step"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

@@ -1,0 +1,20 @@
+{
+  "title": "5 Different Awards, 3 Students, Everyone Gets One | AMC 8 2020 Problem 23, Strategy First",
+  "description": "Competition math (AMC 8, grades 6 to 8): 2020 AMC 8 Problem 23, solved strategy first.\nThe big idea: with at least one award each, the split is either 3-1-1 or 2-2-1. Count each shape: 3 × 10 × 2 = 60 and 3 × 5 × 6 = 90. Add: 150.\n\nCHAPTERS\n0:00 The challenge\n0:21 Strategy first: sort by the shape of the split\n0:48 Worked solution\n1:18 Check it another way\n1:41 Common mistakes\n1:52 Your turn (pause and try)\n2:17 Recap\n\nThe strategy, an animated step-by-step solution, a second way to check the answer, common mistakes, and a new problem to try yourself.\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nProblem from the 2020 AMC 8. AMC problems are copyright the Mathematical Association of America (MAA). This channel is not affiliated with or endorsed by the MAA.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#AMC8 #CompetitionMath #MiddleSchoolMath",
+  "tags": [
+    "AMC 8",
+    "AMC 8 2020",
+    "AMC 8 problem 23",
+    "competition math",
+    "counting",
+    "combinatorics",
+    "casework",
+    "combinations",
+    "inclusion-exclusion",
+    "problem solving",
+    "middle school math",
+    "step by step"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

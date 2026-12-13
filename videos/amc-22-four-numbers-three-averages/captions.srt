@@ -1,0 +1,371 @@
+1
+00:00:00,600 --> 00:00:01,680
+Four numbers in a row,
+
+2
+00:00:01,680 --> 00:00:03,080
+and we only know the averages of
+
+3
+00:00:03,080 --> 00:00:04,780
+neighbors. Can we find the average of
+
+4
+00:00:04,780 --> 00:00:05,520
+the first and last?
+
+5
+00:00:06,275 --> 00:00:08,539
+This one is from the twenty twenty
+
+6
+00:00:08,539 --> 00:00:09,638
+two A M C eight.
+
+7
+00:00:09,638 --> 00:00:11,902
+Four numbers are written in a row.
+
+8
+00:00:12,402 --> 00:00:14,329
+The average of the first two is
+
+9
+00:00:14,329 --> 00:00:15,052
+twenty one.
+
+10
+00:00:15,052 --> 00:00:17,160
+The middle two average twenty six.
+
+11
+00:00:17,160 --> 00:00:18,906
+The last two average thirty.
+
+12
+00:00:19,406 --> 00:00:20,840
+What is the average of the first
+
+13
+00:00:20,840 --> 00:00:21,622
+and last numbers?
+
+14
+00:00:21,622 --> 00:00:22,882
+The choices are twenty four,
+
+15
+00:00:22,882 --> 00:00:23,968
+twenty five, twenty six,
+
+16
+00:00:23,968 --> 00:00:25,315
+twenty seven, or twenty eight.
+
+17
+00:00:25,815 --> 00:00:27,455
+Now, before we calculate anything,
+
+18
+00:00:27,815 --> 00:00:28,275
+let's think.
+
+19
+00:00:28,515 --> 00:00:29,455
+What makes this problem hard?
+
+20
+00:00:30,153 --> 00:00:31,313
+There are four unknown numbers,
+
+21
+00:00:31,313 --> 00:00:32,293
+and only three facts.
+
+22
+00:00:32,713 --> 00:00:34,193
+We can't find each number on its own.
+
+23
+00:00:34,841 --> 00:00:35,861
+So let's change the question.
+
+24
+00:00:36,081 --> 00:00:38,041
+Instead of averages, work with sums.
+
+25
+00:00:38,421 --> 00:00:40,001
+Sums add and subtract nicely.
+
+26
+00:00:40,823 --> 00:00:42,582
+An average of twenty one for two
+
+27
+00:00:42,582 --> 00:00:44,607
+numbers means their sum is forty two.
+
+28
+00:00:44,607 --> 00:00:46,153
+Every average becomes a sum.
+
+29
+00:00:46,653 --> 00:00:48,053
+Then we don't need the single numbers
+
+30
+00:00:48,053 --> 00:00:48,353
+at all.
+
+31
+00:00:48,433 --> 00:00:49,573
+We just combine the sums.
+
+32
+00:00:50,461 --> 00:00:51,297
+Okay, step one.
+
+33
+00:00:51,297 --> 00:00:52,968
+The first two add to forty two.
+
+34
+00:00:52,968 --> 00:00:54,692
+The middle two add to fifty two.
+
+35
+00:00:54,692 --> 00:00:56,102
+The last two add to sixty.
+
+36
+00:00:56,602 --> 00:00:57,441
+Next, step two.
+
+37
+00:00:57,441 --> 00:00:59,066
+Add the first sum and the last
+
+38
+00:00:59,066 --> 00:01:00,848
+sum. That's forty two plus sixty,
+
+39
+00:01:00,848 --> 00:01:02,211
+which is one hundred two.
+
+40
+00:01:02,711 --> 00:01:04,648
+That total counts all four numbers.
+
+41
+00:01:04,648 --> 00:01:06,047
+Take away the middle two,
+
+42
+00:01:06,047 --> 00:01:08,038
+fifty two, and one hundred two minus
+
+43
+00:01:08,038 --> 00:01:09,114
+fifty two is fifty.
+
+44
+00:01:09,614 --> 00:01:10,610
+Then, step three.
+
+45
+00:01:10,610 --> 00:01:12,271
+Fifty is the sum of the first
+
+46
+00:01:12,271 --> 00:01:13,267
+and last numbers.
+
+47
+00:01:13,267 --> 00:01:14,983
+Their average is half of that,
+
+48
+00:01:14,983 --> 00:01:15,703
+twenty five.
+
+49
+00:01:16,203 --> 00:01:17,936
+So the answer is twenty five.
+
+50
+00:01:17,936 --> 00:01:18,514
+Answer B.
+
+51
+00:01:19,014 --> 00:01:20,817
+Now, let's check with real numbers.
+
+52
+00:01:20,817 --> 00:01:22,670
+Pick the second number to be twenty.
+
+53
+00:01:22,670 --> 00:01:24,173
+Then the first is twenty two.
+
+54
+00:01:24,673 --> 00:01:26,489
+The third is fifty two minus twenty,
+
+55
+00:01:26,489 --> 00:01:27,519
+which is thirty two.
+
+56
+00:01:27,519 --> 00:01:29,384
+The fourth is sixty minus thirty two,
+
+57
+00:01:29,384 --> 00:01:30,513
+which is twenty eight.
+
+58
+00:01:31,013 --> 00:01:32,684
+Twenty two and twenty eight average to
+
+59
+00:01:32,684 --> 00:01:33,241
+twenty five.
+
+60
+00:01:33,241 --> 00:01:33,883
+It checks out!
+
+61
+00:01:33,883 --> 00:01:35,640
+Any starting pick gives the same answer.
+
+62
+00:01:36,140 --> 00:01:38,290
+A common mistake: averaging the three averages.
+
+63
+00:01:38,290 --> 00:01:39,947
+That gives about twenty five and two
+
+64
+00:01:39,947 --> 00:01:41,514
+thirds, which isn't even a choice.
+
+65
+00:01:42,014 --> 00:01:43,980
+Another trap: picking twenty six,
+
+66
+00:01:43,980 --> 00:01:45,136
+the middle average.
+
+67
+00:01:45,136 --> 00:01:47,391
+The middle pair alone tells us nothing
+
+68
+00:01:47,391 --> 00:01:48,316
+about the ends.
+
+69
+00:01:48,816 --> 00:01:49,636
+Now, your turn.
+
+70
+00:01:49,916 --> 00:01:50,976
+Four numbers are in a row.
+
+71
+00:01:51,356 --> 00:01:52,456
+The first two average ten,
+
+72
+00:01:52,456 --> 00:01:53,856
+and the middle two average fourteen.
+
+73
+00:01:54,637 --> 00:01:56,777
+Now, the last two average seventeen.
+
+74
+00:01:57,137 --> 00:01:58,417
+What is the average of the first
+
+75
+00:01:58,417 --> 00:01:58,897
+and last?
+
+76
+00:01:59,704 --> 00:02:01,644
+Pause the video now and try it yourself!
+
+77
+00:02:06,975 --> 00:02:08,253
+Okay, the sums are twenty,
+
+78
+00:02:08,253 --> 00:02:09,721
+twenty eight, and thirty four.
+
+79
+00:02:09,721 --> 00:02:10,905
+Twenty plus thirty four,
+
+80
+00:02:10,905 --> 00:02:12,562
+minus twenty eight, is twenty six.
+
+81
+00:02:13,062 --> 00:02:14,842
+So, the average of the first and
+
+82
+00:02:14,842 --> 00:02:15,842
+last is thirteen.
+
+83
+00:02:16,649 --> 00:02:17,229
+Let's recap.
+
+84
+00:02:17,749 --> 00:02:19,009
+When a problem gives averages,
+
+85
+00:02:19,309 --> 00:02:20,189
+turn them into sums.
+
+86
+00:02:20,429 --> 00:02:21,829
+Sums are easy to add and subtract.
+
+87
+00:02:22,639 --> 00:02:24,039
+Now, notice we never found the four
+
+88
+00:02:24,039 --> 00:02:26,119
+numbers. Sometimes you don't need every piece
+
+89
+00:02:26,119 --> 00:02:26,899
+to answer the question.
+
+90
+00:02:27,702 --> 00:02:28,762
+Now, want more?
+
+91
+00:02:29,162 --> 00:02:30,922
+Practice free in Algebra Arcade,
+
+92
+00:02:30,922 --> 00:02:32,862
+and find more competition problems on our
+
+93
+00:02:32,862 --> 00:02:34,422
+channel. The link is in the description!

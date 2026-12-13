@@ -1,0 +1,323 @@
+1
+00:00:00,600 --> 00:00:02,020
+Slide the corner of an angle around
+
+2
+00:00:02,020 --> 00:00:03,760
+a circle, keeping its two ends fixed.
+
+3
+00:00:04,060 --> 00:00:04,640
+Watch closely.
+
+4
+00:00:05,120 --> 00:00:06,640
+The angle never changes size!
+
+5
+00:00:07,514 --> 00:00:09,214
+A central angle has its corner at
+
+6
+00:00:09,214 --> 00:00:10,054
+the center of the circle.
+
+7
+00:00:10,494 --> 00:00:11,734
+It's the same size as the arc
+
+8
+00:00:11,734 --> 00:00:12,234
+it cuts off.
+
+9
+00:00:12,899 --> 00:00:14,439
+An inscribed angle has its corner on
+
+10
+00:00:14,439 --> 00:00:15,179
+the circle itself.
+
+11
+00:00:15,539 --> 00:00:16,759
+It's always half of the arc it
+
+12
+00:00:16,759 --> 00:00:17,199
+cuts off.
+
+13
+00:00:17,893 --> 00:00:18,813
+And one more rule.
+
+14
+00:00:19,173 --> 00:00:20,713
+A tangent line touches the circle at
+
+15
+00:00:20,713 --> 00:00:22,133
+one point, and it meets the radius
+
+16
+00:00:22,133 --> 00:00:23,153
+there at a right angle.
+
+17
+00:00:23,832 --> 00:00:25,032
+Now, why half?
+
+18
+00:00:25,572 --> 00:00:26,532
+Start with the easy case,
+
+19
+00:00:26,712 --> 00:00:28,152
+where one side of the inscribed angle
+
+20
+00:00:28,152 --> 00:00:29,192
+passes through the center.
+
+21
+00:00:29,979 --> 00:00:31,791
+Draw a radius to the other point.
+
+22
+00:00:31,791 --> 00:00:33,816
+Two radii make an isosceles triangle,
+
+23
+00:00:33,816 --> 00:00:35,414
+so its base angles are equal.
+
+24
+00:00:35,414 --> 00:00:36,320
+Call each one x.
+
+25
+00:00:36,820 --> 00:00:39,098
+The central angle is an exterior angle
+
+26
+00:00:39,098 --> 00:00:40,149
+of that triangle.
+
+27
+00:00:40,149 --> 00:00:41,492
+So it equals x plus x,
+
+28
+00:00:41,492 --> 00:00:42,427
+which is two x.
+
+29
+00:00:42,927 --> 00:00:44,707
+So the inscribed angle is half of
+
+30
+00:00:44,707 --> 00:00:46,427
+the central angle, and half of its
+
+31
+00:00:46,427 --> 00:00:48,787
+arc. Other cases split into two of these.
+
+32
+00:00:49,642 --> 00:00:50,335
+Example one.
+
+33
+00:00:50,335 --> 00:00:52,202
+An inscribed angle cuts off an arc
+
+34
+00:00:52,202 --> 00:00:53,482
+of one hundred degrees.
+
+35
+00:00:53,482 --> 00:00:54,655
+How big is the angle?
+
+36
+00:00:55,155 --> 00:00:56,155
+It's half the arc,
+
+37
+00:00:56,295 --> 00:00:57,535
+so the angle is fifty degrees.
+
+38
+00:00:58,195 --> 00:00:59,615
+Any corner on the same side of
+
+39
+00:00:59,615 --> 00:01:01,075
+the circle gives fifty degrees too.
+
+40
+00:01:01,905 --> 00:01:03,262
+Here's a famous special case.
+
+41
+00:01:03,262 --> 00:01:04,619
+An angle that cuts off a half
+
+42
+00:01:04,619 --> 00:01:06,338
+circle is half of one hundred eighty.
+
+43
+00:01:06,338 --> 00:01:07,333
+That's a right angle!
+
+44
+00:01:07,833 --> 00:01:08,493
+Example two.
+
+45
+00:01:08,893 --> 00:01:10,553
+A line touches a circle at point
+
+46
+00:01:10,553 --> 00:01:11,893
+T. The center is O,
+
+47
+00:01:11,893 --> 00:01:13,633
+and point P is on the tangent line.
+
+48
+00:01:14,305 --> 00:01:16,024
+Angle T O P is fifty five
+
+49
+00:01:16,024 --> 00:01:18,339
+degrees. Now, what is angle O P T?
+
+50
+00:01:18,839 --> 00:01:20,607
+The radius meets the tangent at a
+
+51
+00:01:20,607 --> 00:01:21,283
+right angle.
+
+52
+00:01:21,283 --> 00:01:22,583
+So angle O P T is ninety
+
+53
+00:01:22,583 --> 00:01:25,079
+minus fifty five, which is thirty five degrees.
+
+54
+00:01:25,579 --> 00:01:27,819
+A common mistake: making the inscribed angle
+
+55
+00:01:27,819 --> 00:01:28,659
+equal to its arc.
+
+56
+00:01:28,959 --> 00:01:30,699
+Only a central angle equals its arc.
+
+57
+00:01:31,019 --> 00:01:32,159
+An inscribed angle is half.
+
+58
+00:01:32,936 --> 00:01:35,336
+Another trap: missing the right angle at
+
+59
+00:01:35,336 --> 00:01:36,096
+a tangent point.
+
+60
+00:01:36,316 --> 00:01:37,316
+Whenever you see a tangent,
+
+61
+00:01:37,416 --> 00:01:39,096
+draw the radius to that point.
+
+62
+00:01:39,762 --> 00:01:40,805
+Now, your turn.
+
+63
+00:01:40,805 --> 00:01:42,370
+Points A, B, C are on a
+
+64
+00:01:42,370 --> 00:01:43,478
+circle. Arc A B,
+
+65
+00:01:43,478 --> 00:01:46,282
+away from C, is one hundred forty degrees.
+
+66
+00:01:46,782 --> 00:01:49,120
+Now, how big is angle A C B?
+
+67
+00:01:49,620 --> 00:01:51,560
+Pause the video now and try it yourself!
+
+68
+00:01:56,890 --> 00:01:58,216
+Okay, angle A C B has its
+
+69
+00:01:58,216 --> 00:01:59,338
+corner on the circle,
+
+70
+00:01:59,338 --> 00:02:00,767
+so it's an inscribed angle.
+
+71
+00:02:00,767 --> 00:02:01,889
+It's half of its arc.
+
+72
+00:02:02,389 --> 00:02:04,288
+Half of one hundred forty is seventy.
+
+73
+00:02:04,288 --> 00:02:06,038
+So angle A C B is seventy degrees.
+
+74
+00:02:06,538 --> 00:02:07,118
+Let's recap.
+
+75
+00:02:07,438 --> 00:02:09,258
+Inscribed angles are half their arcs,
+
+76
+00:02:09,358 --> 00:02:10,718
+a half circle gives a right angle,
+
+77
+00:02:10,998 --> 00:02:12,838
+and a tangent is perpendicular to the radius.
+
+78
+00:02:13,758 --> 00:02:14,718
+Now, want more?
+
+79
+00:02:15,158 --> 00:02:16,958
+Practice free in Algebra Arcade,
+
+80
+00:02:16,958 --> 00:02:18,598
+and find more geometry lessons on our
+
+81
+00:02:18,598 --> 00:02:20,078
+channel. The link is in the description!

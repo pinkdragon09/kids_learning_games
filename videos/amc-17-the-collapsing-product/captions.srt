@@ -1,0 +1,331 @@
+1
+00:00:00,600 --> 00:00:03,102
+Ninety eight fractions multiplied together,
+
+2
+00:00:03,102 --> 00:00:04,524
+each one just under one.
+
+3
+00:00:04,524 --> 00:00:06,515
+What does the whole product equal?
+
+4
+00:00:07,015 --> 00:00:09,208
+This one is from the twenty nineteen
+
+5
+00:00:09,208 --> 00:00:09,978
+A M C eight.
+
+6
+00:00:09,978 --> 00:00:11,756
+Each factor is k times k plus
+
+7
+00:00:11,756 --> 00:00:13,534
+two, over k plus one squared.
+
+8
+00:00:14,034 --> 00:00:15,877
+It starts with one times three over
+
+9
+00:00:15,877 --> 00:00:17,721
+two times two, and ends with ninety
+
+10
+00:00:17,721 --> 00:00:19,820
+eight times one hundred over ninety nine
+
+11
+00:00:19,820 --> 00:00:20,793
+times ninety nine.
+
+12
+00:00:21,293 --> 00:00:22,533
+What is the value of the product?
+
+13
+00:00:22,813 --> 00:00:24,213
+Look at the five choices on screen.
+
+14
+00:00:24,978 --> 00:00:26,618
+Now, before we calculate anything,
+
+15
+00:00:26,978 --> 00:00:27,438
+let's think.
+
+16
+00:00:27,678 --> 00:00:28,618
+What makes this problem hard?
+
+17
+00:00:29,316 --> 00:00:31,493
+Multiplying ninety eight fractions one by one
+
+18
+00:00:31,493 --> 00:00:33,671
+would take forever, and the numbers get huge.
+
+19
+00:00:34,171 --> 00:00:35,191
+So let's change the question.
+
+20
+00:00:35,591 --> 00:00:37,071
+Can we split each factor so that
+
+21
+00:00:37,071 --> 00:00:37,731
+neighbors cancel?
+
+22
+00:00:38,577 --> 00:00:40,557
+Each factor is k over k plus
+
+23
+00:00:40,557 --> 00:00:42,557
+one, times k plus two over k
+
+24
+00:00:42,557 --> 00:00:43,037
+plus one.
+
+25
+00:00:43,197 --> 00:00:44,617
+That gives two chains of fractions.
+
+26
+00:00:45,509 --> 00:00:47,729
+In each chain, every top number cancels
+
+27
+00:00:47,729 --> 00:00:48,769
+a bottom number next door.
+
+28
+00:00:49,009 --> 00:00:49,969
+Almost everything disappears.
+
+29
+00:00:50,964 --> 00:00:51,716
+Okay, step one.
+
+30
+00:00:51,716 --> 00:00:53,080
+The first chain is one half,
+
+31
+00:00:53,080 --> 00:00:54,914
+times two thirds, times three fourths,
+
+32
+00:00:54,914 --> 00:00:56,325
+and so on, up to ninety eight
+
+33
+00:00:56,325 --> 00:00:57,171
+over ninety nine.
+
+34
+00:00:57,671 --> 00:00:59,784
+Each top cancels the bottom before it.
+
+35
+00:00:59,784 --> 00:01:01,517
+Only the first top and the last
+
+36
+00:01:01,517 --> 00:01:03,576
+bottom survive: one over ninety nine.
+
+37
+00:01:04,076 --> 00:01:04,993
+Next, step two.
+
+38
+00:01:04,993 --> 00:01:06,942
+The second chain is three halves,
+
+39
+00:01:06,942 --> 00:01:08,661
+times four thirds, and so on,
+
+40
+00:01:08,661 --> 00:01:10,724
+up to one hundred over ninety nine.
+
+41
+00:01:11,224 --> 00:01:12,501
+Again, neighbors cancel.
+
+42
+00:01:12,501 --> 00:01:14,135
+Only one hundred on top and two
+
+43
+00:01:14,135 --> 00:01:15,310
+on the bottom survive.
+
+44
+00:01:15,310 --> 00:01:16,025
+That's fifty.
+
+45
+00:01:16,525 --> 00:01:17,452
+Then, step three.
+
+46
+00:01:17,452 --> 00:01:19,666
+Multiply the chains: one over ninety nine,
+
+47
+00:01:19,666 --> 00:01:21,726
+times fifty, is fifty over ninety nine.
+
+48
+00:01:22,226 --> 00:01:23,975
+So the product is fifty over ninety
+
+49
+00:01:23,975 --> 00:01:24,753
+nine. Answer B.
+
+50
+00:01:25,253 --> 00:01:27,173
+Now, let's check the shortcut on a
+
+51
+00:01:27,173 --> 00:01:29,173
+short product: just the first two factors.
+
+52
+00:01:30,113 --> 00:01:31,853
+Three fourths times eight over nine is
+
+53
+00:01:31,853 --> 00:01:33,146
+twenty four over thirty six,
+
+54
+00:01:33,146 --> 00:01:34,083
+which is two thirds.
+
+55
+00:01:34,583 --> 00:01:36,641
+The shortcut says one over three,
+
+56
+00:01:36,641 --> 00:01:37,912
+times four over two.
+
+57
+00:01:37,912 --> 00:01:39,365
+That's also two thirds.
+
+58
+00:01:39,365 --> 00:01:40,273
+It checks out!
+
+59
+00:01:40,773 --> 00:01:42,513
+A common mistake: thinking the product is
+
+60
+00:01:42,513 --> 00:01:44,313
+close to one because every factor is.
+
+61
+00:01:44,633 --> 00:01:46,753
+Tiny shortfalls pile up to about one half.
+
+62
+00:01:47,484 --> 00:01:49,706
+Another trap: looking only at the last
+
+63
+00:01:49,706 --> 00:01:52,384
+factor, ninety eight hundred over ninety eight
+
+64
+00:01:52,384 --> 00:01:53,124
+hundred one.
+
+65
+00:01:53,124 --> 00:01:54,093
+That's answer C.
+
+66
+00:01:54,593 --> 00:01:55,333
+Now, your turn.
+
+67
+00:01:55,533 --> 00:01:56,693
+Use the same kind of product,
+
+68
+00:01:56,833 --> 00:01:58,553
+but stop at nine times eleven over
+
+69
+00:01:58,553 --> 00:01:59,353
+ten times ten.
+
+70
+00:01:59,961 --> 00:02:01,421
+Now, what does the product equal?
+
+71
+00:02:02,215 --> 00:02:04,155
+Pause the video now and try it yourself!
+
+72
+00:02:09,485 --> 00:02:10,945
+Okay, the first chain collapses to one
+
+73
+00:02:10,945 --> 00:02:11,345
+over ten.
+
+74
+00:02:11,645 --> 00:02:13,545
+The second chain collapses to eleven over two.
+
+75
+00:02:14,253 --> 00:02:16,193
+So, the product is eleven over twenty.
+
+76
+00:02:16,912 --> 00:02:17,592
+Let's recap.
+
+77
+00:02:18,092 --> 00:02:19,592
+When a long product looks scary,
+
+78
+00:02:19,812 --> 00:02:21,552
+split each piece so that neighbors cancel.
+
+79
+00:02:22,052 --> 00:02:23,092
+Then watch it collapse.
+
+80
+00:02:24,029 --> 00:02:25,089
+Now, want more?
+
+81
+00:02:25,489 --> 00:02:27,249
+Practice free in Algebra Arcade,
+
+82
+00:02:27,249 --> 00:02:29,189
+and find more competition problems on our
+
+83
+00:02:29,189 --> 00:02:30,749
+channel. The link is in the description!

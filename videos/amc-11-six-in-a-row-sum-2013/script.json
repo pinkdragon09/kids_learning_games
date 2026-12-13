@@ -1,0 +1,117 @@
+{
+ "title": "Six Numbers in a Row Add to 2013",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Six numbers in a row add up to two thousand thirteen. What's the biggest one? There's no need to guess."
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty thirteen A M C eight. Six consecutive positive integers add up to two thousand thirteen."
+  },
+  {
+   "id": "q2",
+   "text": "What is the largest of the six? The choices run from three thirty five up to three fifty."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "We could call the smallest one n and build a long equation. That works, but it's easy to slip."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. Instead of starting at the ends, start from the middle. What's the average?"
+  },
+  {
+   "id": "strat4",
+   "text": "Numbers in a row are balanced around their middle. If you even them out, every one equals the average."
+  },
+  {
+   "id": "strat5",
+   "text": "So divide the total by six to find the center, then count outward."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Two thousand thirteen divided by six is three hundred thirty five and a half."
+  },
+  {
+   "id": "s2",
+   "text": "Next, step two. With six numbers, the center falls halfway between the third and fourth numbers."
+  },
+  {
+   "id": "s3",
+   "text": "So the third number is three thirty five, and the fourth is three thirty six."
+  },
+  {
+   "id": "s4",
+   "text": "Then, step three. Count up two more from three thirty six: three thirty seven, then three thirty eight."
+  },
+  {
+   "id": "s5",
+   "text": "The six numbers are three thirty three through three thirty eight. The largest is three thirty eight. Answer B."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check by adding them in pairs. The first and last make three thirty three plus three thirty eight."
+  },
+  {
+   "id": "chk2",
+   "text": "That's six seventy one. Every pair, from the outside in, also adds to six seventy one."
+  },
+  {
+   "id": "chk3",
+   "text": "There are three pairs, and three times six seventy one is two thousand thirteen. It checks out!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: dividing by six and stopping. Three thirty five is near the middle, not the largest. That's answer A."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: counting up three from three thirty six. That gives three thirty nine, which isn't even a choice."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Five consecutive whole numbers add up to two thousand twenty five."
+  },
+  {
+   "id": "try2",
+   "text": "Now, what is the largest of the five?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, two thousand twenty five divided by five is four hundred five. With five numbers, that's the middle one."
+  },
+  {
+   "id": "ans2",
+   "text": "So, count up two: the largest is four hundred seven."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. For numbers in a row, start from the middle. The average sits right at the center."
+  },
+  {
+   "id": "recap2",
+   "text": "Now, this works for any count of numbers in a row, odd or even. Just find the center first."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

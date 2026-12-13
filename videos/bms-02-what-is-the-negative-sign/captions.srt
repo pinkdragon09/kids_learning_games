@@ -1,0 +1,99 @@
+1
+00:00:00,600 --> 00:00:02,100
+What does the little dash in negative
+
+2
+00:00:02,100 --> 00:00:03,000
+five really mean?
+
+3
+00:00:03,180 --> 00:00:03,980
+Picture a number line.
+
+4
+00:00:04,600 --> 00:00:05,820
+Zero sits in the middle.
+
+5
+00:00:06,100 --> 00:00:07,260
+Positive numbers go right.
+
+6
+00:00:07,360 --> 00:00:08,460
+Negative numbers go left,
+
+7
+00:00:08,600 --> 00:00:09,200
+below zero.
+
+8
+00:00:09,807 --> 00:00:11,767
+So negative five means five steps to
+
+9
+00:00:11,767 --> 00:00:12,467
+the left of zero.
+
+10
+00:00:13,130 --> 00:00:14,610
+Now, think of a thermometer.
+
+11
+00:00:15,010 --> 00:00:18,110
+Ten below zero is negative ten degrees. Brr!
+
+12
+00:00:18,847 --> 00:00:21,447
+Careful: negative ten is less than negative
+
+13
+00:00:21,447 --> 00:00:22,867
+two. It's farther left,
+
+14
+00:00:22,867 --> 00:00:23,607
+and colder.
+
+15
+00:00:24,311 --> 00:00:24,771
+Your turn!
+
+16
+00:00:25,011 --> 00:00:26,551
+Start at two and go five steps
+
+17
+00:00:26,551 --> 00:00:27,731
+left. Where do you land?
+
+18
+00:00:31,579 --> 00:00:32,179
+Negative three!
+
+19
+00:00:32,539 --> 00:00:33,499
+Two steps reach zero,
+
+20
+00:00:33,659 --> 00:00:34,959
+then three more steps past it.
+
+21
+00:00:35,509 --> 00:00:37,209
+The negative sign means below zero,
+
+22
+00:00:37,509 --> 00:00:38,829
+on the left side of the number line.
+
+23
+00:00:39,438 --> 00:00:39,838
+Want more?
+
+24
+00:00:40,118 --> 00:00:41,698
+Practice free in Algebra Arcade.
+
+25
+00:00:41,818 --> 00:00:42,778
+The link is in the description!

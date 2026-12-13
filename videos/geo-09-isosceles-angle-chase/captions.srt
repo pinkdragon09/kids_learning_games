@@ -1,0 +1,387 @@
+1
+00:00:00,600 --> 00:00:03,360
+A triangle hides a smaller isosceles triangle
+
+2
+00:00:03,360 --> 00:00:04,100
+inside it.
+
+3
+00:00:04,240 --> 00:00:05,440
+Only one angle is given.
+
+4
+00:00:05,640 --> 00:00:06,960
+Can you chase your way to the answer?
+
+5
+00:00:07,778 --> 00:00:10,067
+This one is from the twenty fourteen
+
+6
+00:00:10,067 --> 00:00:10,872
+A M C eight.
+
+7
+00:00:10,872 --> 00:00:12,047
+In triangle A B C,
+
+8
+00:00:12,047 --> 00:00:13,656
+point D sits on side A C.
+
+9
+00:00:14,156 --> 00:00:15,419
+Segment B D is drawn,
+
+10
+00:00:15,419 --> 00:00:16,681
+and B D is equal to D
+
+11
+00:00:16,681 --> 00:00:18,690
+C. Angle B C D is seventy degrees.
+
+12
+00:00:19,190 --> 00:00:20,954
+What is the measure of angle A
+
+13
+00:00:20,954 --> 00:00:21,239
+D B?
+
+14
+00:00:21,239 --> 00:00:22,890
+The choices are one hundred,
+
+15
+00:00:22,890 --> 00:00:24,540
+one twenty, one thirty five,
+
+16
+00:00:24,540 --> 00:00:26,020
+one forty, and one fifty.
+
+17
+00:00:26,520 --> 00:00:28,160
+Now, before we calculate anything,
+
+18
+00:00:28,520 --> 00:00:28,980
+let's think.
+
+19
+00:00:29,220 --> 00:00:30,160
+What makes this problem hard?
+
+20
+00:00:30,858 --> 00:00:32,278
+The angles at A and at B
+
+21
+00:00:32,278 --> 00:00:33,158
+are never given.
+
+22
+00:00:33,438 --> 00:00:35,418
+So the big triangle's angle sum can't
+
+23
+00:00:35,418 --> 00:00:36,078
+help us directly.
+
+24
+00:00:36,956 --> 00:00:38,497
+So let's change the question.
+
+25
+00:00:38,497 --> 00:00:40,090
+Look at the small triangle B D
+
+26
+00:00:40,090 --> 00:00:40,655
+C instead.
+
+27
+00:00:40,655 --> 00:00:42,659
+Two equal sides mean two equal angles.
+
+28
+00:00:43,159 --> 00:00:44,636
+And angle A D B sits outside
+
+29
+00:00:44,636 --> 00:00:46,672
+that small triangle, on a straight line
+
+30
+00:00:46,672 --> 00:00:47,589
+with angle B D C.
+
+31
+00:00:47,589 --> 00:00:48,811
+It's an exterior angle.
+
+32
+00:00:49,311 --> 00:00:50,231
+So the big idea:
+
+33
+00:00:50,691 --> 00:00:52,511
+spot the triangle with two equal sides
+
+34
+00:00:52,511 --> 00:00:54,811
+first, then step outside with the exterior
+
+35
+00:00:54,811 --> 00:00:55,511
+angle rule.
+
+36
+00:00:56,217 --> 00:00:57,146
+Okay, step one.
+
+37
+00:00:57,146 --> 00:00:58,249
+In triangle B D C,
+
+38
+00:00:58,249 --> 00:00:59,527
+sides B D and D C are
+
+39
+00:00:59,527 --> 00:01:01,966
+equal. That makes the triangle isosceles.
+
+40
+00:01:02,466 --> 00:01:03,886
+The equal angles sit across from the
+
+41
+00:01:03,886 --> 00:01:04,306
+equal sides.
+
+42
+00:01:04,646 --> 00:01:05,786
+Those are the angles at B and
+
+43
+00:01:05,786 --> 00:01:06,066
+at C.
+
+44
+00:01:06,742 --> 00:01:08,106
+So angle D B C is also
+
+45
+00:01:08,106 --> 00:01:09,114
+seventy degrees.
+
+46
+00:01:09,614 --> 00:01:10,752
+Next, step two.
+
+47
+00:01:10,752 --> 00:01:13,029
+Angle A D B is outside triangle
+
+48
+00:01:13,029 --> 00:01:14,878
+B D C, on a straight line
+
+49
+00:01:14,878 --> 00:01:16,159
+with angle B D C.
+
+50
+00:01:16,659 --> 00:01:18,663
+An exterior angle equals the sum of
+
+51
+00:01:18,663 --> 00:01:20,779
+the two inside angles across from it.
+
+52
+00:01:20,779 --> 00:01:22,227
+So angle A D B is seventy
+
+53
+00:01:22,227 --> 00:01:23,006
+plus seventy.
+
+54
+00:01:23,506 --> 00:01:25,320
+That's one hundred forty degrees.
+
+55
+00:01:25,320 --> 00:01:25,853
+Answer D.
+
+56
+00:01:26,353 --> 00:01:27,928
+Now, let's check it another way,
+
+57
+00:01:27,928 --> 00:01:28,882
+with the angle sum.
+
+58
+00:01:28,882 --> 00:01:30,266
+The angles of triangle B D C
+
+59
+00:01:30,266 --> 00:01:31,554
+add to one hundred eighty.
+
+60
+00:01:32,054 --> 00:01:34,534
+Seventy plus seventy is one hundred forty,
+
+61
+00:01:34,534 --> 00:01:36,438
+so angle B D C is forty degrees.
+
+62
+00:01:36,938 --> 00:01:38,378
+Angle A D B and angle B
+
+63
+00:01:38,378 --> 00:01:39,938
+D C fill a straight line.
+
+64
+00:01:39,938 --> 00:01:41,258
+So angle A D B is one
+
+65
+00:01:41,258 --> 00:01:42,938
+hundred eighty minus forty.
+
+66
+00:01:43,438 --> 00:01:45,138
+That's one hundred forty again.
+
+67
+00:01:45,138 --> 00:01:45,935
+It checks out!
+
+68
+00:01:46,435 --> 00:01:48,385
+A common mistake: stopping at angle B
+
+69
+00:01:48,385 --> 00:01:49,873
+D C, which is forty degrees.
+
+70
+00:01:49,873 --> 00:01:51,669
+That's the angle on the other side
+
+71
+00:01:51,669 --> 00:01:52,079
+of B D.
+
+72
+00:01:52,579 --> 00:01:55,039
+Another trap: making the wrong angles equal.
+
+73
+00:01:55,319 --> 00:01:56,839
+The equal angles are across from the
+
+74
+00:01:56,839 --> 00:01:58,039
+equal sides, at B and C,
+
+75
+00:01:58,159 --> 00:01:58,599
+not at D.
+
+76
+00:01:59,240 --> 00:02:00,297
+Now, your turn.
+
+77
+00:02:00,297 --> 00:02:01,090
+Same setup.
+
+78
+00:02:01,090 --> 00:02:02,675
+Point D is on side A C,
+
+79
+00:02:02,675 --> 00:02:04,327
+and B D is equal to D C.
+
+80
+00:02:04,827 --> 00:02:06,612
+This time, angle B C D is
+
+81
+00:02:06,612 --> 00:02:08,053
+twenty five degrees.
+
+82
+00:02:08,053 --> 00:02:09,495
+What is angle A D B?
+
+83
+00:02:09,995 --> 00:02:11,935
+Pause the video now and try it yourself!
+
+84
+00:02:17,265 --> 00:02:19,480
+Okay, triangle B D C is isosceles,
+
+85
+00:02:19,480 --> 00:02:20,935
+so angle D B C is also
+
+86
+00:02:20,935 --> 00:02:22,264
+twenty five degrees.
+
+87
+00:02:22,764 --> 00:02:24,567
+Now, add the two inside angles.
+
+88
+00:02:24,567 --> 00:02:26,765
+Twenty five plus twenty five makes the
+
+89
+00:02:26,765 --> 00:02:28,061
+answer: fifty degrees.
+
+90
+00:02:28,561 --> 00:02:29,201
+Let's recap.
+
+91
+00:02:29,581 --> 00:02:31,461
+Spot the isosceles triangle to copy an
+
+92
+00:02:31,461 --> 00:02:33,761
+angle, then use the exterior angle rule
+
+93
+00:02:33,761 --> 00:02:34,461
+to step outside.
+
+94
+00:02:35,249 --> 00:02:36,209
+Now, want more?
+
+95
+00:02:36,649 --> 00:02:38,449
+Practice free in Algebra Arcade,
+
+96
+00:02:38,449 --> 00:02:40,089
+and find more geometry lessons on our
+
+97
+00:02:40,089 --> 00:02:41,569
+channel. The link is in the description!

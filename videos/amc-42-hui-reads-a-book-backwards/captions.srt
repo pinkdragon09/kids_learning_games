@@ -1,0 +1,363 @@
+1
+00:00:00,600 --> 00:00:02,000
+Hui reads a book over four days,
+
+2
+00:00:02,380 --> 00:00:03,680
+with a strange rule each day.
+
+3
+00:00:04,060 --> 00:00:05,320
+How many pages does the book have?
+
+4
+00:00:06,099 --> 00:00:07,814
+This one is from the twenty ten
+
+5
+00:00:07,814 --> 00:00:08,510
+A M C eight.
+
+6
+00:00:08,510 --> 00:00:10,225
+On day one, Hui reads one fifth
+
+7
+00:00:10,225 --> 00:00:11,940
+of the pages, plus twelve more.
+
+8
+00:00:12,440 --> 00:00:14,231
+On day two, she reads one fourth
+
+9
+00:00:14,231 --> 00:00:15,859
+of what's left, plus fifteen.
+
+10
+00:00:15,859 --> 00:00:17,703
+On day three, one third of what's
+
+11
+00:00:17,703 --> 00:00:18,843
+left, plus eighteen.
+
+12
+00:00:19,343 --> 00:00:21,107
+Then sixty two pages are left for
+
+13
+00:00:21,107 --> 00:00:21,625
+day four.
+
+14
+00:00:21,625 --> 00:00:23,285
+How many pages are in the book?
+
+15
+00:00:23,285 --> 00:00:24,893
+Look at the choices on screen.
+
+16
+00:00:25,393 --> 00:00:27,033
+Now, before we calculate anything,
+
+17
+00:00:27,393 --> 00:00:27,853
+let's think.
+
+18
+00:00:28,093 --> 00:00:29,033
+What makes this problem hard?
+
+19
+00:00:29,731 --> 00:00:32,411
+Going forward, every step depends on a
+
+20
+00:00:32,411 --> 00:00:33,531
+number we don't know yet.
+
+21
+00:00:33,851 --> 00:00:34,931
+The fractions pile up.
+
+22
+00:00:35,654 --> 00:00:36,654
+So let's change the question.
+
+23
+00:00:36,854 --> 00:00:37,554
+Start at the end,
+
+24
+00:00:37,554 --> 00:00:38,454
+where we know the number,
+
+25
+00:00:38,454 --> 00:00:39,474
+and work backwards.
+
+26
+00:00:40,450 --> 00:00:42,790
+Each day, undo the plus part first,
+
+27
+00:00:43,130 --> 00:00:44,290
+then undo the fraction.
+
+28
+00:00:45,124 --> 00:00:46,164
+If she reads one third,
+
+29
+00:00:46,364 --> 00:00:47,144
+two thirds is left.
+
+30
+00:00:47,464 --> 00:00:48,904
+So we can grow the pages back,
+
+31
+00:00:48,904 --> 00:00:50,124
+one day at a time.
+
+32
+00:00:50,798 --> 00:00:51,621
+Okay, step one.
+
+33
+00:00:51,621 --> 00:00:52,445
+Undo day three.
+
+34
+00:00:52,445 --> 00:00:54,246
+Sixty two plus eighteen is eighty,
+
+35
+00:00:54,246 --> 00:00:56,047
+and that's two thirds of the pages
+
+36
+00:00:56,047 --> 00:00:56,510
+she had.
+
+37
+00:00:57,010 --> 00:00:58,173
+So before day three,
+
+38
+00:00:58,173 --> 00:01:00,055
+she had one hundred twenty pages.
+
+39
+00:01:00,555 --> 00:01:01,429
+Next, step two.
+
+40
+00:01:01,429 --> 00:01:02,194
+Undo day two.
+
+41
+00:01:02,194 --> 00:01:04,270
+One twenty plus fifteen is one thirty
+
+42
+00:01:04,270 --> 00:01:05,909
+five, which is three fourths.
+
+43
+00:01:05,909 --> 00:01:07,165
+So she had one eighty.
+
+44
+00:01:07,665 --> 00:01:08,648
+Then, step three.
+
+45
+00:01:08,648 --> 00:01:09,413
+Undo day one.
+
+46
+00:01:09,413 --> 00:01:11,434
+One eighty plus twelve is one ninety
+
+47
+00:01:11,434 --> 00:01:13,565
+two, which is four fifths of the book.
+
+48
+00:01:14,065 --> 00:01:16,131
+So the book has two hundred forty
+
+49
+00:01:16,131 --> 00:01:17,164
+pages. Answer C.
+
+50
+00:01:17,664 --> 00:01:19,134
+Now, let's check going forward.
+
+51
+00:01:19,134 --> 00:01:20,604
+Day one: one fifth of two forty
+
+52
+00:01:20,604 --> 00:01:22,350
+is forty eight, plus twelve is sixty.
+
+53
+00:01:22,350 --> 00:01:23,131
+One eighty left.
+
+54
+00:01:23,631 --> 00:01:25,628
+Day two: forty five plus fifteen is
+
+55
+00:01:25,628 --> 00:01:27,126
+sixty, leaving one twenty.
+
+56
+00:01:27,126 --> 00:01:29,734
+Day three: forty plus eighteen is fifty eight.
+
+57
+00:01:30,234 --> 00:01:32,676
+One twenty minus fifty eight is sixty
+
+58
+00:01:32,676 --> 00:01:33,962
+two. It checks out!
+
+59
+00:01:34,462 --> 00:01:36,922
+A common mistake: undoing the fraction before
+
+60
+00:01:36,922 --> 00:01:37,562
+the plus part.
+
+61
+00:01:37,862 --> 00:01:39,522
+That undoes the steps in the wrong order.
+
+62
+00:01:40,204 --> 00:01:42,164
+Another trap: taking each fraction of the
+
+63
+00:01:42,164 --> 00:01:42,544
+whole book.
+
+64
+00:01:42,824 --> 00:01:44,544
+Each day's fraction is of what's left.
+
+65
+00:01:45,303 --> 00:01:46,103
+Now, your turn.
+
+66
+00:01:46,423 --> 00:01:48,203
+On day one, Mia reads half her
+
+67
+00:01:48,203 --> 00:01:49,283
+book plus five pages.
+
+68
+00:01:50,125 --> 00:01:51,605
+Now, on day two she reads half
+
+69
+00:01:51,605 --> 00:01:52,785
+of what's left plus five,
+
+70
+00:01:52,785 --> 00:01:54,105
+and ten pages remain.
+
+71
+00:01:54,445 --> 00:01:55,165
+How long is the book?
+
+72
+00:01:55,876 --> 00:01:57,816
+Pause the video now and try it yourself!
+
+73
+00:02:03,146 --> 00:02:04,346
+Okay, undo day two.
+
+74
+00:02:04,646 --> 00:02:06,046
+Ten plus five is fifteen,
+
+75
+00:02:06,206 --> 00:02:06,766
+which is half.
+
+76
+00:02:06,886 --> 00:02:07,626
+So she had thirty.
+
+77
+00:02:08,369 --> 00:02:09,429
+So, undo day one.
+
+78
+00:02:09,429 --> 00:02:11,169
+Thirty plus five is thirty five,
+
+79
+00:02:11,469 --> 00:02:12,009
+which is half.
+
+80
+00:02:12,489 --> 00:02:13,529
+The book has seventy pages.
+
+81
+00:02:14,370 --> 00:02:14,910
+Let's recap.
+
+82
+00:02:15,330 --> 00:02:16,150
+When you know the end,
+
+83
+00:02:16,310 --> 00:02:16,810
+work backwards.
+
+84
+00:02:17,210 --> 00:02:18,350
+Undo the last step first.
+
+85
+00:02:19,238 --> 00:02:21,258
+Now, when you undo a step,
+
+86
+00:02:21,638 --> 00:02:22,818
+undo the plus part first,
+
+87
+00:02:23,198 --> 00:02:23,898
+then the fraction.
+
+88
+00:02:24,741 --> 00:02:25,801
+Now, want more?
+
+89
+00:02:26,201 --> 00:02:27,961
+Practice free in Algebra Arcade,
+
+90
+00:02:27,961 --> 00:02:29,901
+and find more competition problems on our
+
+91
+00:02:29,901 --> 00:02:31,461
+channel. The link is in the description!

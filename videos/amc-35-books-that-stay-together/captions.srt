@@ -1,0 +1,343 @@
+1
+00:00:00,600 --> 00:00:01,960
+Nine different books on a shelf,
+
+2
+00:00:01,960 --> 00:00:03,940
+with two groups that must stay together.
+
+3
+00:00:04,400 --> 00:00:05,820
+How many ways can we arrange them?
+
+4
+00:00:06,497 --> 00:00:08,382
+This one is from the twenty eighteen
+
+5
+00:00:08,382 --> 00:00:09,044
+A M C eight.
+
+6
+00:00:09,044 --> 00:00:11,591
+Professor Chang has nine different language books
+
+7
+00:00:11,591 --> 00:00:12,202
+on a shelf.
+
+8
+00:00:12,702 --> 00:00:13,602
+There are two Arabic,
+
+9
+00:00:13,922 --> 00:00:15,622
+three German, and four Spanish books.
+
+10
+00:00:16,102 --> 00:00:17,262
+The Arabic books stay together,
+
+11
+00:00:17,522 --> 00:00:18,462
+and so do the Spanish books.
+
+12
+00:00:19,248 --> 00:00:21,048
+How many arrangements are possible?
+
+13
+00:00:21,388 --> 00:00:22,708
+Look at the five choices on screen.
+
+14
+00:00:23,439 --> 00:00:25,079
+Now, before we calculate anything,
+
+15
+00:00:25,439 --> 00:00:25,899
+let's think.
+
+16
+00:00:26,139 --> 00:00:27,079
+What makes this problem hard?
+
+17
+00:00:27,777 --> 00:00:28,957
+Listing arrangements is hopeless,
+
+18
+00:00:29,257 --> 00:00:30,677
+and the together rules make it hard
+
+19
+00:00:30,677 --> 00:00:31,677
+to count book by book.
+
+20
+00:00:32,369 --> 00:00:33,289
+So let's change the question.
+
+21
+00:00:33,529 --> 00:00:34,889
+Tape each group that must stay together
+
+22
+00:00:34,889 --> 00:00:35,849
+into one big block.
+
+23
+00:00:36,475 --> 00:00:38,215
+The two Arabic books become one block,
+
+24
+00:00:38,595 --> 00:00:40,655
+and the four Spanish books become another block.
+
+25
+00:00:41,363 --> 00:00:43,223
+Now arrange the blocks and the German
+
+26
+00:00:43,223 --> 00:00:45,763
+books. Then arrange the books inside each block.
+
+27
+00:00:46,474 --> 00:00:47,094
+Okay, step one.
+
+28
+00:00:47,254 --> 00:00:48,294
+We have the Arabic block,
+
+29
+00:00:48,674 --> 00:00:50,714
+the Spanish block, and three German books.
+
+30
+00:00:50,814 --> 00:00:51,694
+That's five items.
+
+31
+00:00:52,473 --> 00:00:54,135
+Five items can be arranged in five
+
+32
+00:00:54,135 --> 00:00:54,894
+factorial ways.
+
+33
+00:00:54,894 --> 00:00:56,176
+That's one hundred twenty.
+
+34
+00:00:56,676 --> 00:00:57,936
+Next, step two.
+
+35
+00:00:58,236 --> 00:00:59,336
+Inside the Arabic block,
+
+36
+00:00:59,516 --> 00:01:01,096
+the two books can switch places:
+
+37
+00:01:01,096 --> 00:01:01,976
+two ways.
+
+38
+00:01:02,794 --> 00:01:04,035
+Inside the Spanish block,
+
+39
+00:01:04,035 --> 00:01:05,706
+four books can be arranged in four
+
+40
+00:01:05,706 --> 00:01:06,469
+factorial ways.
+
+41
+00:01:06,469 --> 00:01:07,424
+That's twenty four.
+
+42
+00:01:07,924 --> 00:01:09,036
+Then, step three.
+
+43
+00:01:09,036 --> 00:01:11,075
+Multiply: one twenty, times two,
+
+44
+00:01:11,075 --> 00:01:13,670
+times twenty four, is five thousand seven
+
+45
+00:01:13,670 --> 00:01:14,596
+hundred sixty.
+
+46
+00:01:14,596 --> 00:01:15,214
+Answer C.
+
+47
+00:01:15,714 --> 00:01:17,454
+Now, let's check the idea on a
+
+48
+00:01:17,454 --> 00:01:19,774
+tiny shelf: two Arabic books that stay
+
+49
+00:01:19,774 --> 00:01:21,394
+together, and one German book.
+
+50
+00:01:22,084 --> 00:01:23,504
+The block and the German book make
+
+51
+00:01:23,504 --> 00:01:25,284
+two items, in two orders.
+
+52
+00:01:25,684 --> 00:01:27,444
+Inside the block, two orders.
+
+53
+00:01:27,704 --> 00:01:28,144
+That's four.
+
+54
+00:01:28,899 --> 00:01:29,799
+If we list them all,
+
+55
+00:01:30,019 --> 00:01:31,259
+we find exactly four orders.
+
+56
+00:01:31,779 --> 00:01:32,359
+The method works!
+
+57
+00:01:33,257 --> 00:01:35,354
+A common mistake: forgetting to arrange the
+
+58
+00:01:35,354 --> 00:01:36,546
+books inside the blocks.
+
+59
+00:01:36,546 --> 00:01:38,262
+That gives just one hundred twenty.
+
+60
+00:01:38,762 --> 00:01:41,002
+Another trap: treating the German books as
+
+61
+00:01:41,002 --> 00:01:41,662
+a block too.
+
+62
+00:01:42,122 --> 00:01:43,802
+Nothing says they must stay together.
+
+63
+00:01:44,526 --> 00:01:45,466
+Now, your turn.
+
+64
+00:01:45,726 --> 00:01:47,066
+Arrange two math books,
+
+65
+00:01:47,206 --> 00:01:48,986
+three science books, and one novel,
+
+66
+00:01:48,986 --> 00:01:49,666
+all different.
+
+67
+00:01:50,472 --> 00:01:51,992
+Now, the math books stay together,
+
+68
+00:01:51,992 --> 00:01:53,432
+and the science books stay together.
+
+69
+00:01:53,632 --> 00:01:54,132
+How many ways?
+
+70
+00:01:54,961 --> 00:01:56,901
+Pause the video now and try it yourself!
+
+71
+00:02:02,231 --> 00:02:03,151
+Okay, there are three items:
+
+72
+00:02:03,311 --> 00:02:04,351
+two blocks and the novel.
+
+73
+00:02:04,691 --> 00:02:06,311
+That's three factorial, six ways.
+
+74
+00:02:07,130 --> 00:02:08,629
+So, six times two times six,
+
+75
+00:02:08,629 --> 00:02:09,818
+for inside the blocks,
+
+76
+00:02:09,818 --> 00:02:10,904
+is seventy two ways.
+
+77
+00:02:11,404 --> 00:02:12,024
+Let's recap.
+
+78
+00:02:12,324 --> 00:02:13,444
+When things must stay together,
+
+79
+00:02:13,644 --> 00:02:14,684
+tape them into a block.
+
+80
+00:02:14,924 --> 00:02:16,544
+Arrange the blocks, then arrange inside.
+
+81
+00:02:17,345 --> 00:02:19,345
+Now, notice the German books moved freely.
+
+82
+00:02:19,685 --> 00:02:21,265
+Only tape the groups the problem names.
+
+83
+00:02:22,055 --> 00:02:23,115
+Now, want more?
+
+84
+00:02:23,515 --> 00:02:25,275
+Practice free in Algebra Arcade,
+
+85
+00:02:25,275 --> 00:02:27,215
+and find more competition problems on our
+
+86
+00:02:27,215 --> 00:02:28,775
+channel. The link is in the description!

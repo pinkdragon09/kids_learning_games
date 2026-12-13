@@ -1,0 +1,20 @@
+{
+  "title": "All but Six Are Red: How Many Marbles? | AMC 8 2012 Problem 19, Strategy First",
+  "description": "Competition math (AMC 8, grades 6 to 8): 2012 AMC 8 Problem 19, solved strategy first.\nThe big idea: “all but 6 are red” means green + blue = 6. Adding all three clues counts every marble exactly twice, so the total is (6 + 8 + 4) ÷ 2 = 9.\n\nCHAPTERS\n0:00 The challenge\n0:21 Strategy first: add the clues together\n0:45 Worked solution\n1:07 Check it another way\n1:21 Common mistakes\n1:34 Your turn (pause and try)\n1:59 Recap\n\nThe strategy, an animated step-by-step solution, a second way to check the answer, common mistakes, and a new problem to try yourself.\n\n➕ More free practice: Algebra Arcade (runs in your browser, no sign-up):\nhttps://pinkdragon09.github.io/kids_learning_games/math/algebra-arcade/\n\nProblem from the 2012 AMC 8. AMC problems are copyright the Mathematical Association of America (MAA). This channel is not affiliated with or endorsed by the MAA.\n\nNarration is an AI voice clone of Helen's own voice.\n\n#AMC8 #CompetitionMath #MiddleSchoolMath",
+  "tags": [
+    "AMC 8",
+    "AMC 8 2012",
+    "AMC 8 problem 19",
+    "competition math",
+    "algebra",
+    "systems of equations",
+    "word problems",
+    "logic",
+    "counting",
+    "symmetry",
+    "middle school math",
+    "step by step"
+  ],
+  "categoryId": "27",
+  "containsSyntheticMedia": true
+}

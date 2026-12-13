@@ -1,0 +1,129 @@
+{
+ "title": "Who Eats the Most Cheese?",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Three friends take turns eating half of a block of cheese. How much does the first friend end up eating?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty twenty five A M C eight. Sarika, Dev, and Rajiv share a big block of cheese."
+  },
+  {
+   "id": "q2",
+   "text": "In turn, each person eats half of what remains. Sarika first, then Dev, then Rajiv, then back to Sarika."
+  },
+  {
+   "id": "q3",
+   "text": "They stop when the cheese is too small to see. About what fraction of the block does Sarika eat?"
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "The turns go on and on. Adding up a half, then a sixteenth, then smaller and smaller pieces looks endless."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. Instead of every bite, look at one full round of three turns."
+  },
+  {
+   "id": "strat4",
+   "text": "In every round, Sarika eats twice what Dev eats, and Dev eats twice what Rajiv eats. Every round has the same ratio."
+  },
+  {
+   "id": "strat5",
+   "text": "So the whole block splits in that same ratio, four to two to one. No endless sum needed."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Call the cheese at the start of a round one whole. Sarika eats half of it."
+  },
+  {
+   "id": "s2",
+   "text": "Dev eats half of the remaining half, which is one quarter. Rajiv eats half of what's left, one eighth."
+  },
+  {
+   "id": "s3",
+   "text": "So in one round, the shares are four eighths, two eighths, and one eighth. That's a ratio of four to two to one."
+  },
+  {
+   "id": "s4",
+   "text": "Next, step two. The next round starts with only one eighth of the cheese, but the ratio is exactly the same."
+  },
+  {
+   "id": "s5",
+   "text": "Then, step three. Every round splits four to two to one, so the whole block does too."
+  },
+  {
+   "id": "s6",
+   "text": "Four plus two plus one is seven parts, and Sarika gets four of the seven parts."
+  },
+  {
+   "id": "s7",
+   "text": "So Sarika eats about four sevenths of the cheese. Answer A."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check with a running total. Sarika's bites are one half, then one sixteenth, then even smaller."
+  },
+  {
+   "id": "chk2",
+   "text": "Each of her bites is one eighth of her bite before, since a full round of halving happens in between."
+  },
+  {
+   "id": "chk3",
+   "text": "One half plus one sixteenth is nine sixteenths, about zero point five six."
+  },
+  {
+   "id": "chk4",
+   "text": "Four sevenths is about zero point five seven. The tiny bites close that small gap. It checks out!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: answering one half, because Sarika's first bite is half. She also gets a bite every round after that."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: one third each, as if it's fair. The shares shrink by half each turn, so they can't be equal."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Two friends share a pizza. Taking turns, each one eats half of what remains."
+  },
+  {
+   "id": "try2",
+   "text": "Now, about what fraction of the pizza does the first friend eat?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, in each round the first friend eats twice as much as the second. That's a ratio of two to one."
+  },
+  {
+   "id": "ans2",
+   "text": "So, the first friend eats two of the three parts, which is two thirds of the pizza."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. When a process repeats forever, look at one round. If every round has the same ratio, so does the total."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

@@ -1,0 +1,121 @@
+{
+ "title": "How Far at 55 mph to Average 50?",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Drive fifteen miles at thirty miles per hour. How far at fifty five to average fifty for the whole trip?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty nineteen A M C eight. A driver goes fifteen miles at thirty miles per hour."
+  },
+  {
+   "id": "q2",
+   "text": "Then he drives more miles at fifty five miles per hour."
+  },
+  {
+   "id": "q3",
+   "text": "How many more miles does he need, to average fifty miles per hour for the whole trip? Look at the choices on screen."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "It's tempting to average the speeds. But that ignores how long he drives at each speed."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. Average speed means total distance divided by total time."
+  },
+  {
+   "id": "strat4",
+   "text": "Write the time for each part. Then the whole trip must take the total distance divided by fifty."
+  },
+  {
+   "id": "strat5",
+   "text": "Same time, written two ways. Set them equal and solve."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Fifteen miles at thirty miles per hour takes half an hour."
+  },
+  {
+   "id": "s2",
+   "text": "Call the extra distance d. At fifty five, that takes d over fifty five hours."
+  },
+  {
+   "id": "s3",
+   "text": "Next, step two. At fifty overall, the whole trip takes fifteen plus d, over fifty hours."
+  },
+  {
+   "id": "s4",
+   "text": "Set them equal, and multiply by five fifty to clear fractions. Eleven times fifteen plus d equals two seventy five plus ten d."
+  },
+  {
+   "id": "s5",
+   "text": "Then, step three. One sixty five plus eleven d equals two seventy five plus ten d. So d is one hundred ten. Answer D."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check. One hundred ten miles at fifty five miles per hour takes two hours."
+  },
+  {
+   "id": "chk2",
+   "text": "Total distance is one twenty five miles. Total time is two and a half hours."
+  },
+  {
+   "id": "chk3",
+   "text": "One twenty five divided by two and a half is fifty. It checks out!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: averaging the two speeds. Speeds must be weighted by time, not just added and halved."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: forgetting that the slow first part takes a whole half hour. That time has to be made up."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Drive twenty miles at forty miles per hour."
+  },
+  {
+   "id": "try2",
+   "text": "Now, how many more miles at sixty miles per hour will make the average fifty?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, the first part takes half an hour. The rest takes d over sixty, and the whole trip takes twenty plus d, over fifty."
+  },
+  {
+   "id": "ans2",
+   "text": "So, solving gives d equals thirty. Fifty miles in one hour is fifty miles per hour."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. Average speed is total distance divided by total time. Never just average the speeds."
+  },
+  {
+   "id": "recap2",
+   "text": "Now, write the total time two ways, and set them equal."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

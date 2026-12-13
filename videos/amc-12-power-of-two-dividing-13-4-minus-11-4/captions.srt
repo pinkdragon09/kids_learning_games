@@ -1,0 +1,347 @@
+1
+00:00:00,600 --> 00:00:01,460
+Thirteen to the fourth,
+
+2
+00:00:01,460 --> 00:00:02,640
+minus eleven to the fourth.
+
+3
+00:00:02,880 --> 00:00:04,420
+What's the biggest power of two that
+
+4
+00:00:04,420 --> 00:00:04,920
+divides it?
+
+5
+00:00:05,613 --> 00:00:07,484
+This one is from the twenty sixteen
+
+6
+00:00:07,484 --> 00:00:08,160
+A M C eight.
+
+7
+00:00:08,660 --> 00:00:10,500
+What is the largest power of two
+
+8
+00:00:10,500 --> 00:00:12,900
+that divides thirteen to the fourth minus
+
+9
+00:00:12,900 --> 00:00:13,760
+eleven to the fourth?
+
+10
+00:00:14,490 --> 00:00:15,589
+The choices are eight,
+
+11
+00:00:15,589 --> 00:00:17,167
+sixteen, thirty two, sixty four,
+
+12
+00:00:17,167 --> 00:00:18,553
+or one hundred twenty eight.
+
+13
+00:00:19,053 --> 00:00:20,693
+Now, before we calculate anything,
+
+14
+00:00:21,053 --> 00:00:21,513
+let's think.
+
+15
+00:00:21,753 --> 00:00:22,693
+What makes this problem hard?
+
+16
+00:00:23,391 --> 00:00:24,611
+We could compute both powers,
+
+17
+00:00:24,831 --> 00:00:26,331
+subtract, and keep halving.
+
+18
+00:00:26,811 --> 00:00:28,391
+Big numbers mean lots of chances for
+
+19
+00:00:28,391 --> 00:00:28,611
+a slip.
+
+20
+00:00:29,335 --> 00:00:30,475
+So let's change the question.
+
+21
+00:00:30,715 --> 00:00:31,575
+Instead of computing first,
+
+22
+00:00:31,835 --> 00:00:32,535
+can we factor first?
+
+23
+00:00:33,313 --> 00:00:34,653
+A difference of squares factors:
+
+24
+00:00:34,993 --> 00:00:36,993
+big squared minus small squared is big
+
+25
+00:00:36,993 --> 00:00:39,033
+minus small, times big plus small.
+
+26
+00:00:39,753 --> 00:00:41,753
+Then each small factor is easy to
+
+27
+00:00:41,753 --> 00:00:42,533
+check for twos.
+
+28
+00:00:42,753 --> 00:00:43,653
+We just count them up.
+
+29
+00:00:44,302 --> 00:00:45,022
+Okay, step one.
+
+30
+00:00:45,202 --> 00:00:46,782
+Thirteen to the fourth minus eleven to
+
+31
+00:00:46,782 --> 00:00:48,002
+the fourth is a difference of squares.
+
+32
+00:00:48,905 --> 00:00:51,585
+It factors as thirteen squared minus eleven
+
+33
+00:00:51,585 --> 00:00:54,305
+squared, times thirteen squared plus eleven squared.
+
+34
+00:00:55,024 --> 00:00:56,040
+Next, step two.
+
+35
+00:00:56,040 --> 00:00:56,929
+Factor again.
+
+36
+00:00:56,929 --> 00:00:59,787
+Thirteen squared minus eleven squared is two
+
+37
+00:00:59,787 --> 00:01:00,993
+times twenty four.
+
+38
+00:01:01,493 --> 00:01:03,443
+And thirteen squared plus eleven squared is
+
+39
+00:01:03,443 --> 00:01:05,039
+one sixty nine plus one twenty one,
+
+40
+00:01:05,039 --> 00:01:05,970
+which is two ninety.
+
+41
+00:01:06,470 --> 00:01:07,637
+Then, step three.
+
+42
+00:01:07,637 --> 00:01:08,673
+Count the twos.
+
+43
+00:01:08,673 --> 00:01:11,007
+Two has one, twenty four has three,
+
+44
+00:01:11,007 --> 00:01:12,562
+and two ninety has one.
+
+45
+00:01:13,062 --> 00:01:14,779
+One plus three plus one is five
+
+46
+00:01:14,779 --> 00:01:16,388
+twos. So the answer is two to
+
+47
+00:01:16,388 --> 00:01:17,622
+the fifth, thirty two.
+
+48
+00:01:17,622 --> 00:01:18,158
+Answer C.
+
+49
+00:01:18,658 --> 00:01:20,021
+Now, let's check by computing.
+
+50
+00:01:20,021 --> 00:01:21,735
+Thirteen to the fourth is twenty eight
+
+51
+00:01:21,735 --> 00:01:23,229
+thousand, five hundred sixty one.
+
+52
+00:01:23,729 --> 00:01:25,673
+Eleven to the fourth is fourteen thousand,
+
+53
+00:01:25,673 --> 00:01:26,712
+six hundred forty one.
+
+54
+00:01:26,712 --> 00:01:28,385
+The difference is thirteen thousand,
+
+55
+00:01:28,385 --> 00:01:29,334
+nine hundred twenty.
+
+56
+00:01:29,834 --> 00:01:32,365
+That's thirty two times four hundred thirty
+
+57
+00:01:32,365 --> 00:01:34,378
+five, and four thirty five is odd.
+
+58
+00:01:34,878 --> 00:01:36,758
+So there are exactly five twos.
+
+59
+00:01:36,898 --> 00:01:37,478
+Same answer!
+
+60
+00:01:38,356 --> 00:01:40,156
+A common mistake: forgetting that two ninety
+
+61
+00:01:40,156 --> 00:01:40,636
+is even.
+
+62
+00:01:41,056 --> 00:01:42,616
+Then you count only four twos and
+
+63
+00:01:42,616 --> 00:01:44,196
+pick sixteen, answer B.
+
+64
+00:01:44,932 --> 00:01:47,209
+Another trap: thinking twenty four has two
+
+65
+00:01:47,209 --> 00:01:48,797
+twos. It's eight times three,
+
+66
+00:01:48,797 --> 00:01:49,697
+so it has three.
+
+67
+00:01:50,197 --> 00:01:51,137
+Now, your turn.
+
+68
+00:01:51,897 --> 00:01:53,257
+What is the largest power of two
+
+69
+00:01:53,257 --> 00:01:54,977
+that divides nine to the fourth minus
+
+70
+00:01:54,977 --> 00:01:56,017
+seven to the fourth?
+
+71
+00:01:56,552 --> 00:01:58,992
+Now, factor first, then count the twos.
+
+72
+00:01:59,916 --> 00:02:01,856
+Pause the video now and try it yourself!
+
+73
+00:02:07,187 --> 00:02:08,998
+Okay, it's two, times sixteen,
+
+74
+00:02:08,998 --> 00:02:10,517
+times one hundred thirty.
+
+75
+00:02:10,517 --> 00:02:12,095
+That's one two, plus four,
+
+76
+00:02:12,095 --> 00:02:12,679
+plus one.
+
+77
+00:02:13,179 --> 00:02:14,577
+So, six twos in all.
+
+78
+00:02:14,577 --> 00:02:16,707
+The answer is two to the sixth,
+
+79
+00:02:16,707 --> 00:02:17,506
+sixty four.
+
+80
+00:02:18,006 --> 00:02:18,526
+Let's recap.
+
+81
+00:02:18,986 --> 00:02:20,346
+Before you compute something huge,
+
+82
+00:02:20,546 --> 00:02:21,366
+try to factor it.
+
+83
+00:02:21,526 --> 00:02:22,966
+Small factors are easy to read.
+
+84
+00:02:23,635 --> 00:02:24,695
+Now, want more?
+
+85
+00:02:25,095 --> 00:02:26,855
+Practice free in Algebra Arcade,
+
+86
+00:02:26,855 --> 00:02:28,795
+and find more competition problems on our
+
+87
+00:02:28,795 --> 00:02:30,355
+channel. The link is in the description!

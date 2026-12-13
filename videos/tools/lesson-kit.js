@@ -263,7 +263,7 @@ function cta(t) {
       text(K.top, 0, -300, 56, C.ink, 900); let bs = 110; while (tw(K.big, bs, 900) > 820) bs -= 4; text(K.big, 0, -170, bs, C.accent, 900);
       wrap(K.sub, 38, 800).forEach((ln, i) => text(ln, 0, -40 + i * 50, 38, C.muted, 700));
       const b = 1 + .04 * Math.sin(t * 6); at(0, 170, b, () => pill('▶  Link in description', 0, 0, 46, C.accent, C.white, 50, 110));
-      text('Full tutorial on the channel', 0, 330, 34, C.muted, 700); }); });
+      text(K.foot || 'Full tutorial on the channel', 0, 330, 34, C.muted, 700); }); });
   withAlpha(a, () => { ctx.fillStyle = 'rgba(246,245,251,.9)'; ctx.fillRect(0, 160, W, 790);
     at(W / 2, 560, lerp(.92, 1, easeOut(prog(t, tCta - .1, .5))), () => { card(-640, -320, 1280, 640, 50);
       const K = LS.cta || { top: 'Practice more Circuit Lab', big: 'CIRCUIT LAB CHALLENGE', sub: '44 Shorts + free interactive games · no sign-up' };

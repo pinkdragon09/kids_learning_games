@@ -1,0 +1,331 @@
+1
+00:00:00,600 --> 00:00:01,920
+How many digits are in four to
+
+2
+00:00:01,920 --> 00:00:04,020
+the fifth, times five to the tenth?
+
+3
+00:00:04,040 --> 00:00:05,180
+You don't need to multiply it out.
+
+4
+00:00:05,821 --> 00:00:07,605
+This one is from the twenty eleven
+
+5
+00:00:07,605 --> 00:00:08,267
+A M C eight.
+
+6
+00:00:08,267 --> 00:00:09,949
+We multiply four to the fifth by
+
+7
+00:00:09,949 --> 00:00:10,917
+five to the tenth.
+
+8
+00:00:11,417 --> 00:00:13,057
+That's five fours multiplied together,
+
+9
+00:00:13,057 --> 00:00:14,657
+times ten fives multiplied together.
+
+10
+00:00:15,382 --> 00:00:17,342
+How many digits does the product have?
+
+11
+00:00:17,862 --> 00:00:18,862
+The choices are eight,
+
+12
+00:00:18,962 --> 00:00:20,442
+nine, ten, eleven, or twelve.
+
+13
+00:00:21,204 --> 00:00:22,844
+Now, before we calculate anything,
+
+14
+00:00:23,204 --> 00:00:23,664
+let's think.
+
+15
+00:00:23,904 --> 00:00:24,844
+What makes this problem hard?
+
+16
+00:00:25,542 --> 00:00:27,042
+Multiplying it out by hand would take
+
+17
+00:00:27,042 --> 00:00:28,322
+a long time, and it's easy to
+
+18
+00:00:28,322 --> 00:00:29,902
+slip. The numbers get huge fast.
+
+19
+00:00:30,780 --> 00:00:32,140
+So let's change the question.
+
+20
+00:00:32,260 --> 00:00:33,580
+Every two times a five makes a
+
+21
+00:00:33,580 --> 00:00:35,120
+ten. And tens are easy to count.
+
+22
+00:00:35,864 --> 00:00:37,804
+Write everything with twos and fives.
+
+23
+00:00:38,004 --> 00:00:39,304
+Four is two times two.
+
+24
+00:00:39,962 --> 00:00:41,442
+Then pair each two with a five.
+
+25
+00:00:41,702 --> 00:00:43,102
+Each pair adds one zero to the
+
+26
+00:00:43,102 --> 00:00:44,582
+end. Zeros are easy to count.
+
+27
+00:00:45,301 --> 00:00:46,041
+Okay, step one.
+
+28
+00:00:46,301 --> 00:00:47,281
+Four to the fifth is two to
+
+29
+00:00:47,281 --> 00:00:48,761
+the tenth, because each four is two
+
+30
+00:00:48,761 --> 00:00:50,761
+twos. Five fours give ten twos.
+
+31
+00:00:51,428 --> 00:00:52,348
+Next, step two.
+
+32
+00:00:52,608 --> 00:00:53,888
+Now we have ten twos and ten
+
+33
+00:00:53,888 --> 00:00:54,988
+fives. That's ten pairs.
+
+34
+00:00:55,348 --> 00:00:56,368
+Every two has a partner.
+
+35
+00:00:57,131 --> 00:00:58,091
+Each pair makes ten,
+
+36
+00:00:58,331 --> 00:00:59,891
+so the product is ten to the tenth.
+
+37
+00:01:00,506 --> 00:01:01,427
+Then, step three.
+
+38
+00:01:01,626 --> 00:01:02,666
+Ten to the tenth is a one
+
+39
+00:01:02,666 --> 00:01:03,847
+followed by ten zeros.
+
+40
+00:01:04,067 --> 00:01:04,746
+That's eleven digits.
+
+41
+00:01:05,407 --> 00:01:06,106
+Answer D.
+
+42
+00:01:06,780 --> 00:01:08,338
+Now, let's check with real numbers.
+
+43
+00:01:08,338 --> 00:01:09,809
+Four to the fifth is one thousand
+
+44
+00:01:09,809 --> 00:01:10,372
+twenty four.
+
+45
+00:01:10,372 --> 00:01:11,670
+That's also two to the tenth.
+
+46
+00:01:12,170 --> 00:01:13,688
+Five to the tenth is nine million,
+
+47
+00:01:13,688 --> 00:01:15,206
+seven hundred sixty five thousand,
+
+48
+00:01:15,206 --> 00:01:16,290
+six hundred twenty five.
+
+49
+00:01:16,790 --> 00:01:18,830
+Multiply them, and you get exactly ten
+
+50
+00:01:18,830 --> 00:01:20,330
+billion, a one with ten zeros.
+
+51
+00:01:20,490 --> 00:01:21,190
+That's eleven digits.
+
+52
+00:01:21,470 --> 00:01:22,150
+It checks out!
+
+53
+00:01:22,777 --> 00:01:24,797
+A common mistake: counting ten digits for
+
+54
+00:01:24,797 --> 00:01:25,757
+ten to the tenth.
+
+55
+00:01:25,977 --> 00:01:27,137
+Don't forget the leading one.
+
+56
+00:01:27,801 --> 00:01:29,741
+Another trap: adding the exponents,
+
+57
+00:01:29,741 --> 00:01:31,981
+five plus ten, and guessing fifteen digits.
+
+58
+00:01:32,441 --> 00:01:33,941
+Pair the twos and fives instead.
+
+59
+00:01:34,735 --> 00:01:35,275
+Now, your turn.
+
+60
+00:01:35,395 --> 00:01:36,795
+How many digits are in eight cubed,
+
+61
+00:01:36,795 --> 00:01:37,775
+times five to the tenth?
+
+62
+00:01:38,483 --> 00:01:40,422
+Now, try pairing the twos and fives
+
+63
+00:01:40,422 --> 00:01:42,200
+again. Watch out for a leftover.
+
+64
+00:01:42,700 --> 00:01:44,640
+Pause the video now and try it yourself!
+
+65
+00:01:49,970 --> 00:01:51,330
+Okay, eight cubed is two to the
+
+66
+00:01:51,330 --> 00:01:53,550
+ninth. Nine twos pair with nine fives,
+
+67
+00:01:53,630 --> 00:01:54,270
+leaving one five.
+
+68
+00:01:54,951 --> 00:01:56,991
+So, the product is five times ten
+
+69
+00:01:56,991 --> 00:01:57,551
+to the ninth.
+
+70
+00:01:57,551 --> 00:01:58,991
+That's a five followed by nine zeros,
+
+71
+00:01:59,491 --> 00:01:59,931
+ten digits.
+
+72
+00:02:00,839 --> 00:02:01,499
+Let's recap.
+
+73
+00:02:01,699 --> 00:02:03,119
+To count the digits of a product,
+
+74
+00:02:03,379 --> 00:02:04,599
+pair twos with fives.
+
+75
+00:02:04,719 --> 00:02:05,759
+Each pair makes a ten.
+
+76
+00:02:06,474 --> 00:02:08,234
+Now, any leftover factors sit in front
+
+77
+00:02:08,234 --> 00:02:08,594
+of the zeros.
+
+78
+00:02:08,794 --> 00:02:09,654
+Count those digits too,
+
+79
+00:02:09,834 --> 00:02:10,694
+like the five in your turn.
+
+80
+00:02:11,341 --> 00:02:12,401
+Now, want more?
+
+81
+00:02:12,801 --> 00:02:14,561
+Practice free in Algebra Arcade,
+
+82
+00:02:14,561 --> 00:02:16,501
+and find more competition problems on our
+
+83
+00:02:16,501 --> 00:02:18,061
+channel. The link is in the description!

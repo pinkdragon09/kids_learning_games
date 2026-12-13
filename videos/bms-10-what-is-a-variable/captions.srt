@@ -1,0 +1,91 @@
+1
+00:00:00,600 --> 00:00:01,800
+Why do letters show up in math?
+
+2
+00:00:02,080 --> 00:00:03,580
+A letter can stand for a mystery number.
+
+3
+00:00:04,169 --> 00:00:05,989
+Picture a box with a number hidden
+
+4
+00:00:05,989 --> 00:00:08,409
+inside. Box plus three equals seven.
+
+5
+00:00:09,055 --> 00:00:10,495
+In math, we write the box as
+
+6
+00:00:10,495 --> 00:00:11,455
+a letter, like x.
+
+7
+00:00:11,855 --> 00:00:13,155
+So x plus three equals seven.
+
+8
+00:00:13,784 --> 00:00:14,444
+What's in the box?
+
+9
+00:00:14,764 --> 00:00:16,384
+Four, because four plus three is seven.
+
+10
+00:00:16,664 --> 00:00:17,384
+So x is four.
+
+11
+00:00:18,023 --> 00:00:19,963
+Careful: x can be a different number
+
+12
+00:00:19,963 --> 00:00:20,803
+in a different problem.
+
+13
+00:00:21,470 --> 00:00:22,050
+Your turn!
+
+14
+00:00:22,390 --> 00:00:24,130
+If two times n equals ten,
+
+15
+00:00:24,290 --> 00:00:24,950
+what is n?
+
+16
+00:00:28,726 --> 00:00:30,327
+Five! Two times five is ten,
+
+17
+00:00:30,626 --> 00:00:31,266
+so n is five.
+
+18
+00:00:31,890 --> 00:00:33,230
+A variable is a letter that stands
+
+19
+00:00:33,230 --> 00:00:33,730
+for a number.
+
+20
+00:00:34,110 --> 00:00:35,150
+Your job is to find it!
+
+21
+00:00:35,694 --> 00:00:36,094
+Want more?
+
+22
+00:00:36,374 --> 00:00:37,954
+Practice free in Algebra Arcade.
+
+23
+00:00:38,074 --> 00:00:39,034
+The link is in the description!

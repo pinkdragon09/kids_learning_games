@@ -1,0 +1,129 @@
+{
+ "title": "Octagon Triangles That Touch a Side",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Pick three corners of an octagon and connect them. How likely is it that the triangle shares a side with the octagon?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty eighteen A M C eight. Three vertices of a regular octagon are chosen at random."
+  },
+  {
+   "id": "q2",
+   "text": "Then they're connected to form a triangle."
+  },
+  {
+   "id": "q3",
+   "text": "What's the probability that at least one side of the triangle is also a side of the octagon?"
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "At least one side could mean one side, or two sides. Counting both cases without double counting is tricky."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. Count the opposite: triangles that share no side with the octagon."
+  },
+  {
+   "id": "strat4",
+   "text": "No shared side means no two chosen corners are next to each other. That's a cleaner thing to count."
+  },
+  {
+   "id": "strat5",
+   "text": "Then subtract. All the triangles, minus the ones with no shared side, gives the ones we want."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Count all triangles. Choosing three of eight corners gives eight times seven times six, over six, which is fifty six."
+  },
+  {
+   "id": "s2",
+   "text": "Next, step two. Count triangles with no shared side. Pick one corner first. Its two neighbors are off limits."
+  },
+  {
+   "id": "s3",
+   "text": "That leaves five corners in a row. We need two of them that aren't next to each other. There are six ways."
+  },
+  {
+   "id": "s4",
+   "text": "Okay, there are eight first corners, each with six ways. That's forty eight. But each triangle got counted three times, once from each corner."
+  },
+  {
+   "id": "s5",
+   "text": "So there are sixteen triangles with no shared side."
+  },
+  {
+   "id": "s6",
+   "text": "Then, step three. Fifty six minus sixteen is forty. So forty triangles share at least one side."
+  },
+  {
+   "id": "s7",
+   "text": "Forty out of fifty six simplifies to five sevenths. Answer D."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check by counting directly. Three corners in a row make a triangle with two octagon sides. There are eight of those."
+  },
+  {
+   "id": "chk2",
+   "text": "For exactly one shared side, pick one of the eight sides. The third corner can't touch either end of it."
+  },
+  {
+   "id": "chk3",
+   "text": "That leaves four choices, so eight times four is thirty two."
+  },
+  {
+   "id": "chk4",
+   "text": "Eight plus thirty two is forty, the same as before. It checks out!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: for each side, allowing any third corner. That gives forty eight, but triangles with two sides got counted twice."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: forgetting to divide by three when counting from each corner. Then you'd have forty eight bad triangles, which is impossible."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Three corners of a regular hexagon are chosen at random and joined into a triangle."
+  },
+  {
+   "id": "try2",
+   "text": "Now, what's the probability that at least one side of the triangle is a side of the hexagon?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, there are twenty triangles. Only two share no side: the ones that use every other corner."
+  },
+  {
+   "id": "ans2",
+   "text": "So, eighteen out of twenty, which is nine tenths."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. When a problem says at least one, count the opposite, then subtract it from the total."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

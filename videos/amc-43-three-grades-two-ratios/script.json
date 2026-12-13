@@ -1,0 +1,117 @@
+{
+ "title": "Two Ratios, Three Grades: the Smallest Group",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Eighth graders to sixth graders is five to three. Eighth to seventh is eight to five. What's the smallest group?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty thirteen A M C eight. Students from three grades join a community service project together."
+  },
+  {
+   "id": "q2",
+   "text": "Eighth graders to sixth graders is five to three. Eighth graders to seventh graders is eight to five."
+  },
+  {
+   "id": "q3",
+   "text": "What is the smallest number of students that could be in the project? Look at the choices on screen."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "The two ratios use different numbers for the eighth graders. Five parts in one, and eight parts in the other."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. Rewrite both ratios so the eighth graders match."
+  },
+  {
+   "id": "strat4",
+   "text": "The shared number must be a multiple of five and of eight. The smallest is forty."
+  },
+  {
+   "id": "strat5",
+   "text": "Scale each ratio so the eighth graders become forty. Then add all three grades."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Five to three, times eight, is forty to twenty four."
+  },
+  {
+   "id": "s2",
+   "text": "Next, step two. Eight to five, times five, is forty to twenty five."
+  },
+  {
+   "id": "s3",
+   "text": "So there are forty eighth graders, twenty four sixth graders, and twenty five seventh graders."
+  },
+  {
+   "id": "s4",
+   "text": "Then, step three. Forty plus twenty four plus twenty five is eighty nine. Answer E."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check. Forty to twenty four simplifies to five to three. Good."
+  },
+  {
+   "id": "chk2",
+   "text": "Forty to twenty five simplifies to eight to five. Good again."
+  },
+  {
+   "id": "chk3",
+   "text": "And the eighth graders must be a multiple of both five and eight, so forty is the smallest. No smaller group works. It checks out!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: adding five plus three plus eight plus five. That counts the eighth graders twice."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: using five plus three plus five. The two fives don't stand for the same group size."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Cats to dogs is three to two, and cats to birds is four to three."
+  },
+  {
+   "id": "try2",
+   "text": "Now, what's the smallest possible total number of animals?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, make the cats match. Three and four both go into twelve. So it's twelve to eight, and twelve to nine."
+  },
+  {
+   "id": "ans2",
+   "text": "So, twelve plus eight plus nine is twenty nine animals."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. When two ratios share a group, rewrite them so that group matches. Use the least common multiple."
+  },
+  {
+   "id": "recap2",
+   "text": "Now, after scaling, add all the parts to get the smallest total. Always double check by simplifying back."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

@@ -1,0 +1,319 @@
+1
+00:00:00,600 --> 00:00:02,180
+Can you find an area without measuring
+
+2
+00:00:02,180 --> 00:00:03,280
+a single slanted side?
+
+3
+00:00:03,620 --> 00:00:05,680
+Two clever tricks make hard areas easy.
+
+4
+00:00:06,388 --> 00:00:06,848
+Trick one.
+
+5
+00:00:07,328 --> 00:00:09,268
+A triangle's area is half of base
+
+6
+00:00:09,268 --> 00:00:09,808
+times height.
+
+7
+00:00:10,328 --> 00:00:11,528
+The height goes straight up from the
+
+8
+00:00:11,528 --> 00:00:13,068
+base, not along a slanted side.
+
+9
+00:00:13,730 --> 00:00:16,430
+So triangles with the same base and
+
+10
+00:00:16,430 --> 00:00:18,630
+the same height have the same area,
+
+11
+00:00:18,750 --> 00:00:20,150
+no matter how slanted they look.
+
+12
+00:00:20,868 --> 00:00:21,728
+Now, trick two.
+
+13
+00:00:22,108 --> 00:00:23,568
+Cut a shape into pieces and move
+
+14
+00:00:23,568 --> 00:00:24,028
+them around.
+
+15
+00:00:24,668 --> 00:00:26,148
+The area doesn't change when you rearrange.
+
+16
+00:00:27,137 --> 00:00:28,998
+Now, why half of base times height?
+
+17
+00:00:28,998 --> 00:00:30,963
+Draw a rectangle around the triangle,
+
+18
+00:00:30,963 --> 00:00:32,359
+as wide as the base and as
+
+19
+00:00:32,359 --> 00:00:33,393
+tall as the height.
+
+20
+00:00:33,893 --> 00:00:35,853
+The height line splits the rectangle into
+
+21
+00:00:35,853 --> 00:00:37,093
+two smaller rectangles.
+
+22
+00:00:37,233 --> 00:00:38,473
+A side of the triangle cuts each
+
+23
+00:00:38,473 --> 00:00:38,933
+one in half.
+
+24
+00:00:39,632 --> 00:00:42,012
+So the triangle fills exactly half of
+
+25
+00:00:42,012 --> 00:00:42,892
+each small rectangle.
+
+26
+00:00:43,172 --> 00:00:44,252
+That's half of the whole rectangle.
+
+27
+00:00:45,151 --> 00:00:47,411
+Now, slide the top corner along a
+
+28
+00:00:47,411 --> 00:00:48,691
+line parallel to the base.
+
+29
+00:00:49,151 --> 00:00:50,151
+The height never changes,
+
+30
+00:00:50,431 --> 00:00:51,751
+so the area never changes!
+
+31
+00:00:52,629 --> 00:00:53,329
+Example one.
+
+32
+00:00:53,689 --> 00:00:55,509
+A parallelogram has a base of eight
+
+33
+00:00:55,509 --> 00:00:56,349
+and a height of five.
+
+34
+00:00:56,729 --> 00:00:57,429
+What is its area?
+
+35
+00:00:58,203 --> 00:00:59,803
+Cut off the slanted triangle on the
+
+36
+00:00:59,803 --> 00:01:01,223
+left, and slide it over to the
+
+37
+00:01:01,223 --> 00:01:01,683
+right side.
+
+38
+00:01:02,003 --> 00:01:02,643
+Now it's a rectangle!
+
+39
+00:01:03,558 --> 00:01:05,258
+So the area is base times height.
+
+40
+00:01:05,498 --> 00:01:06,658
+Eight times five is forty.
+
+41
+00:01:07,098 --> 00:01:08,378
+The slanted side doesn't matter at all.
+
+42
+00:01:09,008 --> 00:01:09,667
+Example two.
+
+43
+00:01:09,667 --> 00:01:11,341
+A triangle has an area of twenty
+
+44
+00:01:11,341 --> 00:01:13,015
+four. A line from the top corner
+
+45
+00:01:13,015 --> 00:01:14,891
+splits its base into three and five.
+
+46
+00:01:15,391 --> 00:01:17,171
+Now, both small triangles share the same
+
+47
+00:01:17,171 --> 00:01:19,171
+height. So their areas split the same
+
+48
+00:01:19,171 --> 00:01:19,891
+way as their bases,
+
+49
+00:01:20,291 --> 00:01:20,791
+three to five.
+
+50
+00:01:21,556 --> 00:01:23,506
+Okay, eight parts make twenty four,
+
+51
+00:01:23,506 --> 00:01:24,753
+so each part is three.
+
+52
+00:01:24,753 --> 00:01:26,703
+The two areas are nine and fifteen.
+
+53
+00:01:27,203 --> 00:01:29,383
+A common mistake: using a slanted side
+
+54
+00:01:29,383 --> 00:01:30,043
+as the height.
+
+55
+00:01:30,543 --> 00:01:32,023
+The height must meet the base at
+
+56
+00:01:32,023 --> 00:01:32,623
+a right angle.
+
+57
+00:01:33,342 --> 00:01:35,019
+Another trap: forgetting the half.
+
+58
+00:01:35,019 --> 00:01:37,175
+Base times height gives the whole rectangle.
+
+59
+00:01:37,175 --> 00:01:38,660
+A triangle is only half of it.
+
+60
+00:01:39,160 --> 00:01:39,880
+Now, your turn.
+
+61
+00:01:40,260 --> 00:01:41,920
+A rectangle is twelve wide and eight
+
+62
+00:01:41,920 --> 00:01:43,880
+tall. Point P is anywhere on the
+
+63
+00:01:43,880 --> 00:01:44,320
+top side.
+
+64
+00:01:44,985 --> 00:01:46,645
+Now, P is joined to the two
+
+65
+00:01:46,645 --> 00:01:47,385
+bottom corners.
+
+66
+00:01:47,745 --> 00:01:49,585
+What is the area of the shaded triangle?
+
+67
+00:01:50,367 --> 00:01:52,307
+Pause the video now and try it yourself!
+
+68
+00:01:57,637 --> 00:01:59,217
+Okay, the base is the bottom side,
+
+69
+00:01:59,417 --> 00:02:02,057
+twelve. The height is the rectangle's height, eight.
+
+70
+00:02:02,733 --> 00:02:04,241
+So the area is half of twelve
+
+71
+00:02:04,241 --> 00:02:06,000
+times eight, which is forty eight.
+
+72
+00:02:06,000 --> 00:02:07,407
+Exactly half the rectangle!
+
+73
+00:02:07,907 --> 00:02:08,487
+Let's recap.
+
+74
+00:02:08,807 --> 00:02:10,607
+Same base and same height means same
+
+75
+00:02:10,607 --> 00:02:12,647
+area. And cut and slide pieces freely,
+
+76
+00:02:12,647 --> 00:02:14,047
+because area never changes.
+
+77
+00:02:14,919 --> 00:02:15,879
+Now, want more?
+
+78
+00:02:16,319 --> 00:02:18,119
+Practice free in Algebra Arcade,
+
+79
+00:02:18,119 --> 00:02:19,759
+and find more geometry lessons on our
+
+80
+00:02:19,759 --> 00:02:21,239
+channel. The link is in the description!

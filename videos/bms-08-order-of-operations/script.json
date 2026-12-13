@@ -1,0 +1,53 @@
+{
+ "title": "Which Comes First: Order of Operations",
+ "size": [
+  1080,
+  1920
+ ],
+ "lead": 0.6,
+ "gap": 0.4,
+ "tail": 2.0,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "What is two plus three times four? Is it twenty, or fourteen?"
+  },
+  {
+   "id": "s1",
+   "text": "Math has an order, so everyone gets the same answer."
+  },
+  {
+   "id": "s2",
+   "text": "Multiply and divide before you add and subtract."
+  },
+  {
+   "id": "s3",
+   "text": "So three times four comes first. That's twelve. Then two plus twelve is fourteen."
+  },
+  {
+   "id": "s4",
+   "text": "Want to add first? Use parentheses. Whatever is inside them always goes first."
+  },
+  {
+   "id": "s5",
+   "text": "Two plus three, in parentheses, times four. Now it really is twenty."
+  },
+  {
+   "id": "pause",
+   "text": "Your turn! What is ten minus two times three?",
+   "after": 3.6
+  },
+  {
+   "id": "answer",
+   "text": "Four! Two times three is six. Then ten minus six is four."
+  },
+  {
+   "id": "recap",
+   "text": "Parentheses first. Then multiply and divide. Then add and subtract."
+  },
+  {
+   "id": "cta",
+   "text": "Want more? Practice free in Algebra Arcade. The link is in the description!"
+  }
+ ]
+}

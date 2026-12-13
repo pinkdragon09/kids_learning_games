@@ -1,0 +1,387 @@
+1
+00:00:00,600 --> 00:00:02,300
+A cricket hops between four leaves,
+
+2
+00:00:02,300 --> 00:00:03,717
+picking a new leaf each time.
+
+3
+00:00:03,717 --> 00:00:05,323
+After four hops, how likely is it
+
+4
+00:00:05,323 --> 00:00:06,409
+back where it started?
+
+5
+00:00:06,909 --> 00:00:08,811
+This one is from the twenty twenty
+
+6
+00:00:08,811 --> 00:00:09,735
+two A M C eight.
+
+7
+00:00:09,735 --> 00:00:11,691
+A cricket hops between four leaves.
+
+8
+00:00:12,191 --> 00:00:13,711
+On each turn, it hops to one
+
+9
+00:00:13,711 --> 00:00:14,631
+of the other three leaves,
+
+10
+00:00:14,851 --> 00:00:15,671
+each equally likely.
+
+11
+00:00:16,480 --> 00:00:18,800
+After four hops, what is the probability
+
+12
+00:00:18,800 --> 00:00:20,200
+it's back on its starting leaf?
+
+13
+00:00:20,720 --> 00:00:22,080
+Look at the five choices on screen.
+
+14
+00:00:22,888 --> 00:00:24,528
+Now, before we calculate anything,
+
+15
+00:00:24,888 --> 00:00:25,348
+let's think.
+
+16
+00:00:25,588 --> 00:00:26,528
+What makes this problem hard?
+
+17
+00:00:27,226 --> 00:00:29,683
+Tracking every path means three times three
+
+18
+00:00:29,683 --> 00:00:31,079
+times three times three,
+
+19
+00:00:31,079 --> 00:00:32,084
+eighty one paths.
+
+20
+00:00:32,084 --> 00:00:33,313
+That's a lot to list.
+
+21
+00:00:33,813 --> 00:00:35,153
+So let's change the question.
+
+22
+00:00:35,453 --> 00:00:36,573
+Does it matter which other leaf the
+
+23
+00:00:36,573 --> 00:00:37,093
+cricket is on?
+
+24
+00:00:37,353 --> 00:00:37,713
+Not really!
+
+25
+00:00:38,480 --> 00:00:39,580
+Only two things matter:
+
+26
+00:00:39,740 --> 00:00:40,560
+is the cricket home,
+
+27
+00:00:40,560 --> 00:00:41,180
+or away?
+
+28
+00:00:41,660 --> 00:00:43,160
+Let's track the chance of being home
+
+29
+00:00:43,160 --> 00:00:43,920
+after each hop.
+
+30
+00:00:44,534 --> 00:00:45,694
+From home, it must leave.
+
+31
+00:00:45,914 --> 00:00:47,694
+From away, it hops home one time
+
+32
+00:00:47,694 --> 00:00:48,034
+in three.
+
+33
+00:00:48,723 --> 00:00:49,363
+Okay, step one.
+
+34
+00:00:49,503 --> 00:00:50,483
+At the start, the cricket is home
+
+35
+00:00:50,483 --> 00:00:50,823
+for sure.
+
+36
+00:00:51,103 --> 00:00:52,543
+After one hop, it's surely away.
+
+37
+00:00:52,743 --> 00:00:53,323
+The chance is zero.
+
+38
+00:00:54,013 --> 00:00:55,273
+Next, step two.
+
+39
+00:00:55,733 --> 00:00:57,493
+After two hops, it's coming from away,
+
+40
+00:00:57,673 --> 00:00:58,873
+so the chance of being home is
+
+41
+00:00:58,873 --> 00:00:59,293
+one third.
+
+42
+00:01:00,002 --> 00:01:00,862
+Then, step three.
+
+43
+00:01:01,262 --> 00:01:02,242
+To be home after three hops,
+
+44
+00:01:02,342 --> 00:01:03,162
+it must be away first,
+
+45
+00:01:03,162 --> 00:01:04,422
+two thirds, then hop home,
+
+46
+00:01:04,422 --> 00:01:04,882
+one third.
+
+47
+00:01:05,202 --> 00:01:05,902
+That's two ninths.
+
+48
+00:01:06,575 --> 00:01:07,935
+Finally, after four hops:
+
+49
+00:01:08,075 --> 00:01:09,475
+the chance of being away first is
+
+50
+00:01:09,475 --> 00:01:09,995
+seven ninths.
+
+51
+00:01:10,415 --> 00:01:12,375
+Times one third, that's seven over twenty
+
+52
+00:01:12,375 --> 00:01:13,835
+seven. Answer E.
+
+53
+00:01:14,518 --> 00:01:16,484
+Now, let's check by counting paths.
+
+54
+00:01:16,484 --> 00:01:18,669
+Four hops with three choices each makes
+
+55
+00:01:18,669 --> 00:01:19,652
+eighty one paths.
+
+56
+00:01:20,152 --> 00:01:22,152
+Now, count paths ending home or away.
+
+57
+00:01:22,372 --> 00:01:24,172
+After two hops, three end home and
+
+58
+00:01:24,172 --> 00:01:24,792
+six end away.
+
+59
+00:01:25,519 --> 00:01:27,201
+After three hops, six end home and
+
+60
+00:01:27,201 --> 00:01:28,211
+twenty one end away.
+
+61
+00:01:28,211 --> 00:01:29,797
+Each away path has one way home.
+
+62
+00:01:30,297 --> 00:01:31,737
+So twenty one paths come home.
+
+63
+00:01:31,737 --> 00:01:33,409
+Twenty one over eighty one is seven
+
+64
+00:01:33,409 --> 00:01:34,291
+over twenty seven.
+
+65
+00:01:34,291 --> 00:01:34,895
+Same answer!
+
+66
+00:01:35,395 --> 00:01:37,215
+A common mistake: guessing one fourth,
+
+67
+00:01:37,215 --> 00:01:38,255
+since there are four leaves.
+
+68
+00:01:38,415 --> 00:01:39,035
+That's answer D.
+
+69
+00:01:39,435 --> 00:01:40,655
+But the cricket can never stay put.
+
+70
+00:01:41,348 --> 00:01:43,608
+Another trap: using one third at every
+
+71
+00:01:43,608 --> 00:01:44,788
+hop. After one hop,
+
+72
+00:01:44,928 --> 00:01:46,108
+the chance of being home is zero,
+
+73
+00:01:46,268 --> 00:01:46,768
+not one third.
+
+74
+00:01:47,474 --> 00:01:48,434
+Now, your turn.
+
+75
+00:01:49,074 --> 00:01:50,554
+A cricket hops between three leaves,
+
+76
+00:01:50,754 --> 00:01:51,994
+always to one of the other two,
+
+77
+00:01:52,214 --> 00:01:52,754
+equally likely.
+
+78
+00:01:53,523 --> 00:01:54,783
+Now, after four hops,
+
+79
+00:01:55,023 --> 00:01:56,123
+what is the chance it's back on
+
+80
+00:01:56,123 --> 00:01:56,723
+its starting leaf?
+
+81
+00:01:57,471 --> 00:01:59,411
+Pause the video now and try it yourself!
+
+82
+00:02:04,741 --> 00:02:06,461
+Okay, from away it hops home half
+
+83
+00:02:06,461 --> 00:02:06,881
+the time.
+
+84
+00:02:07,061 --> 00:02:07,921
+The chances go one,
+
+85
+00:02:08,001 --> 00:02:09,461
+zero, one half, one fourth.
+
+86
+00:02:10,158 --> 00:02:11,278
+So, after four hops,
+
+87
+00:02:11,278 --> 00:02:12,612
+it's away three fourths,
+
+88
+00:02:12,612 --> 00:02:13,466
+times one half.
+
+89
+00:02:13,466 --> 00:02:14,640
+That's three eighths.
+
+90
+00:02:15,140 --> 00:02:15,800
+Let's recap.
+
+91
+00:02:16,260 --> 00:02:17,500
+When only one thing matters,
+
+92
+00:02:17,740 --> 00:02:18,860
+track just that.
+
+93
+00:02:19,220 --> 00:02:21,140
+Home or away is all the cricket needs.
+
+94
+00:02:21,954 --> 00:02:23,014
+Now, want more?
+
+95
+00:02:23,414 --> 00:02:25,174
+Practice free in Algebra Arcade,
+
+96
+00:02:25,174 --> 00:02:27,114
+and find more competition problems on our
+
+97
+00:02:27,114 --> 00:02:28,674
+channel. The link is in the description!

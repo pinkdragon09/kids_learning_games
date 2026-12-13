@@ -1,0 +1,105 @@
+{
+ "title": "Angle Chasing: Find Every Angle from One",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Two parallel streets are crossed by one straight road. If you know just one angle, can you find all eight? Let's chase them!"
+  },
+  {
+   "id": "idea1",
+   "text": "Angle chasing means finding unknown angles one at a time, using a few simple rules. Here are the three big ones."
+  },
+  {
+   "id": "idea2",
+   "text": "Rule one. Angles that sit together on a straight line add up to one hundred eighty degrees."
+  },
+  {
+   "id": "idea3",
+   "text": "Rule two. When two lines cross, the opposite angles are equal. Rule three. Parallel lines copy angles."
+  },
+  {
+   "id": "why1",
+   "text": "Now, why are opposite angles equal? Look at the top angle and the left angle. Together they fill a straight line."
+  },
+  {
+   "id": "why2",
+   "text": "The bottom angle and that same left angle also fill a straight line. Both pairs add to one hundred eighty."
+  },
+  {
+   "id": "why3",
+   "text": "So the top angle and the bottom angle must be equal. Each one fills the same leftover space."
+  },
+  {
+   "id": "why4",
+   "text": "And parallel lines? Slide the crossing down the road. The streets point the same way, so the angle is copied exactly."
+  },
+  {
+   "id": "a1",
+   "text": "Example one. Two lines cross, and one of the angles is forty degrees. Let's find the other three."
+  },
+  {
+   "id": "a2",
+   "text": "Its neighbor shares a straight line, so it's one hundred eighty minus forty, which is one hundred forty degrees."
+  },
+  {
+   "id": "a3",
+   "text": "Opposite angles match. So the four angles are forty, one hundred forty, forty, and one hundred forty."
+  },
+  {
+   "id": "b1",
+   "text": "Example two. Two parallel streets are cut by a road. One angle at the top crossing is seventy degrees."
+  },
+  {
+   "id": "b2",
+   "text": "Now, the bottom crossing copies the top one. So the matching angle down there is also seventy degrees."
+  },
+  {
+   "id": "b3",
+   "text": "Its neighbor on the straight line is one hundred ten. From just one number, we found all eight angles!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: copying angles because two lines only look parallel. Use the copy rule only when you know they're parallel."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: using three hundred sixty for a straight line. A straight line makes one eighty. A full turn makes three sixty."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Two parallel streets are crossed by a road. One angle at the top crossing is one hundred fifteen degrees."
+  },
+  {
+   "id": "try2",
+   "text": "Now, what are the two different angle sizes at the bottom crossing?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, the bottom crossing copies the top one, so one size is one hundred fifteen degrees."
+  },
+  {
+   "id": "ans2",
+   "text": "Its neighbor on the straight line is one hundred eighty minus one hundred fifteen. That's sixty five degrees."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. A straight line makes one eighty, opposite angles are equal, and parallel lines copy angles. Chase one angle at a time!"
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more geometry lessons on our channel. The link is in the description!"
+  }
+ ]
+}

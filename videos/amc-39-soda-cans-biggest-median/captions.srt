@@ -1,0 +1,335 @@
+1
+00:00:00,600 --> 00:00:02,460
+A store sold two hundred fifty two
+
+2
+00:00:02,460 --> 00:00:04,107
+cans to one hundred customers.
+
+3
+00:00:04,107 --> 00:00:05,541
+How big can the median be?
+
+4
+00:00:06,041 --> 00:00:07,853
+This one is from the twenty fourteen
+
+5
+00:00:07,853 --> 00:00:08,490
+A M C eight.
+
+6
+00:00:08,490 --> 00:00:10,205
+A store sold two hundred fifty two
+
+7
+00:00:10,205 --> 00:00:12,115
+cans of soda to one hundred customers.
+
+8
+00:00:12,615 --> 00:00:14,515
+Every customer bought at least one can.
+
+9
+00:00:15,230 --> 00:00:17,650
+What is the largest possible median number
+
+10
+00:00:17,650 --> 00:00:18,690
+of cans per customer?
+
+11
+00:00:19,130 --> 00:00:20,470
+Look at the five choices on screen.
+
+12
+00:00:21,194 --> 00:00:22,834
+Now, before we calculate anything,
+
+13
+00:00:23,194 --> 00:00:23,654
+let's think.
+
+14
+00:00:23,894 --> 00:00:24,834
+What makes this problem hard?
+
+15
+00:00:25,532 --> 00:00:26,832
+There are countless ways to split up
+
+16
+00:00:26,832 --> 00:00:27,172
+the cans.
+
+17
+00:00:27,432 --> 00:00:28,392
+We can't try them all.
+
+18
+00:00:29,055 --> 00:00:30,495
+So let's change the question.
+
+19
+00:00:30,495 --> 00:00:32,095
+Line the customers up from fewest cans
+
+20
+00:00:32,095 --> 00:00:32,755
+to most.
+
+21
+00:00:33,175 --> 00:00:34,275
+The median lives in the middle.
+
+22
+00:00:34,987 --> 00:00:36,592
+With one hundred customers,
+
+23
+00:00:36,592 --> 00:00:38,483
+the median is the average of the
+
+24
+00:00:38,483 --> 00:00:40,546
+fiftieth and fifty first customers.
+
+25
+00:00:41,046 --> 00:00:41,886
+To push the middle up,
+
+26
+00:00:42,046 --> 00:00:43,686
+give the bottom as little as possible,
+
+27
+00:00:43,686 --> 00:00:45,326
+and don't waste cans at the top.
+
+28
+00:00:45,935 --> 00:00:46,737
+Okay, step one.
+
+29
+00:00:46,737 --> 00:00:48,744
+The first forty nine customers buy just
+
+30
+00:00:48,744 --> 00:00:49,446
+one can each.
+
+31
+00:00:49,446 --> 00:00:50,800
+That uses forty nine cans.
+
+32
+00:00:51,300 --> 00:00:53,088
+That leaves two hundred three cans for
+
+33
+00:00:53,088 --> 00:00:54,464
+the last fifty one customers.
+
+34
+00:00:54,964 --> 00:00:55,964
+Next, step two.
+
+35
+00:00:55,964 --> 00:00:57,840
+If all fifty one bought four,
+
+36
+00:00:57,840 --> 00:00:59,716
+that's two hundred four cans.
+
+37
+00:00:59,716 --> 00:01:00,591
+One too many!
+
+38
+00:01:01,091 --> 00:01:02,952
+So the fiftieth customer buys three,
+
+39
+00:01:02,952 --> 00:01:04,460
+and the other fifty buy four.
+
+40
+00:01:04,460 --> 00:01:06,170
+That's exactly two hundred three.
+
+41
+00:01:06,670 --> 00:01:07,608
+Then, step three.
+
+42
+00:01:07,608 --> 00:01:09,431
+The median is the average of three
+
+43
+00:01:09,431 --> 00:01:11,359
+and four, which is three point five.
+
+44
+00:01:11,359 --> 00:01:11,880
+Answer C.
+
+45
+00:01:12,380 --> 00:01:13,917
+Now, let's check the total.
+
+46
+00:01:13,917 --> 00:01:15,563
+Forty nine customers buy one,
+
+47
+00:01:15,563 --> 00:01:17,539
+one buys three, and fifty buy four.
+
+48
+00:01:18,039 --> 00:01:19,965
+Now, forty nine plus three plus two
+
+49
+00:01:19,965 --> 00:01:21,784
+hundred is two hundred fifty two.
+
+50
+00:01:21,784 --> 00:01:22,961
+Every can is counted.
+
+51
+00:01:23,461 --> 00:01:24,699
+Could the median be four?
+
+52
+00:01:24,699 --> 00:01:26,271
+Then the last fifty one need two
+
+53
+00:01:26,271 --> 00:01:27,175
+hundred four cans.
+
+54
+00:01:27,175 --> 00:01:27,747
+Not enough.
+
+55
+00:01:27,747 --> 00:01:28,461
+It checks out!
+
+56
+00:01:28,961 --> 00:01:30,841
+A common mistake: dividing the cans by
+
+57
+00:01:30,841 --> 00:01:31,281
+the customers.
+
+58
+00:01:31,541 --> 00:01:32,801
+That's the mean, about two and a
+
+59
+00:01:32,801 --> 00:01:33,941
+half, not the biggest median.
+
+60
+00:01:34,726 --> 00:01:36,706
+Another trap: giving the top customers lots
+
+61
+00:01:36,706 --> 00:01:37,166
+of cans.
+
+62
+00:01:37,606 --> 00:01:39,226
+Extra cans above the median are wasted.
+
+63
+00:01:39,983 --> 00:01:40,853
+Now, your turn.
+
+64
+00:01:40,853 --> 00:01:42,812
+Ten customers buy thirty nine cans,
+
+65
+00:01:42,812 --> 00:01:44,553
+and everyone buys at least one.
+
+66
+00:01:45,053 --> 00:01:47,473
+Now, what is the largest possible median?
+
+67
+00:01:48,272 --> 00:01:50,212
+Pause the video now and try it yourself!
+
+68
+00:01:55,542 --> 00:01:57,493
+Okay, the first four buy one each.
+
+69
+00:01:57,493 --> 00:01:59,555
+That leaves thirty five cans for the
+
+70
+00:01:59,555 --> 00:02:00,112
+last six.
+
+71
+00:02:00,612 --> 00:02:02,580
+So, give the fifth customer five,
+
+72
+00:02:02,580 --> 00:02:04,779
+and the last five customers six each.
+
+73
+00:02:04,779 --> 00:02:06,573
+The median is five point five.
+
+74
+00:02:07,073 --> 00:02:07,633
+Let's recap.
+
+75
+00:02:07,993 --> 00:02:09,313
+To make the middle as big as
+
+76
+00:02:09,313 --> 00:02:11,373
+possible, starve the bottom and waste nothing
+
+77
+00:02:11,373 --> 00:02:11,873
+at the top.
+
+78
+00:02:12,548 --> 00:02:14,148
+Now, remember: with an even count,
+
+79
+00:02:14,368 --> 00:02:15,928
+the median is the average of the
+
+80
+00:02:15,928 --> 00:02:16,828
+two middle values.
+
+81
+00:02:17,683 --> 00:02:18,743
+Now, want more?
+
+82
+00:02:19,143 --> 00:02:20,903
+Practice free in Algebra Arcade,
+
+83
+00:02:20,903 --> 00:02:22,843
+and find more competition problems on our
+
+84
+00:02:22,843 --> 00:02:24,403
+channel. The link is in the description!

@@ -1,0 +1,327 @@
+1
+00:00:00,600 --> 00:00:02,541
+Every triangle you will ever draw,
+
+2
+00:00:02,541 --> 00:00:04,483
+skinny or wide, has the same angle
+
+3
+00:00:04,483 --> 00:00:05,537
+total. What is it,
+
+4
+00:00:05,537 --> 00:00:06,036
+and why?
+
+5
+00:00:06,536 --> 00:00:07,537
+Here's the big idea.
+
+6
+00:00:07,537 --> 00:00:09,634
+The three angles inside any triangle always
+
+7
+00:00:09,634 --> 00:00:11,445
+add up to one hundred eighty degrees.
+
+8
+00:00:11,945 --> 00:00:12,605
+And here's a bonus.
+
+9
+00:00:13,165 --> 00:00:14,845
+Stretch one side past a corner.
+
+10
+00:00:15,405 --> 00:00:17,025
+The outside angle you make is called
+
+11
+00:00:17,025 --> 00:00:18,005
+an exterior angle.
+
+12
+00:00:18,737 --> 00:00:21,517
+An exterior angle equals the two far
+
+13
+00:00:21,517 --> 00:00:23,197
+inside angles added together.
+
+14
+00:00:23,617 --> 00:00:25,337
+You don't need the third angle first!
+
+15
+00:00:26,223 --> 00:00:27,757
+Now, why one hundred eighty?
+
+16
+00:00:27,757 --> 00:00:28,286
+Try this.
+
+17
+00:00:28,286 --> 00:00:29,978
+Tear off the three corners of a
+
+18
+00:00:29,978 --> 00:00:30,824
+paper triangle.
+
+19
+00:00:31,324 --> 00:00:32,344
+Line the three corners up,
+
+20
+00:00:32,584 --> 00:00:33,044
+point to point.
+
+21
+00:00:33,424 --> 00:00:35,484
+They fit together perfectly along a straight line.
+
+22
+00:00:36,168 --> 00:00:38,349
+A straight line is one hundred eighty
+
+23
+00:00:38,349 --> 00:00:40,416
+degrees, so the three angles add to
+
+24
+00:00:40,416 --> 00:00:41,564
+one hundred eighty.
+
+25
+00:00:41,564 --> 00:00:42,253
+Every time.
+
+26
+00:00:42,753 --> 00:00:43,913
+Now, the exterior angle.
+
+27
+00:00:44,253 --> 00:00:45,693
+The outside angle and the inside angle
+
+28
+00:00:45,693 --> 00:00:47,133
+next to it also make a straight line.
+
+29
+00:00:47,831 --> 00:00:49,868
+Both groups make one eighty with the
+
+30
+00:00:49,868 --> 00:00:50,694
+same neighbor.
+
+31
+00:00:50,694 --> 00:00:52,676
+So the outside angle equals the two
+
+32
+00:00:52,676 --> 00:00:53,832
+far angles together.
+
+33
+00:00:54,332 --> 00:00:54,932
+Example one.
+
+34
+00:00:55,352 --> 00:00:56,772
+A triangle has angles of fifty and
+
+35
+00:00:56,772 --> 00:00:57,372
+sixty degrees.
+
+36
+00:00:57,732 --> 00:00:58,492
+What is the third angle?
+
+37
+00:00:59,208 --> 00:01:01,085
+Fifty plus sixty is one hundred ten.
+
+38
+00:01:01,085 --> 00:01:03,216
+Then one hundred eighty minus one hundred
+
+39
+00:01:03,216 --> 00:01:04,637
+ten leaves seventy degrees.
+
+40
+00:01:05,137 --> 00:01:05,997
+We didn't measure anything.
+
+41
+00:01:06,437 --> 00:01:08,037
+In a triangle, two angles are always
+
+42
+00:01:08,037 --> 00:01:08,977
+enough to find the third.
+
+43
+00:01:09,681 --> 00:01:10,661
+Example two.
+
+44
+00:01:10,661 --> 00:01:12,001
+The two far angles of a triangle
+
+45
+00:01:12,001 --> 00:01:14,401
+are forty five and seventy degrees.
+
+46
+00:01:14,801 --> 00:01:17,081
+Find the exterior angle at the third corner.
+
+47
+00:01:17,831 --> 00:01:19,209
+We don't need the third angle.
+
+48
+00:01:19,209 --> 00:01:20,321
+Just add the far angles.
+
+49
+00:01:20,321 --> 00:01:22,055
+Forty five plus seventy is one hundred
+
+50
+00:01:22,055 --> 00:01:22,811
+fifteen degrees.
+
+51
+00:01:23,311 --> 00:01:23,984
+Let's check.
+
+52
+00:01:23,984 --> 00:01:25,953
+The inside angle there is sixty five,
+
+53
+00:01:25,953 --> 00:01:27,921
+and sixty five plus one fifteen makes
+
+54
+00:01:27,921 --> 00:01:28,802
+a straight line.
+
+55
+00:01:28,802 --> 00:01:29,320
+It works!
+
+56
+00:01:29,820 --> 00:01:31,882
+A common mistake: adding the inside angle
+
+57
+00:01:31,882 --> 00:01:33,551
+right next to the exterior angle.
+
+58
+00:01:33,551 --> 00:01:35,809
+The exterior angle equals the two far angles.
+
+59
+00:01:36,309 --> 00:01:39,056
+Another trap: thinking bigger triangles have bigger
+
+60
+00:01:39,056 --> 00:01:40,219
+totals. Tiny or huge,
+
+61
+00:01:40,219 --> 00:01:42,596
+the angles always add to one hundred eighty.
+
+62
+00:01:43,096 --> 00:01:43,936
+Now, your turn.
+
+63
+00:01:43,936 --> 00:01:45,877
+A triangle has angles of thirty five
+
+64
+00:01:45,877 --> 00:01:47,662
+and eighty five degrees at two of
+
+65
+00:01:47,662 --> 00:01:48,344
+its corners.
+
+66
+00:01:48,844 --> 00:01:50,104
+Now, find the third angle,
+
+67
+00:01:50,104 --> 00:01:51,964
+and the exterior angle at that third corner.
+
+68
+00:01:52,700 --> 00:01:54,640
+Pause the video now and try it yourself!
+
+69
+00:01:59,970 --> 00:02:01,570
+Okay, thirty five plus eighty five is
+
+70
+00:02:01,570 --> 00:02:03,213
+one hundred twenty, so the third angle
+
+71
+00:02:03,213 --> 00:02:03,971
+is sixty degrees.
+
+72
+00:02:04,471 --> 00:02:06,003
+And the exterior angle there is the
+
+73
+00:02:06,003 --> 00:02:06,981
+sum of the far angles.
+
+74
+00:02:06,981 --> 00:02:08,470
+That's one hundred twenty degrees.
+
+75
+00:02:08,970 --> 00:02:09,645
+Let's recap.
+
+76
+00:02:09,645 --> 00:02:11,774
+Inside angles add to one hundred eighty.
+
+77
+00:02:11,774 --> 00:02:13,694
+An exterior angle equals the two far
+
+78
+00:02:13,694 --> 00:02:15,252
+inside angles added together.
+
+79
+00:02:15,752 --> 00:02:16,712
+Now, want more?
+
+80
+00:02:17,152 --> 00:02:18,952
+Practice free in Algebra Arcade,
+
+81
+00:02:18,952 --> 00:02:20,592
+and find more geometry lessons on our
+
+82
+00:02:20,592 --> 00:02:22,072
+channel. The link is in the description!

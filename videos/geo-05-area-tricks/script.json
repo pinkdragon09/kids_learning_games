@@ -1,0 +1,105 @@
+{
+ "title": "Area Tricks: Same Base, Same Height, Same Area",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Can you find an area without measuring a single slanted side? Two clever tricks make hard areas easy."
+  },
+  {
+   "id": "idea1",
+   "text": "Trick one. A triangle's area is half of base times height. The height goes straight up from the base, not along a slanted side."
+  },
+  {
+   "id": "idea2",
+   "text": "So triangles with the same base and the same height have the same area, no matter how slanted they look."
+  },
+  {
+   "id": "idea3",
+   "text": "Now, trick two. Cut a shape into pieces and move them around. The area doesn't change when you rearrange."
+  },
+  {
+   "id": "why1",
+   "text": "Now, why half of base times height? Draw a rectangle around the triangle, as wide as the base and as tall as the height."
+  },
+  {
+   "id": "why2",
+   "text": "The height line splits the rectangle into two smaller rectangles. A side of the triangle cuts each one in half."
+  },
+  {
+   "id": "why3",
+   "text": "So the triangle fills exactly half of each small rectangle. That's half of the whole rectangle."
+  },
+  {
+   "id": "why4",
+   "text": "Now, slide the top corner along a line parallel to the base. The height never changes, so the area never changes!"
+  },
+  {
+   "id": "a1",
+   "text": "Example one. A parallelogram has a base of eight and a height of five. What is its area?"
+  },
+  {
+   "id": "a2",
+   "text": "Cut off the slanted triangle on the left, and slide it over to the right side. Now it's a rectangle!"
+  },
+  {
+   "id": "a3",
+   "text": "So the area is base times height. Eight times five is forty. The slanted side doesn't matter at all."
+  },
+  {
+   "id": "b1",
+   "text": "Example two. A triangle has an area of twenty four. A line from the top corner splits its base into three and five."
+  },
+  {
+   "id": "b2",
+   "text": "Now, both small triangles share the same height. So their areas split the same way as their bases, three to five."
+  },
+  {
+   "id": "b3",
+   "text": "Okay, eight parts make twenty four, so each part is three. The two areas are nine and fifteen."
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: using a slanted side as the height. The height must meet the base at a right angle."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: forgetting the half. Base times height gives the whole rectangle. A triangle is only half of it."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A rectangle is twelve wide and eight tall. Point P is anywhere on the top side."
+  },
+  {
+   "id": "try2",
+   "text": "Now, P is joined to the two bottom corners. What is the area of the shaded triangle?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, the base is the bottom side, twelve. The height is the rectangle's height, eight."
+  },
+  {
+   "id": "ans2",
+   "text": "So the area is half of twelve times eight, which is forty eight. Exactly half the rectangle!"
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. Same base and same height means same area. And cut and slide pieces freely, because area never changes."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more geometry lessons on our channel. The link is in the description!"
+  }
+ ]
+}

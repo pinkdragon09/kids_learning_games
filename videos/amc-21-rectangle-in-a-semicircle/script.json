@@ -1,0 +1,117 @@
+{
+ "title": "A Rectangle in a Semicircle: Find Its Area",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A rectangle fits snugly inside a semicircle. We know its base, but not its height. Can we find its area?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty twenty A M C eight. Rectangle A B C D sits inside a semicircle with diameter F E."
+  },
+  {
+   "id": "q2",
+   "text": "D A is sixteen, and F D and A E are each nine. What is the area of the rectangle?"
+  },
+  {
+   "id": "q3",
+   "text": "The choices are two forty, two forty eight, two fifty six, two sixty four, or two seventy two."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "The height isn't given, and nothing in the picture seems to connect to it directly."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. What length do we know everywhere on a circle? The radius!"
+  },
+  {
+   "id": "strat4",
+   "text": "Draw a radius from the center to corner B. It's the slanted side of a right triangle."
+  },
+  {
+   "id": "strat5",
+   "text": "The other two sides are half the base and the height. So the Pythagorean theorem finds the height."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. The diameter is nine plus sixteen plus nine, which is thirty four. So the radius is seventeen."
+  },
+  {
+   "id": "s2",
+   "text": "Next, step two. The center O is the middle of D A, so O A is half of sixteen, which is eight."
+  },
+  {
+   "id": "s3",
+   "text": "Triangle O A B has a right angle at A. Its slanted side O B is a radius, seventeen."
+  },
+  {
+   "id": "s4",
+   "text": "So A B squared is seventeen squared minus eight squared. That's two eighty nine minus sixty four, or two twenty five."
+  },
+  {
+   "id": "s5",
+   "text": "Then, step three. A B is fifteen. The area is sixteen times fifteen, which is two forty. Answer A."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check another way. Reflect the semicircle to make a full circle. Then A B is half of a chord."
+  },
+  {
+   "id": "chk2",
+   "text": "Where two chords cross, the pieces multiply to the same thing. So A B times A B equals F A times A E."
+  },
+  {
+   "id": "chk3",
+   "text": "F A is twenty five and A E is nine. Twenty five times nine is two twenty five, so A B is fifteen. Same answer!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: using the radius, seventeen, as the height. That gives two seventy two, answer E."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: using all of D A, sixteen, in the triangle. The center is in the middle, so the short side is eight."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A rectangle with base twelve sits in a semicircle, with four more on each side of the base."
+  },
+  {
+   "id": "try2",
+   "text": "Now, what is the area of the rectangle?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, the diameter is twenty, so the radius is ten. Half the base is six."
+  },
+  {
+   "id": "ans2",
+   "text": "So, the height is eight, from six, eight, ten. The area is twelve times eight, which is ninety six."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. In circle problems, draw a radius to every point you care about. Each radius is a length you already know."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

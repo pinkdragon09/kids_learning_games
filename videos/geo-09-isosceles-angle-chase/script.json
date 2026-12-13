@@ -1,0 +1,125 @@
+{
+ "title": "Chase the Angle Through an Isosceles Triangle",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A triangle hides a smaller isosceles triangle inside it. Only one angle is given. Can you chase your way to the answer?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty fourteen A M C eight. In triangle A B C, point D sits on side A C."
+  },
+  {
+   "id": "q2",
+   "text": "Segment B D is drawn, and B D is equal to D C. Angle B C D is seventy degrees."
+  },
+  {
+   "id": "q3",
+   "text": "What is the measure of angle A D B? The choices are one hundred, one twenty, one thirty five, one forty, and one fifty."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "The angles at A and at B are never given. So the big triangle's angle sum can't help us directly."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. Look at the small triangle B D C instead. Two equal sides mean two equal angles."
+  },
+  {
+   "id": "strat4",
+   "text": "And angle A D B sits outside that small triangle, on a straight line with angle B D C. It's an exterior angle."
+  },
+  {
+   "id": "strat5",
+   "text": "So the big idea: spot the triangle with two equal sides first, then step outside with the exterior angle rule."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. In triangle B D C, sides B D and D C are equal. That makes the triangle isosceles."
+  },
+  {
+   "id": "s2",
+   "text": "The equal angles sit across from the equal sides. Those are the angles at B and at C."
+  },
+  {
+   "id": "s3",
+   "text": "So angle D B C is also seventy degrees."
+  },
+  {
+   "id": "s4",
+   "text": "Next, step two. Angle A D B is outside triangle B D C, on a straight line with angle B D C."
+  },
+  {
+   "id": "s5",
+   "text": "An exterior angle equals the sum of the two inside angles across from it. So angle A D B is seventy plus seventy."
+  },
+  {
+   "id": "s6",
+   "text": "That's one hundred forty degrees. Answer D."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check it another way, with the angle sum. The angles of triangle B D C add to one hundred eighty."
+  },
+  {
+   "id": "chk2",
+   "text": "Seventy plus seventy is one hundred forty, so angle B D C is forty degrees."
+  },
+  {
+   "id": "chk3",
+   "text": "Angle A D B and angle B D C fill a straight line. So angle A D B is one hundred eighty minus forty."
+  },
+  {
+   "id": "chk4",
+   "text": "That's one hundred forty again. It checks out!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: stopping at angle B D C, which is forty degrees. That's the angle on the other side of B D."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: making the wrong angles equal. The equal angles are across from the equal sides, at B and C, not at D."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Same setup. Point D is on side A C, and B D is equal to D C."
+  },
+  {
+   "id": "try2",
+   "text": "This time, angle B C D is twenty five degrees. What is angle A D B?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, triangle B D C is isosceles, so angle D B C is also twenty five degrees."
+  },
+  {
+   "id": "ans2",
+   "text": "Now, add the two inside angles. Twenty five plus twenty five makes the answer: fifty degrees."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. Spot the isosceles triangle to copy an angle, then use the exterior angle rule to step outside."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more geometry lessons on our channel. The link is in the description!"
+  }
+ ]
+}

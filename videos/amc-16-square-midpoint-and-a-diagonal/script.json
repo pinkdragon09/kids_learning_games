@@ -1,0 +1,121 @@
+{
+ "title": "A Square, a Midpoint and a Diagonal: Find the Area",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A square, a diagonal, and a line to a midpoint. One piece has area forty five. How big is the square?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty eighteen A M C eight. E is the midpoint of side C D of square A B C D."
+  },
+  {
+   "id": "q2",
+   "text": "Segment B E meets diagonal A C at point F. Quadrilateral A F E D has area forty five."
+  },
+  {
+   "id": "q3",
+   "text": "What is the area of the square? The choices are one hundred, one oh eight, one twenty, one thirty five, or one forty four."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "Quadrilateral A F E D is an odd shape. There's no simple formula for its area."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. Where exactly is F? Look for similar triangles."
+  },
+  {
+   "id": "strat4",
+   "text": "Triangles F E C and F B A have the same angles. And E C is half of A B."
+  },
+  {
+   "id": "strat5",
+   "text": "So F is twice as far from A B as from C D. That turns every area into a fraction of the square."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. Since E C is half of A B, F splits A C in the ratio two to one."
+  },
+  {
+   "id": "s2",
+   "text": "So F's height above side C D is one third of the side."
+  },
+  {
+   "id": "s3",
+   "text": "Next, step two. Triangle A C D is half the square. Triangle F E C has base half a side and height one third."
+  },
+  {
+   "id": "s4",
+   "text": "That makes triangle F E C one twelfth of the square. So A F E D is one half minus one twelfth."
+  },
+  {
+   "id": "s5",
+   "text": "Then, step three. That's five twelfths of the square, and it equals forty five."
+  },
+  {
+   "id": "s6",
+   "text": "So one twelfth is nine, and the whole square is one hundred eight. Answer B."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check with a grid. Make the side six, so the square's area is thirty six."
+  },
+  {
+   "id": "chk2",
+   "text": "Then F sits two units above C D. Triangle A D E has area nine, and triangle A E F has area six."
+  },
+  {
+   "id": "chk3",
+   "text": "So A F E D is fifteen out of thirty six, which is five twelfths. It checks out!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: assuming F is the center of the square. Then the shape is three eighths of the square, giving one twenty, answer C."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: taking A F E D as half the square. That gives ninety, which isn't even a choice."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. Same square, same points E and F."
+  },
+  {
+   "id": "try2",
+   "text": "Now, triangle A B F has area twenty. What is the area of the square?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, F is two thirds of a side below A B. So triangle A B F is half a side times two thirds."
+  },
+  {
+   "id": "ans2",
+   "text": "That's one third of the square. So the square has area sixty."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. When a point sits where two lines cross, look for similar triangles. Their ratio tells you where it is."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

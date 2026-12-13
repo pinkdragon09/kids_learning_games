@@ -1,0 +1,117 @@
+{
+ "title": "Digit Product + Digit Sum = the Number",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.6,
+ "gap": 0.5,
+ "tail": 2.5,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "A two digit number equals the product of its digits plus the sum of its digits. What's its units digit?"
+  },
+  {
+   "id": "q1",
+   "text": "This one is from the twenty fourteen A M C eight. We have a two digit number."
+  },
+  {
+   "id": "q2",
+   "text": "Multiply its digits, then add the sum of its digits. The result is the number itself."
+  },
+  {
+   "id": "q3",
+   "text": "What is the units digit of the number? The choices are one, three, five, seven, or nine."
+  },
+  {
+   "id": "strat1",
+   "text": "Now, before we calculate anything, let's think. What makes this problem hard?"
+  },
+  {
+   "id": "strat2",
+   "text": "We could test all ninety two digit numbers, but that's slow. And it wouldn't explain why the answer works."
+  },
+  {
+   "id": "strat3",
+   "text": "So let's change the question. Write the number with letters, using place value."
+  },
+  {
+   "id": "strat4",
+   "text": "If the tens digit is a and the units digit is b, the number is ten a plus b."
+  },
+  {
+   "id": "strat5",
+   "text": "Now the sentence becomes an equation. Simplify it, and the answer falls out."
+  },
+  {
+   "id": "s1",
+   "text": "Okay, step one. The product of the digits is a times b. The sum is a plus b. Now add them together."
+  },
+  {
+   "id": "s2",
+   "text": "So ten a plus b equals a b, plus a, plus b."
+  },
+  {
+   "id": "s3",
+   "text": "Next, step two. Subtract a and b from both sides. That leaves nine a equals a b."
+  },
+  {
+   "id": "s4",
+   "text": "Then, step three. Divide both sides by a. So b equals nine, no matter what a is. Answer E."
+  },
+  {
+   "id": "chk1",
+   "text": "Now, let's check with thirty nine. The product of the digits is twenty seven."
+  },
+  {
+   "id": "chk2",
+   "text": "The sum of the digits is twelve. Twenty seven plus twelve is thirty nine. It works!"
+  },
+  {
+   "id": "chk3",
+   "text": "Any two digit number ending in nine works the same way. Try fifty nine, or ninety nine. It checks out!"
+  },
+  {
+   "id": "m1",
+   "text": "A common mistake: checking only a few numbers, then stopping. Algebra shows the pattern for all of them."
+  },
+  {
+   "id": "m2",
+   "text": "Another trap: writing the number as a plus b. The tens digit is worth ten times as much."
+  },
+  {
+   "id": "try",
+   "text": "Now, your turn. A two digit number is seven times the sum of its digits."
+  },
+  {
+   "id": "try2",
+   "text": "Now, how many such numbers are there? Use ten a plus b again."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video now and try it yourself!",
+   "after": 5.0
+  },
+  {
+   "id": "ans1",
+   "text": "Okay, ten a plus b equals seven a plus seven b. So three a equals six b, and a is two b."
+  },
+  {
+   "id": "ans2",
+   "text": "So, the numbers are twenty one, forty two, sixty three, and eighty four. That's four numbers."
+  },
+  {
+   "id": "recap",
+   "text": "Let's recap. For digit puzzles, write the number with place value, like ten a plus b. Then simplify."
+  },
+  {
+   "id": "recap2",
+   "text": "Now, notice how letters let you check every number at once. That's the power of algebra."
+  },
+  {
+   "id": "cta",
+   "text": "Now, want more? Practice free in Algebra Arcade, and find more competition problems on our channel. The link is in the description!"
+  }
+ ]
+}

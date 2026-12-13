@@ -1,0 +1,363 @@
+1
+00:00:00,600 --> 00:00:02,508
+Seven to the power two thousand eleven
+
+2
+00:00:02,508 --> 00:00:03,975
+has seventeen hundred digits.
+
+3
+00:00:03,975 --> 00:00:05,736
+Can you find its tens digit without
+
+4
+00:00:05,736 --> 00:00:06,519
+writing it out?
+
+5
+00:00:07,019 --> 00:00:08,581
+This one is from the twenty eleven
+
+6
+00:00:08,581 --> 00:00:09,161
+A M C eight.
+
+7
+00:00:09,161 --> 00:00:10,590
+What is the tens digit of seven
+
+8
+00:00:10,590 --> 00:00:12,107
+to the power two thousand eleven?
+
+9
+00:00:12,607 --> 00:00:13,547
+The choices are zero,
+
+10
+00:00:13,827 --> 00:00:15,507
+one, three, four, or seven.
+
+11
+00:00:16,264 --> 00:00:17,904
+Now, before we calculate anything,
+
+12
+00:00:18,264 --> 00:00:18,724
+let's think.
+
+13
+00:00:18,964 --> 00:00:19,904
+What makes this problem hard?
+
+14
+00:00:20,602 --> 00:00:22,082
+That number is far too big to
+
+15
+00:00:22,082 --> 00:00:22,442
+write out.
+
+16
+00:00:22,722 --> 00:00:24,922
+Multiplying by seven two thousand times is
+
+17
+00:00:24,922 --> 00:00:25,742
+out of the question.
+
+18
+00:00:26,498 --> 00:00:28,112
+So let's change the question.
+
+19
+00:00:28,112 --> 00:00:29,996
+The tens digit only depends on the
+
+20
+00:00:29,996 --> 00:00:30,910
+last two digits.
+
+21
+00:00:30,910 --> 00:00:31,825
+Do those repeat?
+
+22
+00:00:32,325 --> 00:00:34,421
+Multiply by seven, but keep only the
+
+23
+00:00:34,421 --> 00:00:35,951
+last two digits each time:
+
+24
+00:00:35,951 --> 00:00:37,311
+zero seven, forty nine,
+
+25
+00:00:37,311 --> 00:00:38,614
+forty three, zero one.
+
+26
+00:00:39,114 --> 00:00:40,294
+Then it's back to zero seven.
+
+27
+00:00:40,534 --> 00:00:41,934
+The last two digits go around in
+
+28
+00:00:41,934 --> 00:00:42,674
+a cycle of four.
+
+29
+00:00:43,364 --> 00:00:44,269
+Okay, step one.
+
+30
+00:00:44,269 --> 00:00:46,080
+Seven to the first ends in zero
+
+31
+00:00:46,080 --> 00:00:48,117
+seven. Seven squared is forty nine.
+
+32
+00:00:48,617 --> 00:00:50,856
+And seven cubed is three hundred forty
+
+33
+00:00:50,856 --> 00:00:52,579
+three, ending in forty three.
+
+34
+00:00:52,579 --> 00:00:54,646
+Times seven again ends in zero one.
+
+35
+00:00:55,146 --> 00:00:56,086
+Next, step two.
+
+36
+00:00:56,466 --> 00:00:58,306
+Zero one times seven is zero seven
+
+37
+00:00:58,306 --> 00:00:59,966
+again, so the cycle has length four.
+
+38
+00:01:00,648 --> 00:01:01,603
+Then, step three.
+
+39
+00:01:01,603 --> 00:01:02,983
+Divide the power by four.
+
+40
+00:01:02,983 --> 00:01:05,053
+Two thousand eleven is four times five
+
+41
+00:01:05,053 --> 00:01:06,380
+hundred two, plus three.
+
+42
+00:01:06,880 --> 00:01:08,698
+Remainder three puts us on the third
+
+43
+00:01:08,698 --> 00:01:09,631
+spot in the cycle,
+
+44
+00:01:09,631 --> 00:01:10,712
+which is forty three.
+
+45
+00:01:11,212 --> 00:01:13,401
+So seven to the power two thousand
+
+46
+00:01:13,401 --> 00:01:15,153
+eleven ends in forty three.
+
+47
+00:01:15,153 --> 00:01:16,654
+The tens digit is four.
+
+48
+00:01:16,654 --> 00:01:17,280
+Answer D.
+
+49
+00:01:17,780 --> 00:01:19,640
+Now, let's check the cycle on a
+
+50
+00:01:19,640 --> 00:01:20,740
+power we can multiply out:
+
+51
+00:01:20,860 --> 00:01:21,820
+seven to the seventh.
+
+52
+00:01:22,357 --> 00:01:24,210
+Seven divided by four leaves three,
+
+53
+00:01:24,210 --> 00:01:25,857
+so the cycle says it should end
+
+54
+00:01:25,857 --> 00:01:26,681
+in forty three.
+
+55
+00:01:27,181 --> 00:01:29,128
+Multiplying it out, seven to the seventh
+
+56
+00:01:29,128 --> 00:01:31,027
+is eight hundred twenty three thousand,
+
+57
+00:01:31,027 --> 00:01:32,261
+five hundred forty three.
+
+58
+00:01:32,761 --> 00:01:34,082
+It ends in forty three,
+
+59
+00:01:34,082 --> 00:01:35,789
+just like the cycle predicted.
+
+60
+00:01:35,789 --> 00:01:36,615
+It checks out!
+
+61
+00:01:37,115 --> 00:01:38,835
+A common mistake: using the cycle of
+
+62
+00:01:38,835 --> 00:01:40,095
+last digits, seven, nine,
+
+63
+00:01:40,255 --> 00:01:40,835
+three, one.
+
+64
+00:01:40,875 --> 00:01:42,435
+That finds the units digit,
+
+65
+00:01:42,595 --> 00:01:43,855
+three, which is answer C.
+
+66
+00:01:44,534 --> 00:01:46,752
+Another trap: landing on the wrong spot.
+
+67
+00:01:46,752 --> 00:01:48,646
+Remainder three is the third spot,
+
+68
+00:01:48,646 --> 00:01:50,485
+forty three, not the fourth spot,
+
+69
+00:01:50,485 --> 00:01:51,026
+zero one.
+
+70
+00:01:51,526 --> 00:01:52,470
+Now, your turn.
+
+71
+00:01:52,470 --> 00:01:54,477
+Take forty three to the power two
+
+72
+00:01:54,477 --> 00:01:55,835
+thousand twenty seven.
+
+73
+00:01:55,835 --> 00:01:57,251
+What is its tens digit?
+
+74
+00:01:57,751 --> 00:01:59,391
+Now, find the cycle of the last
+
+75
+00:01:59,391 --> 00:02:00,171
+two digits first.
+
+76
+00:02:01,012 --> 00:02:02,952
+Pause the video now and try it yourself!
+
+77
+00:02:08,282 --> 00:02:10,476
+Okay, the last two digits go forty
+
+78
+00:02:10,476 --> 00:02:12,419
+three, forty nine, zero seven,
+
+79
+00:02:12,419 --> 00:02:13,861
+zero one, then repeat.
+
+80
+00:02:13,861 --> 00:02:15,365
+That's a cycle of four.
+
+81
+00:02:15,865 --> 00:02:18,583
+Two thousand twenty seven leaves remainder three,
+
+82
+00:02:18,583 --> 00:02:19,996
+so it ends in zero seven.
+
+83
+00:02:19,996 --> 00:02:21,301
+The tens digit is zero.
+
+84
+00:02:21,801 --> 00:02:22,441
+Let's recap.
+
+85
+00:02:22,881 --> 00:02:24,061
+When a power is too big to
+
+86
+00:02:24,061 --> 00:02:26,121
+compute, keep only the digits you need,
+
+87
+00:02:26,121 --> 00:02:27,081
+and look for a cycle.
+
+88
+00:02:27,869 --> 00:02:28,929
+Now, want more?
+
+89
+00:02:29,329 --> 00:02:31,089
+Practice free in Algebra Arcade,
+
+90
+00:02:31,089 --> 00:02:33,029
+and find more competition problems on our
+
+91
+00:02:33,029 --> 00:02:34,589
+channel. The link is in the description!
