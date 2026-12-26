@@ -1,0 +1,93 @@
+{
+ "title": "How Do Clouds Form? (The Secret Is a Speck of Dust!)",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.35,
+ "gap": 0.4,
+ "tail": 2.2,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Meet Pepper the panda, and Maple the red panda! Maple wants to catch a fluffy cloud, to use as a pillow."
+  },
+  {
+   "id": "h2",
+   "text": "But clouds are made of water. And water is heavy! So how does a cloud get way up there, and float? Take a guess!"
+  },
+  {
+   "id": "c1",
+   "text": "Let's start at a puddle. The sun warms the water, and some of it turns into a gas, called water vapor."
+  },
+  {
+   "id": "c2",
+   "text": "Water vapor is invisible! It's all around us, right now, floating in the air."
+  },
+  {
+   "id": "c3",
+   "text": "Warm air is light, so it rises, like a hot air balloon. It carries the water vapor up with it."
+  },
+  {
+   "id": "c4",
+   "text": "The higher it goes, the colder it gets. And cold air can't hold as much water vapor."
+  },
+  {
+   "id": "c5",
+   "text": "So the vapor needs to turn back into liquid. But first, it needs something to grab onto."
+  },
+  {
+   "id": "c6",
+   "text": "Meet Dusty, a tiny speck of dust! The air is full of specks like Dusty. Dust, sea salt, even smoke and pollen."
+  },
+  {
+   "id": "c7",
+   "text": "Water vapor gathers onto Dusty, and turns into a tiny droplet of liquid. That's called condensation."
+  },
+  {
+   "id": "c8",
+   "text": "Billions and billions of these tiny droplets crowd together, until we can see them. That's a cloud!"
+  },
+  {
+   "id": "k1",
+   "text": "So the sun warms the water, the vapor rises and cools, and it condenses on tiny specks. A cloud is born!"
+  },
+  {
+   "id": "n1",
+   "text": "Now, lots of people say clouds are made of water vapor. But careful!"
+  },
+  {
+   "id": "n2",
+   "text": "Water vapor is invisible. You can see a cloud because it's made of tiny liquid drops, or ice crystals, way up high."
+  },
+  {
+   "id": "n3",
+   "text": "Each droplet is so tiny, it falls super slowly, and rising air holds it up. That's how a cloud floats."
+  },
+  {
+   "id": "n4",
+   "text": "To make just one raindrop, about a million cloud droplets have to bump together!"
+  },
+  {
+   "id": "t1",
+   "text": "Your turn! On a cold winter morning, Pepper breathes out, and makes a little cloud. On a hot summer day, nothing. Why?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video, and try it!",
+   "after": 6.0
+  },
+  {
+   "id": "a1",
+   "text": "Pepper's breath is warm, and full of water vapor. In cold air, it cools down fast."
+  },
+  {
+   "id": "a2",
+   "text": "The vapor condenses into tiny droplets. A mini cloud! In warm summer air, it stays invisible vapor."
+  },
+  {
+   "id": "end",
+   "text": "So, how do clouds form? Warm, wet air rises, cools, and condenses on tiny specks. Sorry, Maple. No cloud pillows!"
+  }
+ ]
+}

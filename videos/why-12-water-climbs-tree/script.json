@@ -1,0 +1,89 @@
+{
+ "title": "How Does Water Climb a Tree? (No Pump, No Heart!)",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.35,
+ "gap": 0.4,
+ "tail": 2.2,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Meet Pepper the panda, and Maple the red panda! Maple is way up in a giant tree, and very, very thirsty."
+  },
+  {
+   "id": "h2",
+   "text": "So Pepper hauls the water up, one heavy bucket at a time. Phew!"
+  },
+  {
+   "id": "h3",
+   "text": "But look! The leaves are already full of water. And a tree has no heart, and no pump. So how? Take a guess!"
+  },
+  {
+   "id": "c1",
+   "text": "Let's follow a little water drop, named Drip. Drip starts down in the soil, and slips into a tiny root hair."
+  },
+  {
+   "id": "c2",
+   "text": "Inside the trunk are thousands of skinny tubes, called xylem. They're like drinking straws, running from the roots to the leaves."
+  },
+  {
+   "id": "c3",
+   "text": "Now, water likes to stick to the walls of a tube. That's called adhesion. In a skinny tube, it helps water creep up."
+  },
+  {
+   "id": "c4",
+   "text": "But sticking to the walls only lifts it about as high as Pepper's tummy! We need something stronger."
+  },
+  {
+   "id": "c5",
+   "text": "Here's the secret. Water drops also stick to each other. That's called cohesion. It's like they hold hands, in one long chain!"
+  },
+  {
+   "id": "c6",
+   "text": "Up in the leaves are tiny openings, called stomata. The sun warms the leaf, and water drifts out into the air."
+  },
+  {
+   "id": "c7",
+   "text": "That's called transpiration. And each bit of water that leaves tugs on the next one. So the whole chain moves up!"
+  },
+  {
+   "id": "k1",
+   "text": "So the water sticks to the walls, holds hands, and gets pulled from the top. The sun does the work!"
+  },
+  {
+   "id": "n1",
+   "text": "Now, lots of people say the roots push the water up. But careful!"
+  },
+  {
+   "id": "n2",
+   "text": "Roots can push a little, enough for a small plant. But the tallest trees are taller than a thirty story building!"
+  },
+  {
+   "id": "n3",
+   "text": "To get water that high, you need a pull from the top."
+  },
+  {
+   "id": "t1",
+   "text": "Your turn! Two plants, both in wet soil. One is in cool, thick fog. One is in a warm, dry breeze. Which one drinks faster?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video, and try it!",
+   "after": 6.0
+  },
+  {
+   "id": "a1",
+   "text": "Foggy air is already full of water, so hardly any can drift out of the leaf. The pull is weak."
+  },
+  {
+   "id": "a2",
+   "text": "A warm, dry breeze carries water away fast. More goes out at the top, so more climbs from the bottom. The breezy plant wins!"
+  },
+  {
+   "id": "end",
+   "text": "So, how does water climb a tree? The sun pulls, the drops hold hands, and Drip rides all the way up. No bucket needed!"
+  }
+ ]
+}

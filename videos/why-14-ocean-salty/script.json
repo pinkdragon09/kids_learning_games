@@ -1,0 +1,89 @@
+{
+ "title": "Why Is the Ocean Salty, but Rivers Aren't?",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.35,
+ "gap": 0.4,
+ "tail": 2.2,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Meet Pepper the panda, and Maple the red panda! They're at the beach, and Maple takes a big gulp of seawater. Bleh!"
+  },
+  {
+   "id": "h2",
+   "text": "So salty! But the river that flows into this sea tastes fresh. So where does all the salt come from? Take a guess!"
+  },
+  {
+   "id": "c1",
+   "text": "Let's follow a little raindrop, named Drip. Drip falls high on a mountain, onto hard, rocky ground."
+  },
+  {
+   "id": "c2",
+   "text": "Rain is a tiny bit sour, like very weak lemonade. Over a long, long time, it wears away rock, and picks up tiny bits of salt."
+  },
+  {
+   "id": "c3",
+   "text": "Then Drip joins a river, and carries the salt along. It's far too little to taste, but it's there!"
+  },
+  {
+   "id": "c4",
+   "text": "The river flows into the ocean, and drops its salt in. Rivers have been doing this for millions of years."
+  },
+  {
+   "id": "c5",
+   "text": "Now the sun warms the ocean. Drip evaporates, and floats up into the sky. But the salt can't go with it!"
+  },
+  {
+   "id": "c6",
+   "text": "The salt stays behind. Then Drip rains down again, picks up more salt, and brings it back. Again, and again!"
+  },
+  {
+   "id": "c7",
+   "text": "Some salt also bubbles up from hot vents, and volcanoes, deep on the sea floor."
+  },
+  {
+   "id": "k1",
+   "text": "So rivers bring the salt in, the sun takes the water out, and the salt piles up. The ocean keeps it!"
+  },
+  {
+   "id": "n1",
+   "text": "Now, lots of people say river water has no salt at all. But careful!"
+  },
+  {
+   "id": "n2",
+   "text": "River water has a little salt, just too little to taste. The ocean is more than a hundred times saltier!"
+  },
+  {
+   "id": "n3",
+   "text": "And where a river meets the sea, called an estuary, the two mix. That water is a little bit salty, called brackish."
+  },
+  {
+   "id": "t1",
+   "text": "Your turn! Two lakes. Lake one has a river flowing in, and a river flowing out. Lake two has a river in, but no way out."
+  },
+  {
+   "id": "t2",
+   "text": "Water only leaves lake two by evaporating. Which lake gets salty?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video, and try it!",
+   "after": 6.0
+  },
+  {
+   "id": "a1",
+   "text": "Lake one's river carries its salt away, so lake one stays fresh."
+  },
+  {
+   "id": "a2",
+   "text": "Lake two keeps every bit of salt, just like the ocean. It gets saltier and saltier! That's how the Great Salt Lake got so salty."
+  },
+  {
+   "id": "end",
+   "text": "So, why is the ocean salty? Rivers bring the salt in, the sun lifts the water out, and the salt stays behind. Bleh!"
+  }
+ ]
+}

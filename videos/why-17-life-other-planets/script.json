@@ -1,0 +1,101 @@
+{
+ "title": "Can Life Exist on Other Planets? What Life Needs, and Where to Look",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.35,
+ "gap": 0.4,
+ "tail": 2.2,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Meet Pepper the panda, and Maple the red panda! Tonight they're stargazing, with a brand new telescope."
+  },
+  {
+   "id": "h2",
+   "text": "Maple spots a tiny dot of light. Is anybody living out there? Can life exist on other planets? Take a guess!"
+  },
+  {
+   "id": "c1",
+   "text": "First, let's ask what life needs. Every living thing we know of needs three things."
+  },
+  {
+   "id": "c2",
+   "text": "Liquid water. A source of energy, like sunlight. And the right ingredients, like carbon."
+  },
+  {
+   "id": "c3",
+   "text": "Meet Tardy, a tardigrade, also called a water bear! Tardy is smaller than a sesame seed, and super tough."
+  },
+  {
+   "id": "c4",
+   "text": "Tardy can survive freezing cold, scorching heat, even outer space! But to grow and have babies, even Tardy needs liquid water."
+  },
+  {
+   "id": "c5",
+   "text": "So let's look for water. Too close to a star, and water boils away. Too far, and it freezes solid."
+  },
+  {
+   "id": "c6",
+   "text": "In between is the habitable zone, also called the Goldilocks zone. Not too hot, not too cold. Just right for liquid water!"
+  },
+  {
+   "id": "c7",
+   "text": "Venus is too hot, hotter than any kitchen oven. Mars is too cold, and its water is mostly frozen. Earth is just right!"
+  },
+  {
+   "id": "c8",
+   "text": "But wait! Far out past Mars, some icy moons hide giant oceans, under thick shells of ice."
+  },
+  {
+   "id": "x1",
+   "text": "Like Jupiter's moon Europa, and Saturn's moon Enceladus. Enceladus even sprays jets of water out into space!"
+  },
+  {
+   "id": "x2",
+   "text": "Their giant planets squeeze and stretch them. That keeps the water inside warm enough to stay liquid."
+  },
+  {
+   "id": "k1",
+   "text": "So life needs liquid water, energy, and the right ingredients. Look in the Goldilocks zone, and under icy moons!"
+  },
+  {
+   "id": "n1",
+   "text": "Now, lots of people think any planet in the Goldilocks zone must have life. But careful!"
+  },
+  {
+   "id": "n2",
+   "text": "Our own Moon is in the Goldilocks zone! But it has no air, so water can't stay liquid there."
+  },
+  {
+   "id": "n3",
+   "text": "Scientists have found thousands of planets around other stars. But so far, no life anywhere except Earth. Not yet!"
+  },
+  {
+   "id": "t1",
+   "text": "Your turn! Which world is the best place to look for life? World one. A rocky world in the Goldilocks zone, with no air."
+  },
+  {
+   "id": "t2",
+   "text": "World two. An icy moon, far from its star, with an ocean under the ice. World three. A planet so hot, its rocks glow."
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video, and try it!",
+   "after": 6.0
+  },
+  {
+   "id": "a1",
+   "text": "World one has no air, so its water can't stay liquid. World three is way too hot."
+  },
+  {
+   "id": "a2",
+   "text": "World two has liquid water, energy from all that squeezing, and maybe the right ingredients. The icy moon wins!"
+  },
+  {
+   "id": "end",
+   "text": "So, can life exist on other planets? Maybe! Wherever there's liquid water, energy, and ingredients, there's a chance. Keep looking up!"
+  }
+ ]
+}

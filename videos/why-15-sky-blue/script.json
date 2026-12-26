@@ -1,0 +1,93 @@
+{
+ "title": "Why Is the Sky Blue? (And Why Are Sunsets Orange?)",
+ "size": [
+  1920,
+  1080
+ ],
+ "lead": 0.35,
+ "gap": 0.4,
+ "tail": 2.2,
+ "lines": [
+  {
+   "id": "hook",
+   "text": "Meet Pepper the panda, and Maple the red panda! They're lying in the grass, looking up at a bright blue sky."
+  },
+  {
+   "id": "h2",
+   "text": "But sunlight looks white, not blue. So why is the whole sky blue? And why does it turn orange at sunset? Take a guess!"
+  },
+  {
+   "id": "c1",
+   "text": "Let's start with sunlight. It looks white, but it's really a mix of every color of the rainbow."
+  },
+  {
+   "id": "c2",
+   "text": "Shine it through a prism, and out come red, orange, yellow, green, blue, and violet!"
+  },
+  {
+   "id": "c3",
+   "text": "Each color travels as a wave. Meet Zip, a bit of blue light! Blue waves are short and choppy. Red waves are long and lazy."
+  },
+  {
+   "id": "c4",
+   "text": "Now, the air is full of tiny bits, called molecules. Mostly nitrogen and oxygen. They're much, much smaller than a light wave."
+  },
+  {
+   "id": "c5",
+   "text": "When light hits them, the short blue waves get bounced around the most. That's called scattering."
+  },
+  {
+   "id": "c6",
+   "text": "Blue light scatters about five times more than red. So Zip bounces all over the sky, and comes at your eyes from every direction!"
+  },
+  {
+   "id": "c7",
+   "text": "Red, orange and yellow mostly zoom straight through. So wherever you look, the sky glows blue."
+  },
+  {
+   "id": "k1",
+   "text": "So sunlight is every color, tiny air molecules scatter the blue, and the blue fills the whole sky!"
+  },
+  {
+   "id": "n1",
+   "text": "Now, lots of people say the sky is blue because it reflects the ocean. But careful!"
+  },
+  {
+   "id": "n2",
+   "text": "The sky is just as blue over a desert, far from any sea. In fact, the sea looks blue partly because it reflects the sky!"
+  },
+  {
+   "id": "n3",
+   "text": "And violet waves are even shorter. But sunlight has less violet in it, and our eyes see blue much better."
+  },
+  {
+   "id": "x1",
+   "text": "So why are sunsets orange? At sunset, the sunlight takes a long, slanting path, through lots more air."
+  },
+  {
+   "id": "x2",
+   "text": "Most of the blue gets scattered away before it reaches you. Only the reds and oranges make it through!"
+  },
+  {
+   "id": "t1",
+   "text": "Your turn! Astronauts stand on the Moon in the daytime, with the sun shining. The Moon has no air. What color is the sky?"
+  },
+  {
+   "id": "pause",
+   "text": "Pause the video, and try it!",
+   "after": 6.0
+  },
+  {
+   "id": "a1",
+   "text": "No air means no molecules, so nothing scatters the sunlight."
+  },
+  {
+   "id": "a2",
+   "text": "The light zooms straight from the sun, and the rest of the sky stays black! Even in the daytime."
+  },
+  {
+   "id": "end",
+   "text": "So, why is the sky blue? Tiny air molecules scatter the blue sunlight all over the sky. Thanks, air!"
+  }
+ ]
+}
